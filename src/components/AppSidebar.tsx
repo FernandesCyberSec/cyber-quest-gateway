@@ -1,6 +1,5 @@
-import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home } from "lucide-react";
+import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
-import { useLocation } from "react-router-dom";
 import { useLang } from "@/contexts/LanguageContext";
 import {
   Sidebar,
@@ -25,6 +24,7 @@ export function AppSidebar() {
     { title: t("Programação", "Programming"), url: "/programacao", icon: Code },
     { title: t("Ferramentas", "Tools"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },
+    { title: t("Seg. Redes", "Net Security"), url: "/redes", icon: Wifi },
     { title: t("Cursos", "Courses"), url: "/cursos", icon: GraduationCap },
   ];
 
