@@ -123,8 +123,12 @@ export default function SIEMPage() {
           ))}
         </TabsContent>
 
-        <TabsContent value="quizzes" className="mt-6">
+        <TabsContent value="quizzes" className="space-y-6 mt-6">
           <QuizCard questions={siemQuiz} titlePt="Quiz SIEM" titleEn="SIEM Quiz" />
+          <div className="p-4 rounded-lg border border-border bg-card">
+            <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo — 1000 Perguntas", "Full Quiz — 1000 Questions")}</h3>
+            <QuizCard jsonPath="/quiz-data/siem.json" titlePt="Quiz SIEM Completo" titleEn="Full SIEM Quiz" sessionSize={15} />
+          </div>
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">

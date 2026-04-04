@@ -115,8 +115,12 @@ export default function FerramentasPage() {
           ))}
         </TabsContent>
 
-        <TabsContent value="quiz" className="mt-6">
+        <TabsContent value="quiz" className="space-y-6 mt-6">
           <QuizCard questions={toolsQuiz} titlePt="Quiz — Ferramentas" titleEn="Quiz — Tools" />
+          <div className="p-4 rounded-lg border border-border bg-card">
+            <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo — 1000 Perguntas", "Full Quiz — 1000 Questions")}</h3>
+            <QuizCard jsonPath="/quiz-data/ferramentas.json" titlePt="Quiz Ferramentas Completo" titleEn="Full Tools Quiz" sessionSize={15} />
+          </div>
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">

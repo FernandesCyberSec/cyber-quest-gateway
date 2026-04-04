@@ -151,8 +151,22 @@ export default function ProgramacaoPage() {
           ))}
         </TabsContent>
 
-        <TabsContent value="quiz" className="mt-6">
+        <TabsContent value="quiz" className="space-y-6 mt-6">
           <QuizCard questions={progQuiz} titlePt="Quiz — Programação" titleEn="Quiz — Programming" />
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              { file: "python", labelPt: "Python", labelEn: "Python" },
+              { file: "sql", labelPt: "SQL", labelEn: "SQL" },
+              { file: "bash", labelPt: "Bash", labelEn: "Bash" },
+              { file: "rust", labelPt: "Rust", labelEn: "Rust" },
+              { file: "powershell", labelPt: "PowerShell", labelEn: "PowerShell" },
+            ].map((lang) => (
+              <div key={lang.file} className="p-4 rounded-lg border border-border bg-card">
+                <h3 className="font-mono text-sm font-semibold text-primary mb-2">{lang.labelPt} — 1000 {t("Perguntas", "Questions")}</h3>
+                <QuizCard jsonPath={`/quiz-data/${lang.file}.json`} titlePt={`Quiz ${lang.labelPt}`} titleEn={`${lang.labelEn} Quiz`} sessionSize={10} />
+              </div>
+            ))}
+          </div>
         </TabsContent>
       </Tabs>
     </div>

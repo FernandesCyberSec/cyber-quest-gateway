@@ -182,8 +182,12 @@ export default function KaliParrotPage() {
           </TabsContent>
         ))}
 
-        <TabsContent value="quiz" className="mt-6">
+        <TabsContent value="quiz" className="space-y-6 mt-6">
           <QuizCard questions={linuxQuiz} titlePt="Quiz — Kali & Parrot" titleEn="Quiz — Kali & Parrot" />
+          <div className="p-4 rounded-lg border border-border bg-card">
+            <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo — 1000 Perguntas", "Full Quiz — 1000 Questions")}</h3>
+            <QuizCard jsonPath="/quiz-data/kali-parrot.json" titlePt="Quiz Kali & Parrot Completo" titleEn="Full Kali & Parrot Quiz" sessionSize={15} />
+          </div>
         </TabsContent>
       </Tabs>
     </div>
