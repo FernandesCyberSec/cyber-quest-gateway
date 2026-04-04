@@ -12,6 +12,7 @@ import ProgramacaoPage from "./pages/ProgramacaoPage";
 import FerramentasPage from "./pages/FerramentasPage";
 import KaliParrotPage from "./pages/KaliParrotPage";
 import CursosPage from "./pages/CursosPage";
+import RedesPage from "./pages/RedesPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
               <Route path="/programacao" element={<ProgramacaoPage />} />
               <Route path="/ferramentas" element={<FerramentasPage />} />
               <Route path="/kali-parrot" element={<KaliParrotPage />} />
+              <Route path="/redes" element={<RedesPage />} />
               <Route path="/cursos" element={<CursosPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
