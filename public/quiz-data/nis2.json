@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "Qual é o principal objetivo da Diretiva NIS2?",
+  "questionEn": "What is the main objective of the NIS2 Directive?",
+  "options": [
+   {
+    "pt": "Regular o comércio eletrónico",
+    "en": "Regulate e-commerce"
+   },
+   {
+    "pt": "Reforçar a cibersegurança na UE",
+    "en": "Strengthen cybersecurity in the EU"
+   },
+   {
+    "pt": "Proteger dados pessoais",
+    "en": "Protect personal data"
+   },
+   {
+    "pt": "Regular criptomoedas",
+    "en": "Regulate cryptocurrencies"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 visa estabelecer um nível elevado comum de cibersegurança em toda a UE.",
+  "explanationEn": "NIS2 aims to establish a high common level of cybersecurity across the EU."
+ },
+ {
+  "questionPt": "A NIS2 substitui que diretiva anterior?",
+  "questionEn": "NIS2 replaces which previous directive?",
+  "options": [
+   {
+    "pt": "GDPR",
+    "en": "GDPR"
+   },
+   {
+    "pt": "NIS1 (Diretiva 2016/1148)",
+    "en": "NIS1 (Directive 2016/1148)"
+   },
+   {
+    "pt": "ePrivacy",
+    "en": "ePrivacy"
+   },
+   {
+    "pt": "PSD2",
+    "en": "PSD2"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 substitui a NIS1 com requisitos mais abrangentes.",
+  "explanationEn": "NIS2 replaces NIS1 with more comprehensive requirements."
+ },
+ {
+  "questionPt": "Qual o prazo para o alerta inicial de incidentes na NIS2?",
+  "questionEn": "What is the deadline for the initial incident alert under NIS2?",
+  "options": [
+   {
+    "pt": "72 horas",
+    "en": "72 hours"
+   },
+   {
+    "pt": "24 horas",
+    "en": "24 hours"
+   },
+   {
+    "pt": "1 semana",
+    "en": "1 week"
+   },
+   {
+    "pt": "48 horas",
+    "en": "48 hours"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 exige um alerta inicial em 24 horas.",
+  "explanationEn": "NIS2 requires an initial alert within 24 hours."
+ },
+ {
+  "questionPt": "Qual o prazo para o relatório detalhado de incidentes na NIS2?",
+  "questionEn": "What is the deadline for the detailed incident report under NIS2?",
+  "options": [
+   {
+    "pt": "24 horas",
+    "en": "24 hours"
+   },
+   {
+    "pt": "72 horas",
+    "en": "72 hours"
+   },
+   {
+    "pt": "1 mês",
+    "en": "1 month"
+   },
+   {
+    "pt": "48 horas",
+    "en": "48 hours"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O relatório detalhado deve ser entregue em 72 horas.",
+  "explanationEn": "The detailed report must be submitted within 72 hours."
+ },
+ {
+  "questionPt": "A NIS2 distingue entre que dois tipos de entidades?",
+  "questionEn": "NIS2 distinguishes between which two types of entities?",
+  "options": [
+   {
+    "pt": "Públicas e privadas",
+    "en": "Public and private"
+   },
+   {
+    "pt": "Essenciais e importantes",
+    "en": "Essential and important"
+   },
+   {
+    "pt": "Grandes e pequenas",
+    "en": "Large and small"
+   },
+   {
+    "pt": "Nacionais e internacionais",
+    "en": "National and international"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 classifica entidades como essenciais ou importantes.",
+  "explanationEn": "NIS2 classifies entities as essential or important."
+ },
+ {
+  "questionPt": "Qual a coima máxima prevista na NIS2 para entidades essenciais?",
+  "questionEn": "What is the maximum fine under NIS2 for essential entities?",
+  "options": [
+   {
+    "pt": "1M€",
+    "en": "€1M"
+   },
+   {
+    "pt": "10M€ ou 2% do volume de negócios",
+    "en": "€10M or 2% of turnover"
+   },
+   {
+    "pt": "20M€",
+    "en": "€20M"
+   },
+   {
+    "pt": "5M€",
+    "en": "€5M"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A coima máxima é de 10M€ ou 2% do volume de negócios global.",
+  "explanationEn": "Maximum fine is €10M or 2% of global turnover."
+ },
+ {
+  "questionPt": "Quem é responsabilizado na NIS2 pela gestão de riscos?",
+  "questionEn": "Who is held responsible under NIS2 for risk management?",
+  "options": [
+   {
+    "pt": "Departamento de TI",
+    "en": "IT department"
+   },
+   {
+    "pt": "Gestão de topo",
+    "en": "Top management"
+   },
+   {
+    "pt": "DPO",
+    "en": "DPO"
+   },
+   {
+    "pt": "Auditor externo",
+    "en": "External auditor"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 responsabiliza a gestão de topo pela cibersegurança.",
+  "explanationEn": "NIS2 holds top management accountable for cybersecurity."
+ },
+ {
+  "questionPt": "Qual o número da Diretiva NIS2?",
+  "questionEn": "What is the NIS2 Directive number?",
+  "options": [
+   {
+    "pt": "2016/1148",
+    "en": "2016/1148"
+   },
+   {
+    "pt": "2022/2555",
+    "en": "2022/2555"
+   },
+   {
+    "pt": "2016/679",
+    "en": "2016/679"
+   },
+   {
+    "pt": "2022/2554",
+    "en": "2022/2554"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 é a Diretiva (UE) 2022/2555.",
+  "explanationEn": "NIS2 is Directive (EU) 2022/2555."
+ },
+ {
+  "questionPt": "A NIS2 aplica-se a que setores novos em relação à NIS1?",
+  "questionEn": "NIS2 applies to which new sectors compared to NIS1?",
+  "options": [
+   {
+    "pt": "Apenas telecomunicações",
+    "en": "Only telecommunications"
+   },
+   {
+    "pt": "Alimentar, gestão de resíduos, fabrico, correios",
+    "en": "Food, waste management, manufacturing, postal"
+   },
+   {
+    "pt": "Apenas energia",
+    "en": "Only energy"
+   },
+   {
+    "pt": "Apenas saúde",
+    "en": "Only health"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 expandiu significativamente os setores abrangidos.",
+  "explanationEn": "NIS2 significantly expanded the covered sectors."
+ },
+ {
+  "questionPt": "A NIS2 exige que as entidades realizem que tipo de análise?",
+  "questionEn": "NIS2 requires entities to perform what type of analysis?",
+  "options": [
+   {
+    "pt": "Análise financeira",
+    "en": "Financial analysis"
+   },
+   {
+    "pt": "Análise de risco de cibersegurança",
+    "en": "Cybersecurity risk analysis"
+   },
+   {
+    "pt": "Análise de mercado",
+    "en": "Market analysis"
+   },
+   {
+    "pt": "Análise SWOT",
+    "en": "SWOT analysis"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As entidades devem realizar análises de risco de cibersegurança regulares.",
+  "explanationEn": "Entities must perform regular cybersecurity risk analyses."
+ },
+ {
+  "questionPt": "Quando entrou em vigor a NIS2?",
+  "questionEn": "When did NIS2 enter into force?",
+  "options": [
+   {
+    "pt": "Janeiro 2020",
+    "en": "January 2020"
+   },
+   {
+    "pt": "Janeiro 2023",
+    "en": "January 2023"
+   },
+   {
+    "pt": "Maio 2018",
+    "en": "May 2018"
+   },
+   {
+    "pt": "Julho 2024",
+    "en": "July 2024"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 entrou em vigor em 16 de janeiro de 2023.",
+  "explanationEn": "NIS2 entered into force on 16 January 2023."
+ },
+ {
+  "questionPt": "Qual o prazo de transposição da NIS2 para legislação nacional?",
+  "questionEn": "What is the NIS2 transposition deadline into national law?",
+  "options": [
+   {
+    "pt": "Outubro 2024",
+    "en": "October 2024"
+   },
+   {
+    "pt": "Outubro 2024",
+    "en": "October 2024"
+   },
+   {
+    "pt": "Janeiro 2025",
+    "en": "January 2025"
+   },
+   {
+    "pt": "Dezembro 2023",
+    "en": "December 2023"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "Os estados membros tinham até 17 de outubro de 2024 para transpor a NIS2.",
+  "explanationEn": "Member states had until 17 October 2024 to transpose NIS2."
+ },
+ {
+  "questionPt": "A NIS2 exige partilha de informação sobre que tipo de eventos?",
+  "questionEn": "NIS2 requires information sharing about what type of events?",
+  "options": [
+   {
+    "pt": "Eventos financeiros",
+    "en": "Financial events"
+   },
+   {
+    "pt": "Ameaças e vulnerabilidades cibernéticas",
+    "en": "Cyber threats and vulnerabilities"
+   },
+   {
+    "pt": "Eventos de RH",
+    "en": "HR events"
+   },
+   {
+    "pt": "Eventos de marketing",
+    "en": "Marketing events"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 incentiva a partilha de informação sobre ameaças cibernéticas.",
+  "explanationEn": "NIS2 encourages sharing of cyber threat information."
+ },
+ {
+  "questionPt": "Que entidade supervisiona a implementação da NIS2 a nível nacional em Portugal?",
+  "questionEn": "Which entity oversees NIS2 implementation at national level in Portugal?",
+  "options": [
+   {
+    "pt": "ANACOM",
+    "en": "ANACOM"
+   },
+   {
+    "pt": "CNCS",
+    "en": "CNCS"
+   },
+   {
+    "pt": "CNPD",
+    "en": "CNPD"
+   },
+   {
+    "pt": "ASAE",
+    "en": "ASAE"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O CNCS é a autoridade nacional de cibersegurança em Portugal.",
+  "explanationEn": "CNCS is the national cybersecurity authority in Portugal."
+ },
+ {
+  "questionPt": "A NIS2 abrange o setor de infraestruturas digitais?",
+  "questionEn": "Does NIS2 cover the digital infrastructure sector?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas parcialmente",
+    "en": "Only partially"
+   },
+   {
+    "pt": "Apenas cloud",
+    "en": "Only cloud"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, infraestruturas digitais como DNS, TLD, cloud e data centers estão abrangidos.",
+  "explanationEn": "Yes, digital infrastructures like DNS, TLD, cloud and data centers are covered."
+ },
+ {
+  "questionPt": "A NIS2 exige formação em cibersegurança para quem?",
+  "questionEn": "NIS2 requires cybersecurity training for whom?",
+  "options": [
+   {
+    "pt": "Apenas técnicos de TI",
+    "en": "Only IT technicians"
+   },
+   {
+    "pt": "Gestão de topo e todos os colaboradores",
+    "en": "Top management and all employees"
+   },
+   {
+    "pt": "Apenas o DPO",
+    "en": "Only the DPO"
+   },
+   {
+    "pt": "Apenas auditores",
+    "en": "Only auditors"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 exige formação para a gestão de topo e consciencialização para todos os colaboradores.",
+  "explanationEn": "NIS2 requires training for top management and awareness for all employees."
+ },
+ {
+  "questionPt": "Qual o papel do ENISA na NIS2?",
+  "questionEn": "What is ENISA's role in NIS2?",
+  "options": [
+   {
+    "pt": "Apenas consultivo",
+    "en": "Only advisory"
+   },
+   {
+    "pt": "Coordenação e apoio técnico a nível da UE",
+    "en": "EU-level coordination and technical support"
+   },
+   {
+    "pt": "Aplicar coimas",
+    "en": "Apply fines"
+   },
+   {
+    "pt": "Nenhum",
+    "en": "None"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ENISA coordena e apoia tecnicamente a implementação da NIS2.",
+  "explanationEn": "ENISA coordinates and provides technical support for NIS2 implementation."
+ },
+ {
+  "questionPt": "A NIS2 exige planos de que tipo?",
+  "questionEn": "NIS2 requires what type of plans?",
+  "options": [
+   {
+    "pt": "Planos de marketing",
+    "en": "Marketing plans"
+   },
+   {
+    "pt": "Planos de resposta a incidentes e continuidade",
+    "en": "Incident response and continuity plans"
+   },
+   {
+    "pt": "Planos financeiros",
+    "en": "Financial plans"
+   },
+   {
+    "pt": "Planos de RH",
+    "en": "HR plans"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As entidades devem ter planos de resposta a incidentes e continuidade de negócio.",
+  "explanationEn": "Entities must have incident response and business continuity plans."
+ },
+ {
+  "questionPt": "A NIS2 aplica-se a entidades com quantos colaboradores no mínimo?",
+  "questionEn": "NIS2 applies to entities with at least how many employees?",
+  "options": [
+   {
+    "pt": "10",
+    "en": "10"
+   },
+   {
+    "pt": "50",
+    "en": "50"
+   },
+   {
+    "pt": "250",
+    "en": "250"
+   },
+   {
+    "pt": "Sem mínimo",
+    "en": "No minimum"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Geralmente aplica-se a médias e grandes empresas (50+ colaboradores), mas com exceções.",
+  "explanationEn": "Generally applies to medium and large companies (50+ employees), with exceptions."
+ },
+ {
+  "questionPt": "A NIS2 prevê a criação de que tipo de equipas nacionais?",
+  "questionEn": "NIS2 provides for the creation of what type of national teams?",
+  "options": [
+   {
+    "pt": "Equipas de vendas",
+    "en": "Sales teams"
+   },
+   {
+    "pt": "CSIRTs (Computer Security Incident Response Teams)",
+    "en": "CSIRTs (Computer Security Incident Response Teams)"
+   },
+   {
+    "pt": "Equipas de auditoria",
+    "en": "Audit teams"
+   },
+   {
+    "pt": "Equipas de marketing",
+    "en": "Marketing teams"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Cada estado membro deve ter pelo menos um CSIRT.",
+  "explanationEn": "Each member state must have at least one CSIRT."
+ },
+ {
+  "questionPt": "A NIS2 exige gestão de riscos da cadeia de fornecimento?",
+  "questionEn": "Does NIS2 require supply chain risk management?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas para energia",
+    "en": "Only for energy"
+   },
+   {
+    "pt": "Apenas para saúde",
+    "en": "Only for health"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, a gestão de riscos de fornecedores é um requisito fundamental da NIS2.",
+  "explanationEn": "Yes, supplier risk management is a fundamental NIS2 requirement."
+ },
+ {
+  "questionPt": "A NIS2 exige cifra de dados em trânsito?",
+  "questionEn": "Does NIS2 require encryption of data in transit?",
+  "options": [
+   {
+    "pt": "Não menciona",
+    "en": "Doesn't mention"
+   },
+   {
+    "pt": "Sim, como parte das medidas técnicas",
+    "en": "Yes, as part of technical measures"
+   },
+   {
+    "pt": "Apenas para email",
+    "en": "Only for email"
+   },
+   {
+    "pt": "Apenas para cloud",
+    "en": "Only for cloud"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cifra é uma das medidas técnicas recomendadas na NIS2.",
+  "explanationEn": "Encryption is one of the technical measures recommended in NIS2."
+ },
+ {
+  "questionPt": "Quantas categorias de setores a NIS2 define?",
+  "questionEn": "How many sector categories does NIS2 define?",
+  "options": [
+   {
+    "pt": "1",
+    "en": "1"
+   },
+   {
+    "pt": "2 (alta criticidade e outros setores críticos)",
+    "en": "2 (high criticality and other critical sectors)"
+   },
+   {
+    "pt": "5",
+    "en": "5"
+   },
+   {
+    "pt": "10",
+    "en": "10"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 define setores de alta criticidade (Anexo I) e outros setores críticos (Anexo II).",
+  "explanationEn": "NIS2 defines high-criticality sectors (Annex I) and other critical sectors (Annex II)."
+ },
+ {
+  "questionPt": "A NIS2 abrange serviços de computação em nuvem?",
+  "questionEn": "Does NIS2 cover cloud computing services?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas privada",
+    "en": "Only private"
+   },
+   {
+    "pt": "Apenas pública",
+    "en": "Only public"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Serviços de computação em nuvem estão abrangidos como infraestrutura digital.",
+  "explanationEn": "Cloud computing services are covered as digital infrastructure."
+ },
+ {
+  "questionPt": "A NIS2 exige autenticação multifator?",
+  "questionEn": "Does NIS2 require multi-factor authentication?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, como medida de segurança recomendada",
+    "en": "Yes, as a recommended security measure"
+   },
+   {
+    "pt": "Apenas para bancos",
+    "en": "Only for banks"
+   },
+   {
+    "pt": "Apenas para saúde",
+    "en": "Only for health"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "MFA é uma das medidas técnicas previstas na NIS2.",
+  "explanationEn": "MFA is one of the technical measures provided for in NIS2."
+ },
+ {
+  "questionPt": "A NIS2 foi adotada pelo Parlamento Europeu em que ano?",
+  "questionEn": "NIS2 was adopted by the European Parliament in which year?",
+  "options": [
+   {
+    "pt": "2020",
+    "en": "2020"
+   },
+   {
+    "pt": "2022",
+    "en": "2022"
+   },
+   {
+    "pt": "2024",
+    "en": "2024"
+   },
+   {
+    "pt": "2018",
+    "en": "2018"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 foi adotada em novembro de 2022.",
+  "explanationEn": "NIS2 was adopted in November 2022."
+ },
+ {
+  "questionPt": "[NIS2 Q27] Qual é o principal objetivo da Diretiva NIS2?",
+  "questionEn": "[NIS2 Q27] What is the main objective of the NIS2 Directive?",
+  "options": [
+   {
+    "pt": "Regular o comércio eletrónico",
+    "en": "Regulate e-commerce"
+   },
+   {
+    "pt": "Reforçar a cibersegurança na UE",
+    "en": "Strengthen cybersecurity in the EU"
+   },
+   {
+    "pt": "Proteger dados pessoais",
+    "en": "Protect personal data"
+   },
+   {
+    "pt": "Regular criptomoedas",
+    "en": "Regulate cryptocurrencies"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 visa estabelecer um nível elevado comum de cibersegurança em toda a UE.",
+  "explanationEn": "NIS2 aims to establish a high common level of cybersecurity across the EU."
+ },
+ {
+  "questionPt": "[NIS2 Q28] A NIS2 substitui que diretiva anterior?",
+  "questionEn": "[NIS2 Q28] NIS2 replaces which previous directive?",
+  "options": [
+   {
+    "pt": "GDPR",
+    "en": "GDPR"
+   },
+   {
+    "pt": "NIS1 (Diretiva 2016/1148)",
+    "en": "NIS1 (Directive 2016/1148)"
+   },
+   {
+    "pt": "ePrivacy",
+    "en": "ePrivacy"
+   },
+   {
+    "pt": "PSD2",
+    "en": "PSD2"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 substitui a NIS1 com requisitos mais abrangentes.",
+  "explanationEn": "NIS2 replaces NIS1 with more comprehensive requirements."
+ },
+ {
+  "questionPt": "[NIS2 Q29] Qual o prazo para o alerta inicial de incidentes na NIS2?",
+  "questionEn": "[NIS2 Q29] What is the deadline for the initial incident alert under NIS2?",
+  "options": [
+   {
+    "pt": "72 horas",
+    "en": "72 hours"
+   },
+   {
+    "pt": "24 horas",
+    "en": "24 hours"
+   },
+   {
+    "pt": "1 semana",
+    "en": "1 week"
+   },
+   {
+    "pt": "48 horas",
+    "en": "48 hours"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 exige um alerta inicial em 24 horas.",
+  "explanationEn": "NIS2 requires an initial alert within 24 hours."
+ },
+ {
+  "questionPt": "[NIS2 Q30] Qual o prazo para o relatório detalhado de incidentes na NIS2?",
+  "questionEn": "[NIS2 Q30] What is the deadline for the detailed incident report under NIS2?",
+  "options": [
+   {
+    "pt": "24 horas",
+    "en": "24 hours"
+   },
+   {
+    "pt": "72 horas",
+    "en": "72 hours"
+   },
+   {
+    "pt": "1 mês",
+    "en": "1 month"
+   },
+   {
+    "pt": "48 horas",
+    "en": "48 hours"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O relatório detalhado deve ser entregue em 72 horas.",
+  "explanationEn": "The detailed report must be submitted within 72 hours."
+ },
+ {
+  "questionPt": "[NIS2 Q31] A NIS2 distingue entre que dois tipos de entidades?",
+  "questionEn": "[NIS2 Q31] NIS2 distinguishes between which two types of entities?",
+  "options": [
+   {
+    "pt": "Públicas e privadas",
+    "en": "Public and private"
+   },
+   {
+    "pt": "Essenciais e importantes",
+    "en": "Essential and important"
+   },
+   {
+    "pt": "Grandes e pequenas",
+    "en": "Large and small"
+   },
+   {
+    "pt": "Nacionais e internacionais",
+    "en": "National and international"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 classifica entidades como essenciais ou importantes.",
+  "explanationEn": "NIS2 classifies entities as essential or important."
+ },
+ {
+  "questionPt": "[NIS2 Q32] Qual a coima máxima prevista na NIS2 para entidades essenciais?",
+  "questionEn": "[NIS2 Q32] What is the maximum fine under NIS2 for essential entities?",
+  "options": [
+   {
+    "pt": "1M€",
+    "en": "€1M"
+   },
+   {
+    "pt": "10M€ ou 2% do volume de negócios",
+    "en": "€10M or 2% of turnover"
+   },
+   {
+    "pt": "20M€",
+    "en": "€20M"
+   },
+   {
+    "pt": "5M€",
+    "en": "€5M"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A coima máxima é de 10M€ ou 2% do volume de negócios global.",
+  "explanationEn": "Maximum fine is €10M or 2% of global turnover."
+ },
+ {
+  "questionPt": "[NIS2 Q33] Quem é responsabilizado na NIS2 pela gestão de riscos?",
+  "questionEn": "[NIS2 Q33] Who is held responsible under NIS2 for risk management?",
+  "options": [
+   {
+    "pt": "Departamento de TI",
+    "en": "IT department"
+   },
+   {
+    "pt": "Gestão de topo",
+    "en": "Top management"
+   },
+   {
+    "pt": "DPO",
+    "en": "DPO"
+   },
+   {
+    "pt": "Auditor externo",
+    "en": "External auditor"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 responsabiliza a gestão de topo pela cibersegurança.",
+  "explanationEn": "NIS2 holds top management accountable for cybersecurity."
+ },
+ {
+  "questionPt": "[NIS2 Q34] Qual o número da Diretiva NIS2?",
+  "questionEn": "[NIS2 Q34] What is the NIS2 Directive number?",
+  "options": [
+   {
+    "pt": "2016/1148",
+    "en": "2016/1148"
+   },
+   {
+    "pt": "2022/2555",
+    "en": "2022/2555"
+   },
+   {
+    "pt": "2016/679",
+    "en": "2016/679"
+   },
+   {
+    "pt": "2022/2554",
+    "en": "2022/2554"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 é a Diretiva (UE) 2022/2555.",
+  "explanationEn": "NIS2 is Directive (EU) 2022/2555."
+ },
+ {
+  "questionPt": "[NIS2 Q35] A NIS2 aplica-se a que setores novos em relação à NIS1?",
+  "questionEn": "[NIS2 Q35] NIS2 applies to which new sectors compared to NIS1?",
+  "options": [
+   {
+    "pt": "Apenas telecomunicações",
+    "en": "Only telecommunications"
+   },
+   {
+    "pt": "Alimentar, gestão de resíduos, fabrico, correios",
+    "en": "Food, waste management, manufacturing, postal"
+   },
+   {
+    "pt": "Apenas energia",
+    "en": "Only energy"
+   },
+   {
+    "pt": "Apenas saúde",
+    "en": "Only health"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 expandiu significativamente os setores abrangidos.",
+  "explanationEn": "NIS2 significantly expanded the covered sectors."
+ },
+ {
+  "questionPt": "[NIS2 Q36] A NIS2 exige que as entidades realizem que tipo de análise?",
+  "questionEn": "[NIS2 Q36] NIS2 requires entities to perform what type of analysis?",
+  "options": [
+   {
+    "pt": "Análise financeira",
+    "en": "Financial analysis"
+   },
+   {
+    "pt": "Análise de risco de cibersegurança",
+    "en": "Cybersecurity risk analysis"
+   },
+   {
+    "pt": "Análise de mercado",
+    "en": "Market analysis"
+   },
+   {
+    "pt": "Análise SWOT",
+    "en": "SWOT analysis"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As entidades devem realizar análises de risco de cibersegurança regulares.",
+  "explanationEn": "Entities must perform regular cybersecurity risk analyses."
+ },
+ {
+  "questionPt": "[NIS2 Q37] Quando entrou em vigor a NIS2?",
+  "questionEn": "[NIS2 Q37] When did NIS2 enter into force?",
+  "options": [
+   {
+    "pt": "Janeiro 2020",
+    "en": "January 2020"
+   },
+   {
+    "pt": "Janeiro 2023",
+    "en": "January 2023"
+   },
+   {
+    "pt": "Maio 2018",
+    "en": "May 2018"
+   },
+   {
+    "pt": "Julho 2024",
+    "en": "July 2024"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 entrou em vigor em 16 de janeiro de 2023.",
+  "explanationEn": "NIS2 entered into force on 16 January 2023."
+ },
+ {
+  "questionPt": "[NIS2 Q38] Qual o prazo de transposição da NIS2 para legislação nacional?",
+  "questionEn": "[NIS2 Q38] What is the NIS2 transposition deadline into national law?",
+  "options": [
+   {
+    "pt": "Outubro 2024",
+    "en": "October 2024"
+   },
+   {
+    "pt": "Outubro 2024",
+    "en": "October 2024"
+   },
+   {
+    "pt": "Janeiro 2025",
+    "en": "January 2025"
+   },
+   {
+    "pt": "Dezembro 2023",
+    "en": "December 2023"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "Os estados membros tinham até 17 de outubro de 2024 para transpor a NIS2.",
+  "explanationEn": "Member states had until 17 October 2024 to transpose NIS2."
+ },
+ {
+  "questionPt": "[NIS2 Q39] A NIS2 exige partilha de informação sobre que tipo de eventos?",
+  "questionEn": "[NIS2 Q39] NIS2 requires information sharing about what type of events?",
+  "options": [
+   {
+    "pt": "Eventos financeiros",
+    "en": "Financial events"
+   },
+   {
+    "pt": "Ameaças e vulnerabilidades cibernéticas",
+    "en": "Cyber threats and vulnerabilities"
+   },
+   {
+    "pt": "Eventos de RH",
+    "en": "HR events"
+   },
+   {
+    "pt": "Eventos de marketing",
+    "en": "Marketing events"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 incentiva a partilha de informação sobre ameaças cibernéticas.",
+  "explanationEn": "NIS2 encourages sharing of cyber threat information."
+ },
+ {
+  "questionPt": "[NIS2 Q40] Que entidade supervisiona a implementação da NIS2 a nível nacional em Portugal?",
+  "questionEn": "[NIS2 Q40] Which entity oversees NIS2 implementation at national level in Portugal?",
+  "options": [
+   {
+    "pt": "ANACOM",
+    "en": "ANACOM"
+   },
+   {
+    "pt": "CNCS",
+    "en": "CNCS"
+   },
+   {
+    "pt": "CNPD",
+    "en": "CNPD"
+   },
+   {
+    "pt": "ASAE",
+    "en": "ASAE"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O CNCS é a autoridade nacional de cibersegurança em Portugal.",
+  "explanationEn": "CNCS is the national cybersecurity authority in Portugal."
+ },
+ {
+  "questionPt": "[NIS2 Q41] A NIS2 abrange o setor de infraestruturas digitais?",
+  "questionEn": "[NIS2 Q41] Does NIS2 cover the digital infrastructure sector?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas parcialmente",
+    "en": "Only partially"
+   },
+   {
+    "pt": "Apenas cloud",
+    "en": "Only cloud"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, infraestruturas digitais como DNS, TLD, cloud e data centers estão abrangidos.",
+  "explanationEn": "Yes, digital infrastructures like DNS, TLD, cloud and data centers are covered."
+ },
+ {
+  "questionPt": "[NIS2 Q42] A NIS2 exige formação em cibersegurança para quem?",
+  "questionEn": "[NIS2 Q42] NIS2 requires cybersecurity training for whom?",
+  "options": [
+   {
+    "pt": "Apenas técnicos de TI",
+    "en": "Only IT technicians"
+   },
+   {
+    "pt": "Gestão de topo e todos os colaboradores",
+    "en": "Top management and all employees"
+   },
+   {
+    "pt": "Apenas o DPO",
+    "en": "Only the DPO"
+   },
+   {
+    "pt": "Apenas auditores",
+    "en": "Only auditors"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 exige formação para a gestão de topo e consciencialização para todos os colaboradores.",
+  "explanationEn": "NIS2 requires training for top management and awareness for all employees."
+ },
+ {
+  "questionPt": "[NIS2 Q43] Qual o papel do ENISA na NIS2?",
+  "questionEn": "[NIS2 Q43] What is ENISA's role in NIS2?",
+  "options": [
+   {
+    "pt": "Apenas consultivo",
+    "en": "Only advisory"
+   },
+   {
+    "pt": "Coordenação e apoio técnico a nível da UE",
+    "en": "EU-level coordination and technical support"
+   },
+   {
+    "pt": "Aplicar coimas",
+    "en": "Apply fines"
+   },
+   {
+    "pt": "Nenhum",
+    "en": "None"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ENISA coordena e apoia tecnicamente a implementação da NIS2.",
+  "explanationEn": "ENISA coordinates and provides technical support for NIS2 implementation."
+ },
+ {
+  "questionPt": "[NIS2 Q44] A NIS2 exige planos de que tipo?",
+  "questionEn": "[NIS2 Q44] NIS2 requires what type of plans?",
+  "options": [
+   {
+    "pt": "Planos de marketing",
+    "en": "Marketing plans"
+   },
+   {
+    "pt": "Planos de resposta a incidentes e continuidade",
+    "en": "Incident response and continuity plans"
+   },
+   {
+    "pt": "Planos financeiros",
+    "en": "Financial plans"
+   },
+   {
+    "pt": "Planos de RH",
+    "en": "HR plans"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As entidades devem ter planos de resposta a incidentes e continuidade de negócio.",
+  "explanationEn": "Entities must have incident response and business continuity plans."
+ },
+ {
+  "questionPt": "[NIS2 Q45] A NIS2 aplica-se a entidades com quantos colaboradores no mínimo?",
+  "questionEn": "[NIS2 Q45] NIS2 applies to entities with at least how many employees?",
+  "options": [
+   {
+    "pt": "10",
+    "en": "10"
+   },
+   {
+    "pt": "50",
+    "en": "50"
+   },
+   {
+    "pt": "250",
+    "en": "250"
+   },
+   {
+    "pt": "Sem mínimo",
+    "en": "No minimum"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Geralmente aplica-se a médias e grandes empresas (50+ colaboradores), mas com exceções.",
+  "explanationEn": "Generally applies to medium and large companies (50+ employees), with exceptions."
+ },
+ {
+  "questionPt": "[NIS2 Q46] A NIS2 prevê a criação de que tipo de equipas nacionais?",
+  "questionEn": "[NIS2 Q46] NIS2 provides for the creation of what type of national teams?",
+  "options": [
+   {
+    "pt": "Equipas de vendas",
+    "en": "Sales teams"
+   },
+   {
+    "pt": "CSIRTs (Computer Security Incident Response Teams)",
+    "en": "CSIRTs (Computer Security Incident Response Teams)"
+   },
+   {
+    "pt": "Equipas de auditoria",
+    "en": "Audit teams"
+   },
+   {
+    "pt": "Equipas de marketing",
+    "en": "Marketing teams"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Cada estado membro deve ter pelo menos um CSIRT.",
+  "explanationEn": "Each member state must have at least one CSIRT."
+ },
+ {
+  "questionPt": "[NIS2 Q47] A NIS2 exige gestão de riscos da cadeia de fornecimento?",
+  "questionEn": "[NIS2 Q47] Does NIS2 require supply chain risk management?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas para energia",
+    "en": "Only for energy"
+   },
+   {
+    "pt": "Apenas para saúde",
+    "en": "Only for health"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, a gestão de riscos de fornecedores é um requisito fundamental da NIS2.",
+  "explanationEn": "Yes, supplier risk management is a fundamental NIS2 requirement."
+ },
+ {
+  "questionPt": "[NIS2 Q48] A NIS2 exige cifra de dados em trânsito?",
+  "questionEn": "[NIS2 Q48] Does NIS2 require encryption of data in transit?",
+  "options": [
+   {
+    "pt": "Não menciona",
+    "en": "Doesn't mention"
+   },
+   {
+    "pt": "Sim, como parte das medidas técnicas",
+    "en": "Yes, as part of technical measures"
+   },
+   {
+    "pt": "Apenas para email",
+    "en": "Only for email"
+   },
+   {
+    "pt": "Apenas para cloud",
+    "en": "Only for cloud"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cifra é uma das medidas técnicas recomendadas na NIS2.",
+  "explanationEn": "Encryption is one of the technical measures recommended in NIS2."
+ },
+ {
+  "questionPt": "[NIS2 Q49] Quantas categorias de setores a NIS2 define?",
+  "questionEn": "[NIS2 Q49] How many sector categories does NIS2 define?",
+  "options": [
+   {
+    "pt": "1",
+    "en": "1"
+   },
+   {
+    "pt": "2 (alta criticidade e outros setores críticos)",
+    "en": "2 (high criticality and other critical sectors)"
+   },
+   {
+    "pt": "5",
+    "en": "5"
+   },
+   {
+    "pt": "10",
+    "en": "10"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A NIS2 define setores de alta criticidade (Anexo I) e outros setores críticos (Anexo II).",
+  "explanationEn": "NIS2 defines high-criticality sectors (Annex I) and other critical sectors (Annex II)."
+ },
+ {
+  "questionPt": "[NIS2 Q50] A NIS2 abrange serviços de computação em nuvem?",
+  "questionEn": "[NIS2 Q50] Does NIS2 cover cloud computing services?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas privada",
+    "en": "Only private"
+   },
+   {
+    "pt": "Apenas pública",
+    "en": "Only public"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Serviços de computação em nuvem estão abrangidos como infraestrutura digital.",
+  "explanationEn": "Cloud computing services are covered as digital infrastructure."
+ }
+]

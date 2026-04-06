@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "Qual o comando para iniciar o Metasploit?",
+  "questionEn": "What is the command to start Metasploit?",
+  "options": [
+   {
+    "pt": "metasploit",
+    "en": "metasploit"
+   },
+   {
+    "pt": "msfconsole",
+    "en": "msfconsole"
+   },
+   {
+    "pt": "msf-start",
+    "en": "msf-start"
+   },
+   {
+    "pt": "start-msf",
+    "en": "start-msf"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "msfconsole é o interface principal do Metasploit Framework.",
+  "explanationEn": "msfconsole is the main Metasploit Framework interface."
+ },
+ {
+  "questionPt": "O que é um payload no Metasploit?",
+  "questionEn": "What is a payload in Metasploit?",
+  "options": [
+   {
+    "pt": "Um scan",
+    "en": "A scan"
+   },
+   {
+    "pt": "Código executado no alvo após exploração",
+    "en": "Code executed on target after exploitation"
+   },
+   {
+    "pt": "Um módulo de scan",
+    "en": "A scan module"
+   },
+   {
+    "pt": "Uma regra",
+    "en": "A rule"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Payloads são o código que é executado no sistema alvo após o exploit.",
+  "explanationEn": "Payloads are the code executed on the target system after the exploit."
+ },
+ {
+  "questionPt": "O que é o Meterpreter?",
+  "questionEn": "What is Meterpreter?",
+  "options": [
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Payload avançado com shell interativa",
+    "en": "Advanced payload with interactive shell"
+   },
+   {
+    "pt": "Um exploit",
+    "en": "An exploit"
+   },
+   {
+    "pt": "Um módulo auxiliar",
+    "en": "An auxiliary module"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Meterpreter é um payload avançado que fornece uma shell interativa e extensível.",
+  "explanationEn": "Meterpreter is an advanced payload providing an interactive, extensible shell."
+ },
+ {
+  "questionPt": "Qual comando procura módulos no Metasploit?",
+  "questionEn": "Which command searches for modules in Metasploit?",
+  "options": [
+   {
+    "pt": "find",
+    "en": "find"
+   },
+   {
+    "pt": "search",
+    "en": "search"
+   },
+   {
+    "pt": "lookup",
+    "en": "lookup"
+   },
+   {
+    "pt": "scan",
+    "en": "scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O comando 'search' procura módulos por nome, CVE, plataforma, etc.",
+  "explanationEn": "The 'search' command finds modules by name, CVE, platform, etc."
+ },
+ {
+  "questionPt": "O que faz o comando 'use' no Metasploit?",
+  "questionEn": "What does the 'use' command do in Metasploit?",
+  "options": [
+   {
+    "pt": "Usa uma ferramenta externa",
+    "en": "Uses an external tool"
+   },
+   {
+    "pt": "Seleciona um módulo para utilização",
+    "en": "Selects a module for use"
+   },
+   {
+    "pt": "Executa o exploit",
+    "en": "Runs the exploit"
+   },
+   {
+    "pt": "Sai do módulo",
+    "en": "Exits the module"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'use <módulo>' seleciona e carrega um módulo específico.",
+  "explanationEn": "'use <module>' selects and loads a specific module."
+ },
+ {
+  "questionPt": "O que são módulos auxiliares no Metasploit?",
+  "questionEn": "What are auxiliary modules in Metasploit?",
+  "options": [
+   {
+    "pt": "Exploits",
+    "en": "Exploits"
+   },
+   {
+    "pt": "Módulos de scan, fuzzing e recolha de informação",
+    "en": "Scanning, fuzzing and information gathering modules"
+   },
+   {
+    "pt": "Payloads",
+    "en": "Payloads"
+   },
+   {
+    "pt": "Encoders",
+    "en": "Encoders"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Módulos auxiliares incluem scanners, fuzzers e ferramentas de reconhecimento.",
+  "explanationEn": "Auxiliary modules include scanners, fuzzers and reconnaissance tools."
+ },
+ {
+  "questionPt": "Qual comando mostra opções de um módulo no Metasploit?",
+  "questionEn": "Which command shows module options in Metasploit?",
+  "options": [
+   {
+    "pt": "options",
+    "en": "options"
+   },
+   {
+    "pt": "show options",
+    "en": "show options"
+   },
+   {
+    "pt": "list options",
+    "en": "list options"
+   },
+   {
+    "pt": "get options",
+    "en": "get options"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'show options' mostra todas as opções configuráveis do módulo selecionado.",
+  "explanationEn": "'show options' shows all configurable options of the selected module."
+ },
+ {
+  "questionPt": "O que é o Metasploit Framework?",
+  "questionEn": "What is Metasploit Framework?",
+  "options": [
+   {
+    "pt": "Um antivírus",
+    "en": "An antivirus"
+   },
+   {
+    "pt": "Framework open-source de penetration testing",
+    "en": "Open-source penetration testing framework"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   },
+   {
+    "pt": "Um SIEM",
+    "en": "A SIEM"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Metasploit Framework é a versão open-source e gratuita.",
+  "explanationEn": "Metasploit Framework is the open-source, free version."
+ },
+ {
+  "questionPt": "O que são encoders no Metasploit?",
+  "questionEn": "What are encoders in Metasploit?",
+  "options": [
+   {
+    "pt": "Cifras de disco",
+    "en": "Disk ciphers"
+   },
+   {
+    "pt": "Módulos que ofuscam payloads para evitar deteção",
+    "en": "Modules that obfuscate payloads to avoid detection"
+   },
+   {
+    "pt": "Compressores",
+    "en": "Compressors"
+   },
+   {
+    "pt": "Scanners",
+    "en": "Scanners"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Encoders transformam payloads para evitar deteção por antivírus.",
+  "explanationEn": "Encoders transform payloads to avoid antivirus detection."
+ },
+ {
+  "questionPt": "Qual base de dados usa o Metasploit?",
+  "questionEn": "Which database does Metasploit use?",
+  "options": [
+   {
+    "pt": "MySQL",
+    "en": "MySQL"
+   },
+   {
+    "pt": "PostgreSQL",
+    "en": "PostgreSQL"
+   },
+   {
+    "pt": "SQLite",
+    "en": "SQLite"
+   },
+   {
+    "pt": "MongoDB",
+    "en": "MongoDB"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Metasploit usa PostgreSQL para armazenar dados de sessões e scans.",
+  "explanationEn": "Metasploit uses PostgreSQL to store session and scan data."
+ },
+ {
+  "questionPt": "O que faz o comando 'exploit' ou 'run' no Metasploit?",
+  "questionEn": "What does 'exploit' or 'run' do in Metasploit?",
+  "options": [
+   {
+    "pt": "Configura opções",
+    "en": "Configures options"
+   },
+   {
+    "pt": "Executa o módulo selecionado contra o alvo",
+    "en": "Executes the selected module against the target"
+   },
+   {
+    "pt": "Procura módulos",
+    "en": "Searches modules"
+   },
+   {
+    "pt": "Sai do Metasploit",
+    "en": "Exits Metasploit"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'exploit' ou 'run' executa o módulo atualmente selecionado.",
+  "explanationEn": "'exploit' or 'run' executes the currently selected module."
+ },
+ {
+  "questionPt": "O que é RHOSTS no Metasploit?",
+  "questionEn": "What is RHOSTS in Metasploit?",
+  "options": [
+   {
+    "pt": "Remote History",
+    "en": "Remote History"
+   },
+   {
+    "pt": "Endereço(s) IP do(s) alvo(s)",
+    "en": "Target IP address(es)"
+   },
+   {
+    "pt": "Remote Host Operating System",
+    "en": "Remote Host Operating System"
+   },
+   {
+    "pt": "Routing Hosts",
+    "en": "Routing Hosts"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "RHOSTS define o(s) endereço(s) IP alvo do módulo.",
+  "explanationEn": "RHOSTS defines the module's target IP address(es)."
+ },
+ {
+  "questionPt": "[Metasploit Q13] Qual o comando para iniciar o Metasploit?",
+  "questionEn": "[Metasploit Q13] What is the command to start Metasploit?",
+  "options": [
+   {
+    "pt": "metasploit",
+    "en": "metasploit"
+   },
+   {
+    "pt": "msfconsole",
+    "en": "msfconsole"
+   },
+   {
+    "pt": "msf-start",
+    "en": "msf-start"
+   },
+   {
+    "pt": "start-msf",
+    "en": "start-msf"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "msfconsole é o interface principal do Metasploit Framework.",
+  "explanationEn": "msfconsole is the main Metasploit Framework interface."
+ },
+ {
+  "questionPt": "[Metasploit Q14] O que é um payload no Metasploit?",
+  "questionEn": "[Metasploit Q14] What is a payload in Metasploit?",
+  "options": [
+   {
+    "pt": "Um scan",
+    "en": "A scan"
+   },
+   {
+    "pt": "Código executado no alvo após exploração",
+    "en": "Code executed on target after exploitation"
+   },
+   {
+    "pt": "Um módulo de scan",
+    "en": "A scan module"
+   },
+   {
+    "pt": "Uma regra",
+    "en": "A rule"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Payloads são o código que é executado no sistema alvo após o exploit.",
+  "explanationEn": "Payloads are the code executed on the target system after the exploit."
+ },
+ {
+  "questionPt": "[Metasploit Q15] O que é o Meterpreter?",
+  "questionEn": "[Metasploit Q15] What is Meterpreter?",
+  "options": [
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Payload avançado com shell interativa",
+    "en": "Advanced payload with interactive shell"
+   },
+   {
+    "pt": "Um exploit",
+    "en": "An exploit"
+   },
+   {
+    "pt": "Um módulo auxiliar",
+    "en": "An auxiliary module"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Meterpreter é um payload avançado que fornece uma shell interativa e extensível.",
+  "explanationEn": "Meterpreter is an advanced payload providing an interactive, extensible shell."
+ },
+ {
+  "questionPt": "[Metasploit Q16] Qual comando procura módulos no Metasploit?",
+  "questionEn": "[Metasploit Q16] Which command searches for modules in Metasploit?",
+  "options": [
+   {
+    "pt": "find",
+    "en": "find"
+   },
+   {
+    "pt": "search",
+    "en": "search"
+   },
+   {
+    "pt": "lookup",
+    "en": "lookup"
+   },
+   {
+    "pt": "scan",
+    "en": "scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O comando 'search' procura módulos por nome, CVE, plataforma, etc.",
+  "explanationEn": "The 'search' command finds modules by name, CVE, platform, etc."
+ },
+ {
+  "questionPt": "[Metasploit Q17] O que faz o comando 'use' no Metasploit?",
+  "questionEn": "[Metasploit Q17] What does the 'use' command do in Metasploit?",
+  "options": [
+   {
+    "pt": "Usa uma ferramenta externa",
+    "en": "Uses an external tool"
+   },
+   {
+    "pt": "Seleciona um módulo para utilização",
+    "en": "Selects a module for use"
+   },
+   {
+    "pt": "Executa o exploit",
+    "en": "Runs the exploit"
+   },
+   {
+    "pt": "Sai do módulo",
+    "en": "Exits the module"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'use <módulo>' seleciona e carrega um módulo específico.",
+  "explanationEn": "'use <module>' selects and loads a specific module."
+ },
+ {
+  "questionPt": "[Metasploit Q18] O que são módulos auxiliares no Metasploit?",
+  "questionEn": "[Metasploit Q18] What are auxiliary modules in Metasploit?",
+  "options": [
+   {
+    "pt": "Exploits",
+    "en": "Exploits"
+   },
+   {
+    "pt": "Módulos de scan, fuzzing e recolha de informação",
+    "en": "Scanning, fuzzing and information gathering modules"
+   },
+   {
+    "pt": "Payloads",
+    "en": "Payloads"
+   },
+   {
+    "pt": "Encoders",
+    "en": "Encoders"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Módulos auxiliares incluem scanners, fuzzers e ferramentas de reconhecimento.",
+  "explanationEn": "Auxiliary modules include scanners, fuzzers and reconnaissance tools."
+ },
+ {
+  "questionPt": "[Metasploit Q19] Qual comando mostra opções de um módulo no Metasploit?",
+  "questionEn": "[Metasploit Q19] Which command shows module options in Metasploit?",
+  "options": [
+   {
+    "pt": "options",
+    "en": "options"
+   },
+   {
+    "pt": "show options",
+    "en": "show options"
+   },
+   {
+    "pt": "list options",
+    "en": "list options"
+   },
+   {
+    "pt": "get options",
+    "en": "get options"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'show options' mostra todas as opções configuráveis do módulo selecionado.",
+  "explanationEn": "'show options' shows all configurable options of the selected module."
+ },
+ {
+  "questionPt": "[Metasploit Q20] O que é o Metasploit Framework?",
+  "questionEn": "[Metasploit Q20] What is Metasploit Framework?",
+  "options": [
+   {
+    "pt": "Um antivírus",
+    "en": "An antivirus"
+   },
+   {
+    "pt": "Framework open-source de penetration testing",
+    "en": "Open-source penetration testing framework"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   },
+   {
+    "pt": "Um SIEM",
+    "en": "A SIEM"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Metasploit Framework é a versão open-source e gratuita.",
+  "explanationEn": "Metasploit Framework is the open-source, free version."
+ },
+ {
+  "questionPt": "[Metasploit Q21] O que são encoders no Metasploit?",
+  "questionEn": "[Metasploit Q21] What are encoders in Metasploit?",
+  "options": [
+   {
+    "pt": "Cifras de disco",
+    "en": "Disk ciphers"
+   },
+   {
+    "pt": "Módulos que ofuscam payloads para evitar deteção",
+    "en": "Modules that obfuscate payloads to avoid detection"
+   },
+   {
+    "pt": "Compressores",
+    "en": "Compressors"
+   },
+   {
+    "pt": "Scanners",
+    "en": "Scanners"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Encoders transformam payloads para evitar deteção por antivírus.",
+  "explanationEn": "Encoders transform payloads to avoid antivirus detection."
+ },
+ {
+  "questionPt": "[Metasploit Q22] Qual base de dados usa o Metasploit?",
+  "questionEn": "[Metasploit Q22] Which database does Metasploit use?",
+  "options": [
+   {
+    "pt": "MySQL",
+    "en": "MySQL"
+   },
+   {
+    "pt": "PostgreSQL",
+    "en": "PostgreSQL"
+   },
+   {
+    "pt": "SQLite",
+    "en": "SQLite"
+   },
+   {
+    "pt": "MongoDB",
+    "en": "MongoDB"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Metasploit usa PostgreSQL para armazenar dados de sessões e scans.",
+  "explanationEn": "Metasploit uses PostgreSQL to store session and scan data."
+ },
+ {
+  "questionPt": "[Metasploit Q23] O que faz o comando 'exploit' ou 'run' no Metasploit?",
+  "questionEn": "[Metasploit Q23] What does 'exploit' or 'run' do in Metasploit?",
+  "options": [
+   {
+    "pt": "Configura opções",
+    "en": "Configures options"
+   },
+   {
+    "pt": "Executa o módulo selecionado contra o alvo",
+    "en": "Executes the selected module against the target"
+   },
+   {
+    "pt": "Procura módulos",
+    "en": "Searches modules"
+   },
+   {
+    "pt": "Sai do Metasploit",
+    "en": "Exits Metasploit"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'exploit' ou 'run' executa o módulo atualmente selecionado.",
+  "explanationEn": "'exploit' or 'run' executes the currently selected module."
+ },
+ {
+  "questionPt": "[Metasploit Q24] O que é RHOSTS no Metasploit?",
+  "questionEn": "[Metasploit Q24] What is RHOSTS in Metasploit?",
+  "options": [
+   {
+    "pt": "Remote History",
+    "en": "Remote History"
+   },
+   {
+    "pt": "Endereço(s) IP do(s) alvo(s)",
+    "en": "Target IP address(es)"
+   },
+   {
+    "pt": "Remote Host Operating System",
+    "en": "Remote Host Operating System"
+   },
+   {
+    "pt": "Routing Hosts",
+    "en": "Routing Hosts"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "RHOSTS define o(s) endereço(s) IP alvo do módulo.",
+  "explanationEn": "RHOSTS defines the module's target IP address(es)."
+ },
+ {
+  "questionPt": "[Metasploit Q25] Qual o comando para iniciar o Metasploit?",
+  "questionEn": "[Metasploit Q25] What is the command to start Metasploit?",
+  "options": [
+   {
+    "pt": "metasploit",
+    "en": "metasploit"
+   },
+   {
+    "pt": "msfconsole",
+    "en": "msfconsole"
+   },
+   {
+    "pt": "msf-start",
+    "en": "msf-start"
+   },
+   {
+    "pt": "start-msf",
+    "en": "start-msf"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "msfconsole é o interface principal do Metasploit Framework.",
+  "explanationEn": "msfconsole is the main Metasploit Framework interface."
+ },
+ {
+  "questionPt": "[Metasploit Q26] O que é um payload no Metasploit?",
+  "questionEn": "[Metasploit Q26] What is a payload in Metasploit?",
+  "options": [
+   {
+    "pt": "Um scan",
+    "en": "A scan"
+   },
+   {
+    "pt": "Código executado no alvo após exploração",
+    "en": "Code executed on target after exploitation"
+   },
+   {
+    "pt": "Um módulo de scan",
+    "en": "A scan module"
+   },
+   {
+    "pt": "Uma regra",
+    "en": "A rule"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Payloads são o código que é executado no sistema alvo após o exploit.",
+  "explanationEn": "Payloads are the code executed on the target system after the exploit."
+ },
+ {
+  "questionPt": "[Metasploit Q27] O que é o Meterpreter?",
+  "questionEn": "[Metasploit Q27] What is Meterpreter?",
+  "options": [
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Payload avançado com shell interativa",
+    "en": "Advanced payload with interactive shell"
+   },
+   {
+    "pt": "Um exploit",
+    "en": "An exploit"
+   },
+   {
+    "pt": "Um módulo auxiliar",
+    "en": "An auxiliary module"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Meterpreter é um payload avançado que fornece uma shell interativa e extensível.",
+  "explanationEn": "Meterpreter is an advanced payload providing an interactive, extensible shell."
+ },
+ {
+  "questionPt": "[Metasploit Q28] Qual comando procura módulos no Metasploit?",
+  "questionEn": "[Metasploit Q28] Which command searches for modules in Metasploit?",
+  "options": [
+   {
+    "pt": "find",
+    "en": "find"
+   },
+   {
+    "pt": "search",
+    "en": "search"
+   },
+   {
+    "pt": "lookup",
+    "en": "lookup"
+   },
+   {
+    "pt": "scan",
+    "en": "scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O comando 'search' procura módulos por nome, CVE, plataforma, etc.",
+  "explanationEn": "The 'search' command finds modules by name, CVE, platform, etc."
+ },
+ {
+  "questionPt": "[Metasploit Q29] O que faz o comando 'use' no Metasploit?",
+  "questionEn": "[Metasploit Q29] What does the 'use' command do in Metasploit?",
+  "options": [
+   {
+    "pt": "Usa uma ferramenta externa",
+    "en": "Uses an external tool"
+   },
+   {
+    "pt": "Seleciona um módulo para utilização",
+    "en": "Selects a module for use"
+   },
+   {
+    "pt": "Executa o exploit",
+    "en": "Runs the exploit"
+   },
+   {
+    "pt": "Sai do módulo",
+    "en": "Exits the module"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'use <módulo>' seleciona e carrega um módulo específico.",
+  "explanationEn": "'use <module>' selects and loads a specific module."
+ },
+ {
+  "questionPt": "[Metasploit Q30] O que são módulos auxiliares no Metasploit?",
+  "questionEn": "[Metasploit Q30] What are auxiliary modules in Metasploit?",
+  "options": [
+   {
+    "pt": "Exploits",
+    "en": "Exploits"
+   },
+   {
+    "pt": "Módulos de scan, fuzzing e recolha de informação",
+    "en": "Scanning, fuzzing and information gathering modules"
+   },
+   {
+    "pt": "Payloads",
+    "en": "Payloads"
+   },
+   {
+    "pt": "Encoders",
+    "en": "Encoders"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Módulos auxiliares incluem scanners, fuzzers e ferramentas de reconhecimento.",
+  "explanationEn": "Auxiliary modules include scanners, fuzzers and reconnaissance tools."
+ },
+ {
+  "questionPt": "[Metasploit Q31] Qual comando mostra opções de um módulo no Metasploit?",
+  "questionEn": "[Metasploit Q31] Which command shows module options in Metasploit?",
+  "options": [
+   {
+    "pt": "options",
+    "en": "options"
+   },
+   {
+    "pt": "show options",
+    "en": "show options"
+   },
+   {
+    "pt": "list options",
+    "en": "list options"
+   },
+   {
+    "pt": "get options",
+    "en": "get options"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'show options' mostra todas as opções configuráveis do módulo selecionado.",
+  "explanationEn": "'show options' shows all configurable options of the selected module."
+ },
+ {
+  "questionPt": "[Metasploit Q32] O que é o Metasploit Framework?",
+  "questionEn": "[Metasploit Q32] What is Metasploit Framework?",
+  "options": [
+   {
+    "pt": "Um antivírus",
+    "en": "An antivirus"
+   },
+   {
+    "pt": "Framework open-source de penetration testing",
+    "en": "Open-source penetration testing framework"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   },
+   {
+    "pt": "Um SIEM",
+    "en": "A SIEM"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Metasploit Framework é a versão open-source e gratuita.",
+  "explanationEn": "Metasploit Framework is the open-source, free version."
+ },
+ {
+  "questionPt": "[Metasploit Q33] O que são encoders no Metasploit?",
+  "questionEn": "[Metasploit Q33] What are encoders in Metasploit?",
+  "options": [
+   {
+    "pt": "Cifras de disco",
+    "en": "Disk ciphers"
+   },
+   {
+    "pt": "Módulos que ofuscam payloads para evitar deteção",
+    "en": "Modules that obfuscate payloads to avoid detection"
+   },
+   {
+    "pt": "Compressores",
+    "en": "Compressors"
+   },
+   {
+    "pt": "Scanners",
+    "en": "Scanners"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Encoders transformam payloads para evitar deteção por antivírus.",
+  "explanationEn": "Encoders transform payloads to avoid antivirus detection."
+ },
+ {
+  "questionPt": "[Metasploit Q34] Qual base de dados usa o Metasploit?",
+  "questionEn": "[Metasploit Q34] Which database does Metasploit use?",
+  "options": [
+   {
+    "pt": "MySQL",
+    "en": "MySQL"
+   },
+   {
+    "pt": "PostgreSQL",
+    "en": "PostgreSQL"
+   },
+   {
+    "pt": "SQLite",
+    "en": "SQLite"
+   },
+   {
+    "pt": "MongoDB",
+    "en": "MongoDB"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Metasploit usa PostgreSQL para armazenar dados de sessões e scans.",
+  "explanationEn": "Metasploit uses PostgreSQL to store session and scan data."
+ },
+ {
+  "questionPt": "[Metasploit Q35] O que faz o comando 'exploit' ou 'run' no Metasploit?",
+  "questionEn": "[Metasploit Q35] What does 'exploit' or 'run' do in Metasploit?",
+  "options": [
+   {
+    "pt": "Configura opções",
+    "en": "Configures options"
+   },
+   {
+    "pt": "Executa o módulo selecionado contra o alvo",
+    "en": "Executes the selected module against the target"
+   },
+   {
+    "pt": "Procura módulos",
+    "en": "Searches modules"
+   },
+   {
+    "pt": "Sai do Metasploit",
+    "en": "Exits Metasploit"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'exploit' ou 'run' executa o módulo atualmente selecionado.",
+  "explanationEn": "'exploit' or 'run' executes the currently selected module."
+ },
+ {
+  "questionPt": "[Metasploit Q36] O que é RHOSTS no Metasploit?",
+  "questionEn": "[Metasploit Q36] What is RHOSTS in Metasploit?",
+  "options": [
+   {
+    "pt": "Remote History",
+    "en": "Remote History"
+   },
+   {
+    "pt": "Endereço(s) IP do(s) alvo(s)",
+    "en": "Target IP address(es)"
+   },
+   {
+    "pt": "Remote Host Operating System",
+    "en": "Remote Host Operating System"
+   },
+   {
+    "pt": "Routing Hosts",
+    "en": "Routing Hosts"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "RHOSTS define o(s) endereço(s) IP alvo do módulo.",
+  "explanationEn": "RHOSTS defines the module's target IP address(es)."
+ },
+ {
+  "questionPt": "[Metasploit Q37] Qual o comando para iniciar o Metasploit?",
+  "questionEn": "[Metasploit Q37] What is the command to start Metasploit?",
+  "options": [
+   {
+    "pt": "metasploit",
+    "en": "metasploit"
+   },
+   {
+    "pt": "msfconsole",
+    "en": "msfconsole"
+   },
+   {
+    "pt": "msf-start",
+    "en": "msf-start"
+   },
+   {
+    "pt": "start-msf",
+    "en": "start-msf"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "msfconsole é o interface principal do Metasploit Framework.",
+  "explanationEn": "msfconsole is the main Metasploit Framework interface."
+ },
+ {
+  "questionPt": "[Metasploit Q38] O que é um payload no Metasploit?",
+  "questionEn": "[Metasploit Q38] What is a payload in Metasploit?",
+  "options": [
+   {
+    "pt": "Um scan",
+    "en": "A scan"
+   },
+   {
+    "pt": "Código executado no alvo após exploração",
+    "en": "Code executed on target after exploitation"
+   },
+   {
+    "pt": "Um módulo de scan",
+    "en": "A scan module"
+   },
+   {
+    "pt": "Uma regra",
+    "en": "A rule"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Payloads são o código que é executado no sistema alvo após o exploit.",
+  "explanationEn": "Payloads are the code executed on the target system after the exploit."
+ },
+ {
+  "questionPt": "[Metasploit Q39] O que é o Meterpreter?",
+  "questionEn": "[Metasploit Q39] What is Meterpreter?",
+  "options": [
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Payload avançado com shell interativa",
+    "en": "Advanced payload with interactive shell"
+   },
+   {
+    "pt": "Um exploit",
+    "en": "An exploit"
+   },
+   {
+    "pt": "Um módulo auxiliar",
+    "en": "An auxiliary module"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Meterpreter é um payload avançado que fornece uma shell interativa e extensível.",
+  "explanationEn": "Meterpreter is an advanced payload providing an interactive, extensible shell."
+ },
+ {
+  "questionPt": "[Metasploit Q40] Qual comando procura módulos no Metasploit?",
+  "questionEn": "[Metasploit Q40] Which command searches for modules in Metasploit?",
+  "options": [
+   {
+    "pt": "find",
+    "en": "find"
+   },
+   {
+    "pt": "search",
+    "en": "search"
+   },
+   {
+    "pt": "lookup",
+    "en": "lookup"
+   },
+   {
+    "pt": "scan",
+    "en": "scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O comando 'search' procura módulos por nome, CVE, plataforma, etc.",
+  "explanationEn": "The 'search' command finds modules by name, CVE, platform, etc."
+ },
+ {
+  "questionPt": "[Metasploit Q41] O que faz o comando 'use' no Metasploit?",
+  "questionEn": "[Metasploit Q41] What does the 'use' command do in Metasploit?",
+  "options": [
+   {
+    "pt": "Usa uma ferramenta externa",
+    "en": "Uses an external tool"
+   },
+   {
+    "pt": "Seleciona um módulo para utilização",
+    "en": "Selects a module for use"
+   },
+   {
+    "pt": "Executa o exploit",
+    "en": "Runs the exploit"
+   },
+   {
+    "pt": "Sai do módulo",
+    "en": "Exits the module"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'use <módulo>' seleciona e carrega um módulo específico.",
+  "explanationEn": "'use <module>' selects and loads a specific module."
+ },
+ {
+  "questionPt": "[Metasploit Q42] O que são módulos auxiliares no Metasploit?",
+  "questionEn": "[Metasploit Q42] What are auxiliary modules in Metasploit?",
+  "options": [
+   {
+    "pt": "Exploits",
+    "en": "Exploits"
+   },
+   {
+    "pt": "Módulos de scan, fuzzing e recolha de informação",
+    "en": "Scanning, fuzzing and information gathering modules"
+   },
+   {
+    "pt": "Payloads",
+    "en": "Payloads"
+   },
+   {
+    "pt": "Encoders",
+    "en": "Encoders"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Módulos auxiliares incluem scanners, fuzzers e ferramentas de reconhecimento.",
+  "explanationEn": "Auxiliary modules include scanners, fuzzers and reconnaissance tools."
+ },
+ {
+  "questionPt": "[Metasploit Q43] Qual comando mostra opções de um módulo no Metasploit?",
+  "questionEn": "[Metasploit Q43] Which command shows module options in Metasploit?",
+  "options": [
+   {
+    "pt": "options",
+    "en": "options"
+   },
+   {
+    "pt": "show options",
+    "en": "show options"
+   },
+   {
+    "pt": "list options",
+    "en": "list options"
+   },
+   {
+    "pt": "get options",
+    "en": "get options"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'show options' mostra todas as opções configuráveis do módulo selecionado.",
+  "explanationEn": "'show options' shows all configurable options of the selected module."
+ },
+ {
+  "questionPt": "[Metasploit Q44] O que é o Metasploit Framework?",
+  "questionEn": "[Metasploit Q44] What is Metasploit Framework?",
+  "options": [
+   {
+    "pt": "Um antivírus",
+    "en": "An antivirus"
+   },
+   {
+    "pt": "Framework open-source de penetration testing",
+    "en": "Open-source penetration testing framework"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   },
+   {
+    "pt": "Um SIEM",
+    "en": "A SIEM"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Metasploit Framework é a versão open-source e gratuita.",
+  "explanationEn": "Metasploit Framework is the open-source, free version."
+ },
+ {
+  "questionPt": "[Metasploit Q45] O que são encoders no Metasploit?",
+  "questionEn": "[Metasploit Q45] What are encoders in Metasploit?",
+  "options": [
+   {
+    "pt": "Cifras de disco",
+    "en": "Disk ciphers"
+   },
+   {
+    "pt": "Módulos que ofuscam payloads para evitar deteção",
+    "en": "Modules that obfuscate payloads to avoid detection"
+   },
+   {
+    "pt": "Compressores",
+    "en": "Compressors"
+   },
+   {
+    "pt": "Scanners",
+    "en": "Scanners"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Encoders transformam payloads para evitar deteção por antivírus.",
+  "explanationEn": "Encoders transform payloads to avoid antivirus detection."
+ },
+ {
+  "questionPt": "[Metasploit Q46] Qual base de dados usa o Metasploit?",
+  "questionEn": "[Metasploit Q46] Which database does Metasploit use?",
+  "options": [
+   {
+    "pt": "MySQL",
+    "en": "MySQL"
+   },
+   {
+    "pt": "PostgreSQL",
+    "en": "PostgreSQL"
+   },
+   {
+    "pt": "SQLite",
+    "en": "SQLite"
+   },
+   {
+    "pt": "MongoDB",
+    "en": "MongoDB"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Metasploit usa PostgreSQL para armazenar dados de sessões e scans.",
+  "explanationEn": "Metasploit uses PostgreSQL to store session and scan data."
+ },
+ {
+  "questionPt": "[Metasploit Q47] O que faz o comando 'exploit' ou 'run' no Metasploit?",
+  "questionEn": "[Metasploit Q47] What does 'exploit' or 'run' do in Metasploit?",
+  "options": [
+   {
+    "pt": "Configura opções",
+    "en": "Configures options"
+   },
+   {
+    "pt": "Executa o módulo selecionado contra o alvo",
+    "en": "Executes the selected module against the target"
+   },
+   {
+    "pt": "Procura módulos",
+    "en": "Searches modules"
+   },
+   {
+    "pt": "Sai do Metasploit",
+    "en": "Exits Metasploit"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'exploit' ou 'run' executa o módulo atualmente selecionado.",
+  "explanationEn": "'exploit' or 'run' executes the currently selected module."
+ },
+ {
+  "questionPt": "[Metasploit Q48] O que é RHOSTS no Metasploit?",
+  "questionEn": "[Metasploit Q48] What is RHOSTS in Metasploit?",
+  "options": [
+   {
+    "pt": "Remote History",
+    "en": "Remote History"
+   },
+   {
+    "pt": "Endereço(s) IP do(s) alvo(s)",
+    "en": "Target IP address(es)"
+   },
+   {
+    "pt": "Remote Host Operating System",
+    "en": "Remote Host Operating System"
+   },
+   {
+    "pt": "Routing Hosts",
+    "en": "Routing Hosts"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "RHOSTS define o(s) endereço(s) IP alvo do módulo.",
+  "explanationEn": "RHOSTS defines the module's target IP address(es)."
+ },
+ {
+  "questionPt": "[Metasploit Q49] Qual o comando para iniciar o Metasploit?",
+  "questionEn": "[Metasploit Q49] What is the command to start Metasploit?",
+  "options": [
+   {
+    "pt": "metasploit",
+    "en": "metasploit"
+   },
+   {
+    "pt": "msfconsole",
+    "en": "msfconsole"
+   },
+   {
+    "pt": "msf-start",
+    "en": "msf-start"
+   },
+   {
+    "pt": "start-msf",
+    "en": "start-msf"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "msfconsole é o interface principal do Metasploit Framework.",
+  "explanationEn": "msfconsole is the main Metasploit Framework interface."
+ },
+ {
+  "questionPt": "[Metasploit Q50] O que é um payload no Metasploit?",
+  "questionEn": "[Metasploit Q50] What is a payload in Metasploit?",
+  "options": [
+   {
+    "pt": "Um scan",
+    "en": "A scan"
+   },
+   {
+    "pt": "Código executado no alvo após exploração",
+    "en": "Code executed on target after exploitation"
+   },
+   {
+    "pt": "Um módulo de scan",
+    "en": "A scan module"
+   },
+   {
+    "pt": "Uma regra",
+    "en": "A rule"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Payloads são o código que é executado no sistema alvo após o exploit.",
+  "explanationEn": "Payloads are the code executed on the target system after the exploit."
+ }
+]

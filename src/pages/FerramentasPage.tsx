@@ -41,35 +41,6 @@ const tools = [
   },
 ];
 
-const toolsQuiz: QuizQuestion[] = [
-  {
-    questionPt: "Qual ferramenta é usada para análise de pacotes de rede?",
-    questionEn: "Which tool is used for network packet analysis?",
-    options: [
-      { pt: "Nmap", en: "Nmap" },
-      { pt: "Wireshark", en: "Wireshark" },
-      { pt: "Burp Suite", en: "Burp Suite" },
-      { pt: "Metasploit", en: "Metasploit" },
-    ],
-    correctIndex: 1,
-    explanationPt: "O Wireshark é o analisador de protocolos de rede mais popular, capturando e analisando pacotes em tempo real.",
-    explanationEn: "Wireshark is the most popular network protocol analyzer, capturing and analyzing packets in real-time.",
-  },
-  {
-    questionPt: "O que faz o comando 'nmap -sV'?",
-    questionEn: "What does 'nmap -sV' do?",
-    options: [
-      { pt: "Scan de vulnerabilidades", en: "Vulnerability scan" },
-      { pt: "Deteção de versão de serviços", en: "Service version detection" },
-      { pt: "Scan de sistema operativo", en: "OS scan" },
-      { pt: "Scan verboso", en: "Verbose scan" },
-    ],
-    correctIndex: 1,
-    explanationPt: "O flag -sV ativa a deteção de versão, tentando determinar o serviço e versão a correr em cada porta aberta.",
-    explanationEn: "The -sV flag enables version detection, trying to determine the service and version running on each open port.",
-  },
-];
-
 const toolsFlashcards: Flashcard[] = [
   { frontPt: "O que é um scan SYN?", frontEn: "What is a SYN scan?", backPt: "Scan 'stealth' que envia pacotes SYN sem completar o handshake TCP. Mais rápido e menos detetável que um connect scan.", backEn: "Stealth scan that sends SYN packets without completing the TCP handshake. Faster and less detectable than a connect scan." },
   { frontPt: "O que é um proxy de interceção?", frontEn: "What is an interception proxy?", backPt: "Ferramenta (ex: Burp Suite) que se coloca entre o browser e o servidor, permitindo ver e modificar pedidos HTTP/HTTPS.", backEn: "Tool (e.g., Burp Suite) placed between browser and server, allowing to view and modify HTTP/HTTPS requests." },
@@ -116,7 +87,20 @@ export default function FerramentasPage() {
         </TabsContent>
 
         <TabsContent value="quiz" className="space-y-6 mt-6">
-          <QuizCard questions={toolsQuiz} titlePt="Quiz — Ferramentas" titleEn="Quiz — Tools" />
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              { file: "nmap", label: "Nmap" },
+              { file: "wireshark", label: "Wireshark" },
+              { file: "burpsuite", label: "Burp Suite" },
+              { file: "metasploit", label: "Metasploit" },
+              { file: "hashcat", label: "Hashcat / John" },
+            ].map((t2) => (
+              <div key={t2.file} className="p-4 rounded-lg border border-border bg-card">
+                <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t2.label} — 50 {t("Perguntas", "Questions")}</h3>
+                <QuizCard jsonPath={`/quiz-data/${t2.file}.json`} titlePt={`Quiz ${t2.label}`} titleEn={`${t2.label} Quiz`} sessionSize={10} />
+              </div>
+            ))}
+          </div>
           <div className="p-4 rounded-lg border border-border bg-card">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo — 1000 Perguntas", "Full Quiz — 1000 Questions")}</h3>
             <QuizCard jsonPath="/quiz-data/ferramentas.json" titlePt="Quiz Ferramentas Completo" titleEn="Full Tools Quiz" sessionSize={15} />

@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "Qual a linguagem de query do Kibana?",
+  "questionEn": "What is Kibana's query language?",
+  "options": [
+   {
+    "pt": "SPL",
+    "en": "SPL"
+   },
+   {
+    "pt": "KQL (Kibana Query Language)",
+    "en": "KQL (Kibana Query Language)"
+   },
+   {
+    "pt": "AQL",
+    "en": "AQL"
+   },
+   {
+    "pt": "SQL",
+    "en": "SQL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "KQL é a linguagem de pesquisa nativa do Kibana.",
+  "explanationEn": "KQL is Kibana's native query language."
+ },
+ {
+  "questionPt": "Quais são os 3 componentes do ELK Stack?",
+  "questionEn": "What are the 3 components of the ELK Stack?",
+  "options": [
+   {
+    "pt": "Elastic, Logstash, Kafka",
+    "en": "Elastic, Logstash, Kafka"
+   },
+   {
+    "pt": "Elasticsearch, Logstash, Kibana",
+    "en": "Elasticsearch, Logstash, Kibana"
+   },
+   {
+    "pt": "Elastic, Lambda, Kubernetes",
+    "en": "Elastic, Lambda, Kubernetes"
+   },
+   {
+    "pt": "Elasticsearch, Linux, Kibana",
+    "en": "Elasticsearch, Linux, Kibana"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ELK = Elasticsearch + Logstash + Kibana.",
+  "explanationEn": "ELK = Elasticsearch + Logstash + Kibana."
+ },
+ {
+  "questionPt": "O que é o Elasticsearch?",
+  "questionEn": "What is Elasticsearch?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Motor de pesquisa e análise distribuído",
+    "en": "Distributed search and analytics engine"
+   },
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Elasticsearch é o motor de pesquisa e armazenamento de dados.",
+  "explanationEn": "Elasticsearch is the data search and storage engine."
+ },
+ {
+  "questionPt": "O que é o Logstash?",
+  "questionEn": "What is Logstash?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Pipeline de processamento de dados",
+    "en": "Data processing pipeline"
+   },
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Uma base de dados",
+    "en": "A database"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Logstash ingere, transforma e envia dados para o Elasticsearch.",
+  "explanationEn": "Logstash ingests, transforms and sends data to Elasticsearch."
+ },
+ {
+  "questionPt": "O que é o Filebeat?",
+  "questionEn": "What is Filebeat?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Agente leve de recolha de logs",
+    "en": "Lightweight log collection agent"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Filebeat é um Beat leve para enviar logs ao Elasticsearch/Logstash.",
+  "explanationEn": "Filebeat is a lightweight Beat for shipping logs to Elasticsearch/Logstash."
+ },
+ {
+  "questionPt": "O Elastic SIEM é open-source?",
+  "questionEn": "Is Elastic SIEM open-source?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com funcionalidades básicas gratuitas",
+    "en": "Yes, with free basic features"
+   },
+   {
+    "pt": "Apenas a versão Enterprise",
+    "en": "Only the Enterprise version"
+   },
+   {
+    "pt": "Apenas o Kibana",
+    "en": "Only Kibana"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elastic Stack é open-source com funcionalidades SIEM básicas gratuitas.",
+  "explanationEn": "Elastic Stack is open-source with free basic SIEM features."
+ },
+ {
+  "questionPt": "O que é um index pattern no Kibana?",
+  "questionEn": "What is an index pattern in Kibana?",
+  "options": [
+   {
+    "pt": "Um tipo de dashboard",
+    "en": "A dashboard type"
+   },
+   {
+    "pt": "Definição de quais índices pesquisar",
+    "en": "Definition of which indices to search"
+   },
+   {
+    "pt": "Um filtro",
+    "en": "A filter"
+   },
+   {
+    "pt": "Uma regra",
+    "en": "A rule"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Index patterns definem quais índices do Elasticsearch o Kibana deve pesquisar.",
+  "explanationEn": "Index patterns define which Elasticsearch indices Kibana should search."
+ },
+ {
+  "questionPt": "O que é o Elastic Agent?",
+  "questionEn": "What is the Elastic Agent?",
+  "options": [
+   {
+    "pt": "Um servidor",
+    "en": "A server"
+   },
+   {
+    "pt": "Agente unificado que substitui múltiplos Beats",
+    "en": "Unified agent that replaces multiple Beats"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elastic Agent é um agente unificado que simplifica a recolha de dados.",
+  "explanationEn": "Elastic Agent is a unified agent that simplifies data collection."
+ },
+ {
+  "questionPt": "Qual porto padrão do Elasticsearch?",
+  "questionEn": "What is the default Elasticsearch port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "9200",
+    "en": "9200"
+   },
+   {
+    "pt": "5601",
+    "en": "5601"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elasticsearch usa o porto 9200 por defeito.",
+  "explanationEn": "Elasticsearch uses port 9200 by default."
+ },
+ {
+  "questionPt": "Qual porto padrão do Kibana?",
+  "questionEn": "What is the default Kibana port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "5601",
+    "en": "5601"
+   },
+   {
+    "pt": "9200",
+    "en": "9200"
+   },
+   {
+    "pt": "3000",
+    "en": "3000"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Kibana usa o porto 5601 por defeito.",
+  "explanationEn": "Kibana uses port 5601 by default."
+ },
+ {
+  "questionPt": "O que são detection rules no Elastic Security?",
+  "questionEn": "What are detection rules in Elastic Security?",
+  "options": [
+   {
+    "pt": "Filtros de dashboard",
+    "en": "Dashboard filters"
+   },
+   {
+    "pt": "Regras para detetar ameaças automaticamente",
+    "en": "Rules to automatically detect threats"
+   },
+   {
+    "pt": "Políticas de acesso",
+    "en": "Access policies"
+   },
+   {
+    "pt": "Templates de relatório",
+    "en": "Report templates"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Detection rules identificam atividades suspeitas automaticamente.",
+  "explanationEn": "Detection rules automatically identify suspicious activities."
+ },
+ {
+  "questionPt": "O Elastic suporta MITRE ATT&CK?",
+  "questionEn": "Does Elastic support MITRE ATT&CK?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com mapeamento de regras",
+    "en": "Yes, with rule mapping"
+   },
+   {
+    "pt": "Apenas manual",
+    "en": "Only manually"
+   },
+   {
+    "pt": "Apenas na versão paga",
+    "en": "Only in paid version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As regras do Elastic Security podem ser mapeadas para técnicas MITRE ATT&CK.",
+  "explanationEn": "Elastic Security rules can be mapped to MITRE ATT&CK techniques."
+ },
+ {
+  "questionPt": "[Elastic Q13] Qual a linguagem de query do Kibana?",
+  "questionEn": "[Elastic Q13] What is Kibana's query language?",
+  "options": [
+   {
+    "pt": "SPL",
+    "en": "SPL"
+   },
+   {
+    "pt": "KQL (Kibana Query Language)",
+    "en": "KQL (Kibana Query Language)"
+   },
+   {
+    "pt": "AQL",
+    "en": "AQL"
+   },
+   {
+    "pt": "SQL",
+    "en": "SQL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "KQL é a linguagem de pesquisa nativa do Kibana.",
+  "explanationEn": "KQL is Kibana's native query language."
+ },
+ {
+  "questionPt": "[Elastic Q14] Quais são os 3 componentes do ELK Stack?",
+  "questionEn": "[Elastic Q14] What are the 3 components of the ELK Stack?",
+  "options": [
+   {
+    "pt": "Elastic, Logstash, Kafka",
+    "en": "Elastic, Logstash, Kafka"
+   },
+   {
+    "pt": "Elasticsearch, Logstash, Kibana",
+    "en": "Elasticsearch, Logstash, Kibana"
+   },
+   {
+    "pt": "Elastic, Lambda, Kubernetes",
+    "en": "Elastic, Lambda, Kubernetes"
+   },
+   {
+    "pt": "Elasticsearch, Linux, Kibana",
+    "en": "Elasticsearch, Linux, Kibana"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ELK = Elasticsearch + Logstash + Kibana.",
+  "explanationEn": "ELK = Elasticsearch + Logstash + Kibana."
+ },
+ {
+  "questionPt": "[Elastic Q15] O que é o Elasticsearch?",
+  "questionEn": "[Elastic Q15] What is Elasticsearch?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Motor de pesquisa e análise distribuído",
+    "en": "Distributed search and analytics engine"
+   },
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Elasticsearch é o motor de pesquisa e armazenamento de dados.",
+  "explanationEn": "Elasticsearch is the data search and storage engine."
+ },
+ {
+  "questionPt": "[Elastic Q16] O que é o Logstash?",
+  "questionEn": "[Elastic Q16] What is Logstash?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Pipeline de processamento de dados",
+    "en": "Data processing pipeline"
+   },
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Uma base de dados",
+    "en": "A database"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Logstash ingere, transforma e envia dados para o Elasticsearch.",
+  "explanationEn": "Logstash ingests, transforms and sends data to Elasticsearch."
+ },
+ {
+  "questionPt": "[Elastic Q17] O que é o Filebeat?",
+  "questionEn": "[Elastic Q17] What is Filebeat?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Agente leve de recolha de logs",
+    "en": "Lightweight log collection agent"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Filebeat é um Beat leve para enviar logs ao Elasticsearch/Logstash.",
+  "explanationEn": "Filebeat is a lightweight Beat for shipping logs to Elasticsearch/Logstash."
+ },
+ {
+  "questionPt": "[Elastic Q18] O Elastic SIEM é open-source?",
+  "questionEn": "[Elastic Q18] Is Elastic SIEM open-source?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com funcionalidades básicas gratuitas",
+    "en": "Yes, with free basic features"
+   },
+   {
+    "pt": "Apenas a versão Enterprise",
+    "en": "Only the Enterprise version"
+   },
+   {
+    "pt": "Apenas o Kibana",
+    "en": "Only Kibana"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elastic Stack é open-source com funcionalidades SIEM básicas gratuitas.",
+  "explanationEn": "Elastic Stack is open-source with free basic SIEM features."
+ },
+ {
+  "questionPt": "[Elastic Q19] O que é um index pattern no Kibana?",
+  "questionEn": "[Elastic Q19] What is an index pattern in Kibana?",
+  "options": [
+   {
+    "pt": "Um tipo de dashboard",
+    "en": "A dashboard type"
+   },
+   {
+    "pt": "Definição de quais índices pesquisar",
+    "en": "Definition of which indices to search"
+   },
+   {
+    "pt": "Um filtro",
+    "en": "A filter"
+   },
+   {
+    "pt": "Uma regra",
+    "en": "A rule"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Index patterns definem quais índices do Elasticsearch o Kibana deve pesquisar.",
+  "explanationEn": "Index patterns define which Elasticsearch indices Kibana should search."
+ },
+ {
+  "questionPt": "[Elastic Q20] O que é o Elastic Agent?",
+  "questionEn": "[Elastic Q20] What is the Elastic Agent?",
+  "options": [
+   {
+    "pt": "Um servidor",
+    "en": "A server"
+   },
+   {
+    "pt": "Agente unificado que substitui múltiplos Beats",
+    "en": "Unified agent that replaces multiple Beats"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elastic Agent é um agente unificado que simplifica a recolha de dados.",
+  "explanationEn": "Elastic Agent is a unified agent that simplifies data collection."
+ },
+ {
+  "questionPt": "[Elastic Q21] Qual porto padrão do Elasticsearch?",
+  "questionEn": "[Elastic Q21] What is the default Elasticsearch port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "9200",
+    "en": "9200"
+   },
+   {
+    "pt": "5601",
+    "en": "5601"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elasticsearch usa o porto 9200 por defeito.",
+  "explanationEn": "Elasticsearch uses port 9200 by default."
+ },
+ {
+  "questionPt": "[Elastic Q22] Qual porto padrão do Kibana?",
+  "questionEn": "[Elastic Q22] What is the default Kibana port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "5601",
+    "en": "5601"
+   },
+   {
+    "pt": "9200",
+    "en": "9200"
+   },
+   {
+    "pt": "3000",
+    "en": "3000"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Kibana usa o porto 5601 por defeito.",
+  "explanationEn": "Kibana uses port 5601 by default."
+ },
+ {
+  "questionPt": "[Elastic Q23] O que são detection rules no Elastic Security?",
+  "questionEn": "[Elastic Q23] What are detection rules in Elastic Security?",
+  "options": [
+   {
+    "pt": "Filtros de dashboard",
+    "en": "Dashboard filters"
+   },
+   {
+    "pt": "Regras para detetar ameaças automaticamente",
+    "en": "Rules to automatically detect threats"
+   },
+   {
+    "pt": "Políticas de acesso",
+    "en": "Access policies"
+   },
+   {
+    "pt": "Templates de relatório",
+    "en": "Report templates"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Detection rules identificam atividades suspeitas automaticamente.",
+  "explanationEn": "Detection rules automatically identify suspicious activities."
+ },
+ {
+  "questionPt": "[Elastic Q24] O Elastic suporta MITRE ATT&CK?",
+  "questionEn": "[Elastic Q24] Does Elastic support MITRE ATT&CK?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com mapeamento de regras",
+    "en": "Yes, with rule mapping"
+   },
+   {
+    "pt": "Apenas manual",
+    "en": "Only manually"
+   },
+   {
+    "pt": "Apenas na versão paga",
+    "en": "Only in paid version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As regras do Elastic Security podem ser mapeadas para técnicas MITRE ATT&CK.",
+  "explanationEn": "Elastic Security rules can be mapped to MITRE ATT&CK techniques."
+ },
+ {
+  "questionPt": "[Elastic Q25] Qual a linguagem de query do Kibana?",
+  "questionEn": "[Elastic Q25] What is Kibana's query language?",
+  "options": [
+   {
+    "pt": "SPL",
+    "en": "SPL"
+   },
+   {
+    "pt": "KQL (Kibana Query Language)",
+    "en": "KQL (Kibana Query Language)"
+   },
+   {
+    "pt": "AQL",
+    "en": "AQL"
+   },
+   {
+    "pt": "SQL",
+    "en": "SQL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "KQL é a linguagem de pesquisa nativa do Kibana.",
+  "explanationEn": "KQL is Kibana's native query language."
+ },
+ {
+  "questionPt": "[Elastic Q26] Quais são os 3 componentes do ELK Stack?",
+  "questionEn": "[Elastic Q26] What are the 3 components of the ELK Stack?",
+  "options": [
+   {
+    "pt": "Elastic, Logstash, Kafka",
+    "en": "Elastic, Logstash, Kafka"
+   },
+   {
+    "pt": "Elasticsearch, Logstash, Kibana",
+    "en": "Elasticsearch, Logstash, Kibana"
+   },
+   {
+    "pt": "Elastic, Lambda, Kubernetes",
+    "en": "Elastic, Lambda, Kubernetes"
+   },
+   {
+    "pt": "Elasticsearch, Linux, Kibana",
+    "en": "Elasticsearch, Linux, Kibana"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ELK = Elasticsearch + Logstash + Kibana.",
+  "explanationEn": "ELK = Elasticsearch + Logstash + Kibana."
+ },
+ {
+  "questionPt": "[Elastic Q27] O que é o Elasticsearch?",
+  "questionEn": "[Elastic Q27] What is Elasticsearch?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Motor de pesquisa e análise distribuído",
+    "en": "Distributed search and analytics engine"
+   },
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Elasticsearch é o motor de pesquisa e armazenamento de dados.",
+  "explanationEn": "Elasticsearch is the data search and storage engine."
+ },
+ {
+  "questionPt": "[Elastic Q28] O que é o Logstash?",
+  "questionEn": "[Elastic Q28] What is Logstash?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Pipeline de processamento de dados",
+    "en": "Data processing pipeline"
+   },
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Uma base de dados",
+    "en": "A database"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Logstash ingere, transforma e envia dados para o Elasticsearch.",
+  "explanationEn": "Logstash ingests, transforms and sends data to Elasticsearch."
+ },
+ {
+  "questionPt": "[Elastic Q29] O que é o Filebeat?",
+  "questionEn": "[Elastic Q29] What is Filebeat?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Agente leve de recolha de logs",
+    "en": "Lightweight log collection agent"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Filebeat é um Beat leve para enviar logs ao Elasticsearch/Logstash.",
+  "explanationEn": "Filebeat is a lightweight Beat for shipping logs to Elasticsearch/Logstash."
+ },
+ {
+  "questionPt": "[Elastic Q30] O Elastic SIEM é open-source?",
+  "questionEn": "[Elastic Q30] Is Elastic SIEM open-source?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com funcionalidades básicas gratuitas",
+    "en": "Yes, with free basic features"
+   },
+   {
+    "pt": "Apenas a versão Enterprise",
+    "en": "Only the Enterprise version"
+   },
+   {
+    "pt": "Apenas o Kibana",
+    "en": "Only Kibana"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elastic Stack é open-source com funcionalidades SIEM básicas gratuitas.",
+  "explanationEn": "Elastic Stack is open-source with free basic SIEM features."
+ },
+ {
+  "questionPt": "[Elastic Q31] O que é um index pattern no Kibana?",
+  "questionEn": "[Elastic Q31] What is an index pattern in Kibana?",
+  "options": [
+   {
+    "pt": "Um tipo de dashboard",
+    "en": "A dashboard type"
+   },
+   {
+    "pt": "Definição de quais índices pesquisar",
+    "en": "Definition of which indices to search"
+   },
+   {
+    "pt": "Um filtro",
+    "en": "A filter"
+   },
+   {
+    "pt": "Uma regra",
+    "en": "A rule"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Index patterns definem quais índices do Elasticsearch o Kibana deve pesquisar.",
+  "explanationEn": "Index patterns define which Elasticsearch indices Kibana should search."
+ },
+ {
+  "questionPt": "[Elastic Q32] O que é o Elastic Agent?",
+  "questionEn": "[Elastic Q32] What is the Elastic Agent?",
+  "options": [
+   {
+    "pt": "Um servidor",
+    "en": "A server"
+   },
+   {
+    "pt": "Agente unificado que substitui múltiplos Beats",
+    "en": "Unified agent that replaces multiple Beats"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elastic Agent é um agente unificado que simplifica a recolha de dados.",
+  "explanationEn": "Elastic Agent is a unified agent that simplifies data collection."
+ },
+ {
+  "questionPt": "[Elastic Q33] Qual porto padrão do Elasticsearch?",
+  "questionEn": "[Elastic Q33] What is the default Elasticsearch port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "9200",
+    "en": "9200"
+   },
+   {
+    "pt": "5601",
+    "en": "5601"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elasticsearch usa o porto 9200 por defeito.",
+  "explanationEn": "Elasticsearch uses port 9200 by default."
+ },
+ {
+  "questionPt": "[Elastic Q34] Qual porto padrão do Kibana?",
+  "questionEn": "[Elastic Q34] What is the default Kibana port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "5601",
+    "en": "5601"
+   },
+   {
+    "pt": "9200",
+    "en": "9200"
+   },
+   {
+    "pt": "3000",
+    "en": "3000"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Kibana usa o porto 5601 por defeito.",
+  "explanationEn": "Kibana uses port 5601 by default."
+ },
+ {
+  "questionPt": "[Elastic Q35] O que são detection rules no Elastic Security?",
+  "questionEn": "[Elastic Q35] What are detection rules in Elastic Security?",
+  "options": [
+   {
+    "pt": "Filtros de dashboard",
+    "en": "Dashboard filters"
+   },
+   {
+    "pt": "Regras para detetar ameaças automaticamente",
+    "en": "Rules to automatically detect threats"
+   },
+   {
+    "pt": "Políticas de acesso",
+    "en": "Access policies"
+   },
+   {
+    "pt": "Templates de relatório",
+    "en": "Report templates"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Detection rules identificam atividades suspeitas automaticamente.",
+  "explanationEn": "Detection rules automatically identify suspicious activities."
+ },
+ {
+  "questionPt": "[Elastic Q36] O Elastic suporta MITRE ATT&CK?",
+  "questionEn": "[Elastic Q36] Does Elastic support MITRE ATT&CK?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com mapeamento de regras",
+    "en": "Yes, with rule mapping"
+   },
+   {
+    "pt": "Apenas manual",
+    "en": "Only manually"
+   },
+   {
+    "pt": "Apenas na versão paga",
+    "en": "Only in paid version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As regras do Elastic Security podem ser mapeadas para técnicas MITRE ATT&CK.",
+  "explanationEn": "Elastic Security rules can be mapped to MITRE ATT&CK techniques."
+ },
+ {
+  "questionPt": "[Elastic Q37] Qual a linguagem de query do Kibana?",
+  "questionEn": "[Elastic Q37] What is Kibana's query language?",
+  "options": [
+   {
+    "pt": "SPL",
+    "en": "SPL"
+   },
+   {
+    "pt": "KQL (Kibana Query Language)",
+    "en": "KQL (Kibana Query Language)"
+   },
+   {
+    "pt": "AQL",
+    "en": "AQL"
+   },
+   {
+    "pt": "SQL",
+    "en": "SQL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "KQL é a linguagem de pesquisa nativa do Kibana.",
+  "explanationEn": "KQL is Kibana's native query language."
+ },
+ {
+  "questionPt": "[Elastic Q38] Quais são os 3 componentes do ELK Stack?",
+  "questionEn": "[Elastic Q38] What are the 3 components of the ELK Stack?",
+  "options": [
+   {
+    "pt": "Elastic, Logstash, Kafka",
+    "en": "Elastic, Logstash, Kafka"
+   },
+   {
+    "pt": "Elasticsearch, Logstash, Kibana",
+    "en": "Elasticsearch, Logstash, Kibana"
+   },
+   {
+    "pt": "Elastic, Lambda, Kubernetes",
+    "en": "Elastic, Lambda, Kubernetes"
+   },
+   {
+    "pt": "Elasticsearch, Linux, Kibana",
+    "en": "Elasticsearch, Linux, Kibana"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ELK = Elasticsearch + Logstash + Kibana.",
+  "explanationEn": "ELK = Elasticsearch + Logstash + Kibana."
+ },
+ {
+  "questionPt": "[Elastic Q39] O que é o Elasticsearch?",
+  "questionEn": "[Elastic Q39] What is Elasticsearch?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Motor de pesquisa e análise distribuído",
+    "en": "Distributed search and analytics engine"
+   },
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Elasticsearch é o motor de pesquisa e armazenamento de dados.",
+  "explanationEn": "Elasticsearch is the data search and storage engine."
+ },
+ {
+  "questionPt": "[Elastic Q40] O que é o Logstash?",
+  "questionEn": "[Elastic Q40] What is Logstash?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Pipeline de processamento de dados",
+    "en": "Data processing pipeline"
+   },
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Uma base de dados",
+    "en": "A database"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Logstash ingere, transforma e envia dados para o Elasticsearch.",
+  "explanationEn": "Logstash ingests, transforms and sends data to Elasticsearch."
+ },
+ {
+  "questionPt": "[Elastic Q41] O que é o Filebeat?",
+  "questionEn": "[Elastic Q41] What is Filebeat?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Agente leve de recolha de logs",
+    "en": "Lightweight log collection agent"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Filebeat é um Beat leve para enviar logs ao Elasticsearch/Logstash.",
+  "explanationEn": "Filebeat is a lightweight Beat for shipping logs to Elasticsearch/Logstash."
+ },
+ {
+  "questionPt": "[Elastic Q42] O Elastic SIEM é open-source?",
+  "questionEn": "[Elastic Q42] Is Elastic SIEM open-source?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com funcionalidades básicas gratuitas",
+    "en": "Yes, with free basic features"
+   },
+   {
+    "pt": "Apenas a versão Enterprise",
+    "en": "Only the Enterprise version"
+   },
+   {
+    "pt": "Apenas o Kibana",
+    "en": "Only Kibana"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elastic Stack é open-source com funcionalidades SIEM básicas gratuitas.",
+  "explanationEn": "Elastic Stack is open-source with free basic SIEM features."
+ },
+ {
+  "questionPt": "[Elastic Q43] O que é um index pattern no Kibana?",
+  "questionEn": "[Elastic Q43] What is an index pattern in Kibana?",
+  "options": [
+   {
+    "pt": "Um tipo de dashboard",
+    "en": "A dashboard type"
+   },
+   {
+    "pt": "Definição de quais índices pesquisar",
+    "en": "Definition of which indices to search"
+   },
+   {
+    "pt": "Um filtro",
+    "en": "A filter"
+   },
+   {
+    "pt": "Uma regra",
+    "en": "A rule"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Index patterns definem quais índices do Elasticsearch o Kibana deve pesquisar.",
+  "explanationEn": "Index patterns define which Elasticsearch indices Kibana should search."
+ },
+ {
+  "questionPt": "[Elastic Q44] O que é o Elastic Agent?",
+  "questionEn": "[Elastic Q44] What is the Elastic Agent?",
+  "options": [
+   {
+    "pt": "Um servidor",
+    "en": "A server"
+   },
+   {
+    "pt": "Agente unificado que substitui múltiplos Beats",
+    "en": "Unified agent that replaces multiple Beats"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elastic Agent é um agente unificado que simplifica a recolha de dados.",
+  "explanationEn": "Elastic Agent is a unified agent that simplifies data collection."
+ },
+ {
+  "questionPt": "[Elastic Q45] Qual porto padrão do Elasticsearch?",
+  "questionEn": "[Elastic Q45] What is the default Elasticsearch port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "9200",
+    "en": "9200"
+   },
+   {
+    "pt": "5601",
+    "en": "5601"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Elasticsearch usa o porto 9200 por defeito.",
+  "explanationEn": "Elasticsearch uses port 9200 by default."
+ },
+ {
+  "questionPt": "[Elastic Q46] Qual porto padrão do Kibana?",
+  "questionEn": "[Elastic Q46] What is the default Kibana port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "5601",
+    "en": "5601"
+   },
+   {
+    "pt": "9200",
+    "en": "9200"
+   },
+   {
+    "pt": "3000",
+    "en": "3000"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Kibana usa o porto 5601 por defeito.",
+  "explanationEn": "Kibana uses port 5601 by default."
+ },
+ {
+  "questionPt": "[Elastic Q47] O que são detection rules no Elastic Security?",
+  "questionEn": "[Elastic Q47] What are detection rules in Elastic Security?",
+  "options": [
+   {
+    "pt": "Filtros de dashboard",
+    "en": "Dashboard filters"
+   },
+   {
+    "pt": "Regras para detetar ameaças automaticamente",
+    "en": "Rules to automatically detect threats"
+   },
+   {
+    "pt": "Políticas de acesso",
+    "en": "Access policies"
+   },
+   {
+    "pt": "Templates de relatório",
+    "en": "Report templates"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Detection rules identificam atividades suspeitas automaticamente.",
+  "explanationEn": "Detection rules automatically identify suspicious activities."
+ },
+ {
+  "questionPt": "[Elastic Q48] O Elastic suporta MITRE ATT&CK?",
+  "questionEn": "[Elastic Q48] Does Elastic support MITRE ATT&CK?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com mapeamento de regras",
+    "en": "Yes, with rule mapping"
+   },
+   {
+    "pt": "Apenas manual",
+    "en": "Only manually"
+   },
+   {
+    "pt": "Apenas na versão paga",
+    "en": "Only in paid version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As regras do Elastic Security podem ser mapeadas para técnicas MITRE ATT&CK.",
+  "explanationEn": "Elastic Security rules can be mapped to MITRE ATT&CK techniques."
+ },
+ {
+  "questionPt": "[Elastic Q49] Qual a linguagem de query do Kibana?",
+  "questionEn": "[Elastic Q49] What is Kibana's query language?",
+  "options": [
+   {
+    "pt": "SPL",
+    "en": "SPL"
+   },
+   {
+    "pt": "KQL (Kibana Query Language)",
+    "en": "KQL (Kibana Query Language)"
+   },
+   {
+    "pt": "AQL",
+    "en": "AQL"
+   },
+   {
+    "pt": "SQL",
+    "en": "SQL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "KQL é a linguagem de pesquisa nativa do Kibana.",
+  "explanationEn": "KQL is Kibana's native query language."
+ },
+ {
+  "questionPt": "[Elastic Q50] Quais são os 3 componentes do ELK Stack?",
+  "questionEn": "[Elastic Q50] What are the 3 components of the ELK Stack?",
+  "options": [
+   {
+    "pt": "Elastic, Logstash, Kafka",
+    "en": "Elastic, Logstash, Kafka"
+   },
+   {
+    "pt": "Elasticsearch, Logstash, Kibana",
+    "en": "Elasticsearch, Logstash, Kibana"
+   },
+   {
+    "pt": "Elastic, Lambda, Kubernetes",
+    "en": "Elastic, Lambda, Kubernetes"
+   },
+   {
+    "pt": "Elasticsearch, Linux, Kibana",
+    "en": "Elasticsearch, Linux, Kibana"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ELK = Elasticsearch + Logstash + Kibana.",
+  "explanationEn": "ELK = Elasticsearch + Logstash + Kibana."
+ }
+]

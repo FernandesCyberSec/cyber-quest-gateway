@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "O que significa DORA?",
+  "questionEn": "What does DORA stand for?",
+  "options": [
+   {
+    "pt": "Digital Operational Resilience Act",
+    "en": "Digital Operational Resilience Act"
+   },
+   {
+    "pt": "Data Operations Regulation Act",
+    "en": "Data Operations Regulation Act"
+   },
+   {
+    "pt": "Digital Online Risk Assessment",
+    "en": "Digital Online Risk Assessment"
+   },
+   {
+    "pt": "Data Oversight and Regulation Authority",
+    "en": "Data Oversight and Regulation Authority"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "DORA = Digital Operational Resilience Act.",
+  "explanationEn": "DORA = Digital Operational Resilience Act."
+ },
+ {
+  "questionPt": "A quem se aplica o DORA?",
+  "questionEn": "To whom does DORA apply?",
+  "options": [
+   {
+    "pt": "Todas as empresas",
+    "en": "All companies"
+   },
+   {
+    "pt": "Entidades do setor financeiro",
+    "en": "Financial sector entities"
+   },
+   {
+    "pt": "Apenas bancos",
+    "en": "Only banks"
+   },
+   {
+    "pt": "Empresas de tecnologia",
+    "en": "Technology companies"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA aplica-se a entidades financeiras e fornecedores TIC críticos.",
+  "explanationEn": "DORA applies to financial entities and critical ICT providers."
+ },
+ {
+  "questionPt": "Qual o número do regulamento DORA?",
+  "questionEn": "What is the DORA regulation number?",
+  "options": [
+   {
+    "pt": "2022/2555",
+    "en": "2022/2555"
+   },
+   {
+    "pt": "2022/2554",
+    "en": "2022/2554"
+   },
+   {
+    "pt": "2016/679",
+    "en": "2016/679"
+   },
+   {
+    "pt": "2023/1114",
+    "en": "2023/1114"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é o Regulamento (UE) 2022/2554.",
+  "explanationEn": "DORA is Regulation (EU) 2022/2554."
+ },
+ {
+  "questionPt": "Quando começou a aplicação do DORA?",
+  "questionEn": "When did DORA start to apply?",
+  "options": [
+   {
+    "pt": "Janeiro 2023",
+    "en": "January 2023"
+   },
+   {
+    "pt": "Janeiro 2025",
+    "en": "January 2025"
+   },
+   {
+    "pt": "Maio 2024",
+    "en": "May 2024"
+   },
+   {
+    "pt": "Julho 2023",
+    "en": "July 2023"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é aplicável desde janeiro de 2025.",
+  "explanationEn": "DORA has been applicable since January 2025."
+ },
+ {
+  "questionPt": "O DORA exige testes de resiliência operacional digital?",
+  "questionEn": "Does DORA require digital operational resilience testing?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas para bancos",
+    "en": "Only for banks"
+   },
+   {
+    "pt": "Apenas voluntário",
+    "en": "Only voluntary"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, o DORA exige testes regulares de resiliência.",
+  "explanationEn": "Yes, DORA requires regular resilience testing."
+ },
+ {
+  "questionPt": "O DORA abrange gestão de riscos de terceiros TIC?",
+  "questionEn": "Does DORA cover ICT third-party risk management?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas cloud",
+    "en": "Only cloud"
+   },
+   {
+    "pt": "Apenas outsourcing",
+    "en": "Only outsourcing"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A gestão de riscos de terceiros TIC é um pilar fundamental do DORA.",
+  "explanationEn": "ICT third-party risk management is a fundamental DORA pillar."
+ },
+ {
+  "questionPt": "Quantos pilares principais tem o DORA?",
+  "questionEn": "How many main pillars does DORA have?",
+  "options": [
+   {
+    "pt": "3",
+    "en": "3"
+   },
+   {
+    "pt": "5",
+    "en": "5"
+   },
+   {
+    "pt": "7",
+    "en": "7"
+   },
+   {
+    "pt": "10",
+    "en": "10"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA tem 5 pilares: gestão de risco TIC, incidentes, testes, terceiros e partilha de informação.",
+  "explanationEn": "DORA has 5 pillars: ICT risk management, incidents, testing, third parties and information sharing."
+ },
+ {
+  "questionPt": "O DORA exige notificação de incidentes TIC em que prazo?",
+  "questionEn": "DORA requires ICT incident notification within what timeframe?",
+  "options": [
+   {
+    "pt": "72 horas",
+    "en": "72 hours"
+   },
+   {
+    "pt": "Sem demora injustificada",
+    "en": "Without undue delay"
+   },
+   {
+    "pt": "1 semana",
+    "en": "1 week"
+   },
+   {
+    "pt": "24 horas",
+    "en": "24 hours"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA exige notificação sem demora injustificada à autoridade competente.",
+  "explanationEn": "DORA requires notification without undue delay to the competent authority."
+ },
+ {
+  "questionPt": "O DORA é uma diretiva ou regulamento?",
+  "questionEn": "Is DORA a directive or regulation?",
+  "options": [
+   {
+    "pt": "Diretiva",
+    "en": "Directive"
+   },
+   {
+    "pt": "Regulamento",
+    "en": "Regulation"
+   },
+   {
+    "pt": "Recomendação",
+    "en": "Recommendation"
+   },
+   {
+    "pt": "Parecer",
+    "en": "Opinion"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é um regulamento, portanto diretamente aplicável em todos os estados membros.",
+  "explanationEn": "DORA is a regulation, therefore directly applicable in all member states."
+ },
+ {
+  "questionPt": "O DORA exige TLPT (Threat-Led Penetration Testing)?",
+  "questionEn": "Does DORA require TLPT (Threat-Led Penetration Testing)?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, para entidades significativas",
+    "en": "Yes, for significant entities"
+   },
+   {
+    "pt": "Apenas voluntário",
+    "en": "Only voluntary"
+   },
+   {
+    "pt": "Apenas anual",
+    "en": "Only annually"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA exige TLPT para entidades financeiras significativas, baseado no framework TIBER-EU.",
+  "explanationEn": "DORA requires TLPT for significant financial entities, based on the TIBER-EU framework."
+ },
+ {
+  "questionPt": "Qual entidade supervisiona fornecedores TIC críticos no DORA?",
+  "questionEn": "Which entity oversees critical ICT providers under DORA?",
+  "options": [
+   {
+    "pt": "BCE",
+    "en": "ECB"
+   },
+   {
+    "pt": "ESAs (EBA, ESMA, EIOPA)",
+    "en": "ESAs (EBA, ESMA, EIOPA)"
+   },
+   {
+    "pt": "ENISA",
+    "en": "ENISA"
+   },
+   {
+    "pt": "Comissão Europeia",
+    "en": "European Commission"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As ESAs (Autoridades Europeias de Supervisão) supervisionam fornecedores TIC críticos.",
+  "explanationEn": "ESAs (European Supervisory Authorities) oversee critical ICT providers."
+ },
+ {
+  "questionPt": "O DORA exige classificação de incidentes TIC?",
+  "questionEn": "Does DORA require classification of ICT incidents?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com critérios definidos",
+    "en": "Yes, with defined criteria"
+   },
+   {
+    "pt": "Apenas para incidentes graves",
+    "en": "Only for major incidents"
+   },
+   {
+    "pt": "A critério da entidade",
+    "en": "At the entity's discretion"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA define critérios para classificar incidentes TIC por gravidade.",
+  "explanationEn": "DORA defines criteria for classifying ICT incidents by severity."
+ },
+ {
+  "questionPt": "O DORA abrange seguradoras?",
+  "questionEn": "Does DORA cover insurers?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas resseguradoras",
+    "en": "Only reinsurers"
+   },
+   {
+    "pt": "Apenas seguradoras de vida",
+    "en": "Only life insurers"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, seguradoras e resseguradoras estão abrangidas pelo DORA.",
+  "explanationEn": "Yes, insurers and reinsurers are covered by DORA."
+ },
+ {
+  "questionPt": "O DORA exige um quadro de governação para riscos TIC?",
+  "questionEn": "Does DORA require a governance framework for ICT risks?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com envolvimento do órgão de administração",
+    "en": "Yes, with management body involvement"
+   },
+   {
+    "pt": "Apenas recomendado",
+    "en": "Only recommended"
+   },
+   {
+    "pt": "Apenas para bancos",
+    "en": "Only for banks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O órgão de administração é responsável pela governação dos riscos TIC.",
+  "explanationEn": "The management body is responsible for ICT risk governance."
+ },
+ {
+  "questionPt": "O DORA exige partilha de informação sobre ameaças?",
+  "questionEn": "Does DORA require threat information sharing?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, numa base voluntária entre entidades",
+    "en": "Yes, on a voluntary basis between entities"
+   },
+   {
+    "pt": "Apenas obrigatório",
+    "en": "Only mandatory"
+   },
+   {
+    "pt": "Apenas com reguladores",
+    "en": "Only with regulators"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA permite partilha voluntária de informação sobre ameaças cibernéticas.",
+  "explanationEn": "DORA allows voluntary sharing of cyber threat information."
+ },
+ {
+  "questionPt": "[DORA Q16] O que significa DORA?",
+  "questionEn": "[DORA Q16] What does DORA stand for?",
+  "options": [
+   {
+    "pt": "Digital Operational Resilience Act",
+    "en": "Digital Operational Resilience Act"
+   },
+   {
+    "pt": "Data Operations Regulation Act",
+    "en": "Data Operations Regulation Act"
+   },
+   {
+    "pt": "Digital Online Risk Assessment",
+    "en": "Digital Online Risk Assessment"
+   },
+   {
+    "pt": "Data Oversight and Regulation Authority",
+    "en": "Data Oversight and Regulation Authority"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "DORA = Digital Operational Resilience Act.",
+  "explanationEn": "DORA = Digital Operational Resilience Act."
+ },
+ {
+  "questionPt": "[DORA Q17] A quem se aplica o DORA?",
+  "questionEn": "[DORA Q17] To whom does DORA apply?",
+  "options": [
+   {
+    "pt": "Todas as empresas",
+    "en": "All companies"
+   },
+   {
+    "pt": "Entidades do setor financeiro",
+    "en": "Financial sector entities"
+   },
+   {
+    "pt": "Apenas bancos",
+    "en": "Only banks"
+   },
+   {
+    "pt": "Empresas de tecnologia",
+    "en": "Technology companies"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA aplica-se a entidades financeiras e fornecedores TIC críticos.",
+  "explanationEn": "DORA applies to financial entities and critical ICT providers."
+ },
+ {
+  "questionPt": "[DORA Q18] Qual o número do regulamento DORA?",
+  "questionEn": "[DORA Q18] What is the DORA regulation number?",
+  "options": [
+   {
+    "pt": "2022/2555",
+    "en": "2022/2555"
+   },
+   {
+    "pt": "2022/2554",
+    "en": "2022/2554"
+   },
+   {
+    "pt": "2016/679",
+    "en": "2016/679"
+   },
+   {
+    "pt": "2023/1114",
+    "en": "2023/1114"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é o Regulamento (UE) 2022/2554.",
+  "explanationEn": "DORA is Regulation (EU) 2022/2554."
+ },
+ {
+  "questionPt": "[DORA Q19] Quando começou a aplicação do DORA?",
+  "questionEn": "[DORA Q19] When did DORA start to apply?",
+  "options": [
+   {
+    "pt": "Janeiro 2023",
+    "en": "January 2023"
+   },
+   {
+    "pt": "Janeiro 2025",
+    "en": "January 2025"
+   },
+   {
+    "pt": "Maio 2024",
+    "en": "May 2024"
+   },
+   {
+    "pt": "Julho 2023",
+    "en": "July 2023"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é aplicável desde janeiro de 2025.",
+  "explanationEn": "DORA has been applicable since January 2025."
+ },
+ {
+  "questionPt": "[DORA Q20] O DORA exige testes de resiliência operacional digital?",
+  "questionEn": "[DORA Q20] Does DORA require digital operational resilience testing?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas para bancos",
+    "en": "Only for banks"
+   },
+   {
+    "pt": "Apenas voluntário",
+    "en": "Only voluntary"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, o DORA exige testes regulares de resiliência.",
+  "explanationEn": "Yes, DORA requires regular resilience testing."
+ },
+ {
+  "questionPt": "[DORA Q21] O DORA abrange gestão de riscos de terceiros TIC?",
+  "questionEn": "[DORA Q21] Does DORA cover ICT third-party risk management?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas cloud",
+    "en": "Only cloud"
+   },
+   {
+    "pt": "Apenas outsourcing",
+    "en": "Only outsourcing"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A gestão de riscos de terceiros TIC é um pilar fundamental do DORA.",
+  "explanationEn": "ICT third-party risk management is a fundamental DORA pillar."
+ },
+ {
+  "questionPt": "[DORA Q22] Quantos pilares principais tem o DORA?",
+  "questionEn": "[DORA Q22] How many main pillars does DORA have?",
+  "options": [
+   {
+    "pt": "3",
+    "en": "3"
+   },
+   {
+    "pt": "5",
+    "en": "5"
+   },
+   {
+    "pt": "7",
+    "en": "7"
+   },
+   {
+    "pt": "10",
+    "en": "10"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA tem 5 pilares: gestão de risco TIC, incidentes, testes, terceiros e partilha de informação.",
+  "explanationEn": "DORA has 5 pillars: ICT risk management, incidents, testing, third parties and information sharing."
+ },
+ {
+  "questionPt": "[DORA Q23] O DORA exige notificação de incidentes TIC em que prazo?",
+  "questionEn": "[DORA Q23] DORA requires ICT incident notification within what timeframe?",
+  "options": [
+   {
+    "pt": "72 horas",
+    "en": "72 hours"
+   },
+   {
+    "pt": "Sem demora injustificada",
+    "en": "Without undue delay"
+   },
+   {
+    "pt": "1 semana",
+    "en": "1 week"
+   },
+   {
+    "pt": "24 horas",
+    "en": "24 hours"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA exige notificação sem demora injustificada à autoridade competente.",
+  "explanationEn": "DORA requires notification without undue delay to the competent authority."
+ },
+ {
+  "questionPt": "[DORA Q24] O DORA é uma diretiva ou regulamento?",
+  "questionEn": "[DORA Q24] Is DORA a directive or regulation?",
+  "options": [
+   {
+    "pt": "Diretiva",
+    "en": "Directive"
+   },
+   {
+    "pt": "Regulamento",
+    "en": "Regulation"
+   },
+   {
+    "pt": "Recomendação",
+    "en": "Recommendation"
+   },
+   {
+    "pt": "Parecer",
+    "en": "Opinion"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é um regulamento, portanto diretamente aplicável em todos os estados membros.",
+  "explanationEn": "DORA is a regulation, therefore directly applicable in all member states."
+ },
+ {
+  "questionPt": "[DORA Q25] O DORA exige TLPT (Threat-Led Penetration Testing)?",
+  "questionEn": "[DORA Q25] Does DORA require TLPT (Threat-Led Penetration Testing)?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, para entidades significativas",
+    "en": "Yes, for significant entities"
+   },
+   {
+    "pt": "Apenas voluntário",
+    "en": "Only voluntary"
+   },
+   {
+    "pt": "Apenas anual",
+    "en": "Only annually"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA exige TLPT para entidades financeiras significativas, baseado no framework TIBER-EU.",
+  "explanationEn": "DORA requires TLPT for significant financial entities, based on the TIBER-EU framework."
+ },
+ {
+  "questionPt": "[DORA Q26] Qual entidade supervisiona fornecedores TIC críticos no DORA?",
+  "questionEn": "[DORA Q26] Which entity oversees critical ICT providers under DORA?",
+  "options": [
+   {
+    "pt": "BCE",
+    "en": "ECB"
+   },
+   {
+    "pt": "ESAs (EBA, ESMA, EIOPA)",
+    "en": "ESAs (EBA, ESMA, EIOPA)"
+   },
+   {
+    "pt": "ENISA",
+    "en": "ENISA"
+   },
+   {
+    "pt": "Comissão Europeia",
+    "en": "European Commission"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As ESAs (Autoridades Europeias de Supervisão) supervisionam fornecedores TIC críticos.",
+  "explanationEn": "ESAs (European Supervisory Authorities) oversee critical ICT providers."
+ },
+ {
+  "questionPt": "[DORA Q27] O DORA exige classificação de incidentes TIC?",
+  "questionEn": "[DORA Q27] Does DORA require classification of ICT incidents?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com critérios definidos",
+    "en": "Yes, with defined criteria"
+   },
+   {
+    "pt": "Apenas para incidentes graves",
+    "en": "Only for major incidents"
+   },
+   {
+    "pt": "A critério da entidade",
+    "en": "At the entity's discretion"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA define critérios para classificar incidentes TIC por gravidade.",
+  "explanationEn": "DORA defines criteria for classifying ICT incidents by severity."
+ },
+ {
+  "questionPt": "[DORA Q28] O DORA abrange seguradoras?",
+  "questionEn": "[DORA Q28] Does DORA cover insurers?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas resseguradoras",
+    "en": "Only reinsurers"
+   },
+   {
+    "pt": "Apenas seguradoras de vida",
+    "en": "Only life insurers"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, seguradoras e resseguradoras estão abrangidas pelo DORA.",
+  "explanationEn": "Yes, insurers and reinsurers are covered by DORA."
+ },
+ {
+  "questionPt": "[DORA Q29] O DORA exige um quadro de governação para riscos TIC?",
+  "questionEn": "[DORA Q29] Does DORA require a governance framework for ICT risks?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com envolvimento do órgão de administração",
+    "en": "Yes, with management body involvement"
+   },
+   {
+    "pt": "Apenas recomendado",
+    "en": "Only recommended"
+   },
+   {
+    "pt": "Apenas para bancos",
+    "en": "Only for banks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O órgão de administração é responsável pela governação dos riscos TIC.",
+  "explanationEn": "The management body is responsible for ICT risk governance."
+ },
+ {
+  "questionPt": "[DORA Q30] O DORA exige partilha de informação sobre ameaças?",
+  "questionEn": "[DORA Q30] Does DORA require threat information sharing?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, numa base voluntária entre entidades",
+    "en": "Yes, on a voluntary basis between entities"
+   },
+   {
+    "pt": "Apenas obrigatório",
+    "en": "Only mandatory"
+   },
+   {
+    "pt": "Apenas com reguladores",
+    "en": "Only with regulators"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA permite partilha voluntária de informação sobre ameaças cibernéticas.",
+  "explanationEn": "DORA allows voluntary sharing of cyber threat information."
+ },
+ {
+  "questionPt": "[DORA Q31] O que significa DORA?",
+  "questionEn": "[DORA Q31] What does DORA stand for?",
+  "options": [
+   {
+    "pt": "Digital Operational Resilience Act",
+    "en": "Digital Operational Resilience Act"
+   },
+   {
+    "pt": "Data Operations Regulation Act",
+    "en": "Data Operations Regulation Act"
+   },
+   {
+    "pt": "Digital Online Risk Assessment",
+    "en": "Digital Online Risk Assessment"
+   },
+   {
+    "pt": "Data Oversight and Regulation Authority",
+    "en": "Data Oversight and Regulation Authority"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "DORA = Digital Operational Resilience Act.",
+  "explanationEn": "DORA = Digital Operational Resilience Act."
+ },
+ {
+  "questionPt": "[DORA Q32] A quem se aplica o DORA?",
+  "questionEn": "[DORA Q32] To whom does DORA apply?",
+  "options": [
+   {
+    "pt": "Todas as empresas",
+    "en": "All companies"
+   },
+   {
+    "pt": "Entidades do setor financeiro",
+    "en": "Financial sector entities"
+   },
+   {
+    "pt": "Apenas bancos",
+    "en": "Only banks"
+   },
+   {
+    "pt": "Empresas de tecnologia",
+    "en": "Technology companies"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA aplica-se a entidades financeiras e fornecedores TIC críticos.",
+  "explanationEn": "DORA applies to financial entities and critical ICT providers."
+ },
+ {
+  "questionPt": "[DORA Q33] Qual o número do regulamento DORA?",
+  "questionEn": "[DORA Q33] What is the DORA regulation number?",
+  "options": [
+   {
+    "pt": "2022/2555",
+    "en": "2022/2555"
+   },
+   {
+    "pt": "2022/2554",
+    "en": "2022/2554"
+   },
+   {
+    "pt": "2016/679",
+    "en": "2016/679"
+   },
+   {
+    "pt": "2023/1114",
+    "en": "2023/1114"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é o Regulamento (UE) 2022/2554.",
+  "explanationEn": "DORA is Regulation (EU) 2022/2554."
+ },
+ {
+  "questionPt": "[DORA Q34] Quando começou a aplicação do DORA?",
+  "questionEn": "[DORA Q34] When did DORA start to apply?",
+  "options": [
+   {
+    "pt": "Janeiro 2023",
+    "en": "January 2023"
+   },
+   {
+    "pt": "Janeiro 2025",
+    "en": "January 2025"
+   },
+   {
+    "pt": "Maio 2024",
+    "en": "May 2024"
+   },
+   {
+    "pt": "Julho 2023",
+    "en": "July 2023"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é aplicável desde janeiro de 2025.",
+  "explanationEn": "DORA has been applicable since January 2025."
+ },
+ {
+  "questionPt": "[DORA Q35] O DORA exige testes de resiliência operacional digital?",
+  "questionEn": "[DORA Q35] Does DORA require digital operational resilience testing?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas para bancos",
+    "en": "Only for banks"
+   },
+   {
+    "pt": "Apenas voluntário",
+    "en": "Only voluntary"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, o DORA exige testes regulares de resiliência.",
+  "explanationEn": "Yes, DORA requires regular resilience testing."
+ },
+ {
+  "questionPt": "[DORA Q36] O DORA abrange gestão de riscos de terceiros TIC?",
+  "questionEn": "[DORA Q36] Does DORA cover ICT third-party risk management?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas cloud",
+    "en": "Only cloud"
+   },
+   {
+    "pt": "Apenas outsourcing",
+    "en": "Only outsourcing"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A gestão de riscos de terceiros TIC é um pilar fundamental do DORA.",
+  "explanationEn": "ICT third-party risk management is a fundamental DORA pillar."
+ },
+ {
+  "questionPt": "[DORA Q37] Quantos pilares principais tem o DORA?",
+  "questionEn": "[DORA Q37] How many main pillars does DORA have?",
+  "options": [
+   {
+    "pt": "3",
+    "en": "3"
+   },
+   {
+    "pt": "5",
+    "en": "5"
+   },
+   {
+    "pt": "7",
+    "en": "7"
+   },
+   {
+    "pt": "10",
+    "en": "10"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA tem 5 pilares: gestão de risco TIC, incidentes, testes, terceiros e partilha de informação.",
+  "explanationEn": "DORA has 5 pillars: ICT risk management, incidents, testing, third parties and information sharing."
+ },
+ {
+  "questionPt": "[DORA Q38] O DORA exige notificação de incidentes TIC em que prazo?",
+  "questionEn": "[DORA Q38] DORA requires ICT incident notification within what timeframe?",
+  "options": [
+   {
+    "pt": "72 horas",
+    "en": "72 hours"
+   },
+   {
+    "pt": "Sem demora injustificada",
+    "en": "Without undue delay"
+   },
+   {
+    "pt": "1 semana",
+    "en": "1 week"
+   },
+   {
+    "pt": "24 horas",
+    "en": "24 hours"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA exige notificação sem demora injustificada à autoridade competente.",
+  "explanationEn": "DORA requires notification without undue delay to the competent authority."
+ },
+ {
+  "questionPt": "[DORA Q39] O DORA é uma diretiva ou regulamento?",
+  "questionEn": "[DORA Q39] Is DORA a directive or regulation?",
+  "options": [
+   {
+    "pt": "Diretiva",
+    "en": "Directive"
+   },
+   {
+    "pt": "Regulamento",
+    "en": "Regulation"
+   },
+   {
+    "pt": "Recomendação",
+    "en": "Recommendation"
+   },
+   {
+    "pt": "Parecer",
+    "en": "Opinion"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é um regulamento, portanto diretamente aplicável em todos os estados membros.",
+  "explanationEn": "DORA is a regulation, therefore directly applicable in all member states."
+ },
+ {
+  "questionPt": "[DORA Q40] O DORA exige TLPT (Threat-Led Penetration Testing)?",
+  "questionEn": "[DORA Q40] Does DORA require TLPT (Threat-Led Penetration Testing)?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, para entidades significativas",
+    "en": "Yes, for significant entities"
+   },
+   {
+    "pt": "Apenas voluntário",
+    "en": "Only voluntary"
+   },
+   {
+    "pt": "Apenas anual",
+    "en": "Only annually"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA exige TLPT para entidades financeiras significativas, baseado no framework TIBER-EU.",
+  "explanationEn": "DORA requires TLPT for significant financial entities, based on the TIBER-EU framework."
+ },
+ {
+  "questionPt": "[DORA Q41] Qual entidade supervisiona fornecedores TIC críticos no DORA?",
+  "questionEn": "[DORA Q41] Which entity oversees critical ICT providers under DORA?",
+  "options": [
+   {
+    "pt": "BCE",
+    "en": "ECB"
+   },
+   {
+    "pt": "ESAs (EBA, ESMA, EIOPA)",
+    "en": "ESAs (EBA, ESMA, EIOPA)"
+   },
+   {
+    "pt": "ENISA",
+    "en": "ENISA"
+   },
+   {
+    "pt": "Comissão Europeia",
+    "en": "European Commission"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As ESAs (Autoridades Europeias de Supervisão) supervisionam fornecedores TIC críticos.",
+  "explanationEn": "ESAs (European Supervisory Authorities) oversee critical ICT providers."
+ },
+ {
+  "questionPt": "[DORA Q42] O DORA exige classificação de incidentes TIC?",
+  "questionEn": "[DORA Q42] Does DORA require classification of ICT incidents?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com critérios definidos",
+    "en": "Yes, with defined criteria"
+   },
+   {
+    "pt": "Apenas para incidentes graves",
+    "en": "Only for major incidents"
+   },
+   {
+    "pt": "A critério da entidade",
+    "en": "At the entity's discretion"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA define critérios para classificar incidentes TIC por gravidade.",
+  "explanationEn": "DORA defines criteria for classifying ICT incidents by severity."
+ },
+ {
+  "questionPt": "[DORA Q43] O DORA abrange seguradoras?",
+  "questionEn": "[DORA Q43] Does DORA cover insurers?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas resseguradoras",
+    "en": "Only reinsurers"
+   },
+   {
+    "pt": "Apenas seguradoras de vida",
+    "en": "Only life insurers"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, seguradoras e resseguradoras estão abrangidas pelo DORA.",
+  "explanationEn": "Yes, insurers and reinsurers are covered by DORA."
+ },
+ {
+  "questionPt": "[DORA Q44] O DORA exige um quadro de governação para riscos TIC?",
+  "questionEn": "[DORA Q44] Does DORA require a governance framework for ICT risks?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com envolvimento do órgão de administração",
+    "en": "Yes, with management body involvement"
+   },
+   {
+    "pt": "Apenas recomendado",
+    "en": "Only recommended"
+   },
+   {
+    "pt": "Apenas para bancos",
+    "en": "Only for banks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O órgão de administração é responsável pela governação dos riscos TIC.",
+  "explanationEn": "The management body is responsible for ICT risk governance."
+ },
+ {
+  "questionPt": "[DORA Q45] O DORA exige partilha de informação sobre ameaças?",
+  "questionEn": "[DORA Q45] Does DORA require threat information sharing?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, numa base voluntária entre entidades",
+    "en": "Yes, on a voluntary basis between entities"
+   },
+   {
+    "pt": "Apenas obrigatório",
+    "en": "Only mandatory"
+   },
+   {
+    "pt": "Apenas com reguladores",
+    "en": "Only with regulators"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA permite partilha voluntária de informação sobre ameaças cibernéticas.",
+  "explanationEn": "DORA allows voluntary sharing of cyber threat information."
+ },
+ {
+  "questionPt": "[DORA Q46] O que significa DORA?",
+  "questionEn": "[DORA Q46] What does DORA stand for?",
+  "options": [
+   {
+    "pt": "Digital Operational Resilience Act",
+    "en": "Digital Operational Resilience Act"
+   },
+   {
+    "pt": "Data Operations Regulation Act",
+    "en": "Data Operations Regulation Act"
+   },
+   {
+    "pt": "Digital Online Risk Assessment",
+    "en": "Digital Online Risk Assessment"
+   },
+   {
+    "pt": "Data Oversight and Regulation Authority",
+    "en": "Data Oversight and Regulation Authority"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "DORA = Digital Operational Resilience Act.",
+  "explanationEn": "DORA = Digital Operational Resilience Act."
+ },
+ {
+  "questionPt": "[DORA Q47] A quem se aplica o DORA?",
+  "questionEn": "[DORA Q47] To whom does DORA apply?",
+  "options": [
+   {
+    "pt": "Todas as empresas",
+    "en": "All companies"
+   },
+   {
+    "pt": "Entidades do setor financeiro",
+    "en": "Financial sector entities"
+   },
+   {
+    "pt": "Apenas bancos",
+    "en": "Only banks"
+   },
+   {
+    "pt": "Empresas de tecnologia",
+    "en": "Technology companies"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA aplica-se a entidades financeiras e fornecedores TIC críticos.",
+  "explanationEn": "DORA applies to financial entities and critical ICT providers."
+ },
+ {
+  "questionPt": "[DORA Q48] Qual o número do regulamento DORA?",
+  "questionEn": "[DORA Q48] What is the DORA regulation number?",
+  "options": [
+   {
+    "pt": "2022/2555",
+    "en": "2022/2555"
+   },
+   {
+    "pt": "2022/2554",
+    "en": "2022/2554"
+   },
+   {
+    "pt": "2016/679",
+    "en": "2016/679"
+   },
+   {
+    "pt": "2023/1114",
+    "en": "2023/1114"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é o Regulamento (UE) 2022/2554.",
+  "explanationEn": "DORA is Regulation (EU) 2022/2554."
+ },
+ {
+  "questionPt": "[DORA Q49] Quando começou a aplicação do DORA?",
+  "questionEn": "[DORA Q49] When did DORA start to apply?",
+  "options": [
+   {
+    "pt": "Janeiro 2023",
+    "en": "January 2023"
+   },
+   {
+    "pt": "Janeiro 2025",
+    "en": "January 2025"
+   },
+   {
+    "pt": "Maio 2024",
+    "en": "May 2024"
+   },
+   {
+    "pt": "Julho 2023",
+    "en": "July 2023"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O DORA é aplicável desde janeiro de 2025.",
+  "explanationEn": "DORA has been applicable since January 2025."
+ },
+ {
+  "questionPt": "[DORA Q50] O DORA exige testes de resiliência operacional digital?",
+  "questionEn": "[DORA Q50] Does DORA require digital operational resilience testing?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas para bancos",
+    "en": "Only for banks"
+   },
+   {
+    "pt": "Apenas voluntário",
+    "en": "Only voluntary"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Sim, o DORA exige testes regulares de resiliência.",
+  "explanationEn": "Yes, DORA requires regular resilience testing."
+ }
+]

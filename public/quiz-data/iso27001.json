@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "Qual é o foco principal da ISO 27001?",
+  "questionEn": "What is the main focus of ISO 27001?",
+  "options": [
+   {
+    "pt": "Gestão de qualidade",
+    "en": "Quality management"
+   },
+   {
+    "pt": "Sistema de Gestão de Segurança da Informação",
+    "en": "Information Security Management System"
+   },
+   {
+    "pt": "Gestão ambiental",
+    "en": "Environmental management"
+   },
+   {
+    "pt": "Gestão de serviços TI",
+    "en": "IT service management"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ISO 27001 especifica requisitos para um SGSI.",
+  "explanationEn": "ISO 27001 specifies requirements for an ISMS."
+ },
+ {
+  "questionPt": "Quantos controlos tem o Anexo A da ISO 27001:2022?",
+  "questionEn": "How many controls does Annex A of ISO 27001:2022 have?",
+  "options": [
+   {
+    "pt": "114",
+    "en": "114"
+   },
+   {
+    "pt": "93",
+    "en": "93"
+   },
+   {
+    "pt": "42",
+    "en": "42"
+   },
+   {
+    "pt": "150",
+    "en": "150"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A versão 2022 tem 93 controlos em 4 temas.",
+  "explanationEn": "The 2022 version has 93 controls in 4 themes."
+ },
+ {
+  "questionPt": "Qual ciclo de melhoria contínua usa a ISO 27001?",
+  "questionEn": "What continuous improvement cycle does ISO 27001 use?",
+  "options": [
+   {
+    "pt": "OODA",
+    "en": "OODA"
+   },
+   {
+    "pt": "PDCA",
+    "en": "PDCA"
+   },
+   {
+    "pt": "DMAIC",
+    "en": "DMAIC"
+   },
+   {
+    "pt": "ITIL",
+    "en": "ITIL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "PDCA: Plan-Do-Check-Act.",
+  "explanationEn": "PDCA: Plan-Do-Check-Act."
+ },
+ {
+  "questionPt": "Quantos temas agrupam os controlos na ISO 27001:2022?",
+  "questionEn": "How many themes group the controls in ISO 27001:2022?",
+  "options": [
+   {
+    "pt": "14",
+    "en": "14"
+   },
+   {
+    "pt": "4",
+    "en": "4"
+   },
+   {
+    "pt": "6",
+    "en": "6"
+   },
+   {
+    "pt": "10",
+    "en": "10"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "4 temas: Organizacionais, Pessoas, Físicos e Tecnológicos.",
+  "explanationEn": "4 themes: Organizational, People, Physical and Technological."
+ },
+ {
+  "questionPt": "A ISO 27002 é um guia de implementação para que norma?",
+  "questionEn": "ISO 27002 is an implementation guide for which standard?",
+  "options": [
+   {
+    "pt": "ISO 9001",
+    "en": "ISO 9001"
+   },
+   {
+    "pt": "ISO 27001",
+    "en": "ISO 27001"
+   },
+   {
+    "pt": "ISO 14001",
+    "en": "ISO 14001"
+   },
+   {
+    "pt": "ISO 22301",
+    "en": "ISO 22301"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ISO 27002 fornece orientações para implementar os controlos da ISO 27001.",
+  "explanationEn": "ISO 27002 provides guidance for implementing ISO 27001 controls."
+ },
+ {
+  "questionPt": "O que é a Declaração de Aplicabilidade (SoA) na ISO 27001?",
+  "questionEn": "What is the Statement of Applicability (SoA) in ISO 27001?",
+  "options": [
+   {
+    "pt": "Lista de funcionários",
+    "en": "Employee list"
+   },
+   {
+    "pt": "Documento que lista controlos aplicáveis e justificações",
+    "en": "Document listing applicable controls and justifications"
+   },
+   {
+    "pt": "Política de segurança",
+    "en": "Security policy"
+   },
+   {
+    "pt": "Relatório de auditoria",
+    "en": "Audit report"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A SoA documenta quais controlos do Anexo A são aplicáveis e porquê.",
+  "explanationEn": "The SoA documents which Annex A controls are applicable and why."
+ },
+ {
+  "questionPt": "Que tipo de avaliação é obrigatória na ISO 27001?",
+  "questionEn": "What type of assessment is mandatory in ISO 27001?",
+  "options": [
+   {
+    "pt": "Avaliação financeira",
+    "en": "Financial assessment"
+   },
+   {
+    "pt": "Avaliação de riscos de segurança da informação",
+    "en": "Information security risk assessment"
+   },
+   {
+    "pt": "Avaliação de desempenho de RH",
+    "en": "HR performance assessment"
+   },
+   {
+    "pt": "Avaliação ambiental",
+    "en": "Environmental assessment"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A avaliação de riscos é um requisito fundamental da ISO 27001.",
+  "explanationEn": "Risk assessment is a fundamental ISO 27001 requirement."
+ },
+ {
+  "questionPt": "A certificação ISO 27001 é válida por quantos anos?",
+  "questionEn": "ISO 27001 certification is valid for how many years?",
+  "options": [
+   {
+    "pt": "1 ano",
+    "en": "1 year"
+   },
+   {
+    "pt": "3 anos (com auditorias de vigilância)",
+    "en": "3 years (with surveillance audits)"
+   },
+   {
+    "pt": "5 anos",
+    "en": "5 years"
+   },
+   {
+    "pt": "Indefinidamente",
+    "en": "Indefinitely"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O certificado é válido por 3 anos, com auditorias de vigilância anuais.",
+  "explanationEn": "The certificate is valid for 3 years, with annual surveillance audits."
+ },
+ {
+  "questionPt": "O que é o contexto da organização na ISO 27001?",
+  "questionEn": "What is the context of the organization in ISO 27001?",
+  "options": [
+   {
+    "pt": "Histórico da empresa",
+    "en": "Company history"
+   },
+   {
+    "pt": "Compreensão das questões internas e externas relevantes",
+    "en": "Understanding relevant internal and external issues"
+   },
+   {
+    "pt": "Organigrama",
+    "en": "Organizational chart"
+   },
+   {
+    "pt": "Plano de negócios",
+    "en": "Business plan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cláusula 4 exige compreender o contexto e as partes interessadas.",
+  "explanationEn": "Clause 4 requires understanding the context and interested parties."
+ },
+ {
+  "questionPt": "A ISO 27001 exige formação em segurança da informação?",
+  "questionEn": "Does ISO 27001 require information security training?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, consciencialização e competência",
+    "en": "Yes, awareness and competence"
+   },
+   {
+    "pt": "Apenas para TI",
+    "en": "Only for IT"
+   },
+   {
+    "pt": "Apenas anual",
+    "en": "Only annually"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cláusula 7.2 e 7.3 exigem competência e consciencialização.",
+  "explanationEn": "Clauses 7.2 and 7.3 require competence and awareness."
+ },
+ {
+  "questionPt": "O que é um tratamento de risco na ISO 27001?",
+  "questionEn": "What is risk treatment in ISO 27001?",
+  "options": [
+   {
+    "pt": "Eliminar todos os riscos",
+    "en": "Eliminate all risks"
+   },
+   {
+    "pt": "Processo de selecionar opções para modificar riscos",
+    "en": "Process of selecting options to modify risks"
+   },
+   {
+    "pt": "Ignorar riscos",
+    "en": "Ignore risks"
+   },
+   {
+    "pt": "Transferir todos os riscos",
+    "en": "Transfer all risks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O tratamento de risco envolve aceitar, evitar, transferir ou mitigar riscos.",
+  "explanationEn": "Risk treatment involves accepting, avoiding, transferring or mitigating risks."
+ },
+ {
+  "questionPt": "Quais são as opções de tratamento de risco na ISO 27001?",
+  "questionEn": "What are the risk treatment options in ISO 27001?",
+  "options": [
+   {
+    "pt": "Apenas mitigar",
+    "en": "Only mitigate"
+   },
+   {
+    "pt": "Mitigar, aceitar, evitar, transferir",
+    "en": "Mitigate, accept, avoid, transfer"
+   },
+   {
+    "pt": "Apenas transferir",
+    "en": "Only transfer"
+   },
+   {
+    "pt": "Apenas aceitar",
+    "en": "Only accept"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As 4 opções são: mitigar, aceitar, evitar e transferir o risco.",
+  "explanationEn": "The 4 options are: mitigate, accept, avoid and transfer the risk."
+ },
+ {
+  "questionPt": "A ISO 27001 exige uma política de segurança da informação?",
+  "questionEn": "Does ISO 27001 require an information security policy?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas recomendada",
+    "en": "Only recommended"
+   },
+   {
+    "pt": "Apenas para empresas grandes",
+    "en": "Only for large companies"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A política de segurança da informação é um requisito obrigatório (cláusula 5.2).",
+  "explanationEn": "The information security policy is a mandatory requirement (clause 5.2)."
+ },
+ {
+  "questionPt": "[ISO Q14] Qual é o foco principal da ISO 27001?",
+  "questionEn": "[ISO Q14] What is the main focus of ISO 27001?",
+  "options": [
+   {
+    "pt": "Gestão de qualidade",
+    "en": "Quality management"
+   },
+   {
+    "pt": "Sistema de Gestão de Segurança da Informação",
+    "en": "Information Security Management System"
+   },
+   {
+    "pt": "Gestão ambiental",
+    "en": "Environmental management"
+   },
+   {
+    "pt": "Gestão de serviços TI",
+    "en": "IT service management"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ISO 27001 especifica requisitos para um SGSI.",
+  "explanationEn": "ISO 27001 specifies requirements for an ISMS."
+ },
+ {
+  "questionPt": "[ISO Q15] Quantos controlos tem o Anexo A da ISO 27001:2022?",
+  "questionEn": "[ISO Q15] How many controls does Annex A of ISO 27001:2022 have?",
+  "options": [
+   {
+    "pt": "114",
+    "en": "114"
+   },
+   {
+    "pt": "93",
+    "en": "93"
+   },
+   {
+    "pt": "42",
+    "en": "42"
+   },
+   {
+    "pt": "150",
+    "en": "150"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A versão 2022 tem 93 controlos em 4 temas.",
+  "explanationEn": "The 2022 version has 93 controls in 4 themes."
+ },
+ {
+  "questionPt": "[ISO Q16] Qual ciclo de melhoria contínua usa a ISO 27001?",
+  "questionEn": "[ISO Q16] What continuous improvement cycle does ISO 27001 use?",
+  "options": [
+   {
+    "pt": "OODA",
+    "en": "OODA"
+   },
+   {
+    "pt": "PDCA",
+    "en": "PDCA"
+   },
+   {
+    "pt": "DMAIC",
+    "en": "DMAIC"
+   },
+   {
+    "pt": "ITIL",
+    "en": "ITIL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "PDCA: Plan-Do-Check-Act.",
+  "explanationEn": "PDCA: Plan-Do-Check-Act."
+ },
+ {
+  "questionPt": "[ISO Q17] Quantos temas agrupam os controlos na ISO 27001:2022?",
+  "questionEn": "[ISO Q17] How many themes group the controls in ISO 27001:2022?",
+  "options": [
+   {
+    "pt": "14",
+    "en": "14"
+   },
+   {
+    "pt": "4",
+    "en": "4"
+   },
+   {
+    "pt": "6",
+    "en": "6"
+   },
+   {
+    "pt": "10",
+    "en": "10"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "4 temas: Organizacionais, Pessoas, Físicos e Tecnológicos.",
+  "explanationEn": "4 themes: Organizational, People, Physical and Technological."
+ },
+ {
+  "questionPt": "[ISO Q18] A ISO 27002 é um guia de implementação para que norma?",
+  "questionEn": "[ISO Q18] ISO 27002 is an implementation guide for which standard?",
+  "options": [
+   {
+    "pt": "ISO 9001",
+    "en": "ISO 9001"
+   },
+   {
+    "pt": "ISO 27001",
+    "en": "ISO 27001"
+   },
+   {
+    "pt": "ISO 14001",
+    "en": "ISO 14001"
+   },
+   {
+    "pt": "ISO 22301",
+    "en": "ISO 22301"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ISO 27002 fornece orientações para implementar os controlos da ISO 27001.",
+  "explanationEn": "ISO 27002 provides guidance for implementing ISO 27001 controls."
+ },
+ {
+  "questionPt": "[ISO Q19] O que é a Declaração de Aplicabilidade (SoA) na ISO 27001?",
+  "questionEn": "[ISO Q19] What is the Statement of Applicability (SoA) in ISO 27001?",
+  "options": [
+   {
+    "pt": "Lista de funcionários",
+    "en": "Employee list"
+   },
+   {
+    "pt": "Documento que lista controlos aplicáveis e justificações",
+    "en": "Document listing applicable controls and justifications"
+   },
+   {
+    "pt": "Política de segurança",
+    "en": "Security policy"
+   },
+   {
+    "pt": "Relatório de auditoria",
+    "en": "Audit report"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A SoA documenta quais controlos do Anexo A são aplicáveis e porquê.",
+  "explanationEn": "The SoA documents which Annex A controls are applicable and why."
+ },
+ {
+  "questionPt": "[ISO Q20] Que tipo de avaliação é obrigatória na ISO 27001?",
+  "questionEn": "[ISO Q20] What type of assessment is mandatory in ISO 27001?",
+  "options": [
+   {
+    "pt": "Avaliação financeira",
+    "en": "Financial assessment"
+   },
+   {
+    "pt": "Avaliação de riscos de segurança da informação",
+    "en": "Information security risk assessment"
+   },
+   {
+    "pt": "Avaliação de desempenho de RH",
+    "en": "HR performance assessment"
+   },
+   {
+    "pt": "Avaliação ambiental",
+    "en": "Environmental assessment"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A avaliação de riscos é um requisito fundamental da ISO 27001.",
+  "explanationEn": "Risk assessment is a fundamental ISO 27001 requirement."
+ },
+ {
+  "questionPt": "[ISO Q21] A certificação ISO 27001 é válida por quantos anos?",
+  "questionEn": "[ISO Q21] ISO 27001 certification is valid for how many years?",
+  "options": [
+   {
+    "pt": "1 ano",
+    "en": "1 year"
+   },
+   {
+    "pt": "3 anos (com auditorias de vigilância)",
+    "en": "3 years (with surveillance audits)"
+   },
+   {
+    "pt": "5 anos",
+    "en": "5 years"
+   },
+   {
+    "pt": "Indefinidamente",
+    "en": "Indefinitely"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O certificado é válido por 3 anos, com auditorias de vigilância anuais.",
+  "explanationEn": "The certificate is valid for 3 years, with annual surveillance audits."
+ },
+ {
+  "questionPt": "[ISO Q22] O que é o contexto da organização na ISO 27001?",
+  "questionEn": "[ISO Q22] What is the context of the organization in ISO 27001?",
+  "options": [
+   {
+    "pt": "Histórico da empresa",
+    "en": "Company history"
+   },
+   {
+    "pt": "Compreensão das questões internas e externas relevantes",
+    "en": "Understanding relevant internal and external issues"
+   },
+   {
+    "pt": "Organigrama",
+    "en": "Organizational chart"
+   },
+   {
+    "pt": "Plano de negócios",
+    "en": "Business plan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cláusula 4 exige compreender o contexto e as partes interessadas.",
+  "explanationEn": "Clause 4 requires understanding the context and interested parties."
+ },
+ {
+  "questionPt": "[ISO Q23] A ISO 27001 exige formação em segurança da informação?",
+  "questionEn": "[ISO Q23] Does ISO 27001 require information security training?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, consciencialização e competência",
+    "en": "Yes, awareness and competence"
+   },
+   {
+    "pt": "Apenas para TI",
+    "en": "Only for IT"
+   },
+   {
+    "pt": "Apenas anual",
+    "en": "Only annually"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cláusula 7.2 e 7.3 exigem competência e consciencialização.",
+  "explanationEn": "Clauses 7.2 and 7.3 require competence and awareness."
+ },
+ {
+  "questionPt": "[ISO Q24] O que é um tratamento de risco na ISO 27001?",
+  "questionEn": "[ISO Q24] What is risk treatment in ISO 27001?",
+  "options": [
+   {
+    "pt": "Eliminar todos os riscos",
+    "en": "Eliminate all risks"
+   },
+   {
+    "pt": "Processo de selecionar opções para modificar riscos",
+    "en": "Process of selecting options to modify risks"
+   },
+   {
+    "pt": "Ignorar riscos",
+    "en": "Ignore risks"
+   },
+   {
+    "pt": "Transferir todos os riscos",
+    "en": "Transfer all risks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O tratamento de risco envolve aceitar, evitar, transferir ou mitigar riscos.",
+  "explanationEn": "Risk treatment involves accepting, avoiding, transferring or mitigating risks."
+ },
+ {
+  "questionPt": "[ISO Q25] Quais são as opções de tratamento de risco na ISO 27001?",
+  "questionEn": "[ISO Q25] What are the risk treatment options in ISO 27001?",
+  "options": [
+   {
+    "pt": "Apenas mitigar",
+    "en": "Only mitigate"
+   },
+   {
+    "pt": "Mitigar, aceitar, evitar, transferir",
+    "en": "Mitigate, accept, avoid, transfer"
+   },
+   {
+    "pt": "Apenas transferir",
+    "en": "Only transfer"
+   },
+   {
+    "pt": "Apenas aceitar",
+    "en": "Only accept"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As 4 opções são: mitigar, aceitar, evitar e transferir o risco.",
+  "explanationEn": "The 4 options are: mitigate, accept, avoid and transfer the risk."
+ },
+ {
+  "questionPt": "[ISO Q26] A ISO 27001 exige uma política de segurança da informação?",
+  "questionEn": "[ISO Q26] Does ISO 27001 require an information security policy?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas recomendada",
+    "en": "Only recommended"
+   },
+   {
+    "pt": "Apenas para empresas grandes",
+    "en": "Only for large companies"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A política de segurança da informação é um requisito obrigatório (cláusula 5.2).",
+  "explanationEn": "The information security policy is a mandatory requirement (clause 5.2)."
+ },
+ {
+  "questionPt": "[ISO Q27] Qual é o foco principal da ISO 27001?",
+  "questionEn": "[ISO Q27] What is the main focus of ISO 27001?",
+  "options": [
+   {
+    "pt": "Gestão de qualidade",
+    "en": "Quality management"
+   },
+   {
+    "pt": "Sistema de Gestão de Segurança da Informação",
+    "en": "Information Security Management System"
+   },
+   {
+    "pt": "Gestão ambiental",
+    "en": "Environmental management"
+   },
+   {
+    "pt": "Gestão de serviços TI",
+    "en": "IT service management"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ISO 27001 especifica requisitos para um SGSI.",
+  "explanationEn": "ISO 27001 specifies requirements for an ISMS."
+ },
+ {
+  "questionPt": "[ISO Q28] Quantos controlos tem o Anexo A da ISO 27001:2022?",
+  "questionEn": "[ISO Q28] How many controls does Annex A of ISO 27001:2022 have?",
+  "options": [
+   {
+    "pt": "114",
+    "en": "114"
+   },
+   {
+    "pt": "93",
+    "en": "93"
+   },
+   {
+    "pt": "42",
+    "en": "42"
+   },
+   {
+    "pt": "150",
+    "en": "150"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A versão 2022 tem 93 controlos em 4 temas.",
+  "explanationEn": "The 2022 version has 93 controls in 4 themes."
+ },
+ {
+  "questionPt": "[ISO Q29] Qual ciclo de melhoria contínua usa a ISO 27001?",
+  "questionEn": "[ISO Q29] What continuous improvement cycle does ISO 27001 use?",
+  "options": [
+   {
+    "pt": "OODA",
+    "en": "OODA"
+   },
+   {
+    "pt": "PDCA",
+    "en": "PDCA"
+   },
+   {
+    "pt": "DMAIC",
+    "en": "DMAIC"
+   },
+   {
+    "pt": "ITIL",
+    "en": "ITIL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "PDCA: Plan-Do-Check-Act.",
+  "explanationEn": "PDCA: Plan-Do-Check-Act."
+ },
+ {
+  "questionPt": "[ISO Q30] Quantos temas agrupam os controlos na ISO 27001:2022?",
+  "questionEn": "[ISO Q30] How many themes group the controls in ISO 27001:2022?",
+  "options": [
+   {
+    "pt": "14",
+    "en": "14"
+   },
+   {
+    "pt": "4",
+    "en": "4"
+   },
+   {
+    "pt": "6",
+    "en": "6"
+   },
+   {
+    "pt": "10",
+    "en": "10"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "4 temas: Organizacionais, Pessoas, Físicos e Tecnológicos.",
+  "explanationEn": "4 themes: Organizational, People, Physical and Technological."
+ },
+ {
+  "questionPt": "[ISO Q31] A ISO 27002 é um guia de implementação para que norma?",
+  "questionEn": "[ISO Q31] ISO 27002 is an implementation guide for which standard?",
+  "options": [
+   {
+    "pt": "ISO 9001",
+    "en": "ISO 9001"
+   },
+   {
+    "pt": "ISO 27001",
+    "en": "ISO 27001"
+   },
+   {
+    "pt": "ISO 14001",
+    "en": "ISO 14001"
+   },
+   {
+    "pt": "ISO 22301",
+    "en": "ISO 22301"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ISO 27002 fornece orientações para implementar os controlos da ISO 27001.",
+  "explanationEn": "ISO 27002 provides guidance for implementing ISO 27001 controls."
+ },
+ {
+  "questionPt": "[ISO Q32] O que é a Declaração de Aplicabilidade (SoA) na ISO 27001?",
+  "questionEn": "[ISO Q32] What is the Statement of Applicability (SoA) in ISO 27001?",
+  "options": [
+   {
+    "pt": "Lista de funcionários",
+    "en": "Employee list"
+   },
+   {
+    "pt": "Documento que lista controlos aplicáveis e justificações",
+    "en": "Document listing applicable controls and justifications"
+   },
+   {
+    "pt": "Política de segurança",
+    "en": "Security policy"
+   },
+   {
+    "pt": "Relatório de auditoria",
+    "en": "Audit report"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A SoA documenta quais controlos do Anexo A são aplicáveis e porquê.",
+  "explanationEn": "The SoA documents which Annex A controls are applicable and why."
+ },
+ {
+  "questionPt": "[ISO Q33] Que tipo de avaliação é obrigatória na ISO 27001?",
+  "questionEn": "[ISO Q33] What type of assessment is mandatory in ISO 27001?",
+  "options": [
+   {
+    "pt": "Avaliação financeira",
+    "en": "Financial assessment"
+   },
+   {
+    "pt": "Avaliação de riscos de segurança da informação",
+    "en": "Information security risk assessment"
+   },
+   {
+    "pt": "Avaliação de desempenho de RH",
+    "en": "HR performance assessment"
+   },
+   {
+    "pt": "Avaliação ambiental",
+    "en": "Environmental assessment"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A avaliação de riscos é um requisito fundamental da ISO 27001.",
+  "explanationEn": "Risk assessment is a fundamental ISO 27001 requirement."
+ },
+ {
+  "questionPt": "[ISO Q34] A certificação ISO 27001 é válida por quantos anos?",
+  "questionEn": "[ISO Q34] ISO 27001 certification is valid for how many years?",
+  "options": [
+   {
+    "pt": "1 ano",
+    "en": "1 year"
+   },
+   {
+    "pt": "3 anos (com auditorias de vigilância)",
+    "en": "3 years (with surveillance audits)"
+   },
+   {
+    "pt": "5 anos",
+    "en": "5 years"
+   },
+   {
+    "pt": "Indefinidamente",
+    "en": "Indefinitely"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O certificado é válido por 3 anos, com auditorias de vigilância anuais.",
+  "explanationEn": "The certificate is valid for 3 years, with annual surveillance audits."
+ },
+ {
+  "questionPt": "[ISO Q35] O que é o contexto da organização na ISO 27001?",
+  "questionEn": "[ISO Q35] What is the context of the organization in ISO 27001?",
+  "options": [
+   {
+    "pt": "Histórico da empresa",
+    "en": "Company history"
+   },
+   {
+    "pt": "Compreensão das questões internas e externas relevantes",
+    "en": "Understanding relevant internal and external issues"
+   },
+   {
+    "pt": "Organigrama",
+    "en": "Organizational chart"
+   },
+   {
+    "pt": "Plano de negócios",
+    "en": "Business plan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cláusula 4 exige compreender o contexto e as partes interessadas.",
+  "explanationEn": "Clause 4 requires understanding the context and interested parties."
+ },
+ {
+  "questionPt": "[ISO Q36] A ISO 27001 exige formação em segurança da informação?",
+  "questionEn": "[ISO Q36] Does ISO 27001 require information security training?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, consciencialização e competência",
+    "en": "Yes, awareness and competence"
+   },
+   {
+    "pt": "Apenas para TI",
+    "en": "Only for IT"
+   },
+   {
+    "pt": "Apenas anual",
+    "en": "Only annually"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cláusula 7.2 e 7.3 exigem competência e consciencialização.",
+  "explanationEn": "Clauses 7.2 and 7.3 require competence and awareness."
+ },
+ {
+  "questionPt": "[ISO Q37] O que é um tratamento de risco na ISO 27001?",
+  "questionEn": "[ISO Q37] What is risk treatment in ISO 27001?",
+  "options": [
+   {
+    "pt": "Eliminar todos os riscos",
+    "en": "Eliminate all risks"
+   },
+   {
+    "pt": "Processo de selecionar opções para modificar riscos",
+    "en": "Process of selecting options to modify risks"
+   },
+   {
+    "pt": "Ignorar riscos",
+    "en": "Ignore risks"
+   },
+   {
+    "pt": "Transferir todos os riscos",
+    "en": "Transfer all risks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O tratamento de risco envolve aceitar, evitar, transferir ou mitigar riscos.",
+  "explanationEn": "Risk treatment involves accepting, avoiding, transferring or mitigating risks."
+ },
+ {
+  "questionPt": "[ISO Q38] Quais são as opções de tratamento de risco na ISO 27001?",
+  "questionEn": "[ISO Q38] What are the risk treatment options in ISO 27001?",
+  "options": [
+   {
+    "pt": "Apenas mitigar",
+    "en": "Only mitigate"
+   },
+   {
+    "pt": "Mitigar, aceitar, evitar, transferir",
+    "en": "Mitigate, accept, avoid, transfer"
+   },
+   {
+    "pt": "Apenas transferir",
+    "en": "Only transfer"
+   },
+   {
+    "pt": "Apenas aceitar",
+    "en": "Only accept"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As 4 opções são: mitigar, aceitar, evitar e transferir o risco.",
+  "explanationEn": "The 4 options are: mitigate, accept, avoid and transfer the risk."
+ },
+ {
+  "questionPt": "[ISO Q39] A ISO 27001 exige uma política de segurança da informação?",
+  "questionEn": "[ISO Q39] Does ISO 27001 require an information security policy?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas recomendada",
+    "en": "Only recommended"
+   },
+   {
+    "pt": "Apenas para empresas grandes",
+    "en": "Only for large companies"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A política de segurança da informação é um requisito obrigatório (cláusula 5.2).",
+  "explanationEn": "The information security policy is a mandatory requirement (clause 5.2)."
+ },
+ {
+  "questionPt": "[ISO Q40] Qual é o foco principal da ISO 27001?",
+  "questionEn": "[ISO Q40] What is the main focus of ISO 27001?",
+  "options": [
+   {
+    "pt": "Gestão de qualidade",
+    "en": "Quality management"
+   },
+   {
+    "pt": "Sistema de Gestão de Segurança da Informação",
+    "en": "Information Security Management System"
+   },
+   {
+    "pt": "Gestão ambiental",
+    "en": "Environmental management"
+   },
+   {
+    "pt": "Gestão de serviços TI",
+    "en": "IT service management"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ISO 27001 especifica requisitos para um SGSI.",
+  "explanationEn": "ISO 27001 specifies requirements for an ISMS."
+ },
+ {
+  "questionPt": "[ISO Q41] Quantos controlos tem o Anexo A da ISO 27001:2022?",
+  "questionEn": "[ISO Q41] How many controls does Annex A of ISO 27001:2022 have?",
+  "options": [
+   {
+    "pt": "114",
+    "en": "114"
+   },
+   {
+    "pt": "93",
+    "en": "93"
+   },
+   {
+    "pt": "42",
+    "en": "42"
+   },
+   {
+    "pt": "150",
+    "en": "150"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A versão 2022 tem 93 controlos em 4 temas.",
+  "explanationEn": "The 2022 version has 93 controls in 4 themes."
+ },
+ {
+  "questionPt": "[ISO Q42] Qual ciclo de melhoria contínua usa a ISO 27001?",
+  "questionEn": "[ISO Q42] What continuous improvement cycle does ISO 27001 use?",
+  "options": [
+   {
+    "pt": "OODA",
+    "en": "OODA"
+   },
+   {
+    "pt": "PDCA",
+    "en": "PDCA"
+   },
+   {
+    "pt": "DMAIC",
+    "en": "DMAIC"
+   },
+   {
+    "pt": "ITIL",
+    "en": "ITIL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "PDCA: Plan-Do-Check-Act.",
+  "explanationEn": "PDCA: Plan-Do-Check-Act."
+ },
+ {
+  "questionPt": "[ISO Q43] Quantos temas agrupam os controlos na ISO 27001:2022?",
+  "questionEn": "[ISO Q43] How many themes group the controls in ISO 27001:2022?",
+  "options": [
+   {
+    "pt": "14",
+    "en": "14"
+   },
+   {
+    "pt": "4",
+    "en": "4"
+   },
+   {
+    "pt": "6",
+    "en": "6"
+   },
+   {
+    "pt": "10",
+    "en": "10"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "4 temas: Organizacionais, Pessoas, Físicos e Tecnológicos.",
+  "explanationEn": "4 themes: Organizational, People, Physical and Technological."
+ },
+ {
+  "questionPt": "[ISO Q44] A ISO 27002 é um guia de implementação para que norma?",
+  "questionEn": "[ISO Q44] ISO 27002 is an implementation guide for which standard?",
+  "options": [
+   {
+    "pt": "ISO 9001",
+    "en": "ISO 9001"
+   },
+   {
+    "pt": "ISO 27001",
+    "en": "ISO 27001"
+   },
+   {
+    "pt": "ISO 14001",
+    "en": "ISO 14001"
+   },
+   {
+    "pt": "ISO 22301",
+    "en": "ISO 22301"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A ISO 27002 fornece orientações para implementar os controlos da ISO 27001.",
+  "explanationEn": "ISO 27002 provides guidance for implementing ISO 27001 controls."
+ },
+ {
+  "questionPt": "[ISO Q45] O que é a Declaração de Aplicabilidade (SoA) na ISO 27001?",
+  "questionEn": "[ISO Q45] What is the Statement of Applicability (SoA) in ISO 27001?",
+  "options": [
+   {
+    "pt": "Lista de funcionários",
+    "en": "Employee list"
+   },
+   {
+    "pt": "Documento que lista controlos aplicáveis e justificações",
+    "en": "Document listing applicable controls and justifications"
+   },
+   {
+    "pt": "Política de segurança",
+    "en": "Security policy"
+   },
+   {
+    "pt": "Relatório de auditoria",
+    "en": "Audit report"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A SoA documenta quais controlos do Anexo A são aplicáveis e porquê.",
+  "explanationEn": "The SoA documents which Annex A controls are applicable and why."
+ },
+ {
+  "questionPt": "[ISO Q46] Que tipo de avaliação é obrigatória na ISO 27001?",
+  "questionEn": "[ISO Q46] What type of assessment is mandatory in ISO 27001?",
+  "options": [
+   {
+    "pt": "Avaliação financeira",
+    "en": "Financial assessment"
+   },
+   {
+    "pt": "Avaliação de riscos de segurança da informação",
+    "en": "Information security risk assessment"
+   },
+   {
+    "pt": "Avaliação de desempenho de RH",
+    "en": "HR performance assessment"
+   },
+   {
+    "pt": "Avaliação ambiental",
+    "en": "Environmental assessment"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A avaliação de riscos é um requisito fundamental da ISO 27001.",
+  "explanationEn": "Risk assessment is a fundamental ISO 27001 requirement."
+ },
+ {
+  "questionPt": "[ISO Q47] A certificação ISO 27001 é válida por quantos anos?",
+  "questionEn": "[ISO Q47] ISO 27001 certification is valid for how many years?",
+  "options": [
+   {
+    "pt": "1 ano",
+    "en": "1 year"
+   },
+   {
+    "pt": "3 anos (com auditorias de vigilância)",
+    "en": "3 years (with surveillance audits)"
+   },
+   {
+    "pt": "5 anos",
+    "en": "5 years"
+   },
+   {
+    "pt": "Indefinidamente",
+    "en": "Indefinitely"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O certificado é válido por 3 anos, com auditorias de vigilância anuais.",
+  "explanationEn": "The certificate is valid for 3 years, with annual surveillance audits."
+ },
+ {
+  "questionPt": "[ISO Q48] O que é o contexto da organização na ISO 27001?",
+  "questionEn": "[ISO Q48] What is the context of the organization in ISO 27001?",
+  "options": [
+   {
+    "pt": "Histórico da empresa",
+    "en": "Company history"
+   },
+   {
+    "pt": "Compreensão das questões internas e externas relevantes",
+    "en": "Understanding relevant internal and external issues"
+   },
+   {
+    "pt": "Organigrama",
+    "en": "Organizational chart"
+   },
+   {
+    "pt": "Plano de negócios",
+    "en": "Business plan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cláusula 4 exige compreender o contexto e as partes interessadas.",
+  "explanationEn": "Clause 4 requires understanding the context and interested parties."
+ },
+ {
+  "questionPt": "[ISO Q49] A ISO 27001 exige formação em segurança da informação?",
+  "questionEn": "[ISO Q49] Does ISO 27001 require information security training?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, consciencialização e competência",
+    "en": "Yes, awareness and competence"
+   },
+   {
+    "pt": "Apenas para TI",
+    "en": "Only for IT"
+   },
+   {
+    "pt": "Apenas anual",
+    "en": "Only annually"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A cláusula 7.2 e 7.3 exigem competência e consciencialização.",
+  "explanationEn": "Clauses 7.2 and 7.3 require competence and awareness."
+ },
+ {
+  "questionPt": "[ISO Q50] O que é um tratamento de risco na ISO 27001?",
+  "questionEn": "[ISO Q50] What is risk treatment in ISO 27001?",
+  "options": [
+   {
+    "pt": "Eliminar todos os riscos",
+    "en": "Eliminate all risks"
+   },
+   {
+    "pt": "Processo de selecionar opções para modificar riscos",
+    "en": "Process of selecting options to modify risks"
+   },
+   {
+    "pt": "Ignorar riscos",
+    "en": "Ignore risks"
+   },
+   {
+    "pt": "Transferir todos os riscos",
+    "en": "Transfer all risks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O tratamento de risco envolve aceitar, evitar, transferir ou mitigar riscos.",
+  "explanationEn": "Risk treatment involves accepting, avoiding, transferring or mitigating risks."
+ }
+]
