@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "O que faz o comando 'nmap -sS'?",
+  "questionEn": "What does 'nmap -sS' do?",
+  "options": [
+   {
+    "pt": "Service scan",
+    "en": "Service scan"
+   },
+   {
+    "pt": "TCP SYN scan (stealth)",
+    "en": "TCP SYN scan (stealth)"
+   },
+   {
+    "pt": "UDP scan",
+    "en": "UDP scan"
+   },
+   {
+    "pt": "Script scan",
+    "en": "Script scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O SYN scan envia pacotes SYN sem completar o handshake TCP.",
+  "explanationEn": "SYN scan sends SYN packets without completing the TCP handshake."
+ },
+ {
+  "questionPt": "O que faz o flag '-sV' no Nmap?",
+  "questionEn": "What does the '-sV' flag do in Nmap?",
+  "options": [
+   {
+    "pt": "Verbose output",
+    "en": "Verbose output"
+   },
+   {
+    "pt": "Deteção de versão de serviços",
+    "en": "Service version detection"
+   },
+   {
+    "pt": "Scan de vulnerabilidades",
+    "en": "Vulnerability scan"
+   },
+   {
+    "pt": "Virtual scan",
+    "en": "Virtual scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -sV tenta determinar a versão dos serviços a correr.",
+  "explanationEn": "The -sV flag tries to determine the version of running services."
+ },
+ {
+  "questionPt": "O que são NSE scripts no Nmap?",
+  "questionEn": "What are NSE scripts in Nmap?",
+  "options": [
+   {
+    "pt": "Network Security Extensions",
+    "en": "Network Security Extensions"
+   },
+   {
+    "pt": "Nmap Scripting Engine - scripts Lua",
+    "en": "Nmap Scripting Engine - Lua scripts"
+   },
+   {
+    "pt": "Network Scan Extensions",
+    "en": "Network Scan Extensions"
+   },
+   {
+    "pt": "Node Script Engine",
+    "en": "Node Script Engine"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "NSE permite executar scripts Lua para automatizar tarefas de scan.",
+  "explanationEn": "NSE allows executing Lua scripts to automate scan tasks."
+ },
+ {
+  "questionPt": "Qual flag ativa deteção de SO no Nmap?",
+  "questionEn": "Which flag enables OS detection in Nmap?",
+  "options": [
+   {
+    "pt": "-sV",
+    "en": "-sV"
+   },
+   {
+    "pt": "-O",
+    "en": "-O"
+   },
+   {
+    "pt": "-sS",
+    "en": "-sS"
+   },
+   {
+    "pt": "-A",
+    "en": "-A"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -O ativa a deteção de sistema operativo.",
+  "explanationEn": "The -O flag enables operating system detection."
+ },
+ {
+  "questionPt": "O que faz 'nmap -A'?",
+  "questionEn": "What does 'nmap -A' do?",
+  "options": [
+   {
+    "pt": "Apenas scan de portas",
+    "en": "Only port scan"
+   },
+   {
+    "pt": "Scan agressivo (OS, versão, scripts, traceroute)",
+    "en": "Aggressive scan (OS, version, scripts, traceroute)"
+   },
+   {
+    "pt": "Scan anónimo",
+    "en": "Anonymous scan"
+   },
+   {
+    "pt": "Scan de aplicações",
+    "en": "Application scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -A combina deteção de OS, versão, scripts NSE e traceroute.",
+  "explanationEn": "The -A flag combines OS detection, version, NSE scripts and traceroute."
+ },
+ {
+  "questionPt": "Qual o estado de uma porta que não responde no Nmap?",
+  "questionEn": "What is the state of a port that doesn't respond in Nmap?",
+  "options": [
+   {
+    "pt": "closed",
+    "en": "closed"
+   },
+   {
+    "pt": "filtered",
+    "en": "filtered"
+   },
+   {
+    "pt": "open",
+    "en": "open"
+   },
+   {
+    "pt": "unknown",
+    "en": "unknown"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Portas filtradas geralmente estão protegidas por firewall.",
+  "explanationEn": "Filtered ports are usually protected by a firewall."
+ },
+ {
+  "questionPt": "Como escanear todas as 65535 portas com Nmap?",
+  "questionEn": "How to scan all 65535 ports with Nmap?",
+  "options": [
+   {
+    "pt": "nmap --all",
+    "en": "nmap --all"
+   },
+   {
+    "pt": "nmap -p-",
+    "en": "nmap -p-"
+   },
+   {
+    "pt": "nmap -p*",
+    "en": "nmap -p*"
+   },
+   {
+    "pt": "nmap --full",
+    "en": "nmap --full"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -p- escaneia todas as portas de 1 a 65535.",
+  "explanationEn": "The -p- flag scans all ports from 1 to 65535."
+ },
+ {
+  "questionPt": "O que faz 'nmap -sU'?",
+  "questionEn": "What does 'nmap -sU' do?",
+  "options": [
+   {
+    "pt": "Universal scan",
+    "en": "Universal scan"
+   },
+   {
+    "pt": "UDP scan",
+    "en": "UDP scan"
+   },
+   {
+    "pt": "URL scan",
+    "en": "URL scan"
+   },
+   {
+    "pt": "Update scan",
+    "en": "Update scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -sU realiza um scan de portas UDP.",
+  "explanationEn": "The -sU flag performs a UDP port scan."
+ },
+ {
+  "questionPt": "Qual o output format XML do Nmap?",
+  "questionEn": "What is the XML output format flag in Nmap?",
+  "options": [
+   {
+    "pt": "-oX",
+    "en": "-oX"
+   },
+   {
+    "pt": "-oN",
+    "en": "-oN"
+   },
+   {
+    "pt": "-oG",
+    "en": "-oG"
+   },
+   {
+    "pt": "-oA",
+    "en": "-oA"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "O flag -oX guarda output em formato XML.",
+  "explanationEn": "The -oX flag saves output in XML format."
+ },
+ {
+  "questionPt": "O que é o Zenmap?",
+  "questionEn": "What is Zenmap?",
+  "options": [
+   {
+    "pt": "Uma versão paga do Nmap",
+    "en": "A paid Nmap version"
+   },
+   {
+    "pt": "Interface gráfica oficial do Nmap",
+    "en": "Official Nmap graphical interface"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um script",
+    "en": "A script"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Zenmap é a GUI oficial do Nmap para facilitar a utilização.",
+  "explanationEn": "Zenmap is Nmap's official GUI for easier usage."
+ },
+ {
+  "questionPt": "Como fazer scan de uma rede inteira /24?",
+  "questionEn": "How to scan an entire /24 network?",
+  "options": [
+   {
+    "pt": "nmap 192.168.1.*",
+    "en": "nmap 192.168.1.*"
+   },
+   {
+    "pt": "nmap 192.168.1.0/24",
+    "en": "nmap 192.168.1.0/24"
+   },
+   {
+    "pt": "nmap --network 192.168.1",
+    "en": "nmap --network 192.168.1"
+   },
+   {
+    "pt": "Ambas A e B",
+    "en": "Both A and B"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "Tanto o wildcard (*) como a notação CIDR (/24) funcionam.",
+  "explanationEn": "Both wildcard (*) and CIDR notation (/24) work."
+ },
+ {
+  "questionPt": "O que faz o script 'vuln' do NSE?",
+  "questionEn": "What does the 'vuln' NSE script do?",
+  "options": [
+   {
+    "pt": "Scan de portas",
+    "en": "Port scan"
+   },
+   {
+    "pt": "Verifica vulnerabilidades conhecidas",
+    "en": "Checks for known vulnerabilities"
+   },
+   {
+    "pt": "Scan de versão",
+    "en": "Version scan"
+   },
+   {
+    "pt": "Brute force",
+    "en": "Brute force"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "nmap --script vuln verifica vulnerabilidades conhecidas nos serviços.",
+  "explanationEn": "nmap --script vuln checks for known vulnerabilities in services."
+ },
+ {
+  "questionPt": "Qual o timing mais rápido do Nmap?",
+  "questionEn": "What is the fastest Nmap timing?",
+  "options": [
+   {
+    "pt": "T1",
+    "en": "T1"
+   },
+   {
+    "pt": "T5 (insane)",
+    "en": "T5 (insane)"
+   },
+   {
+    "pt": "T3",
+    "en": "T3"
+   },
+   {
+    "pt": "T0",
+    "en": "T0"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "T5 (insane) é o timing mais rápido, mas menos preciso.",
+  "explanationEn": "T5 (insane) is the fastest timing, but less accurate."
+ },
+ {
+  "questionPt": "O Nmap pode fazer scan de IPv6?",
+  "questionEn": "Can Nmap scan IPv6?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com o flag -6",
+    "en": "Yes, with the -6 flag"
+   },
+   {
+    "pt": "Apenas com plugins",
+    "en": "Only with plugins"
+   },
+   {
+    "pt": "Apenas na versão Pro",
+    "en": "Only in Pro version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -6 ativa scan de endereços IPv6.",
+  "explanationEn": "The -6 flag enables IPv6 address scanning."
+ },
+ {
+  "questionPt": "O que é um ping scan no Nmap?",
+  "questionEn": "What is a ping scan in Nmap?",
+  "options": [
+   {
+    "pt": "Scan de portas",
+    "en": "Port scan"
+   },
+   {
+    "pt": "Descoberta de hosts ativos (-sn)",
+    "en": "Active host discovery (-sn)"
+   },
+   {
+    "pt": "Scan de versão",
+    "en": "Version scan"
+   },
+   {
+    "pt": "Scan de vulnerabilidades",
+    "en": "Vulnerability scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "nmap -sn descobre quais hosts estão ativos sem escanear portas.",
+  "explanationEn": "nmap -sn discovers which hosts are active without scanning ports."
+ },
+ {
+  "questionPt": "[Nmap Q16] O que faz o comando 'nmap -sS'?",
+  "questionEn": "[Nmap Q16] What does 'nmap -sS' do?",
+  "options": [
+   {
+    "pt": "Service scan",
+    "en": "Service scan"
+   },
+   {
+    "pt": "TCP SYN scan (stealth)",
+    "en": "TCP SYN scan (stealth)"
+   },
+   {
+    "pt": "UDP scan",
+    "en": "UDP scan"
+   },
+   {
+    "pt": "Script scan",
+    "en": "Script scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O SYN scan envia pacotes SYN sem completar o handshake TCP.",
+  "explanationEn": "SYN scan sends SYN packets without completing the TCP handshake."
+ },
+ {
+  "questionPt": "[Nmap Q17] O que faz o flag '-sV' no Nmap?",
+  "questionEn": "[Nmap Q17] What does the '-sV' flag do in Nmap?",
+  "options": [
+   {
+    "pt": "Verbose output",
+    "en": "Verbose output"
+   },
+   {
+    "pt": "Deteção de versão de serviços",
+    "en": "Service version detection"
+   },
+   {
+    "pt": "Scan de vulnerabilidades",
+    "en": "Vulnerability scan"
+   },
+   {
+    "pt": "Virtual scan",
+    "en": "Virtual scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -sV tenta determinar a versão dos serviços a correr.",
+  "explanationEn": "The -sV flag tries to determine the version of running services."
+ },
+ {
+  "questionPt": "[Nmap Q18] O que são NSE scripts no Nmap?",
+  "questionEn": "[Nmap Q18] What are NSE scripts in Nmap?",
+  "options": [
+   {
+    "pt": "Network Security Extensions",
+    "en": "Network Security Extensions"
+   },
+   {
+    "pt": "Nmap Scripting Engine - scripts Lua",
+    "en": "Nmap Scripting Engine - Lua scripts"
+   },
+   {
+    "pt": "Network Scan Extensions",
+    "en": "Network Scan Extensions"
+   },
+   {
+    "pt": "Node Script Engine",
+    "en": "Node Script Engine"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "NSE permite executar scripts Lua para automatizar tarefas de scan.",
+  "explanationEn": "NSE allows executing Lua scripts to automate scan tasks."
+ },
+ {
+  "questionPt": "[Nmap Q19] Qual flag ativa deteção de SO no Nmap?",
+  "questionEn": "[Nmap Q19] Which flag enables OS detection in Nmap?",
+  "options": [
+   {
+    "pt": "-sV",
+    "en": "-sV"
+   },
+   {
+    "pt": "-O",
+    "en": "-O"
+   },
+   {
+    "pt": "-sS",
+    "en": "-sS"
+   },
+   {
+    "pt": "-A",
+    "en": "-A"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -O ativa a deteção de sistema operativo.",
+  "explanationEn": "The -O flag enables operating system detection."
+ },
+ {
+  "questionPt": "[Nmap Q20] O que faz 'nmap -A'?",
+  "questionEn": "[Nmap Q20] What does 'nmap -A' do?",
+  "options": [
+   {
+    "pt": "Apenas scan de portas",
+    "en": "Only port scan"
+   },
+   {
+    "pt": "Scan agressivo (OS, versão, scripts, traceroute)",
+    "en": "Aggressive scan (OS, version, scripts, traceroute)"
+   },
+   {
+    "pt": "Scan anónimo",
+    "en": "Anonymous scan"
+   },
+   {
+    "pt": "Scan de aplicações",
+    "en": "Application scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -A combina deteção de OS, versão, scripts NSE e traceroute.",
+  "explanationEn": "The -A flag combines OS detection, version, NSE scripts and traceroute."
+ },
+ {
+  "questionPt": "[Nmap Q21] Qual o estado de uma porta que não responde no Nmap?",
+  "questionEn": "[Nmap Q21] What is the state of a port that doesn't respond in Nmap?",
+  "options": [
+   {
+    "pt": "closed",
+    "en": "closed"
+   },
+   {
+    "pt": "filtered",
+    "en": "filtered"
+   },
+   {
+    "pt": "open",
+    "en": "open"
+   },
+   {
+    "pt": "unknown",
+    "en": "unknown"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Portas filtradas geralmente estão protegidas por firewall.",
+  "explanationEn": "Filtered ports are usually protected by a firewall."
+ },
+ {
+  "questionPt": "[Nmap Q22] Como escanear todas as 65535 portas com Nmap?",
+  "questionEn": "[Nmap Q22] How to scan all 65535 ports with Nmap?",
+  "options": [
+   {
+    "pt": "nmap --all",
+    "en": "nmap --all"
+   },
+   {
+    "pt": "nmap -p-",
+    "en": "nmap -p-"
+   },
+   {
+    "pt": "nmap -p*",
+    "en": "nmap -p*"
+   },
+   {
+    "pt": "nmap --full",
+    "en": "nmap --full"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -p- escaneia todas as portas de 1 a 65535.",
+  "explanationEn": "The -p- flag scans all ports from 1 to 65535."
+ },
+ {
+  "questionPt": "[Nmap Q23] O que faz 'nmap -sU'?",
+  "questionEn": "[Nmap Q23] What does 'nmap -sU' do?",
+  "options": [
+   {
+    "pt": "Universal scan",
+    "en": "Universal scan"
+   },
+   {
+    "pt": "UDP scan",
+    "en": "UDP scan"
+   },
+   {
+    "pt": "URL scan",
+    "en": "URL scan"
+   },
+   {
+    "pt": "Update scan",
+    "en": "Update scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -sU realiza um scan de portas UDP.",
+  "explanationEn": "The -sU flag performs a UDP port scan."
+ },
+ {
+  "questionPt": "[Nmap Q24] Qual o output format XML do Nmap?",
+  "questionEn": "[Nmap Q24] What is the XML output format flag in Nmap?",
+  "options": [
+   {
+    "pt": "-oX",
+    "en": "-oX"
+   },
+   {
+    "pt": "-oN",
+    "en": "-oN"
+   },
+   {
+    "pt": "-oG",
+    "en": "-oG"
+   },
+   {
+    "pt": "-oA",
+    "en": "-oA"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "O flag -oX guarda output em formato XML.",
+  "explanationEn": "The -oX flag saves output in XML format."
+ },
+ {
+  "questionPt": "[Nmap Q25] O que é o Zenmap?",
+  "questionEn": "[Nmap Q25] What is Zenmap?",
+  "options": [
+   {
+    "pt": "Uma versão paga do Nmap",
+    "en": "A paid Nmap version"
+   },
+   {
+    "pt": "Interface gráfica oficial do Nmap",
+    "en": "Official Nmap graphical interface"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um script",
+    "en": "A script"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Zenmap é a GUI oficial do Nmap para facilitar a utilização.",
+  "explanationEn": "Zenmap is Nmap's official GUI for easier usage."
+ },
+ {
+  "questionPt": "[Nmap Q26] Como fazer scan de uma rede inteira /24?",
+  "questionEn": "[Nmap Q26] How to scan an entire /24 network?",
+  "options": [
+   {
+    "pt": "nmap 192.168.1.*",
+    "en": "nmap 192.168.1.*"
+   },
+   {
+    "pt": "nmap 192.168.1.0/24",
+    "en": "nmap 192.168.1.0/24"
+   },
+   {
+    "pt": "nmap --network 192.168.1",
+    "en": "nmap --network 192.168.1"
+   },
+   {
+    "pt": "Ambas A e B",
+    "en": "Both A and B"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "Tanto o wildcard (*) como a notação CIDR (/24) funcionam.",
+  "explanationEn": "Both wildcard (*) and CIDR notation (/24) work."
+ },
+ {
+  "questionPt": "[Nmap Q27] O que faz o script 'vuln' do NSE?",
+  "questionEn": "[Nmap Q27] What does the 'vuln' NSE script do?",
+  "options": [
+   {
+    "pt": "Scan de portas",
+    "en": "Port scan"
+   },
+   {
+    "pt": "Verifica vulnerabilidades conhecidas",
+    "en": "Checks for known vulnerabilities"
+   },
+   {
+    "pt": "Scan de versão",
+    "en": "Version scan"
+   },
+   {
+    "pt": "Brute force",
+    "en": "Brute force"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "nmap --script vuln verifica vulnerabilidades conhecidas nos serviços.",
+  "explanationEn": "nmap --script vuln checks for known vulnerabilities in services."
+ },
+ {
+  "questionPt": "[Nmap Q28] Qual o timing mais rápido do Nmap?",
+  "questionEn": "[Nmap Q28] What is the fastest Nmap timing?",
+  "options": [
+   {
+    "pt": "T1",
+    "en": "T1"
+   },
+   {
+    "pt": "T5 (insane)",
+    "en": "T5 (insane)"
+   },
+   {
+    "pt": "T3",
+    "en": "T3"
+   },
+   {
+    "pt": "T0",
+    "en": "T0"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "T5 (insane) é o timing mais rápido, mas menos preciso.",
+  "explanationEn": "T5 (insane) is the fastest timing, but less accurate."
+ },
+ {
+  "questionPt": "[Nmap Q29] O Nmap pode fazer scan de IPv6?",
+  "questionEn": "[Nmap Q29] Can Nmap scan IPv6?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com o flag -6",
+    "en": "Yes, with the -6 flag"
+   },
+   {
+    "pt": "Apenas com plugins",
+    "en": "Only with plugins"
+   },
+   {
+    "pt": "Apenas na versão Pro",
+    "en": "Only in Pro version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -6 ativa scan de endereços IPv6.",
+  "explanationEn": "The -6 flag enables IPv6 address scanning."
+ },
+ {
+  "questionPt": "[Nmap Q30] O que é um ping scan no Nmap?",
+  "questionEn": "[Nmap Q30] What is a ping scan in Nmap?",
+  "options": [
+   {
+    "pt": "Scan de portas",
+    "en": "Port scan"
+   },
+   {
+    "pt": "Descoberta de hosts ativos (-sn)",
+    "en": "Active host discovery (-sn)"
+   },
+   {
+    "pt": "Scan de versão",
+    "en": "Version scan"
+   },
+   {
+    "pt": "Scan de vulnerabilidades",
+    "en": "Vulnerability scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "nmap -sn descobre quais hosts estão ativos sem escanear portas.",
+  "explanationEn": "nmap -sn discovers which hosts are active without scanning ports."
+ },
+ {
+  "questionPt": "[Nmap Q31] O que faz o comando 'nmap -sS'?",
+  "questionEn": "[Nmap Q31] What does 'nmap -sS' do?",
+  "options": [
+   {
+    "pt": "Service scan",
+    "en": "Service scan"
+   },
+   {
+    "pt": "TCP SYN scan (stealth)",
+    "en": "TCP SYN scan (stealth)"
+   },
+   {
+    "pt": "UDP scan",
+    "en": "UDP scan"
+   },
+   {
+    "pt": "Script scan",
+    "en": "Script scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O SYN scan envia pacotes SYN sem completar o handshake TCP.",
+  "explanationEn": "SYN scan sends SYN packets without completing the TCP handshake."
+ },
+ {
+  "questionPt": "[Nmap Q32] O que faz o flag '-sV' no Nmap?",
+  "questionEn": "[Nmap Q32] What does the '-sV' flag do in Nmap?",
+  "options": [
+   {
+    "pt": "Verbose output",
+    "en": "Verbose output"
+   },
+   {
+    "pt": "Deteção de versão de serviços",
+    "en": "Service version detection"
+   },
+   {
+    "pt": "Scan de vulnerabilidades",
+    "en": "Vulnerability scan"
+   },
+   {
+    "pt": "Virtual scan",
+    "en": "Virtual scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -sV tenta determinar a versão dos serviços a correr.",
+  "explanationEn": "The -sV flag tries to determine the version of running services."
+ },
+ {
+  "questionPt": "[Nmap Q33] O que são NSE scripts no Nmap?",
+  "questionEn": "[Nmap Q33] What are NSE scripts in Nmap?",
+  "options": [
+   {
+    "pt": "Network Security Extensions",
+    "en": "Network Security Extensions"
+   },
+   {
+    "pt": "Nmap Scripting Engine - scripts Lua",
+    "en": "Nmap Scripting Engine - Lua scripts"
+   },
+   {
+    "pt": "Network Scan Extensions",
+    "en": "Network Scan Extensions"
+   },
+   {
+    "pt": "Node Script Engine",
+    "en": "Node Script Engine"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "NSE permite executar scripts Lua para automatizar tarefas de scan.",
+  "explanationEn": "NSE allows executing Lua scripts to automate scan tasks."
+ },
+ {
+  "questionPt": "[Nmap Q34] Qual flag ativa deteção de SO no Nmap?",
+  "questionEn": "[Nmap Q34] Which flag enables OS detection in Nmap?",
+  "options": [
+   {
+    "pt": "-sV",
+    "en": "-sV"
+   },
+   {
+    "pt": "-O",
+    "en": "-O"
+   },
+   {
+    "pt": "-sS",
+    "en": "-sS"
+   },
+   {
+    "pt": "-A",
+    "en": "-A"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -O ativa a deteção de sistema operativo.",
+  "explanationEn": "The -O flag enables operating system detection."
+ },
+ {
+  "questionPt": "[Nmap Q35] O que faz 'nmap -A'?",
+  "questionEn": "[Nmap Q35] What does 'nmap -A' do?",
+  "options": [
+   {
+    "pt": "Apenas scan de portas",
+    "en": "Only port scan"
+   },
+   {
+    "pt": "Scan agressivo (OS, versão, scripts, traceroute)",
+    "en": "Aggressive scan (OS, version, scripts, traceroute)"
+   },
+   {
+    "pt": "Scan anónimo",
+    "en": "Anonymous scan"
+   },
+   {
+    "pt": "Scan de aplicações",
+    "en": "Application scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -A combina deteção de OS, versão, scripts NSE e traceroute.",
+  "explanationEn": "The -A flag combines OS detection, version, NSE scripts and traceroute."
+ },
+ {
+  "questionPt": "[Nmap Q36] Qual o estado de uma porta que não responde no Nmap?",
+  "questionEn": "[Nmap Q36] What is the state of a port that doesn't respond in Nmap?",
+  "options": [
+   {
+    "pt": "closed",
+    "en": "closed"
+   },
+   {
+    "pt": "filtered",
+    "en": "filtered"
+   },
+   {
+    "pt": "open",
+    "en": "open"
+   },
+   {
+    "pt": "unknown",
+    "en": "unknown"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Portas filtradas geralmente estão protegidas por firewall.",
+  "explanationEn": "Filtered ports are usually protected by a firewall."
+ },
+ {
+  "questionPt": "[Nmap Q37] Como escanear todas as 65535 portas com Nmap?",
+  "questionEn": "[Nmap Q37] How to scan all 65535 ports with Nmap?",
+  "options": [
+   {
+    "pt": "nmap --all",
+    "en": "nmap --all"
+   },
+   {
+    "pt": "nmap -p-",
+    "en": "nmap -p-"
+   },
+   {
+    "pt": "nmap -p*",
+    "en": "nmap -p*"
+   },
+   {
+    "pt": "nmap --full",
+    "en": "nmap --full"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -p- escaneia todas as portas de 1 a 65535.",
+  "explanationEn": "The -p- flag scans all ports from 1 to 65535."
+ },
+ {
+  "questionPt": "[Nmap Q38] O que faz 'nmap -sU'?",
+  "questionEn": "[Nmap Q38] What does 'nmap -sU' do?",
+  "options": [
+   {
+    "pt": "Universal scan",
+    "en": "Universal scan"
+   },
+   {
+    "pt": "UDP scan",
+    "en": "UDP scan"
+   },
+   {
+    "pt": "URL scan",
+    "en": "URL scan"
+   },
+   {
+    "pt": "Update scan",
+    "en": "Update scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -sU realiza um scan de portas UDP.",
+  "explanationEn": "The -sU flag performs a UDP port scan."
+ },
+ {
+  "questionPt": "[Nmap Q39] Qual o output format XML do Nmap?",
+  "questionEn": "[Nmap Q39] What is the XML output format flag in Nmap?",
+  "options": [
+   {
+    "pt": "-oX",
+    "en": "-oX"
+   },
+   {
+    "pt": "-oN",
+    "en": "-oN"
+   },
+   {
+    "pt": "-oG",
+    "en": "-oG"
+   },
+   {
+    "pt": "-oA",
+    "en": "-oA"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "O flag -oX guarda output em formato XML.",
+  "explanationEn": "The -oX flag saves output in XML format."
+ },
+ {
+  "questionPt": "[Nmap Q40] O que é o Zenmap?",
+  "questionEn": "[Nmap Q40] What is Zenmap?",
+  "options": [
+   {
+    "pt": "Uma versão paga do Nmap",
+    "en": "A paid Nmap version"
+   },
+   {
+    "pt": "Interface gráfica oficial do Nmap",
+    "en": "Official Nmap graphical interface"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um script",
+    "en": "A script"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Zenmap é a GUI oficial do Nmap para facilitar a utilização.",
+  "explanationEn": "Zenmap is Nmap's official GUI for easier usage."
+ },
+ {
+  "questionPt": "[Nmap Q41] Como fazer scan de uma rede inteira /24?",
+  "questionEn": "[Nmap Q41] How to scan an entire /24 network?",
+  "options": [
+   {
+    "pt": "nmap 192.168.1.*",
+    "en": "nmap 192.168.1.*"
+   },
+   {
+    "pt": "nmap 192.168.1.0/24",
+    "en": "nmap 192.168.1.0/24"
+   },
+   {
+    "pt": "nmap --network 192.168.1",
+    "en": "nmap --network 192.168.1"
+   },
+   {
+    "pt": "Ambas A e B",
+    "en": "Both A and B"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "Tanto o wildcard (*) como a notação CIDR (/24) funcionam.",
+  "explanationEn": "Both wildcard (*) and CIDR notation (/24) work."
+ },
+ {
+  "questionPt": "[Nmap Q42] O que faz o script 'vuln' do NSE?",
+  "questionEn": "[Nmap Q42] What does the 'vuln' NSE script do?",
+  "options": [
+   {
+    "pt": "Scan de portas",
+    "en": "Port scan"
+   },
+   {
+    "pt": "Verifica vulnerabilidades conhecidas",
+    "en": "Checks for known vulnerabilities"
+   },
+   {
+    "pt": "Scan de versão",
+    "en": "Version scan"
+   },
+   {
+    "pt": "Brute force",
+    "en": "Brute force"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "nmap --script vuln verifica vulnerabilidades conhecidas nos serviços.",
+  "explanationEn": "nmap --script vuln checks for known vulnerabilities in services."
+ },
+ {
+  "questionPt": "[Nmap Q43] Qual o timing mais rápido do Nmap?",
+  "questionEn": "[Nmap Q43] What is the fastest Nmap timing?",
+  "options": [
+   {
+    "pt": "T1",
+    "en": "T1"
+   },
+   {
+    "pt": "T5 (insane)",
+    "en": "T5 (insane)"
+   },
+   {
+    "pt": "T3",
+    "en": "T3"
+   },
+   {
+    "pt": "T0",
+    "en": "T0"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "T5 (insane) é o timing mais rápido, mas menos preciso.",
+  "explanationEn": "T5 (insane) is the fastest timing, but less accurate."
+ },
+ {
+  "questionPt": "[Nmap Q44] O Nmap pode fazer scan de IPv6?",
+  "questionEn": "[Nmap Q44] Can Nmap scan IPv6?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com o flag -6",
+    "en": "Yes, with the -6 flag"
+   },
+   {
+    "pt": "Apenas com plugins",
+    "en": "Only with plugins"
+   },
+   {
+    "pt": "Apenas na versão Pro",
+    "en": "Only in Pro version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -6 ativa scan de endereços IPv6.",
+  "explanationEn": "The -6 flag enables IPv6 address scanning."
+ },
+ {
+  "questionPt": "[Nmap Q45] O que é um ping scan no Nmap?",
+  "questionEn": "[Nmap Q45] What is a ping scan in Nmap?",
+  "options": [
+   {
+    "pt": "Scan de portas",
+    "en": "Port scan"
+   },
+   {
+    "pt": "Descoberta de hosts ativos (-sn)",
+    "en": "Active host discovery (-sn)"
+   },
+   {
+    "pt": "Scan de versão",
+    "en": "Version scan"
+   },
+   {
+    "pt": "Scan de vulnerabilidades",
+    "en": "Vulnerability scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "nmap -sn descobre quais hosts estão ativos sem escanear portas.",
+  "explanationEn": "nmap -sn discovers which hosts are active without scanning ports."
+ },
+ {
+  "questionPt": "[Nmap Q46] O que faz o comando 'nmap -sS'?",
+  "questionEn": "[Nmap Q46] What does 'nmap -sS' do?",
+  "options": [
+   {
+    "pt": "Service scan",
+    "en": "Service scan"
+   },
+   {
+    "pt": "TCP SYN scan (stealth)",
+    "en": "TCP SYN scan (stealth)"
+   },
+   {
+    "pt": "UDP scan",
+    "en": "UDP scan"
+   },
+   {
+    "pt": "Script scan",
+    "en": "Script scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O SYN scan envia pacotes SYN sem completar o handshake TCP.",
+  "explanationEn": "SYN scan sends SYN packets without completing the TCP handshake."
+ },
+ {
+  "questionPt": "[Nmap Q47] O que faz o flag '-sV' no Nmap?",
+  "questionEn": "[Nmap Q47] What does the '-sV' flag do in Nmap?",
+  "options": [
+   {
+    "pt": "Verbose output",
+    "en": "Verbose output"
+   },
+   {
+    "pt": "Deteção de versão de serviços",
+    "en": "Service version detection"
+   },
+   {
+    "pt": "Scan de vulnerabilidades",
+    "en": "Vulnerability scan"
+   },
+   {
+    "pt": "Virtual scan",
+    "en": "Virtual scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -sV tenta determinar a versão dos serviços a correr.",
+  "explanationEn": "The -sV flag tries to determine the version of running services."
+ },
+ {
+  "questionPt": "[Nmap Q48] O que são NSE scripts no Nmap?",
+  "questionEn": "[Nmap Q48] What are NSE scripts in Nmap?",
+  "options": [
+   {
+    "pt": "Network Security Extensions",
+    "en": "Network Security Extensions"
+   },
+   {
+    "pt": "Nmap Scripting Engine - scripts Lua",
+    "en": "Nmap Scripting Engine - Lua scripts"
+   },
+   {
+    "pt": "Network Scan Extensions",
+    "en": "Network Scan Extensions"
+   },
+   {
+    "pt": "Node Script Engine",
+    "en": "Node Script Engine"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "NSE permite executar scripts Lua para automatizar tarefas de scan.",
+  "explanationEn": "NSE allows executing Lua scripts to automate scan tasks."
+ },
+ {
+  "questionPt": "[Nmap Q49] Qual flag ativa deteção de SO no Nmap?",
+  "questionEn": "[Nmap Q49] Which flag enables OS detection in Nmap?",
+  "options": [
+   {
+    "pt": "-sV",
+    "en": "-sV"
+   },
+   {
+    "pt": "-O",
+    "en": "-O"
+   },
+   {
+    "pt": "-sS",
+    "en": "-sS"
+   },
+   {
+    "pt": "-A",
+    "en": "-A"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -O ativa a deteção de sistema operativo.",
+  "explanationEn": "The -O flag enables operating system detection."
+ },
+ {
+  "questionPt": "[Nmap Q50] O que faz 'nmap -A'?",
+  "questionEn": "[Nmap Q50] What does 'nmap -A' do?",
+  "options": [
+   {
+    "pt": "Apenas scan de portas",
+    "en": "Only port scan"
+   },
+   {
+    "pt": "Scan agressivo (OS, versão, scripts, traceroute)",
+    "en": "Aggressive scan (OS, version, scripts, traceroute)"
+   },
+   {
+    "pt": "Scan anónimo",
+    "en": "Anonymous scan"
+   },
+   {
+    "pt": "Scan de aplicações",
+    "en": "Application scan"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O flag -A combina deteção de OS, versão, scripts NSE e traceroute.",
+  "explanationEn": "The -A flag combines OS detection, version, NSE scripts and traceroute."
+ }
+]

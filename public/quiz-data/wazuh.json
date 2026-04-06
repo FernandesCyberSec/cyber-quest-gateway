@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "O Wazuh é open-source?",
+  "questionEn": "Is Wazuh open-source?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, completamente",
+    "en": "Yes, completely"
+   },
+   {
+    "pt": "Parcialmente",
+    "en": "Partially"
+   },
+   {
+    "pt": "Apenas a versão Community",
+    "en": "Only the Community version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh é 100% open-source e gratuito.",
+  "explanationEn": "Wazuh is 100% open-source and free."
+ },
+ {
+  "questionPt": "O que é o Wazuh Agent?",
+  "questionEn": "What is the Wazuh Agent?",
+  "options": [
+   {
+    "pt": "Um servidor",
+    "en": "A server"
+   },
+   {
+    "pt": "Software instalado nos endpoints para monitorização",
+    "en": "Software installed on endpoints for monitoring"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh Agent é instalado nos endpoints para recolher dados de segurança.",
+  "explanationEn": "The Wazuh Agent is installed on endpoints to collect security data."
+ },
+ {
+  "questionPt": "Que funcionalidade o Wazuh oferece para deteção de rootkits?",
+  "questionEn": "What functionality does Wazuh offer for rootkit detection?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "Rootcheck module",
+    "en": "Rootcheck module"
+   },
+   {
+    "pt": "Apenas antivírus",
+    "en": "Only antivirus"
+   },
+   {
+    "pt": "Apenas firewall",
+    "en": "Only firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O módulo rootcheck verifica a presença de rootkits no sistema.",
+  "explanationEn": "The rootcheck module checks for rootkit presence on the system."
+ },
+ {
+  "questionPt": "Com que stack o Wazuh se integra para dashboards?",
+  "questionEn": "With which stack does Wazuh integrate for dashboards?",
+  "options": [
+   {
+    "pt": "Grafana",
+    "en": "Grafana"
+   },
+   {
+    "pt": "Elastic Stack / OpenSearch",
+    "en": "Elastic Stack / OpenSearch"
+   },
+   {
+    "pt": "Tableau",
+    "en": "Tableau"
+   },
+   {
+    "pt": "Power BI",
+    "en": "Power BI"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh integra-se com Elastic Stack ou OpenSearch para visualização.",
+  "explanationEn": "Wazuh integrates with Elastic Stack or OpenSearch for visualization."
+ },
+ {
+  "questionPt": "O que é FIM no Wazuh?",
+  "questionEn": "What is FIM in Wazuh?",
+  "options": [
+   {
+    "pt": "Firewall Integration Module",
+    "en": "Firewall Integration Module"
+   },
+   {
+    "pt": "File Integrity Monitoring",
+    "en": "File Integrity Monitoring"
+   },
+   {
+    "pt": "Fast Incident Management",
+    "en": "Fast Incident Management"
+   },
+   {
+    "pt": "Federated Identity Management",
+    "en": "Federated Identity Management"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "FIM monitoriza alterações em ficheiros e diretórios críticos.",
+  "explanationEn": "FIM monitors changes to critical files and directories."
+ },
+ {
+  "questionPt": "O Wazuh pode verificar compliance com que normas?",
+  "questionEn": "Wazuh can check compliance with which standards?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "PCI DSS, GDPR, HIPAA, NIST",
+    "en": "PCI DSS, GDPR, HIPAA, NIST"
+   },
+   {
+    "pt": "Apenas PCI DSS",
+    "en": "Only PCI DSS"
+   },
+   {
+    "pt": "Apenas ISO 27001",
+    "en": "Only ISO 27001"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh inclui dashboards de compliance para várias normas.",
+  "explanationEn": "Wazuh includes compliance dashboards for various standards."
+ },
+ {
+  "questionPt": "Qual porto padrão usa o Wazuh para comunicação agent-server?",
+  "questionEn": "What default port does Wazuh use for agent-server communication?",
+  "options": [
+   {
+    "pt": "443",
+    "en": "443"
+   },
+   {
+    "pt": "1514",
+    "en": "1514"
+   },
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O porto 1514 é o padrão para comunicação agent-server no Wazuh.",
+  "explanationEn": "Port 1514 is the default for agent-server communication in Wazuh."
+ },
+ {
+  "questionPt": "O que é Active Response no Wazuh?",
+  "questionEn": "What is Active Response in Wazuh?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Ações automáticas em resposta a alertas",
+    "en": "Automatic actions in response to alerts"
+   },
+   {
+    "pt": "Um relatório",
+    "en": "A report"
+   },
+   {
+    "pt": "Um tipo de log",
+    "en": "A log type"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Active Response executa ações automáticas como bloquear IPs quando alertas são gerados.",
+  "explanationEn": "Active Response executes automatic actions like blocking IPs when alerts are triggered."
+ },
+ {
+  "questionPt": "O Wazuh suporta monitorização de que sistemas operativos?",
+  "questionEn": "Wazuh supports monitoring of which operating systems?",
+  "options": [
+   {
+    "pt": "Apenas Linux",
+    "en": "Only Linux"
+   },
+   {
+    "pt": "Linux, Windows, macOS",
+    "en": "Linux, Windows, macOS"
+   },
+   {
+    "pt": "Apenas Windows",
+    "en": "Only Windows"
+   },
+   {
+    "pt": "Apenas Linux e Windows",
+    "en": "Only Linux and Windows"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh suporta agentes para Linux, Windows e macOS.",
+  "explanationEn": "Wazuh supports agents for Linux, Windows and macOS."
+ },
+ {
+  "questionPt": "O que é o Wazuh Manager?",
+  "questionEn": "What is the Wazuh Manager?",
+  "options": [
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Componente servidor que analisa dados dos agentes",
+    "en": "Server component that analyzes agent data"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh Manager é o servidor central que recebe e analisa dados dos agentes.",
+  "explanationEn": "The Wazuh Manager is the central server that receives and analyzes agent data."
+ },
+ {
+  "questionPt": "O Wazuh suporta deteção de vulnerabilidades?",
+  "questionEn": "Does Wazuh support vulnerability detection?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com o módulo Vulnerability Detector",
+    "en": "Yes, with the Vulnerability Detector module"
+   },
+   {
+    "pt": "Apenas manual",
+    "en": "Only manual"
+   },
+   {
+    "pt": "Apenas com plugins",
+    "en": "Only with plugins"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O módulo Vulnerability Detector compara software instalado com bases de dados de CVEs.",
+  "explanationEn": "The Vulnerability Detector module compares installed software with CVE databases."
+ },
+ {
+  "questionPt": "O Wazuh pode ser instalado via Docker?",
+  "questionEn": "Can Wazuh be installed via Docker?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas a versão paga",
+    "en": "Only the paid version"
+   },
+   {
+    "pt": "Apenas o agente",
+    "en": "Only the agent"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh oferece imagens Docker oficiais para facilitar a instalação.",
+  "explanationEn": "Wazuh provides official Docker images for easy installation."
+ },
+ {
+  "questionPt": "Onde são definidas as regras de deteção no Wazuh?",
+  "questionEn": "Where are detection rules defined in Wazuh?",
+  "options": [
+   {
+    "pt": "Na dashboard",
+    "en": "In the dashboard"
+   },
+   {
+    "pt": "Em ficheiros XML no servidor",
+    "en": "In XML files on the server"
+   },
+   {
+    "pt": "Na base de dados",
+    "en": "In the database"
+   },
+   {
+    "pt": "No agente",
+    "en": "On the agent"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As regras são definidas em ficheiros XML em /var/ossec/etc/rules/.",
+  "explanationEn": "Rules are defined in XML files in /var/ossec/etc/rules/."
+ },
+ {
+  "questionPt": "O Wazuh inclui funcionalidade de HIDS?",
+  "questionEn": "Does Wazuh include HIDS functionality?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas NIDS",
+    "en": "Only NIDS"
+   },
+   {
+    "pt": "Apenas firewall",
+    "en": "Only firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh funciona como HIDS (Host-based Intrusion Detection System).",
+  "explanationEn": "Wazuh functions as a HIDS (Host-based Intrusion Detection System)."
+ },
+ {
+  "questionPt": "Qual API REST oferece o Wazuh?",
+  "questionEn": "What REST API does Wazuh offer?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "API para gestão e consulta de dados",
+    "en": "API for management and data querying"
+   },
+   {
+    "pt": "Apenas leitura",
+    "en": "Read-only"
+   },
+   {
+    "pt": "Apenas para agentes",
+    "en": "Only for agents"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A Wazuh API permite gerir e consultar dados programaticamente.",
+  "explanationEn": "The Wazuh API allows managing and querying data programmatically."
+ },
+ {
+  "questionPt": "[Wazuh Q16] O Wazuh é open-source?",
+  "questionEn": "[Wazuh Q16] Is Wazuh open-source?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, completamente",
+    "en": "Yes, completely"
+   },
+   {
+    "pt": "Parcialmente",
+    "en": "Partially"
+   },
+   {
+    "pt": "Apenas a versão Community",
+    "en": "Only the Community version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh é 100% open-source e gratuito.",
+  "explanationEn": "Wazuh is 100% open-source and free."
+ },
+ {
+  "questionPt": "[Wazuh Q17] O que é o Wazuh Agent?",
+  "questionEn": "[Wazuh Q17] What is the Wazuh Agent?",
+  "options": [
+   {
+    "pt": "Um servidor",
+    "en": "A server"
+   },
+   {
+    "pt": "Software instalado nos endpoints para monitorização",
+    "en": "Software installed on endpoints for monitoring"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh Agent é instalado nos endpoints para recolher dados de segurança.",
+  "explanationEn": "The Wazuh Agent is installed on endpoints to collect security data."
+ },
+ {
+  "questionPt": "[Wazuh Q18] Que funcionalidade o Wazuh oferece para deteção de rootkits?",
+  "questionEn": "[Wazuh Q18] What functionality does Wazuh offer for rootkit detection?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "Rootcheck module",
+    "en": "Rootcheck module"
+   },
+   {
+    "pt": "Apenas antivírus",
+    "en": "Only antivirus"
+   },
+   {
+    "pt": "Apenas firewall",
+    "en": "Only firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O módulo rootcheck verifica a presença de rootkits no sistema.",
+  "explanationEn": "The rootcheck module checks for rootkit presence on the system."
+ },
+ {
+  "questionPt": "[Wazuh Q19] Com que stack o Wazuh se integra para dashboards?",
+  "questionEn": "[Wazuh Q19] With which stack does Wazuh integrate for dashboards?",
+  "options": [
+   {
+    "pt": "Grafana",
+    "en": "Grafana"
+   },
+   {
+    "pt": "Elastic Stack / OpenSearch",
+    "en": "Elastic Stack / OpenSearch"
+   },
+   {
+    "pt": "Tableau",
+    "en": "Tableau"
+   },
+   {
+    "pt": "Power BI",
+    "en": "Power BI"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh integra-se com Elastic Stack ou OpenSearch para visualização.",
+  "explanationEn": "Wazuh integrates with Elastic Stack or OpenSearch for visualization."
+ },
+ {
+  "questionPt": "[Wazuh Q20] O que é FIM no Wazuh?",
+  "questionEn": "[Wazuh Q20] What is FIM in Wazuh?",
+  "options": [
+   {
+    "pt": "Firewall Integration Module",
+    "en": "Firewall Integration Module"
+   },
+   {
+    "pt": "File Integrity Monitoring",
+    "en": "File Integrity Monitoring"
+   },
+   {
+    "pt": "Fast Incident Management",
+    "en": "Fast Incident Management"
+   },
+   {
+    "pt": "Federated Identity Management",
+    "en": "Federated Identity Management"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "FIM monitoriza alterações em ficheiros e diretórios críticos.",
+  "explanationEn": "FIM monitors changes to critical files and directories."
+ },
+ {
+  "questionPt": "[Wazuh Q21] O Wazuh pode verificar compliance com que normas?",
+  "questionEn": "[Wazuh Q21] Wazuh can check compliance with which standards?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "PCI DSS, GDPR, HIPAA, NIST",
+    "en": "PCI DSS, GDPR, HIPAA, NIST"
+   },
+   {
+    "pt": "Apenas PCI DSS",
+    "en": "Only PCI DSS"
+   },
+   {
+    "pt": "Apenas ISO 27001",
+    "en": "Only ISO 27001"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh inclui dashboards de compliance para várias normas.",
+  "explanationEn": "Wazuh includes compliance dashboards for various standards."
+ },
+ {
+  "questionPt": "[Wazuh Q22] Qual porto padrão usa o Wazuh para comunicação agent-server?",
+  "questionEn": "[Wazuh Q22] What default port does Wazuh use for agent-server communication?",
+  "options": [
+   {
+    "pt": "443",
+    "en": "443"
+   },
+   {
+    "pt": "1514",
+    "en": "1514"
+   },
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O porto 1514 é o padrão para comunicação agent-server no Wazuh.",
+  "explanationEn": "Port 1514 is the default for agent-server communication in Wazuh."
+ },
+ {
+  "questionPt": "[Wazuh Q23] O que é Active Response no Wazuh?",
+  "questionEn": "[Wazuh Q23] What is Active Response in Wazuh?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Ações automáticas em resposta a alertas",
+    "en": "Automatic actions in response to alerts"
+   },
+   {
+    "pt": "Um relatório",
+    "en": "A report"
+   },
+   {
+    "pt": "Um tipo de log",
+    "en": "A log type"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Active Response executa ações automáticas como bloquear IPs quando alertas são gerados.",
+  "explanationEn": "Active Response executes automatic actions like blocking IPs when alerts are triggered."
+ },
+ {
+  "questionPt": "[Wazuh Q24] O Wazuh suporta monitorização de que sistemas operativos?",
+  "questionEn": "[Wazuh Q24] Wazuh supports monitoring of which operating systems?",
+  "options": [
+   {
+    "pt": "Apenas Linux",
+    "en": "Only Linux"
+   },
+   {
+    "pt": "Linux, Windows, macOS",
+    "en": "Linux, Windows, macOS"
+   },
+   {
+    "pt": "Apenas Windows",
+    "en": "Only Windows"
+   },
+   {
+    "pt": "Apenas Linux e Windows",
+    "en": "Only Linux and Windows"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh suporta agentes para Linux, Windows e macOS.",
+  "explanationEn": "Wazuh supports agents for Linux, Windows and macOS."
+ },
+ {
+  "questionPt": "[Wazuh Q25] O que é o Wazuh Manager?",
+  "questionEn": "[Wazuh Q25] What is the Wazuh Manager?",
+  "options": [
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Componente servidor que analisa dados dos agentes",
+    "en": "Server component that analyzes agent data"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh Manager é o servidor central que recebe e analisa dados dos agentes.",
+  "explanationEn": "The Wazuh Manager is the central server that receives and analyzes agent data."
+ },
+ {
+  "questionPt": "[Wazuh Q26] O Wazuh suporta deteção de vulnerabilidades?",
+  "questionEn": "[Wazuh Q26] Does Wazuh support vulnerability detection?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com o módulo Vulnerability Detector",
+    "en": "Yes, with the Vulnerability Detector module"
+   },
+   {
+    "pt": "Apenas manual",
+    "en": "Only manual"
+   },
+   {
+    "pt": "Apenas com plugins",
+    "en": "Only with plugins"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O módulo Vulnerability Detector compara software instalado com bases de dados de CVEs.",
+  "explanationEn": "The Vulnerability Detector module compares installed software with CVE databases."
+ },
+ {
+  "questionPt": "[Wazuh Q27] O Wazuh pode ser instalado via Docker?",
+  "questionEn": "[Wazuh Q27] Can Wazuh be installed via Docker?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas a versão paga",
+    "en": "Only the paid version"
+   },
+   {
+    "pt": "Apenas o agente",
+    "en": "Only the agent"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh oferece imagens Docker oficiais para facilitar a instalação.",
+  "explanationEn": "Wazuh provides official Docker images for easy installation."
+ },
+ {
+  "questionPt": "[Wazuh Q28] Onde são definidas as regras de deteção no Wazuh?",
+  "questionEn": "[Wazuh Q28] Where are detection rules defined in Wazuh?",
+  "options": [
+   {
+    "pt": "Na dashboard",
+    "en": "In the dashboard"
+   },
+   {
+    "pt": "Em ficheiros XML no servidor",
+    "en": "In XML files on the server"
+   },
+   {
+    "pt": "Na base de dados",
+    "en": "In the database"
+   },
+   {
+    "pt": "No agente",
+    "en": "On the agent"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As regras são definidas em ficheiros XML em /var/ossec/etc/rules/.",
+  "explanationEn": "Rules are defined in XML files in /var/ossec/etc/rules/."
+ },
+ {
+  "questionPt": "[Wazuh Q29] O Wazuh inclui funcionalidade de HIDS?",
+  "questionEn": "[Wazuh Q29] Does Wazuh include HIDS functionality?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas NIDS",
+    "en": "Only NIDS"
+   },
+   {
+    "pt": "Apenas firewall",
+    "en": "Only firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh funciona como HIDS (Host-based Intrusion Detection System).",
+  "explanationEn": "Wazuh functions as a HIDS (Host-based Intrusion Detection System)."
+ },
+ {
+  "questionPt": "[Wazuh Q30] Qual API REST oferece o Wazuh?",
+  "questionEn": "[Wazuh Q30] What REST API does Wazuh offer?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "API para gestão e consulta de dados",
+    "en": "API for management and data querying"
+   },
+   {
+    "pt": "Apenas leitura",
+    "en": "Read-only"
+   },
+   {
+    "pt": "Apenas para agentes",
+    "en": "Only for agents"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A Wazuh API permite gerir e consultar dados programaticamente.",
+  "explanationEn": "The Wazuh API allows managing and querying data programmatically."
+ },
+ {
+  "questionPt": "[Wazuh Q31] O Wazuh é open-source?",
+  "questionEn": "[Wazuh Q31] Is Wazuh open-source?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, completamente",
+    "en": "Yes, completely"
+   },
+   {
+    "pt": "Parcialmente",
+    "en": "Partially"
+   },
+   {
+    "pt": "Apenas a versão Community",
+    "en": "Only the Community version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh é 100% open-source e gratuito.",
+  "explanationEn": "Wazuh is 100% open-source and free."
+ },
+ {
+  "questionPt": "[Wazuh Q32] O que é o Wazuh Agent?",
+  "questionEn": "[Wazuh Q32] What is the Wazuh Agent?",
+  "options": [
+   {
+    "pt": "Um servidor",
+    "en": "A server"
+   },
+   {
+    "pt": "Software instalado nos endpoints para monitorização",
+    "en": "Software installed on endpoints for monitoring"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh Agent é instalado nos endpoints para recolher dados de segurança.",
+  "explanationEn": "The Wazuh Agent is installed on endpoints to collect security data."
+ },
+ {
+  "questionPt": "[Wazuh Q33] Que funcionalidade o Wazuh oferece para deteção de rootkits?",
+  "questionEn": "[Wazuh Q33] What functionality does Wazuh offer for rootkit detection?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "Rootcheck module",
+    "en": "Rootcheck module"
+   },
+   {
+    "pt": "Apenas antivírus",
+    "en": "Only antivirus"
+   },
+   {
+    "pt": "Apenas firewall",
+    "en": "Only firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O módulo rootcheck verifica a presença de rootkits no sistema.",
+  "explanationEn": "The rootcheck module checks for rootkit presence on the system."
+ },
+ {
+  "questionPt": "[Wazuh Q34] Com que stack o Wazuh se integra para dashboards?",
+  "questionEn": "[Wazuh Q34] With which stack does Wazuh integrate for dashboards?",
+  "options": [
+   {
+    "pt": "Grafana",
+    "en": "Grafana"
+   },
+   {
+    "pt": "Elastic Stack / OpenSearch",
+    "en": "Elastic Stack / OpenSearch"
+   },
+   {
+    "pt": "Tableau",
+    "en": "Tableau"
+   },
+   {
+    "pt": "Power BI",
+    "en": "Power BI"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh integra-se com Elastic Stack ou OpenSearch para visualização.",
+  "explanationEn": "Wazuh integrates with Elastic Stack or OpenSearch for visualization."
+ },
+ {
+  "questionPt": "[Wazuh Q35] O que é FIM no Wazuh?",
+  "questionEn": "[Wazuh Q35] What is FIM in Wazuh?",
+  "options": [
+   {
+    "pt": "Firewall Integration Module",
+    "en": "Firewall Integration Module"
+   },
+   {
+    "pt": "File Integrity Monitoring",
+    "en": "File Integrity Monitoring"
+   },
+   {
+    "pt": "Fast Incident Management",
+    "en": "Fast Incident Management"
+   },
+   {
+    "pt": "Federated Identity Management",
+    "en": "Federated Identity Management"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "FIM monitoriza alterações em ficheiros e diretórios críticos.",
+  "explanationEn": "FIM monitors changes to critical files and directories."
+ },
+ {
+  "questionPt": "[Wazuh Q36] O Wazuh pode verificar compliance com que normas?",
+  "questionEn": "[Wazuh Q36] Wazuh can check compliance with which standards?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "PCI DSS, GDPR, HIPAA, NIST",
+    "en": "PCI DSS, GDPR, HIPAA, NIST"
+   },
+   {
+    "pt": "Apenas PCI DSS",
+    "en": "Only PCI DSS"
+   },
+   {
+    "pt": "Apenas ISO 27001",
+    "en": "Only ISO 27001"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh inclui dashboards de compliance para várias normas.",
+  "explanationEn": "Wazuh includes compliance dashboards for various standards."
+ },
+ {
+  "questionPt": "[Wazuh Q37] Qual porto padrão usa o Wazuh para comunicação agent-server?",
+  "questionEn": "[Wazuh Q37] What default port does Wazuh use for agent-server communication?",
+  "options": [
+   {
+    "pt": "443",
+    "en": "443"
+   },
+   {
+    "pt": "1514",
+    "en": "1514"
+   },
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O porto 1514 é o padrão para comunicação agent-server no Wazuh.",
+  "explanationEn": "Port 1514 is the default for agent-server communication in Wazuh."
+ },
+ {
+  "questionPt": "[Wazuh Q38] O que é Active Response no Wazuh?",
+  "questionEn": "[Wazuh Q38] What is Active Response in Wazuh?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Ações automáticas em resposta a alertas",
+    "en": "Automatic actions in response to alerts"
+   },
+   {
+    "pt": "Um relatório",
+    "en": "A report"
+   },
+   {
+    "pt": "Um tipo de log",
+    "en": "A log type"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Active Response executa ações automáticas como bloquear IPs quando alertas são gerados.",
+  "explanationEn": "Active Response executes automatic actions like blocking IPs when alerts are triggered."
+ },
+ {
+  "questionPt": "[Wazuh Q39] O Wazuh suporta monitorização de que sistemas operativos?",
+  "questionEn": "[Wazuh Q39] Wazuh supports monitoring of which operating systems?",
+  "options": [
+   {
+    "pt": "Apenas Linux",
+    "en": "Only Linux"
+   },
+   {
+    "pt": "Linux, Windows, macOS",
+    "en": "Linux, Windows, macOS"
+   },
+   {
+    "pt": "Apenas Windows",
+    "en": "Only Windows"
+   },
+   {
+    "pt": "Apenas Linux e Windows",
+    "en": "Only Linux and Windows"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh suporta agentes para Linux, Windows e macOS.",
+  "explanationEn": "Wazuh supports agents for Linux, Windows and macOS."
+ },
+ {
+  "questionPt": "[Wazuh Q40] O que é o Wazuh Manager?",
+  "questionEn": "[Wazuh Q40] What is the Wazuh Manager?",
+  "options": [
+   {
+    "pt": "Um agente",
+    "en": "An agent"
+   },
+   {
+    "pt": "Componente servidor que analisa dados dos agentes",
+    "en": "Server component that analyzes agent data"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh Manager é o servidor central que recebe e analisa dados dos agentes.",
+  "explanationEn": "The Wazuh Manager is the central server that receives and analyzes agent data."
+ },
+ {
+  "questionPt": "[Wazuh Q41] O Wazuh suporta deteção de vulnerabilidades?",
+  "questionEn": "[Wazuh Q41] Does Wazuh support vulnerability detection?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, com o módulo Vulnerability Detector",
+    "en": "Yes, with the Vulnerability Detector module"
+   },
+   {
+    "pt": "Apenas manual",
+    "en": "Only manual"
+   },
+   {
+    "pt": "Apenas com plugins",
+    "en": "Only with plugins"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O módulo Vulnerability Detector compara software instalado com bases de dados de CVEs.",
+  "explanationEn": "The Vulnerability Detector module compares installed software with CVE databases."
+ },
+ {
+  "questionPt": "[Wazuh Q42] O Wazuh pode ser instalado via Docker?",
+  "questionEn": "[Wazuh Q42] Can Wazuh be installed via Docker?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas a versão paga",
+    "en": "Only the paid version"
+   },
+   {
+    "pt": "Apenas o agente",
+    "en": "Only the agent"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh oferece imagens Docker oficiais para facilitar a instalação.",
+  "explanationEn": "Wazuh provides official Docker images for easy installation."
+ },
+ {
+  "questionPt": "[Wazuh Q43] Onde são definidas as regras de deteção no Wazuh?",
+  "questionEn": "[Wazuh Q43] Where are detection rules defined in Wazuh?",
+  "options": [
+   {
+    "pt": "Na dashboard",
+    "en": "In the dashboard"
+   },
+   {
+    "pt": "Em ficheiros XML no servidor",
+    "en": "In XML files on the server"
+   },
+   {
+    "pt": "Na base de dados",
+    "en": "In the database"
+   },
+   {
+    "pt": "No agente",
+    "en": "On the agent"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "As regras são definidas em ficheiros XML em /var/ossec/etc/rules/.",
+  "explanationEn": "Rules are defined in XML files in /var/ossec/etc/rules/."
+ },
+ {
+  "questionPt": "[Wazuh Q44] O Wazuh inclui funcionalidade de HIDS?",
+  "questionEn": "[Wazuh Q44] Does Wazuh include HIDS functionality?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas NIDS",
+    "en": "Only NIDS"
+   },
+   {
+    "pt": "Apenas firewall",
+    "en": "Only firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh funciona como HIDS (Host-based Intrusion Detection System).",
+  "explanationEn": "Wazuh functions as a HIDS (Host-based Intrusion Detection System)."
+ },
+ {
+  "questionPt": "[Wazuh Q45] Qual API REST oferece o Wazuh?",
+  "questionEn": "[Wazuh Q45] What REST API does Wazuh offer?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "API para gestão e consulta de dados",
+    "en": "API for management and data querying"
+   },
+   {
+    "pt": "Apenas leitura",
+    "en": "Read-only"
+   },
+   {
+    "pt": "Apenas para agentes",
+    "en": "Only for agents"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A Wazuh API permite gerir e consultar dados programaticamente.",
+  "explanationEn": "The Wazuh API allows managing and querying data programmatically."
+ },
+ {
+  "questionPt": "[Wazuh Q46] O Wazuh é open-source?",
+  "questionEn": "[Wazuh Q46] Is Wazuh open-source?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, completamente",
+    "en": "Yes, completely"
+   },
+   {
+    "pt": "Parcialmente",
+    "en": "Partially"
+   },
+   {
+    "pt": "Apenas a versão Community",
+    "en": "Only the Community version"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh é 100% open-source e gratuito.",
+  "explanationEn": "Wazuh is 100% open-source and free."
+ },
+ {
+  "questionPt": "[Wazuh Q47] O que é o Wazuh Agent?",
+  "questionEn": "[Wazuh Q47] What is the Wazuh Agent?",
+  "options": [
+   {
+    "pt": "Um servidor",
+    "en": "A server"
+   },
+   {
+    "pt": "Software instalado nos endpoints para monitorização",
+    "en": "Software installed on endpoints for monitoring"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Um firewall",
+    "en": "A firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh Agent é instalado nos endpoints para recolher dados de segurança.",
+  "explanationEn": "The Wazuh Agent is installed on endpoints to collect security data."
+ },
+ {
+  "questionPt": "[Wazuh Q48] Que funcionalidade o Wazuh oferece para deteção de rootkits?",
+  "questionEn": "[Wazuh Q48] What functionality does Wazuh offer for rootkit detection?",
+  "options": [
+   {
+    "pt": "Nenhuma",
+    "en": "None"
+   },
+   {
+    "pt": "Rootcheck module",
+    "en": "Rootcheck module"
+   },
+   {
+    "pt": "Apenas antivírus",
+    "en": "Only antivirus"
+   },
+   {
+    "pt": "Apenas firewall",
+    "en": "Only firewall"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O módulo rootcheck verifica a presença de rootkits no sistema.",
+  "explanationEn": "The rootcheck module checks for rootkit presence on the system."
+ },
+ {
+  "questionPt": "[Wazuh Q49] Com que stack o Wazuh se integra para dashboards?",
+  "questionEn": "[Wazuh Q49] With which stack does Wazuh integrate for dashboards?",
+  "options": [
+   {
+    "pt": "Grafana",
+    "en": "Grafana"
+   },
+   {
+    "pt": "Elastic Stack / OpenSearch",
+    "en": "Elastic Stack / OpenSearch"
+   },
+   {
+    "pt": "Tableau",
+    "en": "Tableau"
+   },
+   {
+    "pt": "Power BI",
+    "en": "Power BI"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wazuh integra-se com Elastic Stack ou OpenSearch para visualização.",
+  "explanationEn": "Wazuh integrates with Elastic Stack or OpenSearch for visualization."
+ },
+ {
+  "questionPt": "[Wazuh Q50] O que é FIM no Wazuh?",
+  "questionEn": "[Wazuh Q50] What is FIM in Wazuh?",
+  "options": [
+   {
+    "pt": "Firewall Integration Module",
+    "en": "Firewall Integration Module"
+   },
+   {
+    "pt": "File Integrity Monitoring",
+    "en": "File Integrity Monitoring"
+   },
+   {
+    "pt": "Fast Incident Management",
+    "en": "Fast Incident Management"
+   },
+   {
+    "pt": "Federated Identity Management",
+    "en": "Federated Identity Management"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "FIM monitoriza alterações em ficheiros e diretórios críticos.",
+  "explanationEn": "FIM monitors changes to critical files and directories."
+ }
+]

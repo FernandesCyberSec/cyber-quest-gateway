@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "Qual filtro Wireshark mostra apenas tráfego HTTP?",
+  "questionEn": "Which Wireshark filter shows only HTTP traffic?",
+  "options": [
+   {
+    "pt": "protocol==http",
+    "en": "protocol==http"
+   },
+   {
+    "pt": "http",
+    "en": "http"
+   },
+   {
+    "pt": "filter http",
+    "en": "filter http"
+   },
+   {
+    "pt": "show http",
+    "en": "show http"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O filtro 'http' mostra apenas pacotes HTTP.",
+  "explanationEn": "The 'http' filter shows only HTTP packets."
+ },
+ {
+  "questionPt": "Como filtrar por IP de destino no Wireshark?",
+  "questionEn": "How to filter by destination IP in Wireshark?",
+  "options": [
+   {
+    "pt": "dst==x.x.x.x",
+    "en": "dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dst==x.x.x.x",
+    "en": "ip.dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dest==x.x.x.x",
+    "en": "ip.dest==x.x.x.x"
+   },
+   {
+    "pt": "filter.ip.dst==x.x.x.x",
+    "en": "filter.ip.dst==x.x.x.x"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ip.dst filtra por endereço IP de destino.",
+  "explanationEn": "ip.dst filters by destination IP address."
+ },
+ {
+  "questionPt": "O que é um pcap file?",
+  "questionEn": "What is a pcap file?",
+  "options": [
+   {
+    "pt": "Ficheiro de configuração",
+    "en": "Configuration file"
+   },
+   {
+    "pt": "Ficheiro de captura de pacotes de rede",
+    "en": "Network packet capture file"
+   },
+   {
+    "pt": "Ficheiro de passwords",
+    "en": "Password file"
+   },
+   {
+    "pt": "Ficheiro de log",
+    "en": "Log file"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "PCAP (Packet Capture) é o formato padrão de capturas de rede.",
+  "explanationEn": "PCAP (Packet Capture) is the standard network capture format."
+ },
+ {
+  "questionPt": "O que é 'Follow TCP Stream' no Wireshark?",
+  "questionEn": "What is 'Follow TCP Stream' in Wireshark?",
+  "options": [
+   {
+    "pt": "Scan de rede",
+    "en": "Network scan"
+   },
+   {
+    "pt": "Reconstrução de uma conversação TCP completa",
+    "en": "Reconstruction of a complete TCP conversation"
+   },
+   {
+    "pt": "Filtro de pacotes",
+    "en": "Packet filter"
+   },
+   {
+    "pt": "Exportação de dados",
+    "en": "Data export"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Follow TCP Stream mostra toda a conversação entre dois hosts.",
+  "explanationEn": "Follow TCP Stream shows the entire conversation between two hosts."
+ },
+ {
+  "questionPt": "Como filtrar tráfego DNS no Wireshark?",
+  "questionEn": "How to filter DNS traffic in Wireshark?",
+  "options": [
+   {
+    "pt": "protocol.dns",
+    "en": "protocol.dns"
+   },
+   {
+    "pt": "dns",
+    "en": "dns"
+   },
+   {
+    "pt": "udp.port==53",
+    "en": "udp.port==53"
+   },
+   {
+    "pt": "Ambas B e C",
+    "en": "Both B and C"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "Tanto 'dns' como 'udp.port==53' filtram tráfego DNS.",
+  "explanationEn": "Both 'dns' and 'udp.port==53' filter DNS traffic."
+ },
+ {
+  "questionPt": "O que é tshark?",
+  "questionEn": "What is tshark?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Versão CLI do Wireshark",
+    "en": "CLI version of Wireshark"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "tshark é a versão de linha de comando do Wireshark.",
+  "explanationEn": "tshark is the command-line version of Wireshark."
+ },
+ {
+  "questionPt": "Qual camada OSI o Wireshark analisa principalmente?",
+  "questionEn": "Which OSI layer does Wireshark primarily analyze?",
+  "options": [
+   {
+    "pt": "Apenas camada 7",
+    "en": "Only layer 7"
+   },
+   {
+    "pt": "Todas as camadas (1-7)",
+    "en": "All layers (1-7)"
+   },
+   {
+    "pt": "Apenas camada 3",
+    "en": "Only layer 3"
+   },
+   {
+    "pt": "Apenas camadas 3-4",
+    "en": "Only layers 3-4"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wireshark pode analisar pacotes de todas as camadas OSI.",
+  "explanationEn": "Wireshark can analyze packets from all OSI layers."
+ },
+ {
+  "questionPt": "Como exportar objetos HTTP capturados no Wireshark?",
+  "questionEn": "How to export captured HTTP objects in Wireshark?",
+  "options": [
+   {
+    "pt": "Edit > Export",
+    "en": "Edit > Export"
+   },
+   {
+    "pt": "File > Export Objects > HTTP",
+    "en": "File > Export Objects > HTTP"
+   },
+   {
+    "pt": "Tools > Export",
+    "en": "Tools > Export"
+   },
+   {
+    "pt": "Analyze > Export",
+    "en": "Analyze > Export"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "File > Export Objects > HTTP permite extrair ficheiros transferidos via HTTP.",
+  "explanationEn": "File > Export Objects > HTTP allows extracting files transferred via HTTP."
+ },
+ {
+  "questionPt": "O que são coloring rules no Wireshark?",
+  "questionEn": "What are coloring rules in Wireshark?",
+  "options": [
+   {
+    "pt": "Temas de cores",
+    "en": "Color themes"
+   },
+   {
+    "pt": "Regras que colorem pacotes por protocolo ou condição",
+    "en": "Rules that color packets by protocol or condition"
+   },
+   {
+    "pt": "Filtros de exportação",
+    "en": "Export filters"
+   },
+   {
+    "pt": "Marcadores",
+    "en": "Bookmarks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Coloring rules ajudam a identificar visualmente diferentes tipos de tráfego.",
+  "explanationEn": "Coloring rules help visually identify different types of traffic."
+ },
+ {
+  "questionPt": "O Wireshark pode capturar tráfego WiFi?",
+  "questionEn": "Can Wireshark capture WiFi traffic?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, em modo monitor",
+    "en": "Yes, in monitor mode"
+   },
+   {
+    "pt": "Apenas com adaptador especial",
+    "en": "Only with special adapter"
+   },
+   {
+    "pt": "Ambas B e C",
+    "en": "Both B and C"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "É necessário modo monitor e geralmente um adaptador WiFi compatível.",
+  "explanationEn": "Monitor mode and usually a compatible WiFi adapter are required."
+ },
+ {
+  "questionPt": "O que é um display filter vs capture filter?",
+  "questionEn": "What is a display filter vs capture filter?",
+  "options": [
+   {
+    "pt": "São a mesma coisa",
+    "en": "They're the same thing"
+   },
+   {
+    "pt": "Capture filtra antes de gravar; display filtra após captura",
+    "en": "Capture filters before recording; display filters after capture"
+   },
+   {
+    "pt": "Display filtra antes; capture depois",
+    "en": "Display filters before; capture after"
+   },
+   {
+    "pt": "Apenas display filters existem",
+    "en": "Only display filters exist"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Capture filters usam sintaxe BPF e aplicam-se durante a captura; display filters no Wireshark.",
+  "explanationEn": "Capture filters use BPF syntax during capture; display filters in Wireshark."
+ },
+ {
+  "questionPt": "Qual filtro mostra apenas pacotes SYN no Wireshark?",
+  "questionEn": "Which filter shows only SYN packets in Wireshark?",
+  "options": [
+   {
+    "pt": "tcp.syn",
+    "en": "tcp.syn"
+   },
+   {
+    "pt": "tcp.flags.syn==1",
+    "en": "tcp.flags.syn==1"
+   },
+   {
+    "pt": "syn==true",
+    "en": "syn==true"
+   },
+   {
+    "pt": "filter.syn",
+    "en": "filter.syn"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "tcp.flags.syn==1 filtra pacotes com o flag SYN ativado.",
+  "explanationEn": "tcp.flags.syn==1 filters packets with the SYN flag set."
+ },
+ {
+  "questionPt": "[Wireshark Q13] Qual filtro Wireshark mostra apenas tráfego HTTP?",
+  "questionEn": "[Wireshark Q13] Which Wireshark filter shows only HTTP traffic?",
+  "options": [
+   {
+    "pt": "protocol==http",
+    "en": "protocol==http"
+   },
+   {
+    "pt": "http",
+    "en": "http"
+   },
+   {
+    "pt": "filter http",
+    "en": "filter http"
+   },
+   {
+    "pt": "show http",
+    "en": "show http"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O filtro 'http' mostra apenas pacotes HTTP.",
+  "explanationEn": "The 'http' filter shows only HTTP packets."
+ },
+ {
+  "questionPt": "[Wireshark Q14] Como filtrar por IP de destino no Wireshark?",
+  "questionEn": "[Wireshark Q14] How to filter by destination IP in Wireshark?",
+  "options": [
+   {
+    "pt": "dst==x.x.x.x",
+    "en": "dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dst==x.x.x.x",
+    "en": "ip.dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dest==x.x.x.x",
+    "en": "ip.dest==x.x.x.x"
+   },
+   {
+    "pt": "filter.ip.dst==x.x.x.x",
+    "en": "filter.ip.dst==x.x.x.x"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ip.dst filtra por endereço IP de destino.",
+  "explanationEn": "ip.dst filters by destination IP address."
+ },
+ {
+  "questionPt": "[Wireshark Q15] O que é um pcap file?",
+  "questionEn": "[Wireshark Q15] What is a pcap file?",
+  "options": [
+   {
+    "pt": "Ficheiro de configuração",
+    "en": "Configuration file"
+   },
+   {
+    "pt": "Ficheiro de captura de pacotes de rede",
+    "en": "Network packet capture file"
+   },
+   {
+    "pt": "Ficheiro de passwords",
+    "en": "Password file"
+   },
+   {
+    "pt": "Ficheiro de log",
+    "en": "Log file"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "PCAP (Packet Capture) é o formato padrão de capturas de rede.",
+  "explanationEn": "PCAP (Packet Capture) is the standard network capture format."
+ },
+ {
+  "questionPt": "[Wireshark Q16] O que é 'Follow TCP Stream' no Wireshark?",
+  "questionEn": "[Wireshark Q16] What is 'Follow TCP Stream' in Wireshark?",
+  "options": [
+   {
+    "pt": "Scan de rede",
+    "en": "Network scan"
+   },
+   {
+    "pt": "Reconstrução de uma conversação TCP completa",
+    "en": "Reconstruction of a complete TCP conversation"
+   },
+   {
+    "pt": "Filtro de pacotes",
+    "en": "Packet filter"
+   },
+   {
+    "pt": "Exportação de dados",
+    "en": "Data export"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Follow TCP Stream mostra toda a conversação entre dois hosts.",
+  "explanationEn": "Follow TCP Stream shows the entire conversation between two hosts."
+ },
+ {
+  "questionPt": "[Wireshark Q17] Como filtrar tráfego DNS no Wireshark?",
+  "questionEn": "[Wireshark Q17] How to filter DNS traffic in Wireshark?",
+  "options": [
+   {
+    "pt": "protocol.dns",
+    "en": "protocol.dns"
+   },
+   {
+    "pt": "dns",
+    "en": "dns"
+   },
+   {
+    "pt": "udp.port==53",
+    "en": "udp.port==53"
+   },
+   {
+    "pt": "Ambas B e C",
+    "en": "Both B and C"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "Tanto 'dns' como 'udp.port==53' filtram tráfego DNS.",
+  "explanationEn": "Both 'dns' and 'udp.port==53' filter DNS traffic."
+ },
+ {
+  "questionPt": "[Wireshark Q18] O que é tshark?",
+  "questionEn": "[Wireshark Q18] What is tshark?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Versão CLI do Wireshark",
+    "en": "CLI version of Wireshark"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "tshark é a versão de linha de comando do Wireshark.",
+  "explanationEn": "tshark is the command-line version of Wireshark."
+ },
+ {
+  "questionPt": "[Wireshark Q19] Qual camada OSI o Wireshark analisa principalmente?",
+  "questionEn": "[Wireshark Q19] Which OSI layer does Wireshark primarily analyze?",
+  "options": [
+   {
+    "pt": "Apenas camada 7",
+    "en": "Only layer 7"
+   },
+   {
+    "pt": "Todas as camadas (1-7)",
+    "en": "All layers (1-7)"
+   },
+   {
+    "pt": "Apenas camada 3",
+    "en": "Only layer 3"
+   },
+   {
+    "pt": "Apenas camadas 3-4",
+    "en": "Only layers 3-4"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wireshark pode analisar pacotes de todas as camadas OSI.",
+  "explanationEn": "Wireshark can analyze packets from all OSI layers."
+ },
+ {
+  "questionPt": "[Wireshark Q20] Como exportar objetos HTTP capturados no Wireshark?",
+  "questionEn": "[Wireshark Q20] How to export captured HTTP objects in Wireshark?",
+  "options": [
+   {
+    "pt": "Edit > Export",
+    "en": "Edit > Export"
+   },
+   {
+    "pt": "File > Export Objects > HTTP",
+    "en": "File > Export Objects > HTTP"
+   },
+   {
+    "pt": "Tools > Export",
+    "en": "Tools > Export"
+   },
+   {
+    "pt": "Analyze > Export",
+    "en": "Analyze > Export"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "File > Export Objects > HTTP permite extrair ficheiros transferidos via HTTP.",
+  "explanationEn": "File > Export Objects > HTTP allows extracting files transferred via HTTP."
+ },
+ {
+  "questionPt": "[Wireshark Q21] O que são coloring rules no Wireshark?",
+  "questionEn": "[Wireshark Q21] What are coloring rules in Wireshark?",
+  "options": [
+   {
+    "pt": "Temas de cores",
+    "en": "Color themes"
+   },
+   {
+    "pt": "Regras que colorem pacotes por protocolo ou condição",
+    "en": "Rules that color packets by protocol or condition"
+   },
+   {
+    "pt": "Filtros de exportação",
+    "en": "Export filters"
+   },
+   {
+    "pt": "Marcadores",
+    "en": "Bookmarks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Coloring rules ajudam a identificar visualmente diferentes tipos de tráfego.",
+  "explanationEn": "Coloring rules help visually identify different types of traffic."
+ },
+ {
+  "questionPt": "[Wireshark Q22] O Wireshark pode capturar tráfego WiFi?",
+  "questionEn": "[Wireshark Q22] Can Wireshark capture WiFi traffic?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, em modo monitor",
+    "en": "Yes, in monitor mode"
+   },
+   {
+    "pt": "Apenas com adaptador especial",
+    "en": "Only with special adapter"
+   },
+   {
+    "pt": "Ambas B e C",
+    "en": "Both B and C"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "É necessário modo monitor e geralmente um adaptador WiFi compatível.",
+  "explanationEn": "Monitor mode and usually a compatible WiFi adapter are required."
+ },
+ {
+  "questionPt": "[Wireshark Q23] O que é um display filter vs capture filter?",
+  "questionEn": "[Wireshark Q23] What is a display filter vs capture filter?",
+  "options": [
+   {
+    "pt": "São a mesma coisa",
+    "en": "They're the same thing"
+   },
+   {
+    "pt": "Capture filtra antes de gravar; display filtra após captura",
+    "en": "Capture filters before recording; display filters after capture"
+   },
+   {
+    "pt": "Display filtra antes; capture depois",
+    "en": "Display filters before; capture after"
+   },
+   {
+    "pt": "Apenas display filters existem",
+    "en": "Only display filters exist"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Capture filters usam sintaxe BPF e aplicam-se durante a captura; display filters no Wireshark.",
+  "explanationEn": "Capture filters use BPF syntax during capture; display filters in Wireshark."
+ },
+ {
+  "questionPt": "[Wireshark Q24] Qual filtro mostra apenas pacotes SYN no Wireshark?",
+  "questionEn": "[Wireshark Q24] Which filter shows only SYN packets in Wireshark?",
+  "options": [
+   {
+    "pt": "tcp.syn",
+    "en": "tcp.syn"
+   },
+   {
+    "pt": "tcp.flags.syn==1",
+    "en": "tcp.flags.syn==1"
+   },
+   {
+    "pt": "syn==true",
+    "en": "syn==true"
+   },
+   {
+    "pt": "filter.syn",
+    "en": "filter.syn"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "tcp.flags.syn==1 filtra pacotes com o flag SYN ativado.",
+  "explanationEn": "tcp.flags.syn==1 filters packets with the SYN flag set."
+ },
+ {
+  "questionPt": "[Wireshark Q25] Qual filtro Wireshark mostra apenas tráfego HTTP?",
+  "questionEn": "[Wireshark Q25] Which Wireshark filter shows only HTTP traffic?",
+  "options": [
+   {
+    "pt": "protocol==http",
+    "en": "protocol==http"
+   },
+   {
+    "pt": "http",
+    "en": "http"
+   },
+   {
+    "pt": "filter http",
+    "en": "filter http"
+   },
+   {
+    "pt": "show http",
+    "en": "show http"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O filtro 'http' mostra apenas pacotes HTTP.",
+  "explanationEn": "The 'http' filter shows only HTTP packets."
+ },
+ {
+  "questionPt": "[Wireshark Q26] Como filtrar por IP de destino no Wireshark?",
+  "questionEn": "[Wireshark Q26] How to filter by destination IP in Wireshark?",
+  "options": [
+   {
+    "pt": "dst==x.x.x.x",
+    "en": "dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dst==x.x.x.x",
+    "en": "ip.dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dest==x.x.x.x",
+    "en": "ip.dest==x.x.x.x"
+   },
+   {
+    "pt": "filter.ip.dst==x.x.x.x",
+    "en": "filter.ip.dst==x.x.x.x"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ip.dst filtra por endereço IP de destino.",
+  "explanationEn": "ip.dst filters by destination IP address."
+ },
+ {
+  "questionPt": "[Wireshark Q27] O que é um pcap file?",
+  "questionEn": "[Wireshark Q27] What is a pcap file?",
+  "options": [
+   {
+    "pt": "Ficheiro de configuração",
+    "en": "Configuration file"
+   },
+   {
+    "pt": "Ficheiro de captura de pacotes de rede",
+    "en": "Network packet capture file"
+   },
+   {
+    "pt": "Ficheiro de passwords",
+    "en": "Password file"
+   },
+   {
+    "pt": "Ficheiro de log",
+    "en": "Log file"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "PCAP (Packet Capture) é o formato padrão de capturas de rede.",
+  "explanationEn": "PCAP (Packet Capture) is the standard network capture format."
+ },
+ {
+  "questionPt": "[Wireshark Q28] O que é 'Follow TCP Stream' no Wireshark?",
+  "questionEn": "[Wireshark Q28] What is 'Follow TCP Stream' in Wireshark?",
+  "options": [
+   {
+    "pt": "Scan de rede",
+    "en": "Network scan"
+   },
+   {
+    "pt": "Reconstrução de uma conversação TCP completa",
+    "en": "Reconstruction of a complete TCP conversation"
+   },
+   {
+    "pt": "Filtro de pacotes",
+    "en": "Packet filter"
+   },
+   {
+    "pt": "Exportação de dados",
+    "en": "Data export"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Follow TCP Stream mostra toda a conversação entre dois hosts.",
+  "explanationEn": "Follow TCP Stream shows the entire conversation between two hosts."
+ },
+ {
+  "questionPt": "[Wireshark Q29] Como filtrar tráfego DNS no Wireshark?",
+  "questionEn": "[Wireshark Q29] How to filter DNS traffic in Wireshark?",
+  "options": [
+   {
+    "pt": "protocol.dns",
+    "en": "protocol.dns"
+   },
+   {
+    "pt": "dns",
+    "en": "dns"
+   },
+   {
+    "pt": "udp.port==53",
+    "en": "udp.port==53"
+   },
+   {
+    "pt": "Ambas B e C",
+    "en": "Both B and C"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "Tanto 'dns' como 'udp.port==53' filtram tráfego DNS.",
+  "explanationEn": "Both 'dns' and 'udp.port==53' filter DNS traffic."
+ },
+ {
+  "questionPt": "[Wireshark Q30] O que é tshark?",
+  "questionEn": "[Wireshark Q30] What is tshark?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Versão CLI do Wireshark",
+    "en": "CLI version of Wireshark"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "tshark é a versão de linha de comando do Wireshark.",
+  "explanationEn": "tshark is the command-line version of Wireshark."
+ },
+ {
+  "questionPt": "[Wireshark Q31] Qual camada OSI o Wireshark analisa principalmente?",
+  "questionEn": "[Wireshark Q31] Which OSI layer does Wireshark primarily analyze?",
+  "options": [
+   {
+    "pt": "Apenas camada 7",
+    "en": "Only layer 7"
+   },
+   {
+    "pt": "Todas as camadas (1-7)",
+    "en": "All layers (1-7)"
+   },
+   {
+    "pt": "Apenas camada 3",
+    "en": "Only layer 3"
+   },
+   {
+    "pt": "Apenas camadas 3-4",
+    "en": "Only layers 3-4"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wireshark pode analisar pacotes de todas as camadas OSI.",
+  "explanationEn": "Wireshark can analyze packets from all OSI layers."
+ },
+ {
+  "questionPt": "[Wireshark Q32] Como exportar objetos HTTP capturados no Wireshark?",
+  "questionEn": "[Wireshark Q32] How to export captured HTTP objects in Wireshark?",
+  "options": [
+   {
+    "pt": "Edit > Export",
+    "en": "Edit > Export"
+   },
+   {
+    "pt": "File > Export Objects > HTTP",
+    "en": "File > Export Objects > HTTP"
+   },
+   {
+    "pt": "Tools > Export",
+    "en": "Tools > Export"
+   },
+   {
+    "pt": "Analyze > Export",
+    "en": "Analyze > Export"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "File > Export Objects > HTTP permite extrair ficheiros transferidos via HTTP.",
+  "explanationEn": "File > Export Objects > HTTP allows extracting files transferred via HTTP."
+ },
+ {
+  "questionPt": "[Wireshark Q33] O que são coloring rules no Wireshark?",
+  "questionEn": "[Wireshark Q33] What are coloring rules in Wireshark?",
+  "options": [
+   {
+    "pt": "Temas de cores",
+    "en": "Color themes"
+   },
+   {
+    "pt": "Regras que colorem pacotes por protocolo ou condição",
+    "en": "Rules that color packets by protocol or condition"
+   },
+   {
+    "pt": "Filtros de exportação",
+    "en": "Export filters"
+   },
+   {
+    "pt": "Marcadores",
+    "en": "Bookmarks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Coloring rules ajudam a identificar visualmente diferentes tipos de tráfego.",
+  "explanationEn": "Coloring rules help visually identify different types of traffic."
+ },
+ {
+  "questionPt": "[Wireshark Q34] O Wireshark pode capturar tráfego WiFi?",
+  "questionEn": "[Wireshark Q34] Can Wireshark capture WiFi traffic?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, em modo monitor",
+    "en": "Yes, in monitor mode"
+   },
+   {
+    "pt": "Apenas com adaptador especial",
+    "en": "Only with special adapter"
+   },
+   {
+    "pt": "Ambas B e C",
+    "en": "Both B and C"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "É necessário modo monitor e geralmente um adaptador WiFi compatível.",
+  "explanationEn": "Monitor mode and usually a compatible WiFi adapter are required."
+ },
+ {
+  "questionPt": "[Wireshark Q35] O que é um display filter vs capture filter?",
+  "questionEn": "[Wireshark Q35] What is a display filter vs capture filter?",
+  "options": [
+   {
+    "pt": "São a mesma coisa",
+    "en": "They're the same thing"
+   },
+   {
+    "pt": "Capture filtra antes de gravar; display filtra após captura",
+    "en": "Capture filters before recording; display filters after capture"
+   },
+   {
+    "pt": "Display filtra antes; capture depois",
+    "en": "Display filters before; capture after"
+   },
+   {
+    "pt": "Apenas display filters existem",
+    "en": "Only display filters exist"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Capture filters usam sintaxe BPF e aplicam-se durante a captura; display filters no Wireshark.",
+  "explanationEn": "Capture filters use BPF syntax during capture; display filters in Wireshark."
+ },
+ {
+  "questionPt": "[Wireshark Q36] Qual filtro mostra apenas pacotes SYN no Wireshark?",
+  "questionEn": "[Wireshark Q36] Which filter shows only SYN packets in Wireshark?",
+  "options": [
+   {
+    "pt": "tcp.syn",
+    "en": "tcp.syn"
+   },
+   {
+    "pt": "tcp.flags.syn==1",
+    "en": "tcp.flags.syn==1"
+   },
+   {
+    "pt": "syn==true",
+    "en": "syn==true"
+   },
+   {
+    "pt": "filter.syn",
+    "en": "filter.syn"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "tcp.flags.syn==1 filtra pacotes com o flag SYN ativado.",
+  "explanationEn": "tcp.flags.syn==1 filters packets with the SYN flag set."
+ },
+ {
+  "questionPt": "[Wireshark Q37] Qual filtro Wireshark mostra apenas tráfego HTTP?",
+  "questionEn": "[Wireshark Q37] Which Wireshark filter shows only HTTP traffic?",
+  "options": [
+   {
+    "pt": "protocol==http",
+    "en": "protocol==http"
+   },
+   {
+    "pt": "http",
+    "en": "http"
+   },
+   {
+    "pt": "filter http",
+    "en": "filter http"
+   },
+   {
+    "pt": "show http",
+    "en": "show http"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O filtro 'http' mostra apenas pacotes HTTP.",
+  "explanationEn": "The 'http' filter shows only HTTP packets."
+ },
+ {
+  "questionPt": "[Wireshark Q38] Como filtrar por IP de destino no Wireshark?",
+  "questionEn": "[Wireshark Q38] How to filter by destination IP in Wireshark?",
+  "options": [
+   {
+    "pt": "dst==x.x.x.x",
+    "en": "dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dst==x.x.x.x",
+    "en": "ip.dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dest==x.x.x.x",
+    "en": "ip.dest==x.x.x.x"
+   },
+   {
+    "pt": "filter.ip.dst==x.x.x.x",
+    "en": "filter.ip.dst==x.x.x.x"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ip.dst filtra por endereço IP de destino.",
+  "explanationEn": "ip.dst filters by destination IP address."
+ },
+ {
+  "questionPt": "[Wireshark Q39] O que é um pcap file?",
+  "questionEn": "[Wireshark Q39] What is a pcap file?",
+  "options": [
+   {
+    "pt": "Ficheiro de configuração",
+    "en": "Configuration file"
+   },
+   {
+    "pt": "Ficheiro de captura de pacotes de rede",
+    "en": "Network packet capture file"
+   },
+   {
+    "pt": "Ficheiro de passwords",
+    "en": "Password file"
+   },
+   {
+    "pt": "Ficheiro de log",
+    "en": "Log file"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "PCAP (Packet Capture) é o formato padrão de capturas de rede.",
+  "explanationEn": "PCAP (Packet Capture) is the standard network capture format."
+ },
+ {
+  "questionPt": "[Wireshark Q40] O que é 'Follow TCP Stream' no Wireshark?",
+  "questionEn": "[Wireshark Q40] What is 'Follow TCP Stream' in Wireshark?",
+  "options": [
+   {
+    "pt": "Scan de rede",
+    "en": "Network scan"
+   },
+   {
+    "pt": "Reconstrução de uma conversação TCP completa",
+    "en": "Reconstruction of a complete TCP conversation"
+   },
+   {
+    "pt": "Filtro de pacotes",
+    "en": "Packet filter"
+   },
+   {
+    "pt": "Exportação de dados",
+    "en": "Data export"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Follow TCP Stream mostra toda a conversação entre dois hosts.",
+  "explanationEn": "Follow TCP Stream shows the entire conversation between two hosts."
+ },
+ {
+  "questionPt": "[Wireshark Q41] Como filtrar tráfego DNS no Wireshark?",
+  "questionEn": "[Wireshark Q41] How to filter DNS traffic in Wireshark?",
+  "options": [
+   {
+    "pt": "protocol.dns",
+    "en": "protocol.dns"
+   },
+   {
+    "pt": "dns",
+    "en": "dns"
+   },
+   {
+    "pt": "udp.port==53",
+    "en": "udp.port==53"
+   },
+   {
+    "pt": "Ambas B e C",
+    "en": "Both B and C"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "Tanto 'dns' como 'udp.port==53' filtram tráfego DNS.",
+  "explanationEn": "Both 'dns' and 'udp.port==53' filter DNS traffic."
+ },
+ {
+  "questionPt": "[Wireshark Q42] O que é tshark?",
+  "questionEn": "[Wireshark Q42] What is tshark?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Versão CLI do Wireshark",
+    "en": "CLI version of Wireshark"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "tshark é a versão de linha de comando do Wireshark.",
+  "explanationEn": "tshark is the command-line version of Wireshark."
+ },
+ {
+  "questionPt": "[Wireshark Q43] Qual camada OSI o Wireshark analisa principalmente?",
+  "questionEn": "[Wireshark Q43] Which OSI layer does Wireshark primarily analyze?",
+  "options": [
+   {
+    "pt": "Apenas camada 7",
+    "en": "Only layer 7"
+   },
+   {
+    "pt": "Todas as camadas (1-7)",
+    "en": "All layers (1-7)"
+   },
+   {
+    "pt": "Apenas camada 3",
+    "en": "Only layer 3"
+   },
+   {
+    "pt": "Apenas camadas 3-4",
+    "en": "Only layers 3-4"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Wireshark pode analisar pacotes de todas as camadas OSI.",
+  "explanationEn": "Wireshark can analyze packets from all OSI layers."
+ },
+ {
+  "questionPt": "[Wireshark Q44] Como exportar objetos HTTP capturados no Wireshark?",
+  "questionEn": "[Wireshark Q44] How to export captured HTTP objects in Wireshark?",
+  "options": [
+   {
+    "pt": "Edit > Export",
+    "en": "Edit > Export"
+   },
+   {
+    "pt": "File > Export Objects > HTTP",
+    "en": "File > Export Objects > HTTP"
+   },
+   {
+    "pt": "Tools > Export",
+    "en": "Tools > Export"
+   },
+   {
+    "pt": "Analyze > Export",
+    "en": "Analyze > Export"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "File > Export Objects > HTTP permite extrair ficheiros transferidos via HTTP.",
+  "explanationEn": "File > Export Objects > HTTP allows extracting files transferred via HTTP."
+ },
+ {
+  "questionPt": "[Wireshark Q45] O que são coloring rules no Wireshark?",
+  "questionEn": "[Wireshark Q45] What are coloring rules in Wireshark?",
+  "options": [
+   {
+    "pt": "Temas de cores",
+    "en": "Color themes"
+   },
+   {
+    "pt": "Regras que colorem pacotes por protocolo ou condição",
+    "en": "Rules that color packets by protocol or condition"
+   },
+   {
+    "pt": "Filtros de exportação",
+    "en": "Export filters"
+   },
+   {
+    "pt": "Marcadores",
+    "en": "Bookmarks"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Coloring rules ajudam a identificar visualmente diferentes tipos de tráfego.",
+  "explanationEn": "Coloring rules help visually identify different types of traffic."
+ },
+ {
+  "questionPt": "[Wireshark Q46] O Wireshark pode capturar tráfego WiFi?",
+  "questionEn": "[Wireshark Q46] Can Wireshark capture WiFi traffic?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, em modo monitor",
+    "en": "Yes, in monitor mode"
+   },
+   {
+    "pt": "Apenas com adaptador especial",
+    "en": "Only with special adapter"
+   },
+   {
+    "pt": "Ambas B e C",
+    "en": "Both B and C"
+   }
+  ],
+  "correctIndex": 3,
+  "explanationPt": "É necessário modo monitor e geralmente um adaptador WiFi compatível.",
+  "explanationEn": "Monitor mode and usually a compatible WiFi adapter are required."
+ },
+ {
+  "questionPt": "[Wireshark Q47] O que é um display filter vs capture filter?",
+  "questionEn": "[Wireshark Q47] What is a display filter vs capture filter?",
+  "options": [
+   {
+    "pt": "São a mesma coisa",
+    "en": "They're the same thing"
+   },
+   {
+    "pt": "Capture filtra antes de gravar; display filtra após captura",
+    "en": "Capture filters before recording; display filters after capture"
+   },
+   {
+    "pt": "Display filtra antes; capture depois",
+    "en": "Display filters before; capture after"
+   },
+   {
+    "pt": "Apenas display filters existem",
+    "en": "Only display filters exist"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Capture filters usam sintaxe BPF e aplicam-se durante a captura; display filters no Wireshark.",
+  "explanationEn": "Capture filters use BPF syntax during capture; display filters in Wireshark."
+ },
+ {
+  "questionPt": "[Wireshark Q48] Qual filtro mostra apenas pacotes SYN no Wireshark?",
+  "questionEn": "[Wireshark Q48] Which filter shows only SYN packets in Wireshark?",
+  "options": [
+   {
+    "pt": "tcp.syn",
+    "en": "tcp.syn"
+   },
+   {
+    "pt": "tcp.flags.syn==1",
+    "en": "tcp.flags.syn==1"
+   },
+   {
+    "pt": "syn==true",
+    "en": "syn==true"
+   },
+   {
+    "pt": "filter.syn",
+    "en": "filter.syn"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "tcp.flags.syn==1 filtra pacotes com o flag SYN ativado.",
+  "explanationEn": "tcp.flags.syn==1 filters packets with the SYN flag set."
+ },
+ {
+  "questionPt": "[Wireshark Q49] Qual filtro Wireshark mostra apenas tráfego HTTP?",
+  "questionEn": "[Wireshark Q49] Which Wireshark filter shows only HTTP traffic?",
+  "options": [
+   {
+    "pt": "protocol==http",
+    "en": "protocol==http"
+   },
+   {
+    "pt": "http",
+    "en": "http"
+   },
+   {
+    "pt": "filter http",
+    "en": "filter http"
+   },
+   {
+    "pt": "show http",
+    "en": "show http"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O filtro 'http' mostra apenas pacotes HTTP.",
+  "explanationEn": "The 'http' filter shows only HTTP packets."
+ },
+ {
+  "questionPt": "[Wireshark Q50] Como filtrar por IP de destino no Wireshark?",
+  "questionEn": "[Wireshark Q50] How to filter by destination IP in Wireshark?",
+  "options": [
+   {
+    "pt": "dst==x.x.x.x",
+    "en": "dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dst==x.x.x.x",
+    "en": "ip.dst==x.x.x.x"
+   },
+   {
+    "pt": "ip.dest==x.x.x.x",
+    "en": "ip.dest==x.x.x.x"
+   },
+   {
+    "pt": "filter.ip.dst==x.x.x.x",
+    "en": "filter.ip.dst==x.x.x.x"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ip.dst filtra por endereço IP de destino.",
+  "explanationEn": "ip.dst filters by destination IP address."
+ }
+]

@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "Qual a linguagem de query do Splunk?",
+  "questionEn": "What is Splunk's query language?",
+  "options": [
+   {
+    "pt": "SQL",
+    "en": "SQL"
+   },
+   {
+    "pt": "SPL",
+    "en": "SPL"
+   },
+   {
+    "pt": "KQL",
+    "en": "KQL"
+   },
+   {
+    "pt": "AQL",
+    "en": "AQL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "SPL (Search Processing Language) é a linguagem proprietária do Splunk.",
+  "explanationEn": "SPL (Search Processing Language) is Splunk's proprietary language."
+ },
+ {
+  "questionPt": "Qual comando SPL conta eventos por campo?",
+  "questionEn": "Which SPL command counts events by field?",
+  "options": [
+   {
+    "pt": "count",
+    "en": "count"
+   },
+   {
+    "pt": "stats count by",
+    "en": "stats count by"
+   },
+   {
+    "pt": "group by",
+    "en": "group by"
+   },
+   {
+    "pt": "aggregate",
+    "en": "aggregate"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'stats count by <field>' agrupa e conta eventos.",
+  "explanationEn": "'stats count by <field>' groups and counts events."
+ },
+ {
+  "questionPt": "O que é um index no Splunk?",
+  "questionEn": "What is an index in Splunk?",
+  "options": [
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Um repositório de dados pesquisável",
+    "en": "A searchable data repository"
+   },
+   {
+    "pt": "Um ficheiro de log",
+    "en": "A log file"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Um index é onde o Splunk armazena dados ingeridos.",
+  "explanationEn": "An index is where Splunk stores ingested data."
+ },
+ {
+  "questionPt": "Qual comando SPL filtra resultados?",
+  "questionEn": "Which SPL command filters results?",
+  "options": [
+   {
+    "pt": "filter",
+    "en": "filter"
+   },
+   {
+    "pt": "where ou search",
+    "en": "where or search"
+   },
+   {
+    "pt": "select",
+    "en": "select"
+   },
+   {
+    "pt": "grep",
+    "en": "grep"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'where' e 'search' são usados para filtrar no SPL.",
+  "explanationEn": "'where' and 'search' are used to filter in SPL."
+ },
+ {
+  "questionPt": "O que é um sourcetype no Splunk?",
+  "questionEn": "What is a sourcetype in Splunk?",
+  "options": [
+   {
+    "pt": "Endereço IP",
+    "en": "IP address"
+   },
+   {
+    "pt": "Classificação do formato dos dados",
+    "en": "Data format classification"
+   },
+   {
+    "pt": "Nome do servidor",
+    "en": "Server name"
+   },
+   {
+    "pt": "Tipo de alerta",
+    "en": "Alert type"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O sourcetype define como o Splunk interpreta os dados (ex: syslog, json, csv).",
+  "explanationEn": "Sourcetype defines how Splunk interprets data (e.g., syslog, json, csv)."
+ },
+ {
+  "questionPt": "Qual comando SPL cria tabelas de resultados?",
+  "questionEn": "Which SPL command creates result tables?",
+  "options": [
+   {
+    "pt": "table",
+    "en": "table"
+   },
+   {
+    "pt": "display",
+    "en": "display"
+   },
+   {
+    "pt": "show",
+    "en": "show"
+   },
+   {
+    "pt": "list",
+    "en": "list"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "O comando 'table' exibe campos específicos em formato tabular.",
+  "explanationEn": "The 'table' command displays specific fields in tabular format."
+ },
+ {
+  "questionPt": "O que é o Splunk Forwarder?",
+  "questionEn": "What is Splunk Forwarder?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Agente que envia dados para o Splunk",
+    "en": "Agent that sends data to Splunk"
+   },
+   {
+    "pt": "Um tipo de alerta",
+    "en": "An alert type"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Universal Forwarder recolhe e envia dados para o Splunk indexer.",
+  "explanationEn": "The Universal Forwarder collects and sends data to the Splunk indexer."
+ },
+ {
+  "questionPt": "Qual comando SPL ordena resultados?",
+  "questionEn": "Which SPL command sorts results?",
+  "options": [
+   {
+    "pt": "order by",
+    "en": "order by"
+   },
+   {
+    "pt": "sort",
+    "en": "sort"
+   },
+   {
+    "pt": "rank",
+    "en": "rank"
+   },
+   {
+    "pt": "arrange",
+    "en": "arrange"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'sort' ordena resultados por campos especificados.",
+  "explanationEn": "'sort' orders results by specified fields."
+ },
+ {
+  "questionPt": "O que é uma lookup table no Splunk?",
+  "questionEn": "What is a lookup table in Splunk?",
+  "options": [
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Ficheiro CSV para enriquecer dados",
+    "en": "CSV file to enrich data"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Lookups permitem enriquecer eventos com dados externos (ex: CSV).",
+  "explanationEn": "Lookups allow enriching events with external data (e.g., CSV)."
+ },
+ {
+  "questionPt": "Qual porto padrão do Splunk Web?",
+  "questionEn": "What is the default Splunk Web port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "8000",
+    "en": "8000"
+   },
+   {
+    "pt": "9997",
+    "en": "9997"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Splunk Web interface usa o porto 8000 por defeito.",
+  "explanationEn": "Splunk Web interface uses port 8000 by default."
+ },
+ {
+  "questionPt": "Qual porto padrão para receção de dados no Splunk?",
+  "questionEn": "What is the default Splunk data receiving port?",
+  "options": [
+   {
+    "pt": "8000",
+    "en": "8000"
+   },
+   {
+    "pt": "9997",
+    "en": "9997"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   },
+   {
+    "pt": "443",
+    "en": "443"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O porto 9997 é o padrão para receção de dados dos forwarders.",
+  "explanationEn": "Port 9997 is the default for receiving data from forwarders."
+ },
+ {
+  "questionPt": "O que faz o comando 'dedup' no SPL?",
+  "questionEn": "What does the 'dedup' command do in SPL?",
+  "options": [
+   {
+    "pt": "Duplica resultados",
+    "en": "Duplicates results"
+   },
+   {
+    "pt": "Remove eventos duplicados",
+    "en": "Removes duplicate events"
+   },
+   {
+    "pt": "Conta duplicados",
+    "en": "Counts duplicates"
+   },
+   {
+    "pt": "Marca duplicados",
+    "en": "Marks duplicates"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'dedup' remove eventos com valores duplicados nos campos especificados.",
+  "explanationEn": "'dedup' removes events with duplicate values in specified fields."
+ },
+ {
+  "questionPt": "O que é o Splunk Enterprise Security (ES)?",
+  "questionEn": "What is Splunk Enterprise Security (ES)?",
+  "options": [
+   {
+    "pt": "Versão gratuita",
+    "en": "Free version"
+   },
+   {
+    "pt": "Solução SIEM premium do Splunk",
+    "en": "Splunk's premium SIEM solution"
+   },
+   {
+    "pt": "Um forwarder",
+    "en": "A forwarder"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ES é a solução SIEM premium construída sobre o Splunk Enterprise.",
+  "explanationEn": "ES is the premium SIEM solution built on Splunk Enterprise."
+ },
+ {
+  "questionPt": "Qual comando SPL extrai campos de eventos?",
+  "questionEn": "Which SPL command extracts fields from events?",
+  "options": [
+   {
+    "pt": "extract",
+    "en": "extract"
+   },
+   {
+    "pt": "rex",
+    "en": "rex"
+   },
+   {
+    "pt": "parse",
+    "en": "parse"
+   },
+   {
+    "pt": "split",
+    "en": "split"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'rex' usa expressões regulares para extrair campos.",
+  "explanationEn": "'rex' uses regular expressions to extract fields."
+ },
+ {
+  "questionPt": "O que é um saved search no Splunk?",
+  "questionEn": "What is a saved search in Splunk?",
+  "options": [
+   {
+    "pt": "Um bookmark",
+    "en": "A bookmark"
+   },
+   {
+    "pt": "Pesquisa guardada que pode ser agendada e gerar alertas",
+    "en": "Saved search that can be scheduled and generate alerts"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   },
+   {
+    "pt": "Um macro",
+    "en": "A macro"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Saved searches podem ser agendadas e configuradas para gerar alertas.",
+  "explanationEn": "Saved searches can be scheduled and configured to generate alerts."
+ },
+ {
+  "questionPt": "[Splunk Q16] Qual a linguagem de query do Splunk?",
+  "questionEn": "[Splunk Q16] What is Splunk's query language?",
+  "options": [
+   {
+    "pt": "SQL",
+    "en": "SQL"
+   },
+   {
+    "pt": "SPL",
+    "en": "SPL"
+   },
+   {
+    "pt": "KQL",
+    "en": "KQL"
+   },
+   {
+    "pt": "AQL",
+    "en": "AQL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "SPL (Search Processing Language) é a linguagem proprietária do Splunk.",
+  "explanationEn": "SPL (Search Processing Language) is Splunk's proprietary language."
+ },
+ {
+  "questionPt": "[Splunk Q17] Qual comando SPL conta eventos por campo?",
+  "questionEn": "[Splunk Q17] Which SPL command counts events by field?",
+  "options": [
+   {
+    "pt": "count",
+    "en": "count"
+   },
+   {
+    "pt": "stats count by",
+    "en": "stats count by"
+   },
+   {
+    "pt": "group by",
+    "en": "group by"
+   },
+   {
+    "pt": "aggregate",
+    "en": "aggregate"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'stats count by <field>' agrupa e conta eventos.",
+  "explanationEn": "'stats count by <field>' groups and counts events."
+ },
+ {
+  "questionPt": "[Splunk Q18] O que é um index no Splunk?",
+  "questionEn": "[Splunk Q18] What is an index in Splunk?",
+  "options": [
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Um repositório de dados pesquisável",
+    "en": "A searchable data repository"
+   },
+   {
+    "pt": "Um ficheiro de log",
+    "en": "A log file"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Um index é onde o Splunk armazena dados ingeridos.",
+  "explanationEn": "An index is where Splunk stores ingested data."
+ },
+ {
+  "questionPt": "[Splunk Q19] Qual comando SPL filtra resultados?",
+  "questionEn": "[Splunk Q19] Which SPL command filters results?",
+  "options": [
+   {
+    "pt": "filter",
+    "en": "filter"
+   },
+   {
+    "pt": "where ou search",
+    "en": "where or search"
+   },
+   {
+    "pt": "select",
+    "en": "select"
+   },
+   {
+    "pt": "grep",
+    "en": "grep"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'where' e 'search' são usados para filtrar no SPL.",
+  "explanationEn": "'where' and 'search' are used to filter in SPL."
+ },
+ {
+  "questionPt": "[Splunk Q20] O que é um sourcetype no Splunk?",
+  "questionEn": "[Splunk Q20] What is a sourcetype in Splunk?",
+  "options": [
+   {
+    "pt": "Endereço IP",
+    "en": "IP address"
+   },
+   {
+    "pt": "Classificação do formato dos dados",
+    "en": "Data format classification"
+   },
+   {
+    "pt": "Nome do servidor",
+    "en": "Server name"
+   },
+   {
+    "pt": "Tipo de alerta",
+    "en": "Alert type"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O sourcetype define como o Splunk interpreta os dados (ex: syslog, json, csv).",
+  "explanationEn": "Sourcetype defines how Splunk interprets data (e.g., syslog, json, csv)."
+ },
+ {
+  "questionPt": "[Splunk Q21] Qual comando SPL cria tabelas de resultados?",
+  "questionEn": "[Splunk Q21] Which SPL command creates result tables?",
+  "options": [
+   {
+    "pt": "table",
+    "en": "table"
+   },
+   {
+    "pt": "display",
+    "en": "display"
+   },
+   {
+    "pt": "show",
+    "en": "show"
+   },
+   {
+    "pt": "list",
+    "en": "list"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "O comando 'table' exibe campos específicos em formato tabular.",
+  "explanationEn": "The 'table' command displays specific fields in tabular format."
+ },
+ {
+  "questionPt": "[Splunk Q22] O que é o Splunk Forwarder?",
+  "questionEn": "[Splunk Q22] What is Splunk Forwarder?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Agente que envia dados para o Splunk",
+    "en": "Agent that sends data to Splunk"
+   },
+   {
+    "pt": "Um tipo de alerta",
+    "en": "An alert type"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Universal Forwarder recolhe e envia dados para o Splunk indexer.",
+  "explanationEn": "The Universal Forwarder collects and sends data to the Splunk indexer."
+ },
+ {
+  "questionPt": "[Splunk Q23] Qual comando SPL ordena resultados?",
+  "questionEn": "[Splunk Q23] Which SPL command sorts results?",
+  "options": [
+   {
+    "pt": "order by",
+    "en": "order by"
+   },
+   {
+    "pt": "sort",
+    "en": "sort"
+   },
+   {
+    "pt": "rank",
+    "en": "rank"
+   },
+   {
+    "pt": "arrange",
+    "en": "arrange"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'sort' ordena resultados por campos especificados.",
+  "explanationEn": "'sort' orders results by specified fields."
+ },
+ {
+  "questionPt": "[Splunk Q24] O que é uma lookup table no Splunk?",
+  "questionEn": "[Splunk Q24] What is a lookup table in Splunk?",
+  "options": [
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Ficheiro CSV para enriquecer dados",
+    "en": "CSV file to enrich data"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Lookups permitem enriquecer eventos com dados externos (ex: CSV).",
+  "explanationEn": "Lookups allow enriching events with external data (e.g., CSV)."
+ },
+ {
+  "questionPt": "[Splunk Q25] Qual porto padrão do Splunk Web?",
+  "questionEn": "[Splunk Q25] What is the default Splunk Web port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "8000",
+    "en": "8000"
+   },
+   {
+    "pt": "9997",
+    "en": "9997"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Splunk Web interface usa o porto 8000 por defeito.",
+  "explanationEn": "Splunk Web interface uses port 8000 by default."
+ },
+ {
+  "questionPt": "[Splunk Q26] Qual porto padrão para receção de dados no Splunk?",
+  "questionEn": "[Splunk Q26] What is the default Splunk data receiving port?",
+  "options": [
+   {
+    "pt": "8000",
+    "en": "8000"
+   },
+   {
+    "pt": "9997",
+    "en": "9997"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   },
+   {
+    "pt": "443",
+    "en": "443"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O porto 9997 é o padrão para receção de dados dos forwarders.",
+  "explanationEn": "Port 9997 is the default for receiving data from forwarders."
+ },
+ {
+  "questionPt": "[Splunk Q27] O que faz o comando 'dedup' no SPL?",
+  "questionEn": "[Splunk Q27] What does the 'dedup' command do in SPL?",
+  "options": [
+   {
+    "pt": "Duplica resultados",
+    "en": "Duplicates results"
+   },
+   {
+    "pt": "Remove eventos duplicados",
+    "en": "Removes duplicate events"
+   },
+   {
+    "pt": "Conta duplicados",
+    "en": "Counts duplicates"
+   },
+   {
+    "pt": "Marca duplicados",
+    "en": "Marks duplicates"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'dedup' remove eventos com valores duplicados nos campos especificados.",
+  "explanationEn": "'dedup' removes events with duplicate values in specified fields."
+ },
+ {
+  "questionPt": "[Splunk Q28] O que é o Splunk Enterprise Security (ES)?",
+  "questionEn": "[Splunk Q28] What is Splunk Enterprise Security (ES)?",
+  "options": [
+   {
+    "pt": "Versão gratuita",
+    "en": "Free version"
+   },
+   {
+    "pt": "Solução SIEM premium do Splunk",
+    "en": "Splunk's premium SIEM solution"
+   },
+   {
+    "pt": "Um forwarder",
+    "en": "A forwarder"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ES é a solução SIEM premium construída sobre o Splunk Enterprise.",
+  "explanationEn": "ES is the premium SIEM solution built on Splunk Enterprise."
+ },
+ {
+  "questionPt": "[Splunk Q29] Qual comando SPL extrai campos de eventos?",
+  "questionEn": "[Splunk Q29] Which SPL command extracts fields from events?",
+  "options": [
+   {
+    "pt": "extract",
+    "en": "extract"
+   },
+   {
+    "pt": "rex",
+    "en": "rex"
+   },
+   {
+    "pt": "parse",
+    "en": "parse"
+   },
+   {
+    "pt": "split",
+    "en": "split"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'rex' usa expressões regulares para extrair campos.",
+  "explanationEn": "'rex' uses regular expressions to extract fields."
+ },
+ {
+  "questionPt": "[Splunk Q30] O que é um saved search no Splunk?",
+  "questionEn": "[Splunk Q30] What is a saved search in Splunk?",
+  "options": [
+   {
+    "pt": "Um bookmark",
+    "en": "A bookmark"
+   },
+   {
+    "pt": "Pesquisa guardada que pode ser agendada e gerar alertas",
+    "en": "Saved search that can be scheduled and generate alerts"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   },
+   {
+    "pt": "Um macro",
+    "en": "A macro"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Saved searches podem ser agendadas e configuradas para gerar alertas.",
+  "explanationEn": "Saved searches can be scheduled and configured to generate alerts."
+ },
+ {
+  "questionPt": "[Splunk Q31] Qual a linguagem de query do Splunk?",
+  "questionEn": "[Splunk Q31] What is Splunk's query language?",
+  "options": [
+   {
+    "pt": "SQL",
+    "en": "SQL"
+   },
+   {
+    "pt": "SPL",
+    "en": "SPL"
+   },
+   {
+    "pt": "KQL",
+    "en": "KQL"
+   },
+   {
+    "pt": "AQL",
+    "en": "AQL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "SPL (Search Processing Language) é a linguagem proprietária do Splunk.",
+  "explanationEn": "SPL (Search Processing Language) is Splunk's proprietary language."
+ },
+ {
+  "questionPt": "[Splunk Q32] Qual comando SPL conta eventos por campo?",
+  "questionEn": "[Splunk Q32] Which SPL command counts events by field?",
+  "options": [
+   {
+    "pt": "count",
+    "en": "count"
+   },
+   {
+    "pt": "stats count by",
+    "en": "stats count by"
+   },
+   {
+    "pt": "group by",
+    "en": "group by"
+   },
+   {
+    "pt": "aggregate",
+    "en": "aggregate"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'stats count by <field>' agrupa e conta eventos.",
+  "explanationEn": "'stats count by <field>' groups and counts events."
+ },
+ {
+  "questionPt": "[Splunk Q33] O que é um index no Splunk?",
+  "questionEn": "[Splunk Q33] What is an index in Splunk?",
+  "options": [
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Um repositório de dados pesquisável",
+    "en": "A searchable data repository"
+   },
+   {
+    "pt": "Um ficheiro de log",
+    "en": "A log file"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Um index é onde o Splunk armazena dados ingeridos.",
+  "explanationEn": "An index is where Splunk stores ingested data."
+ },
+ {
+  "questionPt": "[Splunk Q34] Qual comando SPL filtra resultados?",
+  "questionEn": "[Splunk Q34] Which SPL command filters results?",
+  "options": [
+   {
+    "pt": "filter",
+    "en": "filter"
+   },
+   {
+    "pt": "where ou search",
+    "en": "where or search"
+   },
+   {
+    "pt": "select",
+    "en": "select"
+   },
+   {
+    "pt": "grep",
+    "en": "grep"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'where' e 'search' são usados para filtrar no SPL.",
+  "explanationEn": "'where' and 'search' are used to filter in SPL."
+ },
+ {
+  "questionPt": "[Splunk Q35] O que é um sourcetype no Splunk?",
+  "questionEn": "[Splunk Q35] What is a sourcetype in Splunk?",
+  "options": [
+   {
+    "pt": "Endereço IP",
+    "en": "IP address"
+   },
+   {
+    "pt": "Classificação do formato dos dados",
+    "en": "Data format classification"
+   },
+   {
+    "pt": "Nome do servidor",
+    "en": "Server name"
+   },
+   {
+    "pt": "Tipo de alerta",
+    "en": "Alert type"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O sourcetype define como o Splunk interpreta os dados (ex: syslog, json, csv).",
+  "explanationEn": "Sourcetype defines how Splunk interprets data (e.g., syslog, json, csv)."
+ },
+ {
+  "questionPt": "[Splunk Q36] Qual comando SPL cria tabelas de resultados?",
+  "questionEn": "[Splunk Q36] Which SPL command creates result tables?",
+  "options": [
+   {
+    "pt": "table",
+    "en": "table"
+   },
+   {
+    "pt": "display",
+    "en": "display"
+   },
+   {
+    "pt": "show",
+    "en": "show"
+   },
+   {
+    "pt": "list",
+    "en": "list"
+   }
+  ],
+  "correctIndex": 0,
+  "explanationPt": "O comando 'table' exibe campos específicos em formato tabular.",
+  "explanationEn": "The 'table' command displays specific fields in tabular format."
+ },
+ {
+  "questionPt": "[Splunk Q37] O que é o Splunk Forwarder?",
+  "questionEn": "[Splunk Q37] What is Splunk Forwarder?",
+  "options": [
+   {
+    "pt": "Um dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Agente que envia dados para o Splunk",
+    "en": "Agent that sends data to Splunk"
+   },
+   {
+    "pt": "Um tipo de alerta",
+    "en": "An alert type"
+   },
+   {
+    "pt": "Uma API",
+    "en": "An API"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Universal Forwarder recolhe e envia dados para o Splunk indexer.",
+  "explanationEn": "The Universal Forwarder collects and sends data to the Splunk indexer."
+ },
+ {
+  "questionPt": "[Splunk Q38] Qual comando SPL ordena resultados?",
+  "questionEn": "[Splunk Q38] Which SPL command sorts results?",
+  "options": [
+   {
+    "pt": "order by",
+    "en": "order by"
+   },
+   {
+    "pt": "sort",
+    "en": "sort"
+   },
+   {
+    "pt": "rank",
+    "en": "rank"
+   },
+   {
+    "pt": "arrange",
+    "en": "arrange"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'sort' ordena resultados por campos especificados.",
+  "explanationEn": "'sort' orders results by specified fields."
+ },
+ {
+  "questionPt": "[Splunk Q39] O que é uma lookup table no Splunk?",
+  "questionEn": "[Splunk Q39] What is a lookup table in Splunk?",
+  "options": [
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Ficheiro CSV para enriquecer dados",
+    "en": "CSV file to enrich data"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Lookups permitem enriquecer eventos com dados externos (ex: CSV).",
+  "explanationEn": "Lookups allow enriching events with external data (e.g., CSV)."
+ },
+ {
+  "questionPt": "[Splunk Q40] Qual porto padrão do Splunk Web?",
+  "questionEn": "[Splunk Q40] What is the default Splunk Web port?",
+  "options": [
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "8000",
+    "en": "8000"
+   },
+   {
+    "pt": "9997",
+    "en": "9997"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Splunk Web interface usa o porto 8000 por defeito.",
+  "explanationEn": "Splunk Web interface uses port 8000 by default."
+ },
+ {
+  "questionPt": "[Splunk Q41] Qual porto padrão para receção de dados no Splunk?",
+  "questionEn": "[Splunk Q41] What is the default Splunk data receiving port?",
+  "options": [
+   {
+    "pt": "8000",
+    "en": "8000"
+   },
+   {
+    "pt": "9997",
+    "en": "9997"
+   },
+   {
+    "pt": "514",
+    "en": "514"
+   },
+   {
+    "pt": "443",
+    "en": "443"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O porto 9997 é o padrão para receção de dados dos forwarders.",
+  "explanationEn": "Port 9997 is the default for receiving data from forwarders."
+ },
+ {
+  "questionPt": "[Splunk Q42] O que faz o comando 'dedup' no SPL?",
+  "questionEn": "[Splunk Q42] What does the 'dedup' command do in SPL?",
+  "options": [
+   {
+    "pt": "Duplica resultados",
+    "en": "Duplicates results"
+   },
+   {
+    "pt": "Remove eventos duplicados",
+    "en": "Removes duplicate events"
+   },
+   {
+    "pt": "Conta duplicados",
+    "en": "Counts duplicates"
+   },
+   {
+    "pt": "Marca duplicados",
+    "en": "Marks duplicates"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'dedup' remove eventos com valores duplicados nos campos especificados.",
+  "explanationEn": "'dedup' removes events with duplicate values in specified fields."
+ },
+ {
+  "questionPt": "[Splunk Q43] O que é o Splunk Enterprise Security (ES)?",
+  "questionEn": "[Splunk Q43] What is Splunk Enterprise Security (ES)?",
+  "options": [
+   {
+    "pt": "Versão gratuita",
+    "en": "Free version"
+   },
+   {
+    "pt": "Solução SIEM premium do Splunk",
+    "en": "Splunk's premium SIEM solution"
+   },
+   {
+    "pt": "Um forwarder",
+    "en": "A forwarder"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "ES é a solução SIEM premium construída sobre o Splunk Enterprise.",
+  "explanationEn": "ES is the premium SIEM solution built on Splunk Enterprise."
+ },
+ {
+  "questionPt": "[Splunk Q44] Qual comando SPL extrai campos de eventos?",
+  "questionEn": "[Splunk Q44] Which SPL command extracts fields from events?",
+  "options": [
+   {
+    "pt": "extract",
+    "en": "extract"
+   },
+   {
+    "pt": "rex",
+    "en": "rex"
+   },
+   {
+    "pt": "parse",
+    "en": "parse"
+   },
+   {
+    "pt": "split",
+    "en": "split"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'rex' usa expressões regulares para extrair campos.",
+  "explanationEn": "'rex' uses regular expressions to extract fields."
+ },
+ {
+  "questionPt": "[Splunk Q45] O que é um saved search no Splunk?",
+  "questionEn": "[Splunk Q45] What is a saved search in Splunk?",
+  "options": [
+   {
+    "pt": "Um bookmark",
+    "en": "A bookmark"
+   },
+   {
+    "pt": "Pesquisa guardada que pode ser agendada e gerar alertas",
+    "en": "Saved search that can be scheduled and generate alerts"
+   },
+   {
+    "pt": "Um index",
+    "en": "An index"
+   },
+   {
+    "pt": "Um macro",
+    "en": "A macro"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Saved searches podem ser agendadas e configuradas para gerar alertas.",
+  "explanationEn": "Saved searches can be scheduled and configured to generate alerts."
+ },
+ {
+  "questionPt": "[Splunk Q46] Qual a linguagem de query do Splunk?",
+  "questionEn": "[Splunk Q46] What is Splunk's query language?",
+  "options": [
+   {
+    "pt": "SQL",
+    "en": "SQL"
+   },
+   {
+    "pt": "SPL",
+    "en": "SPL"
+   },
+   {
+    "pt": "KQL",
+    "en": "KQL"
+   },
+   {
+    "pt": "AQL",
+    "en": "AQL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "SPL (Search Processing Language) é a linguagem proprietária do Splunk.",
+  "explanationEn": "SPL (Search Processing Language) is Splunk's proprietary language."
+ },
+ {
+  "questionPt": "[Splunk Q47] Qual comando SPL conta eventos por campo?",
+  "questionEn": "[Splunk Q47] Which SPL command counts events by field?",
+  "options": [
+   {
+    "pt": "count",
+    "en": "count"
+   },
+   {
+    "pt": "stats count by",
+    "en": "stats count by"
+   },
+   {
+    "pt": "group by",
+    "en": "group by"
+   },
+   {
+    "pt": "aggregate",
+    "en": "aggregate"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'stats count by <field>' agrupa e conta eventos.",
+  "explanationEn": "'stats count by <field>' groups and counts events."
+ },
+ {
+  "questionPt": "[Splunk Q48] O que é um index no Splunk?",
+  "questionEn": "[Splunk Q48] What is an index in Splunk?",
+  "options": [
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Um repositório de dados pesquisável",
+    "en": "A searchable data repository"
+   },
+   {
+    "pt": "Um ficheiro de log",
+    "en": "A log file"
+   },
+   {
+    "pt": "Uma dashboard",
+    "en": "A dashboard"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Um index é onde o Splunk armazena dados ingeridos.",
+  "explanationEn": "An index is where Splunk stores ingested data."
+ },
+ {
+  "questionPt": "[Splunk Q49] Qual comando SPL filtra resultados?",
+  "questionEn": "[Splunk Q49] Which SPL command filters results?",
+  "options": [
+   {
+    "pt": "filter",
+    "en": "filter"
+   },
+   {
+    "pt": "where ou search",
+    "en": "where or search"
+   },
+   {
+    "pt": "select",
+    "en": "select"
+   },
+   {
+    "pt": "grep",
+    "en": "grep"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "'where' e 'search' são usados para filtrar no SPL.",
+  "explanationEn": "'where' and 'search' are used to filter in SPL."
+ },
+ {
+  "questionPt": "[Splunk Q50] O que é um sourcetype no Splunk?",
+  "questionEn": "[Splunk Q50] What is a sourcetype in Splunk?",
+  "options": [
+   {
+    "pt": "Endereço IP",
+    "en": "IP address"
+   },
+   {
+    "pt": "Classificação do formato dos dados",
+    "en": "Data format classification"
+   },
+   {
+    "pt": "Nome do servidor",
+    "en": "Server name"
+   },
+   {
+    "pt": "Tipo de alerta",
+    "en": "Alert type"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O sourcetype define como o Splunk interpreta os dados (ex: syslog, json, csv).",
+  "explanationEn": "Sourcetype defines how Splunk interprets data (e.g., syslog, json, csv)."
+ }
+]

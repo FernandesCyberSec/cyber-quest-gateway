@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "Qual o modo (-m) do Hashcat para MD5?",
+  "questionEn": "What is the Hashcat mode (-m) for MD5?",
+  "options": [
+   {
+    "pt": "100",
+    "en": "100"
+   },
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 0 é usado para hashes MD5.",
+  "explanationEn": "hashcat -m 0 is used for MD5 hashes."
+ },
+ {
+  "questionPt": "O que é um ataque de dicionário?",
+  "questionEn": "What is a dictionary attack?",
+  "options": [
+   {
+    "pt": "Ataque com todas as combinações",
+    "en": "All combinations attack"
+   },
+   {
+    "pt": "Ataque usando lista de palavras conhecidas",
+    "en": "Attack using list of known words"
+   },
+   {
+    "pt": "Ataque aleatório",
+    "en": "Random attack"
+   },
+   {
+    "pt": "Ataque por engenharia social",
+    "en": "Social engineering attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Um ataque de dicionário usa uma wordlist (ex: rockyou.txt).",
+  "explanationEn": "A dictionary attack uses a wordlist (e.g., rockyou.txt)."
+ },
+ {
+  "questionPt": "O que é a wordlist rockyou.txt?",
+  "questionEn": "What is the rockyou.txt wordlist?",
+  "options": [
+   {
+    "pt": "Uma lista de URLs",
+    "en": "A list of URLs"
+   },
+   {
+    "pt": "Lista de 14M+ passwords reais expostas em data breach",
+    "en": "List of 14M+ real passwords exposed in data breach"
+   },
+   {
+    "pt": "Uma lista de IPs",
+    "en": "A list of IPs"
+   },
+   {
+    "pt": "Uma lista de emails",
+    "en": "A list of emails"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "rockyou.txt contém mais de 14 milhões de passwords reais.",
+  "explanationEn": "rockyou.txt contains over 14 million real passwords."
+ },
+ {
+  "questionPt": "O Hashcat suporta GPU acceleration?",
+  "questionEn": "Does Hashcat support GPU acceleration?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas com CUDA",
+    "en": "Only with CUDA"
+   },
+   {
+    "pt": "Apenas com OpenCL",
+    "en": "Only with OpenCL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Hashcat suporta GPU via CUDA e OpenCL para máximo desempenho.",
+  "explanationEn": "Hashcat supports GPU via CUDA and OpenCL for maximum performance."
+ },
+ {
+  "questionPt": "Qual o modo do Hashcat para NTLM?",
+  "questionEn": "What is the Hashcat mode for NTLM?",
+  "options": [
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   },
+   {
+    "pt": "100",
+    "en": "100"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 1000 é usado para hashes NTLM (Windows).",
+  "explanationEn": "hashcat -m 1000 is used for NTLM hashes (Windows)."
+ },
+ {
+  "questionPt": "O que é um ataque de brute force?",
+  "questionEn": "What is a brute force attack?",
+  "options": [
+   {
+    "pt": "Ataque com wordlist",
+    "en": "Wordlist attack"
+   },
+   {
+    "pt": "Tentativa de todas as combinações possíveis",
+    "en": "Trying all possible combinations"
+   },
+   {
+    "pt": "Ataque social",
+    "en": "Social attack"
+   },
+   {
+    "pt": "Ataque man-in-the-middle",
+    "en": "Man-in-the-middle attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Brute force tenta todas as combinações até encontrar a correta.",
+  "explanationEn": "Brute force tries all combinations until finding the correct one."
+ },
+ {
+  "questionPt": "Qual a diferença entre Hashcat e John the Ripper?",
+  "questionEn": "What is the difference between Hashcat and John the Ripper?",
+  "options": [
+   {
+    "pt": "São iguais",
+    "en": "They're the same"
+   },
+   {
+    "pt": "Hashcat foca GPU; John é mais versátil em CPU",
+    "en": "Hashcat focuses on GPU; John is more versatile on CPU"
+   },
+   {
+    "pt": "John é mais rápido",
+    "en": "John is faster"
+   },
+   {
+    "pt": "Hashcat é pago",
+    "en": "Hashcat is paid"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Hashcat é otimizado para GPU; John the Ripper é mais flexível em CPU.",
+  "explanationEn": "Hashcat is optimized for GPU; John the Ripper is more flexible on CPU."
+ },
+ {
+  "questionPt": "O que é um salt em hashing?",
+  "questionEn": "What is a salt in hashing?",
+  "options": [
+   {
+    "pt": "Uma password",
+    "en": "A password"
+   },
+   {
+    "pt": "Dados aleatórios adicionados antes do hashing",
+    "en": "Random data added before hashing"
+   },
+   {
+    "pt": "Um algoritmo",
+    "en": "An algorithm"
+   },
+   {
+    "pt": "Uma chave",
+    "en": "A key"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O salt torna cada hash único, dificultando ataques com rainbow tables.",
+  "explanationEn": "Salt makes each hash unique, making rainbow table attacks harder."
+ },
+ {
+  "questionPt": "O que é uma rainbow table?",
+  "questionEn": "What is a rainbow table?",
+  "options": [
+   {
+    "pt": "Uma tabela de cores",
+    "en": "A color table"
+   },
+   {
+    "pt": "Tabela pré-computada de hashes para passwords comuns",
+    "en": "Pre-computed table of hashes for common passwords"
+   },
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Uma tabela de IPs",
+    "en": "An IP table"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Rainbow tables contêm pares password-hash pré-computados.",
+  "explanationEn": "Rainbow tables contain pre-computed password-hash pairs."
+ },
+ {
+  "questionPt": "O Hashcat e John devem ser usados apenas com autorização?",
+  "questionEn": "Should Hashcat and John only be used with authorization?",
+  "options": [
+   {
+    "pt": "Não, são livres",
+    "en": "No, they're free"
+   },
+   {
+    "pt": "Sim, apenas em testes autorizados",
+    "en": "Yes, only in authorized tests"
+   },
+   {
+    "pt": "Não há restrições",
+    "en": "No restrictions"
+   },
+   {
+    "pt": "Apenas em laboratório",
+    "en": "Only in lab"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Usar estas ferramentas sem autorização é ilegal.",
+  "explanationEn": "Using these tools without authorization is illegal."
+ },
+ {
+  "questionPt": "[Hashcat Q11] Qual o modo (-m) do Hashcat para MD5?",
+  "questionEn": "[Hashcat Q11] What is the Hashcat mode (-m) for MD5?",
+  "options": [
+   {
+    "pt": "100",
+    "en": "100"
+   },
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 0 é usado para hashes MD5.",
+  "explanationEn": "hashcat -m 0 is used for MD5 hashes."
+ },
+ {
+  "questionPt": "[Hashcat Q12] O que é um ataque de dicionário?",
+  "questionEn": "[Hashcat Q12] What is a dictionary attack?",
+  "options": [
+   {
+    "pt": "Ataque com todas as combinações",
+    "en": "All combinations attack"
+   },
+   {
+    "pt": "Ataque usando lista de palavras conhecidas",
+    "en": "Attack using list of known words"
+   },
+   {
+    "pt": "Ataque aleatório",
+    "en": "Random attack"
+   },
+   {
+    "pt": "Ataque por engenharia social",
+    "en": "Social engineering attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Um ataque de dicionário usa uma wordlist (ex: rockyou.txt).",
+  "explanationEn": "A dictionary attack uses a wordlist (e.g., rockyou.txt)."
+ },
+ {
+  "questionPt": "[Hashcat Q13] O que é a wordlist rockyou.txt?",
+  "questionEn": "[Hashcat Q13] What is the rockyou.txt wordlist?",
+  "options": [
+   {
+    "pt": "Uma lista de URLs",
+    "en": "A list of URLs"
+   },
+   {
+    "pt": "Lista de 14M+ passwords reais expostas em data breach",
+    "en": "List of 14M+ real passwords exposed in data breach"
+   },
+   {
+    "pt": "Uma lista de IPs",
+    "en": "A list of IPs"
+   },
+   {
+    "pt": "Uma lista de emails",
+    "en": "A list of emails"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "rockyou.txt contém mais de 14 milhões de passwords reais.",
+  "explanationEn": "rockyou.txt contains over 14 million real passwords."
+ },
+ {
+  "questionPt": "[Hashcat Q14] O Hashcat suporta GPU acceleration?",
+  "questionEn": "[Hashcat Q14] Does Hashcat support GPU acceleration?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas com CUDA",
+    "en": "Only with CUDA"
+   },
+   {
+    "pt": "Apenas com OpenCL",
+    "en": "Only with OpenCL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Hashcat suporta GPU via CUDA e OpenCL para máximo desempenho.",
+  "explanationEn": "Hashcat supports GPU via CUDA and OpenCL for maximum performance."
+ },
+ {
+  "questionPt": "[Hashcat Q15] Qual o modo do Hashcat para NTLM?",
+  "questionEn": "[Hashcat Q15] What is the Hashcat mode for NTLM?",
+  "options": [
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   },
+   {
+    "pt": "100",
+    "en": "100"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 1000 é usado para hashes NTLM (Windows).",
+  "explanationEn": "hashcat -m 1000 is used for NTLM hashes (Windows)."
+ },
+ {
+  "questionPt": "[Hashcat Q16] O que é um ataque de brute force?",
+  "questionEn": "[Hashcat Q16] What is a brute force attack?",
+  "options": [
+   {
+    "pt": "Ataque com wordlist",
+    "en": "Wordlist attack"
+   },
+   {
+    "pt": "Tentativa de todas as combinações possíveis",
+    "en": "Trying all possible combinations"
+   },
+   {
+    "pt": "Ataque social",
+    "en": "Social attack"
+   },
+   {
+    "pt": "Ataque man-in-the-middle",
+    "en": "Man-in-the-middle attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Brute force tenta todas as combinações até encontrar a correta.",
+  "explanationEn": "Brute force tries all combinations until finding the correct one."
+ },
+ {
+  "questionPt": "[Hashcat Q17] Qual a diferença entre Hashcat e John the Ripper?",
+  "questionEn": "[Hashcat Q17] What is the difference between Hashcat and John the Ripper?",
+  "options": [
+   {
+    "pt": "São iguais",
+    "en": "They're the same"
+   },
+   {
+    "pt": "Hashcat foca GPU; John é mais versátil em CPU",
+    "en": "Hashcat focuses on GPU; John is more versatile on CPU"
+   },
+   {
+    "pt": "John é mais rápido",
+    "en": "John is faster"
+   },
+   {
+    "pt": "Hashcat é pago",
+    "en": "Hashcat is paid"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Hashcat é otimizado para GPU; John the Ripper é mais flexível em CPU.",
+  "explanationEn": "Hashcat is optimized for GPU; John the Ripper is more flexible on CPU."
+ },
+ {
+  "questionPt": "[Hashcat Q18] O que é um salt em hashing?",
+  "questionEn": "[Hashcat Q18] What is a salt in hashing?",
+  "options": [
+   {
+    "pt": "Uma password",
+    "en": "A password"
+   },
+   {
+    "pt": "Dados aleatórios adicionados antes do hashing",
+    "en": "Random data added before hashing"
+   },
+   {
+    "pt": "Um algoritmo",
+    "en": "An algorithm"
+   },
+   {
+    "pt": "Uma chave",
+    "en": "A key"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O salt torna cada hash único, dificultando ataques com rainbow tables.",
+  "explanationEn": "Salt makes each hash unique, making rainbow table attacks harder."
+ },
+ {
+  "questionPt": "[Hashcat Q19] O que é uma rainbow table?",
+  "questionEn": "[Hashcat Q19] What is a rainbow table?",
+  "options": [
+   {
+    "pt": "Uma tabela de cores",
+    "en": "A color table"
+   },
+   {
+    "pt": "Tabela pré-computada de hashes para passwords comuns",
+    "en": "Pre-computed table of hashes for common passwords"
+   },
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Uma tabela de IPs",
+    "en": "An IP table"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Rainbow tables contêm pares password-hash pré-computados.",
+  "explanationEn": "Rainbow tables contain pre-computed password-hash pairs."
+ },
+ {
+  "questionPt": "[Hashcat Q20] O Hashcat e John devem ser usados apenas com autorização?",
+  "questionEn": "[Hashcat Q20] Should Hashcat and John only be used with authorization?",
+  "options": [
+   {
+    "pt": "Não, são livres",
+    "en": "No, they're free"
+   },
+   {
+    "pt": "Sim, apenas em testes autorizados",
+    "en": "Yes, only in authorized tests"
+   },
+   {
+    "pt": "Não há restrições",
+    "en": "No restrictions"
+   },
+   {
+    "pt": "Apenas em laboratório",
+    "en": "Only in lab"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Usar estas ferramentas sem autorização é ilegal.",
+  "explanationEn": "Using these tools without authorization is illegal."
+ },
+ {
+  "questionPt": "[Hashcat Q21] Qual o modo (-m) do Hashcat para MD5?",
+  "questionEn": "[Hashcat Q21] What is the Hashcat mode (-m) for MD5?",
+  "options": [
+   {
+    "pt": "100",
+    "en": "100"
+   },
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 0 é usado para hashes MD5.",
+  "explanationEn": "hashcat -m 0 is used for MD5 hashes."
+ },
+ {
+  "questionPt": "[Hashcat Q22] O que é um ataque de dicionário?",
+  "questionEn": "[Hashcat Q22] What is a dictionary attack?",
+  "options": [
+   {
+    "pt": "Ataque com todas as combinações",
+    "en": "All combinations attack"
+   },
+   {
+    "pt": "Ataque usando lista de palavras conhecidas",
+    "en": "Attack using list of known words"
+   },
+   {
+    "pt": "Ataque aleatório",
+    "en": "Random attack"
+   },
+   {
+    "pt": "Ataque por engenharia social",
+    "en": "Social engineering attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Um ataque de dicionário usa uma wordlist (ex: rockyou.txt).",
+  "explanationEn": "A dictionary attack uses a wordlist (e.g., rockyou.txt)."
+ },
+ {
+  "questionPt": "[Hashcat Q23] O que é a wordlist rockyou.txt?",
+  "questionEn": "[Hashcat Q23] What is the rockyou.txt wordlist?",
+  "options": [
+   {
+    "pt": "Uma lista de URLs",
+    "en": "A list of URLs"
+   },
+   {
+    "pt": "Lista de 14M+ passwords reais expostas em data breach",
+    "en": "List of 14M+ real passwords exposed in data breach"
+   },
+   {
+    "pt": "Uma lista de IPs",
+    "en": "A list of IPs"
+   },
+   {
+    "pt": "Uma lista de emails",
+    "en": "A list of emails"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "rockyou.txt contém mais de 14 milhões de passwords reais.",
+  "explanationEn": "rockyou.txt contains over 14 million real passwords."
+ },
+ {
+  "questionPt": "[Hashcat Q24] O Hashcat suporta GPU acceleration?",
+  "questionEn": "[Hashcat Q24] Does Hashcat support GPU acceleration?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas com CUDA",
+    "en": "Only with CUDA"
+   },
+   {
+    "pt": "Apenas com OpenCL",
+    "en": "Only with OpenCL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Hashcat suporta GPU via CUDA e OpenCL para máximo desempenho.",
+  "explanationEn": "Hashcat supports GPU via CUDA and OpenCL for maximum performance."
+ },
+ {
+  "questionPt": "[Hashcat Q25] Qual o modo do Hashcat para NTLM?",
+  "questionEn": "[Hashcat Q25] What is the Hashcat mode for NTLM?",
+  "options": [
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   },
+   {
+    "pt": "100",
+    "en": "100"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 1000 é usado para hashes NTLM (Windows).",
+  "explanationEn": "hashcat -m 1000 is used for NTLM hashes (Windows)."
+ },
+ {
+  "questionPt": "[Hashcat Q26] O que é um ataque de brute force?",
+  "questionEn": "[Hashcat Q26] What is a brute force attack?",
+  "options": [
+   {
+    "pt": "Ataque com wordlist",
+    "en": "Wordlist attack"
+   },
+   {
+    "pt": "Tentativa de todas as combinações possíveis",
+    "en": "Trying all possible combinations"
+   },
+   {
+    "pt": "Ataque social",
+    "en": "Social attack"
+   },
+   {
+    "pt": "Ataque man-in-the-middle",
+    "en": "Man-in-the-middle attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Brute force tenta todas as combinações até encontrar a correta.",
+  "explanationEn": "Brute force tries all combinations until finding the correct one."
+ },
+ {
+  "questionPt": "[Hashcat Q27] Qual a diferença entre Hashcat e John the Ripper?",
+  "questionEn": "[Hashcat Q27] What is the difference between Hashcat and John the Ripper?",
+  "options": [
+   {
+    "pt": "São iguais",
+    "en": "They're the same"
+   },
+   {
+    "pt": "Hashcat foca GPU; John é mais versátil em CPU",
+    "en": "Hashcat focuses on GPU; John is more versatile on CPU"
+   },
+   {
+    "pt": "John é mais rápido",
+    "en": "John is faster"
+   },
+   {
+    "pt": "Hashcat é pago",
+    "en": "Hashcat is paid"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Hashcat é otimizado para GPU; John the Ripper é mais flexível em CPU.",
+  "explanationEn": "Hashcat is optimized for GPU; John the Ripper is more flexible on CPU."
+ },
+ {
+  "questionPt": "[Hashcat Q28] O que é um salt em hashing?",
+  "questionEn": "[Hashcat Q28] What is a salt in hashing?",
+  "options": [
+   {
+    "pt": "Uma password",
+    "en": "A password"
+   },
+   {
+    "pt": "Dados aleatórios adicionados antes do hashing",
+    "en": "Random data added before hashing"
+   },
+   {
+    "pt": "Um algoritmo",
+    "en": "An algorithm"
+   },
+   {
+    "pt": "Uma chave",
+    "en": "A key"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O salt torna cada hash único, dificultando ataques com rainbow tables.",
+  "explanationEn": "Salt makes each hash unique, making rainbow table attacks harder."
+ },
+ {
+  "questionPt": "[Hashcat Q29] O que é uma rainbow table?",
+  "questionEn": "[Hashcat Q29] What is a rainbow table?",
+  "options": [
+   {
+    "pt": "Uma tabela de cores",
+    "en": "A color table"
+   },
+   {
+    "pt": "Tabela pré-computada de hashes para passwords comuns",
+    "en": "Pre-computed table of hashes for common passwords"
+   },
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Uma tabela de IPs",
+    "en": "An IP table"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Rainbow tables contêm pares password-hash pré-computados.",
+  "explanationEn": "Rainbow tables contain pre-computed password-hash pairs."
+ },
+ {
+  "questionPt": "[Hashcat Q30] O Hashcat e John devem ser usados apenas com autorização?",
+  "questionEn": "[Hashcat Q30] Should Hashcat and John only be used with authorization?",
+  "options": [
+   {
+    "pt": "Não, são livres",
+    "en": "No, they're free"
+   },
+   {
+    "pt": "Sim, apenas em testes autorizados",
+    "en": "Yes, only in authorized tests"
+   },
+   {
+    "pt": "Não há restrições",
+    "en": "No restrictions"
+   },
+   {
+    "pt": "Apenas em laboratório",
+    "en": "Only in lab"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Usar estas ferramentas sem autorização é ilegal.",
+  "explanationEn": "Using these tools without authorization is illegal."
+ },
+ {
+  "questionPt": "[Hashcat Q31] Qual o modo (-m) do Hashcat para MD5?",
+  "questionEn": "[Hashcat Q31] What is the Hashcat mode (-m) for MD5?",
+  "options": [
+   {
+    "pt": "100",
+    "en": "100"
+   },
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 0 é usado para hashes MD5.",
+  "explanationEn": "hashcat -m 0 is used for MD5 hashes."
+ },
+ {
+  "questionPt": "[Hashcat Q32] O que é um ataque de dicionário?",
+  "questionEn": "[Hashcat Q32] What is a dictionary attack?",
+  "options": [
+   {
+    "pt": "Ataque com todas as combinações",
+    "en": "All combinations attack"
+   },
+   {
+    "pt": "Ataque usando lista de palavras conhecidas",
+    "en": "Attack using list of known words"
+   },
+   {
+    "pt": "Ataque aleatório",
+    "en": "Random attack"
+   },
+   {
+    "pt": "Ataque por engenharia social",
+    "en": "Social engineering attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Um ataque de dicionário usa uma wordlist (ex: rockyou.txt).",
+  "explanationEn": "A dictionary attack uses a wordlist (e.g., rockyou.txt)."
+ },
+ {
+  "questionPt": "[Hashcat Q33] O que é a wordlist rockyou.txt?",
+  "questionEn": "[Hashcat Q33] What is the rockyou.txt wordlist?",
+  "options": [
+   {
+    "pt": "Uma lista de URLs",
+    "en": "A list of URLs"
+   },
+   {
+    "pt": "Lista de 14M+ passwords reais expostas em data breach",
+    "en": "List of 14M+ real passwords exposed in data breach"
+   },
+   {
+    "pt": "Uma lista de IPs",
+    "en": "A list of IPs"
+   },
+   {
+    "pt": "Uma lista de emails",
+    "en": "A list of emails"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "rockyou.txt contém mais de 14 milhões de passwords reais.",
+  "explanationEn": "rockyou.txt contains over 14 million real passwords."
+ },
+ {
+  "questionPt": "[Hashcat Q34] O Hashcat suporta GPU acceleration?",
+  "questionEn": "[Hashcat Q34] Does Hashcat support GPU acceleration?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas com CUDA",
+    "en": "Only with CUDA"
+   },
+   {
+    "pt": "Apenas com OpenCL",
+    "en": "Only with OpenCL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Hashcat suporta GPU via CUDA e OpenCL para máximo desempenho.",
+  "explanationEn": "Hashcat supports GPU via CUDA and OpenCL for maximum performance."
+ },
+ {
+  "questionPt": "[Hashcat Q35] Qual o modo do Hashcat para NTLM?",
+  "questionEn": "[Hashcat Q35] What is the Hashcat mode for NTLM?",
+  "options": [
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   },
+   {
+    "pt": "100",
+    "en": "100"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 1000 é usado para hashes NTLM (Windows).",
+  "explanationEn": "hashcat -m 1000 is used for NTLM hashes (Windows)."
+ },
+ {
+  "questionPt": "[Hashcat Q36] O que é um ataque de brute force?",
+  "questionEn": "[Hashcat Q36] What is a brute force attack?",
+  "options": [
+   {
+    "pt": "Ataque com wordlist",
+    "en": "Wordlist attack"
+   },
+   {
+    "pt": "Tentativa de todas as combinações possíveis",
+    "en": "Trying all possible combinations"
+   },
+   {
+    "pt": "Ataque social",
+    "en": "Social attack"
+   },
+   {
+    "pt": "Ataque man-in-the-middle",
+    "en": "Man-in-the-middle attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Brute force tenta todas as combinações até encontrar a correta.",
+  "explanationEn": "Brute force tries all combinations until finding the correct one."
+ },
+ {
+  "questionPt": "[Hashcat Q37] Qual a diferença entre Hashcat e John the Ripper?",
+  "questionEn": "[Hashcat Q37] What is the difference between Hashcat and John the Ripper?",
+  "options": [
+   {
+    "pt": "São iguais",
+    "en": "They're the same"
+   },
+   {
+    "pt": "Hashcat foca GPU; John é mais versátil em CPU",
+    "en": "Hashcat focuses on GPU; John is more versatile on CPU"
+   },
+   {
+    "pt": "John é mais rápido",
+    "en": "John is faster"
+   },
+   {
+    "pt": "Hashcat é pago",
+    "en": "Hashcat is paid"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Hashcat é otimizado para GPU; John the Ripper é mais flexível em CPU.",
+  "explanationEn": "Hashcat is optimized for GPU; John the Ripper is more flexible on CPU."
+ },
+ {
+  "questionPt": "[Hashcat Q38] O que é um salt em hashing?",
+  "questionEn": "[Hashcat Q38] What is a salt in hashing?",
+  "options": [
+   {
+    "pt": "Uma password",
+    "en": "A password"
+   },
+   {
+    "pt": "Dados aleatórios adicionados antes do hashing",
+    "en": "Random data added before hashing"
+   },
+   {
+    "pt": "Um algoritmo",
+    "en": "An algorithm"
+   },
+   {
+    "pt": "Uma chave",
+    "en": "A key"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O salt torna cada hash único, dificultando ataques com rainbow tables.",
+  "explanationEn": "Salt makes each hash unique, making rainbow table attacks harder."
+ },
+ {
+  "questionPt": "[Hashcat Q39] O que é uma rainbow table?",
+  "questionEn": "[Hashcat Q39] What is a rainbow table?",
+  "options": [
+   {
+    "pt": "Uma tabela de cores",
+    "en": "A color table"
+   },
+   {
+    "pt": "Tabela pré-computada de hashes para passwords comuns",
+    "en": "Pre-computed table of hashes for common passwords"
+   },
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Uma tabela de IPs",
+    "en": "An IP table"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Rainbow tables contêm pares password-hash pré-computados.",
+  "explanationEn": "Rainbow tables contain pre-computed password-hash pairs."
+ },
+ {
+  "questionPt": "[Hashcat Q40] O Hashcat e John devem ser usados apenas com autorização?",
+  "questionEn": "[Hashcat Q40] Should Hashcat and John only be used with authorization?",
+  "options": [
+   {
+    "pt": "Não, são livres",
+    "en": "No, they're free"
+   },
+   {
+    "pt": "Sim, apenas em testes autorizados",
+    "en": "Yes, only in authorized tests"
+   },
+   {
+    "pt": "Não há restrições",
+    "en": "No restrictions"
+   },
+   {
+    "pt": "Apenas em laboratório",
+    "en": "Only in lab"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Usar estas ferramentas sem autorização é ilegal.",
+  "explanationEn": "Using these tools without authorization is illegal."
+ },
+ {
+  "questionPt": "[Hashcat Q41] Qual o modo (-m) do Hashcat para MD5?",
+  "questionEn": "[Hashcat Q41] What is the Hashcat mode (-m) for MD5?",
+  "options": [
+   {
+    "pt": "100",
+    "en": "100"
+   },
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 0 é usado para hashes MD5.",
+  "explanationEn": "hashcat -m 0 is used for MD5 hashes."
+ },
+ {
+  "questionPt": "[Hashcat Q42] O que é um ataque de dicionário?",
+  "questionEn": "[Hashcat Q42] What is a dictionary attack?",
+  "options": [
+   {
+    "pt": "Ataque com todas as combinações",
+    "en": "All combinations attack"
+   },
+   {
+    "pt": "Ataque usando lista de palavras conhecidas",
+    "en": "Attack using list of known words"
+   },
+   {
+    "pt": "Ataque aleatório",
+    "en": "Random attack"
+   },
+   {
+    "pt": "Ataque por engenharia social",
+    "en": "Social engineering attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Um ataque de dicionário usa uma wordlist (ex: rockyou.txt).",
+  "explanationEn": "A dictionary attack uses a wordlist (e.g., rockyou.txt)."
+ },
+ {
+  "questionPt": "[Hashcat Q43] O que é a wordlist rockyou.txt?",
+  "questionEn": "[Hashcat Q43] What is the rockyou.txt wordlist?",
+  "options": [
+   {
+    "pt": "Uma lista de URLs",
+    "en": "A list of URLs"
+   },
+   {
+    "pt": "Lista de 14M+ passwords reais expostas em data breach",
+    "en": "List of 14M+ real passwords exposed in data breach"
+   },
+   {
+    "pt": "Uma lista de IPs",
+    "en": "A list of IPs"
+   },
+   {
+    "pt": "Uma lista de emails",
+    "en": "A list of emails"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "rockyou.txt contém mais de 14 milhões de passwords reais.",
+  "explanationEn": "rockyou.txt contains over 14 million real passwords."
+ },
+ {
+  "questionPt": "[Hashcat Q44] O Hashcat suporta GPU acceleration?",
+  "questionEn": "[Hashcat Q44] Does Hashcat support GPU acceleration?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas com CUDA",
+    "en": "Only with CUDA"
+   },
+   {
+    "pt": "Apenas com OpenCL",
+    "en": "Only with OpenCL"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Hashcat suporta GPU via CUDA e OpenCL para máximo desempenho.",
+  "explanationEn": "Hashcat supports GPU via CUDA and OpenCL for maximum performance."
+ },
+ {
+  "questionPt": "[Hashcat Q45] Qual o modo do Hashcat para NTLM?",
+  "questionEn": "[Hashcat Q45] What is the Hashcat mode for NTLM?",
+  "options": [
+   {
+    "pt": "0",
+    "en": "0"
+   },
+   {
+    "pt": "1000",
+    "en": "1000"
+   },
+   {
+    "pt": "500",
+    "en": "500"
+   },
+   {
+    "pt": "100",
+    "en": "100"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "hashcat -m 1000 é usado para hashes NTLM (Windows).",
+  "explanationEn": "hashcat -m 1000 is used for NTLM hashes (Windows)."
+ },
+ {
+  "questionPt": "[Hashcat Q46] O que é um ataque de brute force?",
+  "questionEn": "[Hashcat Q46] What is a brute force attack?",
+  "options": [
+   {
+    "pt": "Ataque com wordlist",
+    "en": "Wordlist attack"
+   },
+   {
+    "pt": "Tentativa de todas as combinações possíveis",
+    "en": "Trying all possible combinations"
+   },
+   {
+    "pt": "Ataque social",
+    "en": "Social attack"
+   },
+   {
+    "pt": "Ataque man-in-the-middle",
+    "en": "Man-in-the-middle attack"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Brute force tenta todas as combinações até encontrar a correta.",
+  "explanationEn": "Brute force tries all combinations until finding the correct one."
+ },
+ {
+  "questionPt": "[Hashcat Q47] Qual a diferença entre Hashcat e John the Ripper?",
+  "questionEn": "[Hashcat Q47] What is the difference between Hashcat and John the Ripper?",
+  "options": [
+   {
+    "pt": "São iguais",
+    "en": "They're the same"
+   },
+   {
+    "pt": "Hashcat foca GPU; John é mais versátil em CPU",
+    "en": "Hashcat focuses on GPU; John is more versatile on CPU"
+   },
+   {
+    "pt": "John é mais rápido",
+    "en": "John is faster"
+   },
+   {
+    "pt": "Hashcat é pago",
+    "en": "Hashcat is paid"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Hashcat é otimizado para GPU; John the Ripper é mais flexível em CPU.",
+  "explanationEn": "Hashcat is optimized for GPU; John the Ripper is more flexible on CPU."
+ },
+ {
+  "questionPt": "[Hashcat Q48] O que é um salt em hashing?",
+  "questionEn": "[Hashcat Q48] What is a salt in hashing?",
+  "options": [
+   {
+    "pt": "Uma password",
+    "en": "A password"
+   },
+   {
+    "pt": "Dados aleatórios adicionados antes do hashing",
+    "en": "Random data added before hashing"
+   },
+   {
+    "pt": "Um algoritmo",
+    "en": "An algorithm"
+   },
+   {
+    "pt": "Uma chave",
+    "en": "A key"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O salt torna cada hash único, dificultando ataques com rainbow tables.",
+  "explanationEn": "Salt makes each hash unique, making rainbow table attacks harder."
+ },
+ {
+  "questionPt": "[Hashcat Q49] O que é uma rainbow table?",
+  "questionEn": "[Hashcat Q49] What is a rainbow table?",
+  "options": [
+   {
+    "pt": "Uma tabela de cores",
+    "en": "A color table"
+   },
+   {
+    "pt": "Tabela pré-computada de hashes para passwords comuns",
+    "en": "Pre-computed table of hashes for common passwords"
+   },
+   {
+    "pt": "Uma tabela SQL",
+    "en": "An SQL table"
+   },
+   {
+    "pt": "Uma tabela de IPs",
+    "en": "An IP table"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Rainbow tables contêm pares password-hash pré-computados.",
+  "explanationEn": "Rainbow tables contain pre-computed password-hash pairs."
+ },
+ {
+  "questionPt": "[Hashcat Q50] O Hashcat e John devem ser usados apenas com autorização?",
+  "questionEn": "[Hashcat Q50] Should Hashcat and John only be used with authorization?",
+  "options": [
+   {
+    "pt": "Não, são livres",
+    "en": "No, they're free"
+   },
+   {
+    "pt": "Sim, apenas em testes autorizados",
+    "en": "Yes, only in authorized tests"
+   },
+   {
+    "pt": "Não há restrições",
+    "en": "No restrictions"
+   },
+   {
+    "pt": "Apenas em laboratório",
+    "en": "Only in lab"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "Usar estas ferramentas sem autorização é ilegal.",
+  "explanationEn": "Using these tools without authorization is illegal."
+ }
+]

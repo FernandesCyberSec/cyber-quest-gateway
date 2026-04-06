@@ -1,0 +1,1252 @@
+[
+ {
+  "questionPt": "Qual o porto padrão do proxy do Burp Suite?",
+  "questionEn": "What is the default Burp Suite proxy port?",
+  "options": [
+   {
+    "pt": "8888",
+    "en": "8888"
+   },
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "3128",
+    "en": "3128"
+   },
+   {
+    "pt": "9090",
+    "en": "9090"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Burp Suite usa o porto 8080 por defeito para o proxy.",
+  "explanationEn": "Burp Suite uses port 8080 by default for the proxy."
+ },
+ {
+  "questionPt": "O que é o Burp Repeater?",
+  "questionEn": "What is Burp Repeater?",
+  "options": [
+   {
+    "pt": "Scanner automático",
+    "en": "Automatic scanner"
+   },
+   {
+    "pt": "Ferramenta para reenviar e modificar pedidos HTTP manualmente",
+    "en": "Tool to resend and modify HTTP requests manually"
+   },
+   {
+    "pt": "Proxy",
+    "en": "Proxy"
+   },
+   {
+    "pt": "Crawler",
+    "en": "Crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Repeater permite modificar e reenviar pedidos para testar diferentes inputs.",
+  "explanationEn": "Repeater allows modifying and resending requests to test different inputs."
+ },
+ {
+  "questionPt": "O que é o Burp Intruder?",
+  "questionEn": "What is Burp Intruder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta de ataques automatizados (brute force, fuzzing)",
+    "en": "Automated attack tool (brute force, fuzzing)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Intruder automatiza ataques como brute force e fuzzing.",
+  "explanationEn": "Intruder automates attacks like brute force and fuzzing."
+ },
+ {
+  "questionPt": "O Burp Suite Community Edition é gratuito?",
+  "questionEn": "Is Burp Suite Community Edition free?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas trial",
+    "en": "Only trial"
+   },
+   {
+    "pt": "Apenas para estudantes",
+    "en": "Only for students"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A Community Edition é gratuita com funcionalidades limitadas.",
+  "explanationEn": "Community Edition is free with limited features."
+ },
+ {
+  "questionPt": "O que é o Burp Decoder?",
+  "questionEn": "What is Burp Decoder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta para codificar/descodificar dados (Base64, URL, etc.)",
+    "en": "Tool to encode/decode data (Base64, URL, etc.)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um crawler",
+    "en": "A crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Decoder converte dados entre diferentes formatos de codificação.",
+  "explanationEn": "Decoder converts data between different encoding formats."
+ },
+ {
+  "questionPt": "O que é o Burp Collaborator?",
+  "questionEn": "What is Burp Collaborator?",
+  "options": [
+   {
+    "pt": "Ferramenta de equipa",
+    "en": "Team tool"
+   },
+   {
+    "pt": "Servidor externo para detetar interações out-of-band",
+    "en": "External server to detect out-of-band interactions"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Collaborator deteta vulnerabilidades que causam interações out-of-band.",
+  "explanationEn": "Collaborator detects vulnerabilities causing out-of-band interactions."
+ },
+ {
+  "questionPt": "Como instalar certificado SSL do Burp no browser?",
+  "questionEn": "How to install Burp's SSL certificate in the browser?",
+  "options": [
+   {
+    "pt": "Não é necessário",
+    "en": "Not necessary"
+   },
+   {
+    "pt": "Aceder a http://burp e descarregar o certificado CA",
+    "en": "Access http://burp and download the CA certificate"
+   },
+   {
+    "pt": "Desativar SSL",
+    "en": "Disable SSL"
+   },
+   {
+    "pt": "Usar modo incógnito",
+    "en": "Use incognito mode"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O certificado CA do Burp permite interceptar tráfego HTTPS.",
+  "explanationEn": "Burp's CA certificate allows intercepting HTTPS traffic."
+ },
+ {
+  "questionPt": "O que é o Burp Scanner?",
+  "questionEn": "What is Burp Scanner?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Scanner automático de vulnerabilidades web (apenas Pro)",
+    "en": "Automatic web vulnerability scanner (Pro only)"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   },
+   {
+    "pt": "Um repeater",
+    "en": "A repeater"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Scanner automático está disponível apenas na versão Professional.",
+  "explanationEn": "The automatic Scanner is only available in the Professional version."
+ },
+ {
+  "questionPt": "O que é o Burp Comparer?",
+  "questionEn": "What is Burp Comparer?",
+  "options": [
+   {
+    "pt": "Comparador de proxies",
+    "en": "Proxy comparator"
+   },
+   {
+    "pt": "Ferramenta para comparar duas respostas/pedidos HTTP",
+    "en": "Tool to compare two HTTP responses/requests"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Comparer permite comparar diferenças entre pedidos ou respostas.",
+  "explanationEn": "Comparer allows comparing differences between requests or responses."
+ },
+ {
+  "questionPt": "O Burp Suite suporta extensões?",
+  "questionEn": "Does Burp Suite support extensions?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, via BApp Store",
+    "en": "Yes, via BApp Store"
+   },
+   {
+    "pt": "Apenas na versão Enterprise",
+    "en": "Only in Enterprise version"
+   },
+   {
+    "pt": "Apenas scripts Python",
+    "en": "Only Python scripts"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O BApp Store tem extensões desenvolvidas pela comunidade e PortSwigger.",
+  "explanationEn": "BApp Store has extensions developed by the community and PortSwigger."
+ },
+ {
+  "questionPt": "[Burp Suite Q11] Qual o porto padrão do proxy do Burp Suite?",
+  "questionEn": "[Burp Suite Q11] What is the default Burp Suite proxy port?",
+  "options": [
+   {
+    "pt": "8888",
+    "en": "8888"
+   },
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "3128",
+    "en": "3128"
+   },
+   {
+    "pt": "9090",
+    "en": "9090"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Burp Suite usa o porto 8080 por defeito para o proxy.",
+  "explanationEn": "Burp Suite uses port 8080 by default for the proxy."
+ },
+ {
+  "questionPt": "[Burp Suite Q12] O que é o Burp Repeater?",
+  "questionEn": "[Burp Suite Q12] What is Burp Repeater?",
+  "options": [
+   {
+    "pt": "Scanner automático",
+    "en": "Automatic scanner"
+   },
+   {
+    "pt": "Ferramenta para reenviar e modificar pedidos HTTP manualmente",
+    "en": "Tool to resend and modify HTTP requests manually"
+   },
+   {
+    "pt": "Proxy",
+    "en": "Proxy"
+   },
+   {
+    "pt": "Crawler",
+    "en": "Crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Repeater permite modificar e reenviar pedidos para testar diferentes inputs.",
+  "explanationEn": "Repeater allows modifying and resending requests to test different inputs."
+ },
+ {
+  "questionPt": "[Burp Suite Q13] O que é o Burp Intruder?",
+  "questionEn": "[Burp Suite Q13] What is Burp Intruder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta de ataques automatizados (brute force, fuzzing)",
+    "en": "Automated attack tool (brute force, fuzzing)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Intruder automatiza ataques como brute force e fuzzing.",
+  "explanationEn": "Intruder automates attacks like brute force and fuzzing."
+ },
+ {
+  "questionPt": "[Burp Suite Q14] O Burp Suite Community Edition é gratuito?",
+  "questionEn": "[Burp Suite Q14] Is Burp Suite Community Edition free?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas trial",
+    "en": "Only trial"
+   },
+   {
+    "pt": "Apenas para estudantes",
+    "en": "Only for students"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A Community Edition é gratuita com funcionalidades limitadas.",
+  "explanationEn": "Community Edition is free with limited features."
+ },
+ {
+  "questionPt": "[Burp Suite Q15] O que é o Burp Decoder?",
+  "questionEn": "[Burp Suite Q15] What is Burp Decoder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta para codificar/descodificar dados (Base64, URL, etc.)",
+    "en": "Tool to encode/decode data (Base64, URL, etc.)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um crawler",
+    "en": "A crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Decoder converte dados entre diferentes formatos de codificação.",
+  "explanationEn": "Decoder converts data between different encoding formats."
+ },
+ {
+  "questionPt": "[Burp Suite Q16] O que é o Burp Collaborator?",
+  "questionEn": "[Burp Suite Q16] What is Burp Collaborator?",
+  "options": [
+   {
+    "pt": "Ferramenta de equipa",
+    "en": "Team tool"
+   },
+   {
+    "pt": "Servidor externo para detetar interações out-of-band",
+    "en": "External server to detect out-of-band interactions"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Collaborator deteta vulnerabilidades que causam interações out-of-band.",
+  "explanationEn": "Collaborator detects vulnerabilities causing out-of-band interactions."
+ },
+ {
+  "questionPt": "[Burp Suite Q17] Como instalar certificado SSL do Burp no browser?",
+  "questionEn": "[Burp Suite Q17] How to install Burp's SSL certificate in the browser?",
+  "options": [
+   {
+    "pt": "Não é necessário",
+    "en": "Not necessary"
+   },
+   {
+    "pt": "Aceder a http://burp e descarregar o certificado CA",
+    "en": "Access http://burp and download the CA certificate"
+   },
+   {
+    "pt": "Desativar SSL",
+    "en": "Disable SSL"
+   },
+   {
+    "pt": "Usar modo incógnito",
+    "en": "Use incognito mode"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O certificado CA do Burp permite interceptar tráfego HTTPS.",
+  "explanationEn": "Burp's CA certificate allows intercepting HTTPS traffic."
+ },
+ {
+  "questionPt": "[Burp Suite Q18] O que é o Burp Scanner?",
+  "questionEn": "[Burp Suite Q18] What is Burp Scanner?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Scanner automático de vulnerabilidades web (apenas Pro)",
+    "en": "Automatic web vulnerability scanner (Pro only)"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   },
+   {
+    "pt": "Um repeater",
+    "en": "A repeater"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Scanner automático está disponível apenas na versão Professional.",
+  "explanationEn": "The automatic Scanner is only available in the Professional version."
+ },
+ {
+  "questionPt": "[Burp Suite Q19] O que é o Burp Comparer?",
+  "questionEn": "[Burp Suite Q19] What is Burp Comparer?",
+  "options": [
+   {
+    "pt": "Comparador de proxies",
+    "en": "Proxy comparator"
+   },
+   {
+    "pt": "Ferramenta para comparar duas respostas/pedidos HTTP",
+    "en": "Tool to compare two HTTP responses/requests"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Comparer permite comparar diferenças entre pedidos ou respostas.",
+  "explanationEn": "Comparer allows comparing differences between requests or responses."
+ },
+ {
+  "questionPt": "[Burp Suite Q20] O Burp Suite suporta extensões?",
+  "questionEn": "[Burp Suite Q20] Does Burp Suite support extensions?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, via BApp Store",
+    "en": "Yes, via BApp Store"
+   },
+   {
+    "pt": "Apenas na versão Enterprise",
+    "en": "Only in Enterprise version"
+   },
+   {
+    "pt": "Apenas scripts Python",
+    "en": "Only Python scripts"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O BApp Store tem extensões desenvolvidas pela comunidade e PortSwigger.",
+  "explanationEn": "BApp Store has extensions developed by the community and PortSwigger."
+ },
+ {
+  "questionPt": "[Burp Suite Q21] Qual o porto padrão do proxy do Burp Suite?",
+  "questionEn": "[Burp Suite Q21] What is the default Burp Suite proxy port?",
+  "options": [
+   {
+    "pt": "8888",
+    "en": "8888"
+   },
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "3128",
+    "en": "3128"
+   },
+   {
+    "pt": "9090",
+    "en": "9090"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Burp Suite usa o porto 8080 por defeito para o proxy.",
+  "explanationEn": "Burp Suite uses port 8080 by default for the proxy."
+ },
+ {
+  "questionPt": "[Burp Suite Q22] O que é o Burp Repeater?",
+  "questionEn": "[Burp Suite Q22] What is Burp Repeater?",
+  "options": [
+   {
+    "pt": "Scanner automático",
+    "en": "Automatic scanner"
+   },
+   {
+    "pt": "Ferramenta para reenviar e modificar pedidos HTTP manualmente",
+    "en": "Tool to resend and modify HTTP requests manually"
+   },
+   {
+    "pt": "Proxy",
+    "en": "Proxy"
+   },
+   {
+    "pt": "Crawler",
+    "en": "Crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Repeater permite modificar e reenviar pedidos para testar diferentes inputs.",
+  "explanationEn": "Repeater allows modifying and resending requests to test different inputs."
+ },
+ {
+  "questionPt": "[Burp Suite Q23] O que é o Burp Intruder?",
+  "questionEn": "[Burp Suite Q23] What is Burp Intruder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta de ataques automatizados (brute force, fuzzing)",
+    "en": "Automated attack tool (brute force, fuzzing)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Intruder automatiza ataques como brute force e fuzzing.",
+  "explanationEn": "Intruder automates attacks like brute force and fuzzing."
+ },
+ {
+  "questionPt": "[Burp Suite Q24] O Burp Suite Community Edition é gratuito?",
+  "questionEn": "[Burp Suite Q24] Is Burp Suite Community Edition free?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas trial",
+    "en": "Only trial"
+   },
+   {
+    "pt": "Apenas para estudantes",
+    "en": "Only for students"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A Community Edition é gratuita com funcionalidades limitadas.",
+  "explanationEn": "Community Edition is free with limited features."
+ },
+ {
+  "questionPt": "[Burp Suite Q25] O que é o Burp Decoder?",
+  "questionEn": "[Burp Suite Q25] What is Burp Decoder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta para codificar/descodificar dados (Base64, URL, etc.)",
+    "en": "Tool to encode/decode data (Base64, URL, etc.)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um crawler",
+    "en": "A crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Decoder converte dados entre diferentes formatos de codificação.",
+  "explanationEn": "Decoder converts data between different encoding formats."
+ },
+ {
+  "questionPt": "[Burp Suite Q26] O que é o Burp Collaborator?",
+  "questionEn": "[Burp Suite Q26] What is Burp Collaborator?",
+  "options": [
+   {
+    "pt": "Ferramenta de equipa",
+    "en": "Team tool"
+   },
+   {
+    "pt": "Servidor externo para detetar interações out-of-band",
+    "en": "External server to detect out-of-band interactions"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Collaborator deteta vulnerabilidades que causam interações out-of-band.",
+  "explanationEn": "Collaborator detects vulnerabilities causing out-of-band interactions."
+ },
+ {
+  "questionPt": "[Burp Suite Q27] Como instalar certificado SSL do Burp no browser?",
+  "questionEn": "[Burp Suite Q27] How to install Burp's SSL certificate in the browser?",
+  "options": [
+   {
+    "pt": "Não é necessário",
+    "en": "Not necessary"
+   },
+   {
+    "pt": "Aceder a http://burp e descarregar o certificado CA",
+    "en": "Access http://burp and download the CA certificate"
+   },
+   {
+    "pt": "Desativar SSL",
+    "en": "Disable SSL"
+   },
+   {
+    "pt": "Usar modo incógnito",
+    "en": "Use incognito mode"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O certificado CA do Burp permite interceptar tráfego HTTPS.",
+  "explanationEn": "Burp's CA certificate allows intercepting HTTPS traffic."
+ },
+ {
+  "questionPt": "[Burp Suite Q28] O que é o Burp Scanner?",
+  "questionEn": "[Burp Suite Q28] What is Burp Scanner?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Scanner automático de vulnerabilidades web (apenas Pro)",
+    "en": "Automatic web vulnerability scanner (Pro only)"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   },
+   {
+    "pt": "Um repeater",
+    "en": "A repeater"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Scanner automático está disponível apenas na versão Professional.",
+  "explanationEn": "The automatic Scanner is only available in the Professional version."
+ },
+ {
+  "questionPt": "[Burp Suite Q29] O que é o Burp Comparer?",
+  "questionEn": "[Burp Suite Q29] What is Burp Comparer?",
+  "options": [
+   {
+    "pt": "Comparador de proxies",
+    "en": "Proxy comparator"
+   },
+   {
+    "pt": "Ferramenta para comparar duas respostas/pedidos HTTP",
+    "en": "Tool to compare two HTTP responses/requests"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Comparer permite comparar diferenças entre pedidos ou respostas.",
+  "explanationEn": "Comparer allows comparing differences between requests or responses."
+ },
+ {
+  "questionPt": "[Burp Suite Q30] O Burp Suite suporta extensões?",
+  "questionEn": "[Burp Suite Q30] Does Burp Suite support extensions?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, via BApp Store",
+    "en": "Yes, via BApp Store"
+   },
+   {
+    "pt": "Apenas na versão Enterprise",
+    "en": "Only in Enterprise version"
+   },
+   {
+    "pt": "Apenas scripts Python",
+    "en": "Only Python scripts"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O BApp Store tem extensões desenvolvidas pela comunidade e PortSwigger.",
+  "explanationEn": "BApp Store has extensions developed by the community and PortSwigger."
+ },
+ {
+  "questionPt": "[Burp Suite Q31] Qual o porto padrão do proxy do Burp Suite?",
+  "questionEn": "[Burp Suite Q31] What is the default Burp Suite proxy port?",
+  "options": [
+   {
+    "pt": "8888",
+    "en": "8888"
+   },
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "3128",
+    "en": "3128"
+   },
+   {
+    "pt": "9090",
+    "en": "9090"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Burp Suite usa o porto 8080 por defeito para o proxy.",
+  "explanationEn": "Burp Suite uses port 8080 by default for the proxy."
+ },
+ {
+  "questionPt": "[Burp Suite Q32] O que é o Burp Repeater?",
+  "questionEn": "[Burp Suite Q32] What is Burp Repeater?",
+  "options": [
+   {
+    "pt": "Scanner automático",
+    "en": "Automatic scanner"
+   },
+   {
+    "pt": "Ferramenta para reenviar e modificar pedidos HTTP manualmente",
+    "en": "Tool to resend and modify HTTP requests manually"
+   },
+   {
+    "pt": "Proxy",
+    "en": "Proxy"
+   },
+   {
+    "pt": "Crawler",
+    "en": "Crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Repeater permite modificar e reenviar pedidos para testar diferentes inputs.",
+  "explanationEn": "Repeater allows modifying and resending requests to test different inputs."
+ },
+ {
+  "questionPt": "[Burp Suite Q33] O que é o Burp Intruder?",
+  "questionEn": "[Burp Suite Q33] What is Burp Intruder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta de ataques automatizados (brute force, fuzzing)",
+    "en": "Automated attack tool (brute force, fuzzing)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Intruder automatiza ataques como brute force e fuzzing.",
+  "explanationEn": "Intruder automates attacks like brute force and fuzzing."
+ },
+ {
+  "questionPt": "[Burp Suite Q34] O Burp Suite Community Edition é gratuito?",
+  "questionEn": "[Burp Suite Q34] Is Burp Suite Community Edition free?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas trial",
+    "en": "Only trial"
+   },
+   {
+    "pt": "Apenas para estudantes",
+    "en": "Only for students"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A Community Edition é gratuita com funcionalidades limitadas.",
+  "explanationEn": "Community Edition is free with limited features."
+ },
+ {
+  "questionPt": "[Burp Suite Q35] O que é o Burp Decoder?",
+  "questionEn": "[Burp Suite Q35] What is Burp Decoder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta para codificar/descodificar dados (Base64, URL, etc.)",
+    "en": "Tool to encode/decode data (Base64, URL, etc.)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um crawler",
+    "en": "A crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Decoder converte dados entre diferentes formatos de codificação.",
+  "explanationEn": "Decoder converts data between different encoding formats."
+ },
+ {
+  "questionPt": "[Burp Suite Q36] O que é o Burp Collaborator?",
+  "questionEn": "[Burp Suite Q36] What is Burp Collaborator?",
+  "options": [
+   {
+    "pt": "Ferramenta de equipa",
+    "en": "Team tool"
+   },
+   {
+    "pt": "Servidor externo para detetar interações out-of-band",
+    "en": "External server to detect out-of-band interactions"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Collaborator deteta vulnerabilidades que causam interações out-of-band.",
+  "explanationEn": "Collaborator detects vulnerabilities causing out-of-band interactions."
+ },
+ {
+  "questionPt": "[Burp Suite Q37] Como instalar certificado SSL do Burp no browser?",
+  "questionEn": "[Burp Suite Q37] How to install Burp's SSL certificate in the browser?",
+  "options": [
+   {
+    "pt": "Não é necessário",
+    "en": "Not necessary"
+   },
+   {
+    "pt": "Aceder a http://burp e descarregar o certificado CA",
+    "en": "Access http://burp and download the CA certificate"
+   },
+   {
+    "pt": "Desativar SSL",
+    "en": "Disable SSL"
+   },
+   {
+    "pt": "Usar modo incógnito",
+    "en": "Use incognito mode"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O certificado CA do Burp permite interceptar tráfego HTTPS.",
+  "explanationEn": "Burp's CA certificate allows intercepting HTTPS traffic."
+ },
+ {
+  "questionPt": "[Burp Suite Q38] O que é o Burp Scanner?",
+  "questionEn": "[Burp Suite Q38] What is Burp Scanner?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Scanner automático de vulnerabilidades web (apenas Pro)",
+    "en": "Automatic web vulnerability scanner (Pro only)"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   },
+   {
+    "pt": "Um repeater",
+    "en": "A repeater"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Scanner automático está disponível apenas na versão Professional.",
+  "explanationEn": "The automatic Scanner is only available in the Professional version."
+ },
+ {
+  "questionPt": "[Burp Suite Q39] O que é o Burp Comparer?",
+  "questionEn": "[Burp Suite Q39] What is Burp Comparer?",
+  "options": [
+   {
+    "pt": "Comparador de proxies",
+    "en": "Proxy comparator"
+   },
+   {
+    "pt": "Ferramenta para comparar duas respostas/pedidos HTTP",
+    "en": "Tool to compare two HTTP responses/requests"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Comparer permite comparar diferenças entre pedidos ou respostas.",
+  "explanationEn": "Comparer allows comparing differences between requests or responses."
+ },
+ {
+  "questionPt": "[Burp Suite Q40] O Burp Suite suporta extensões?",
+  "questionEn": "[Burp Suite Q40] Does Burp Suite support extensions?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, via BApp Store",
+    "en": "Yes, via BApp Store"
+   },
+   {
+    "pt": "Apenas na versão Enterprise",
+    "en": "Only in Enterprise version"
+   },
+   {
+    "pt": "Apenas scripts Python",
+    "en": "Only Python scripts"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O BApp Store tem extensões desenvolvidas pela comunidade e PortSwigger.",
+  "explanationEn": "BApp Store has extensions developed by the community and PortSwigger."
+ },
+ {
+  "questionPt": "[Burp Suite Q41] Qual o porto padrão do proxy do Burp Suite?",
+  "questionEn": "[Burp Suite Q41] What is the default Burp Suite proxy port?",
+  "options": [
+   {
+    "pt": "8888",
+    "en": "8888"
+   },
+   {
+    "pt": "8080",
+    "en": "8080"
+   },
+   {
+    "pt": "3128",
+    "en": "3128"
+   },
+   {
+    "pt": "9090",
+    "en": "9090"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Burp Suite usa o porto 8080 por defeito para o proxy.",
+  "explanationEn": "Burp Suite uses port 8080 by default for the proxy."
+ },
+ {
+  "questionPt": "[Burp Suite Q42] O que é o Burp Repeater?",
+  "questionEn": "[Burp Suite Q42] What is Burp Repeater?",
+  "options": [
+   {
+    "pt": "Scanner automático",
+    "en": "Automatic scanner"
+   },
+   {
+    "pt": "Ferramenta para reenviar e modificar pedidos HTTP manualmente",
+    "en": "Tool to resend and modify HTTP requests manually"
+   },
+   {
+    "pt": "Proxy",
+    "en": "Proxy"
+   },
+   {
+    "pt": "Crawler",
+    "en": "Crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Repeater permite modificar e reenviar pedidos para testar diferentes inputs.",
+  "explanationEn": "Repeater allows modifying and resending requests to test different inputs."
+ },
+ {
+  "questionPt": "[Burp Suite Q43] O que é o Burp Intruder?",
+  "questionEn": "[Burp Suite Q43] What is Burp Intruder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta de ataques automatizados (brute force, fuzzing)",
+    "en": "Automated attack tool (brute force, fuzzing)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Intruder automatiza ataques como brute force e fuzzing.",
+  "explanationEn": "Intruder automates attacks like brute force and fuzzing."
+ },
+ {
+  "questionPt": "[Burp Suite Q44] O Burp Suite Community Edition é gratuito?",
+  "questionEn": "[Burp Suite Q44] Is Burp Suite Community Edition free?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim",
+    "en": "Yes"
+   },
+   {
+    "pt": "Apenas trial",
+    "en": "Only trial"
+   },
+   {
+    "pt": "Apenas para estudantes",
+    "en": "Only for students"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "A Community Edition é gratuita com funcionalidades limitadas.",
+  "explanationEn": "Community Edition is free with limited features."
+ },
+ {
+  "questionPt": "[Burp Suite Q45] O que é o Burp Decoder?",
+  "questionEn": "[Burp Suite Q45] What is Burp Decoder?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Ferramenta para codificar/descodificar dados (Base64, URL, etc.)",
+    "en": "Tool to encode/decode data (Base64, URL, etc.)"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um crawler",
+    "en": "A crawler"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Decoder converte dados entre diferentes formatos de codificação.",
+  "explanationEn": "Decoder converts data between different encoding formats."
+ },
+ {
+  "questionPt": "[Burp Suite Q46] O que é o Burp Collaborator?",
+  "questionEn": "[Burp Suite Q46] What is Burp Collaborator?",
+  "options": [
+   {
+    "pt": "Ferramenta de equipa",
+    "en": "Team tool"
+   },
+   {
+    "pt": "Servidor externo para detetar interações out-of-band",
+    "en": "External server to detect out-of-band interactions"
+   },
+   {
+    "pt": "Um plugin",
+    "en": "A plugin"
+   },
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Collaborator deteta vulnerabilidades que causam interações out-of-band.",
+  "explanationEn": "Collaborator detects vulnerabilities causing out-of-band interactions."
+ },
+ {
+  "questionPt": "[Burp Suite Q47] Como instalar certificado SSL do Burp no browser?",
+  "questionEn": "[Burp Suite Q47] How to install Burp's SSL certificate in the browser?",
+  "options": [
+   {
+    "pt": "Não é necessário",
+    "en": "Not necessary"
+   },
+   {
+    "pt": "Aceder a http://burp e descarregar o certificado CA",
+    "en": "Access http://burp and download the CA certificate"
+   },
+   {
+    "pt": "Desativar SSL",
+    "en": "Disable SSL"
+   },
+   {
+    "pt": "Usar modo incógnito",
+    "en": "Use incognito mode"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O certificado CA do Burp permite interceptar tráfego HTTPS.",
+  "explanationEn": "Burp's CA certificate allows intercepting HTTPS traffic."
+ },
+ {
+  "questionPt": "[Burp Suite Q48] O que é o Burp Scanner?",
+  "questionEn": "[Burp Suite Q48] What is Burp Scanner?",
+  "options": [
+   {
+    "pt": "Um proxy",
+    "en": "A proxy"
+   },
+   {
+    "pt": "Scanner automático de vulnerabilidades web (apenas Pro)",
+    "en": "Automatic web vulnerability scanner (Pro only)"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   },
+   {
+    "pt": "Um repeater",
+    "en": "A repeater"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Scanner automático está disponível apenas na versão Professional.",
+  "explanationEn": "The automatic Scanner is only available in the Professional version."
+ },
+ {
+  "questionPt": "[Burp Suite Q49] O que é o Burp Comparer?",
+  "questionEn": "[Burp Suite Q49] What is Burp Comparer?",
+  "options": [
+   {
+    "pt": "Comparador de proxies",
+    "en": "Proxy comparator"
+   },
+   {
+    "pt": "Ferramenta para comparar duas respostas/pedidos HTTP",
+    "en": "Tool to compare two HTTP responses/requests"
+   },
+   {
+    "pt": "Um scanner",
+    "en": "A scanner"
+   },
+   {
+    "pt": "Um decoder",
+    "en": "A decoder"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O Comparer permite comparar diferenças entre pedidos ou respostas.",
+  "explanationEn": "Comparer allows comparing differences between requests or responses."
+ },
+ {
+  "questionPt": "[Burp Suite Q50] O Burp Suite suporta extensões?",
+  "questionEn": "[Burp Suite Q50] Does Burp Suite support extensions?",
+  "options": [
+   {
+    "pt": "Não",
+    "en": "No"
+   },
+   {
+    "pt": "Sim, via BApp Store",
+    "en": "Yes, via BApp Store"
+   },
+   {
+    "pt": "Apenas na versão Enterprise",
+    "en": "Only in Enterprise version"
+   },
+   {
+    "pt": "Apenas scripts Python",
+    "en": "Only Python scripts"
+   }
+  ],
+  "correctIndex": 1,
+  "explanationPt": "O BApp Store tem extensões desenvolvidas pela comunidade e PortSwigger.",
+  "explanationEn": "BApp Store has extensions developed by the community and PortSwigger."
+ }
+]
