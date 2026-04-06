@@ -124,7 +124,19 @@ export default function SIEMPage() {
         </TabsContent>
 
         <TabsContent value="quizzes" className="space-y-6 mt-6">
-          <QuizCard questions={siemQuiz} titlePt="Quiz SIEM" titleEn="SIEM Quiz" />
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              { file: "splunk", label: "Splunk" },
+              { file: "wazuh", label: "Wazuh" },
+              { file: "qradar", label: "QRadar" },
+              { file: "elastic", label: "Elastic SIEM" },
+            ].map((t2) => (
+              <div key={t2.file} className="p-4 rounded-lg border border-border bg-card">
+                <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t2.label} — 50 {t("Perguntas", "Questions")}</h3>
+                <QuizCard jsonPath={`/quiz-data/${t2.file}.json`} titlePt={`Quiz ${t2.label}`} titleEn={`${t2.label} Quiz`} sessionSize={10} />
+              </div>
+            ))}
+          </div>
           <div className="p-4 rounded-lg border border-border bg-card">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo — 1000 Perguntas", "Full Quiz — 1000 Questions")}</h3>
             <QuizCard jsonPath="/quiz-data/siem.json" titlePt="Quiz SIEM Completo" titleEn="Full SIEM Quiz" sessionSize={15} />

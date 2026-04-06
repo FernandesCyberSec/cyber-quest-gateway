@@ -197,9 +197,9 @@ export default function LegislacaoPage() {
         </TabsContent>
 
         <TabsContent value="quizzes" className="space-y-6 mt-6">
-          <QuizCard questions={nis2Quiz} titlePt="Quiz NIS2" titleEn="NIS2 Quiz" />
-          <QuizCard questions={doraQuiz} titlePt="Quiz DORA" titleEn="DORA Quiz" />
-          <QuizCard questions={isoQuiz} titlePt="Quiz ISO 27001" titleEn="ISO 27001 Quiz" />
+          <QuizCard jsonPath="/quiz-data/nis2.json" titlePt="Quiz NIS2 (50 Perguntas)" titleEn="NIS2 Quiz (50 Questions)" sessionSize={15} />
+          <QuizCard jsonPath="/quiz-data/dora.json" titlePt="Quiz DORA (50 Perguntas)" titleEn="DORA Quiz (50 Questions)" sessionSize={15} />
+          <QuizCard jsonPath="/quiz-data/iso27001.json" titlePt="Quiz ISO 27001 (50 Perguntas)" titleEn="ISO 27001 Quiz (50 Questions)" sessionSize={15} />
           <div className="mt-6 p-4 rounded-lg border border-border bg-card">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo — 1000 Perguntas", "Full Quiz — 1000 Questions")}</h3>
             <p className="text-xs text-muted-foreground mb-3">{t("Perguntas aleatórias de toda a legislação.", "Random questions from all legislation.")}</p>
