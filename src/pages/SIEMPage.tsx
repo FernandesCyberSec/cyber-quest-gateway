@@ -34,48 +34,6 @@ const siemTools = [
   },
 ];
 
-const siemQuiz: QuizQuestion[] = [
-  {
-    questionPt: "Qual destas ferramentas é open-source?",
-    questionEn: "Which of these tools is open-source?",
-    options: [
-      { pt: "Splunk Enterprise", en: "Splunk Enterprise" },
-      { pt: "Wazuh", en: "Wazuh" },
-      { pt: "IBM QRadar Enterprise", en: "IBM QRadar Enterprise" },
-      { pt: "ArcSight", en: "ArcSight" },
-    ],
-    correctIndex: 1,
-    explanationPt: "O Wazuh é completamente open-source e gratuito, sendo uma excelente opção para aprender SIEM.",
-    explanationEn: "Wazuh is completely open-source and free, being an excellent option for learning SIEM.",
-  },
-  {
-    questionPt: "O que significa SIEM?",
-    questionEn: "What does SIEM stand for?",
-    options: [
-      { pt: "Security Information and Event Management", en: "Security Information and Event Management" },
-      { pt: "System Integration and Event Monitoring", en: "System Integration and Event Monitoring" },
-      { pt: "Secure Internet and Email Management", en: "Secure Internet and Email Management" },
-      { pt: "Software Information and Error Management", en: "Software Information and Error Management" },
-    ],
-    correctIndex: 0,
-    explanationPt: "SIEM = Security Information and Event Management. Combina SIM e SEM numa única solução.",
-    explanationEn: "SIEM = Security Information and Event Management. Combines SIM and SEM into a single solution.",
-  },
-  {
-    questionPt: "Qual linguagem de query é usada no Splunk?",
-    questionEn: "Which query language is used in Splunk?",
-    options: [
-      { pt: "SQL", en: "SQL" },
-      { pt: "KQL", en: "KQL" },
-      { pt: "SPL", en: "SPL" },
-      { pt: "AQL", en: "AQL" },
-    ],
-    correctIndex: 2,
-    explanationPt: "SPL (Search Processing Language) é a linguagem proprietária do Splunk para pesquisa e análise de dados.",
-    explanationEn: "SPL (Search Processing Language) is Splunk's proprietary language for data search and analysis.",
-  },
-];
-
 const siemFlashcards: Flashcard[] = [
   { frontPt: "O que é um SIEM?", frontEn: "What is a SIEM?", backPt: "Sistema que recolhe, normaliza e correlaciona logs de múltiplas fontes para detetar ameaças de segurança em tempo real.", backEn: "System that collects, normalizes and correlates logs from multiple sources to detect security threats in real-time." },
   { frontPt: "O que é SPL?", frontEn: "What is SPL?", backPt: "Search Processing Language — linguagem do Splunk. Exemplo: index=main sourcetype=syslog | stats count by host", backEn: "Search Processing Language — Splunk's language. Example: index=main sourcetype=syslog | stats count by host" },

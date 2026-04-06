@@ -89,48 +89,6 @@ const distros = [
   },
 ];
 
-const linuxQuiz: QuizQuestion[] = [
-  {
-    questionPt: "Qual é o login padrão do Kali Linux?",
-    questionEn: "What is the default Kali Linux login?",
-    options: [
-      { pt: "root / toor", en: "root / toor" },
-      { pt: "kali / kali", en: "kali / kali" },
-      { pt: "admin / admin", en: "admin / admin" },
-      { pt: "user / password", en: "user / password" },
-    ],
-    correctIndex: 1,
-    explanationPt: "Desde 2020, o Kali Linux usa kali/kali como credenciais padrão em vez de root/toor.",
-    explanationEn: "Since 2020, Kali Linux uses kali/kali as default credentials instead of root/toor.",
-  },
-  {
-    questionPt: "Qual a principal diferença do Parrot OS face ao Kali?",
-    questionEn: "What is the main difference of Parrot OS compared to Kali?",
-    options: [
-      { pt: "Tem mais ferramentas", en: "Has more tools" },
-      { pt: "É mais leve e inclui AnonSurf", en: "Lighter and includes AnonSurf" },
-      { pt: "Usa Red Hat como base", en: "Uses Red Hat as base" },
-      { pt: "Não tem interface gráfica", en: "Has no graphical interface" },
-    ],
-    correctIndex: 1,
-    explanationPt: "O Parrot OS é mais leve, inclui AnonSurf para anonimato e tem uma edição Home para uso diário.",
-    explanationEn: "Parrot OS is lighter, includes AnonSurf for anonymity and has a Home edition for daily use.",
-  },
-  {
-    questionPt: "Que comando atualiza pacotes em Kali/Parrot?",
-    questionEn: "What command updates packages in Kali/Parrot?",
-    options: [
-      { pt: "yum update", en: "yum update" },
-      { pt: "sudo apt update && sudo apt upgrade", en: "sudo apt update && sudo apt upgrade" },
-      { pt: "pacman -Syu", en: "pacman -Syu" },
-      { pt: "brew update", en: "brew update" },
-    ],
-    correctIndex: 1,
-    explanationPt: "Ambas as distros são baseadas em Debian e usam o gestor de pacotes APT.",
-    explanationEn: "Both distros are Debian-based and use the APT package manager.",
-  },
-];
-
 export default function KaliParrotPage() {
   const { t } = useLang();
   return (

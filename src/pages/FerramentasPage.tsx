@@ -41,35 +41,6 @@ const tools = [
   },
 ];
 
-const toolsQuiz: QuizQuestion[] = [
-  {
-    questionPt: "Qual ferramenta é usada para análise de pacotes de rede?",
-    questionEn: "Which tool is used for network packet analysis?",
-    options: [
-      { pt: "Nmap", en: "Nmap" },
-      { pt: "Wireshark", en: "Wireshark" },
-      { pt: "Burp Suite", en: "Burp Suite" },
-      { pt: "Metasploit", en: "Metasploit" },
-    ],
-    correctIndex: 1,
-    explanationPt: "O Wireshark é o analisador de protocolos de rede mais popular, capturando e analisando pacotes em tempo real.",
-    explanationEn: "Wireshark is the most popular network protocol analyzer, capturing and analyzing packets in real-time.",
-  },
-  {
-    questionPt: "O que faz o comando 'nmap -sV'?",
-    questionEn: "What does 'nmap -sV' do?",
-    options: [
-      { pt: "Scan de vulnerabilidades", en: "Vulnerability scan" },
-      { pt: "Deteção de versão de serviços", en: "Service version detection" },
-      { pt: "Scan de sistema operativo", en: "OS scan" },
-      { pt: "Scan verboso", en: "Verbose scan" },
-    ],
-    correctIndex: 1,
-    explanationPt: "O flag -sV ativa a deteção de versão, tentando determinar o serviço e versão a correr em cada porta aberta.",
-    explanationEn: "The -sV flag enables version detection, trying to determine the service and version running on each open port.",
-  },
-];
-
 const toolsFlashcards: Flashcard[] = [
   { frontPt: "O que é um scan SYN?", frontEn: "What is a SYN scan?", backPt: "Scan 'stealth' que envia pacotes SYN sem completar o handshake TCP. Mais rápido e menos detetável que um connect scan.", backEn: "Stealth scan that sends SYN packets without completing the TCP handshake. Faster and less detectable than a connect scan." },
   { frontPt: "O que é um proxy de interceção?", frontEn: "What is an interception proxy?", backPt: "Ferramenta (ex: Burp Suite) que se coloca entre o browser e o servidor, permitindo ver e modificar pedidos HTTP/HTTPS.", backEn: "Tool (e.g., Burp Suite) placed between browser and server, allowing to view and modify HTTP/HTTPS requests." },
