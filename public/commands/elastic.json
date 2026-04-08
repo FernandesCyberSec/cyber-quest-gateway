@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "GET _cluster/health",
+    "descPt": "Saúde do cluster",
+    "descEn": "Cluster health"
+  },
+  {
+    "cmd": "GET _cat/indices?v",
+    "descPt": "Listar índices",
+    "descEn": "List indices"
+  },
+  {
+    "cmd": "GET _cat/nodes?v",
+    "descPt": "Listar nós",
+    "descEn": "List nodes"
+  },
+  {
+    "cmd": "GET _cat/shards?v",
+    "descPt": "Listar shards",
+    "descEn": "List shards"
+  },
+  {
+    "cmd": "PUT /my-index",
+    "descPt": "Criar índice",
+    "descEn": "Create index"
+  },
+  {
+    "cmd": "DELETE /my-index",
+    "descPt": "Apagar índice",
+    "descEn": "Delete index"
+  },
+  {
+    "cmd": "GET /my-index/_search",
+    "descPt": "Pesquisar num índice",
+    "descEn": "Search in an index"
+  },
+  {
+    "cmd": "GET /my-index/_count",
+    "descPt": "Contar documentos",
+    "descEn": "Count documents"
+  },
+  {
+    "cmd": "POST /my-index/_doc",
+    "descPt": "Indexar documento",
+    "descEn": "Index document"
+  },
+  {
+    "cmd": "GET /my-index/_mapping",
+    "descPt": "Ver mapeamento do índice",
+    "descEn": "View index mapping"
+  },
+  {
+    "cmd": "PUT /my-index/_mapping",
+    "descPt": "Atualizar mapeamento",
+    "descEn": "Update mapping"
+  },
+  {
+    "cmd": "GET /my-index/_settings",
+    "descPt": "Ver configurações do índice",
+    "descEn": "View index settings"
+  },
+  {
+    "cmd": "KQL: host.name: \"server1\"",
+    "descPt": "KQL: filtrar por hostname",
+    "descEn": "KQL: filter by hostname"
+  },
+  {
+    "cmd": "KQL: event.category: \"authentication\"",
+    "descPt": "KQL: eventos de autenticação",
+    "descEn": "KQL: authentication events"
+  },
+  {
+    "cmd": "KQL: source.ip: 192.168.1.0/24",
+    "descPt": "KQL: filtrar por sub-rede",
+    "descEn": "KQL: filter by subnet"
+  },
+  {
+    "cmd": "KQL: message: \"error\" AND severity: \"high\"",
+    "descPt": "KQL: erros de severidade alta",
+    "descEn": "KQL: high severity errors"
+  },
+  {
+    "cmd": "KQL: NOT destination.port: 443",
+    "descPt": "KQL: excluir porta 443",
+    "descEn": "KQL: exclude port 443"
+  },
+  {
+    "cmd": "KQL: @timestamp >= \"2024-01-01\"",
+    "descPt": "KQL: filtrar por data",
+    "descEn": "KQL: filter by date"
+  },
+  {
+    "cmd": "POST _security/user/<name>",
+    "descPt": "Criar utilizador",
+    "descEn": "Create user"
+  },
+  {
+    "cmd": "POST _security/role/<name>",
+    "descPt": "Criar role",
+    "descEn": "Create role"
+  },
+  {
+    "cmd": "filebeat setup",
+    "descPt": "Configurar Filebeat",
+    "descEn": "Setup Filebeat"
+  },
+  {
+    "cmd": "filebeat modules list",
+    "descPt": "Listar módulos Filebeat",
+    "descEn": "List Filebeat modules"
+  },
+  {
+    "cmd": "filebeat modules enable <module>",
+    "descPt": "Ativar módulo Filebeat",
+    "descEn": "Enable Filebeat module"
+  },
+  {
+    "cmd": "metricbeat setup",
+    "descPt": "Configurar Metricbeat",
+    "descEn": "Setup Metricbeat"
+  },
+  {
+    "cmd": "packetbeat setup",
+    "descPt": "Configurar Packetbeat",
+    "descEn": "Setup Packetbeat"
+  },
+  {
+    "cmd": "winlogbeat setup",
+    "descPt": "Configurar Winlogbeat",
+    "descEn": "Setup Winlogbeat"
+  },
+  {
+    "cmd": "auditbeat setup",
+    "descPt": "Configurar Auditbeat",
+    "descEn": "Setup Auditbeat"
+  },
+  {
+    "cmd": "Kibana > Security > Alerts",
+    "descPt": "Ver alertas de segurança",
+    "descEn": "View security alerts"
+  },
+  {
+    "cmd": "Kibana > Security > Timelines",
+    "descPt": "Investigar timelines",
+    "descEn": "Investigate timelines"
+  },
+  {
+    "cmd": "Kibana > Security > Rules",
+    "descPt": "Gerir regras de deteção",
+    "descEn": "Manage detection rules"
+  },
+  {
+    "cmd": "Kibana > Discover",
+    "descPt": "Explorar dados",
+    "descEn": "Explore data"
+  },
+  {
+    "cmd": "Kibana > Dashboard",
+    "descPt": "Criar/ver dashboards",
+    "descEn": "Create/view dashboards"
+  },
+  {
+    "cmd": "Kibana > Visualize",
+    "descPt": "Criar visualizações",
+    "descEn": "Create visualizations"
+  },
+  {
+    "cmd": "Kibana > Stack Management > Index Patterns",
+    "descPt": "Gerir index patterns",
+    "descEn": "Manage index patterns"
+  },
+  {
+    "cmd": "Kibana > Dev Tools > Console",
+    "descPt": "Consola de desenvolvimento",
+    "descEn": "Development console"
+  },
+  {
+    "cmd": "POST _reindex",
+    "descPt": "Reindexar dados",
+    "descEn": "Reindex data"
+  },
+  {
+    "cmd": "POST _aliases",
+    "descPt": "Gerir aliases",
+    "descEn": "Manage aliases"
+  },
+  {
+    "cmd": "PUT _ilm/policy/<name>",
+    "descPt": "Política de ciclo de vida",
+    "descEn": "Lifecycle policy"
+  },
+  {
+    "cmd": "GET _ilm/status",
+    "descPt": "Estado do ILM",
+    "descEn": "ILM status"
+  },
+  {
+    "cmd": "POST _snapshot/<repo>/<snap>",
+    "descPt": "Criar snapshot",
+    "descEn": "Create snapshot"
+  },
+  {
+    "cmd": "POST _snapshot/<repo>/<snap>/_restore",
+    "descPt": "Restaurar snapshot",
+    "descEn": "Restore snapshot"
+  },
+  {
+    "cmd": "PUT _ingest/pipeline/<name>",
+    "descPt": "Criar pipeline de ingestão",
+    "descEn": "Create ingest pipeline"
+  },
+  {
+    "cmd": "POST _bulk",
+    "descPt": "Operações em massa",
+    "descEn": "Bulk operations"
+  },
+  {
+    "cmd": "GET _tasks",
+    "descPt": "Listar tarefas em execução",
+    "descEn": "List running tasks"
+  },
+  {
+    "cmd": "Logstash: input { syslog {} }",
+    "descPt": "Logstash: input syslog",
+    "descEn": "Logstash: syslog input"
+  },
+  {
+    "cmd": "Logstash: filter { grok {} }",
+    "descPt": "Logstash: filtro grok",
+    "descEn": "Logstash: grok filter"
+  },
+  {
+    "cmd": "Logstash: output { elasticsearch {} }",
+    "descPt": "Logstash: output Elasticsearch",
+    "descEn": "Logstash: Elasticsearch output"
+  },
+  {
+    "cmd": "GET _cluster/stats",
+    "descPt": "Estatísticas do cluster",
+    "descEn": "Cluster statistics"
+  },
+  {
+    "cmd": "GET _nodes/stats",
+    "descPt": "Estatísticas dos nós",
+    "descEn": "Node statistics"
+  },
+  {
+    "cmd": "POST _forcemerge",
+    "descPt": "Forçar merge de segmentos",
+    "descEn": "Force merge segments"
+  }
+]

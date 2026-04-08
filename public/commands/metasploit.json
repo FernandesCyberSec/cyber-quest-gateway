@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "msfconsole",
+    "descPt": "Iniciar consola Metasploit",
+    "descEn": "Start Metasploit console"
+  },
+  {
+    "cmd": "search <term>",
+    "descPt": "Procurar módulos",
+    "descEn": "Search modules"
+  },
+  {
+    "cmd": "use <module>",
+    "descPt": "Selecionar módulo",
+    "descEn": "Select module"
+  },
+  {
+    "cmd": "show options",
+    "descPt": "Ver opções do módulo",
+    "descEn": "Show module options"
+  },
+  {
+    "cmd": "set RHOSTS <target>",
+    "descPt": "Definir alvo",
+    "descEn": "Set target"
+  },
+  {
+    "cmd": "set LHOST <ip>",
+    "descPt": "Definir IP local",
+    "descEn": "Set local IP"
+  },
+  {
+    "cmd": "set LPORT <port>",
+    "descPt": "Definir porta local",
+    "descEn": "Set local port"
+  },
+  {
+    "cmd": "exploit / run",
+    "descPt": "Executar módulo",
+    "descEn": "Execute module"
+  },
+  {
+    "cmd": "back",
+    "descPt": "Voltar ao contexto anterior",
+    "descEn": "Go back to previous context"
+  },
+  {
+    "cmd": "info",
+    "descPt": "Informação sobre o módulo",
+    "descEn": "Module information"
+  },
+  {
+    "cmd": "show payloads",
+    "descPt": "Listar payloads compatíveis",
+    "descEn": "List compatible payloads"
+  },
+  {
+    "cmd": "set PAYLOAD <payload>",
+    "descPt": "Definir payload",
+    "descEn": "Set payload"
+  },
+  {
+    "cmd": "show exploits",
+    "descPt": "Listar todos os exploits",
+    "descEn": "List all exploits"
+  },
+  {
+    "cmd": "show auxiliary",
+    "descPt": "Listar módulos auxiliares",
+    "descEn": "List auxiliary modules"
+  },
+  {
+    "cmd": "show post",
+    "descPt": "Listar módulos pós-exploração",
+    "descEn": "List post-exploitation modules"
+  },
+  {
+    "cmd": "sessions -l",
+    "descPt": "Listar sessões ativas",
+    "descEn": "List active sessions"
+  },
+  {
+    "cmd": "sessions -i <id>",
+    "descPt": "Interagir com sessão",
+    "descEn": "Interact with session"
+  },
+  {
+    "cmd": "background",
+    "descPt": "Colocar sessão em background",
+    "descEn": "Background session"
+  },
+  {
+    "cmd": "db_nmap <args>",
+    "descPt": "Nmap integrado com base de dados",
+    "descEn": "Nmap integrated with database"
+  },
+  {
+    "cmd": "hosts",
+    "descPt": "Listar hosts descobertos",
+    "descEn": "List discovered hosts"
+  },
+  {
+    "cmd": "services",
+    "descPt": "Listar serviços descobertos",
+    "descEn": "List discovered services"
+  },
+  {
+    "cmd": "vulns",
+    "descPt": "Listar vulnerabilidades encontradas",
+    "descEn": "List found vulnerabilities"
+  },
+  {
+    "cmd": "workspace",
+    "descPt": "Gerir workspaces",
+    "descEn": "Manage workspaces"
+  },
+  {
+    "cmd": "workspace -a <name>",
+    "descPt": "Criar novo workspace",
+    "descEn": "Create new workspace"
+  },
+  {
+    "cmd": "creds",
+    "descPt": "Listar credenciais obtidas",
+    "descEn": "List obtained credentials"
+  },
+  {
+    "cmd": "loot",
+    "descPt": "Listar loot obtido",
+    "descEn": "List obtained loot"
+  },
+  {
+    "cmd": "jobs",
+    "descPt": "Listar jobs em execução",
+    "descEn": "List running jobs"
+  },
+  {
+    "cmd": "kill <job_id>",
+    "descPt": "Terminar job",
+    "descEn": "Kill job"
+  },
+  {
+    "cmd": "msfvenom -p <payload> -f exe",
+    "descPt": "Gerar payload executável",
+    "descEn": "Generate executable payload"
+  },
+  {
+    "cmd": "msfvenom -l payloads",
+    "descPt": "Listar todos os payloads",
+    "descEn": "List all payloads"
+  },
+  {
+    "cmd": "msfvenom -l encoders",
+    "descPt": "Listar encoders",
+    "descEn": "List encoders"
+  },
+  {
+    "cmd": "msfvenom -l formats",
+    "descPt": "Listar formatos de saída",
+    "descEn": "List output formats"
+  },
+  {
+    "cmd": "handler -H <ip> -P <port> -p <payload>",
+    "descPt": "Iniciar handler rapidamente",
+    "descEn": "Start handler quickly"
+  },
+  {
+    "cmd": "exploit -j",
+    "descPt": "Executar em background como job",
+    "descEn": "Run in background as job"
+  },
+  {
+    "cmd": "check",
+    "descPt": "Verificar se alvo é vulnerável",
+    "descEn": "Check if target is vulnerable"
+  },
+  {
+    "cmd": "reload_all",
+    "descPt": "Recarregar todos os módulos",
+    "descEn": "Reload all modules"
+  },
+  {
+    "cmd": "resource <file>",
+    "descPt": "Executar ficheiro de recursos",
+    "descEn": "Execute resource file"
+  },
+  {
+    "cmd": "makerc <file>",
+    "descPt": "Gravar comandos num ficheiro",
+    "descEn": "Save commands to file"
+  },
+  {
+    "cmd": "set AutoRunScript <script>",
+    "descPt": "Script automático pós-exploit",
+    "descEn": "Auto-run script post-exploit"
+  },
+  {
+    "cmd": "setg <option> <value>",
+    "descPt": "Definir opção global",
+    "descEn": "Set global option"
+  },
+  {
+    "cmd": "unset <option>",
+    "descPt": "Remover valor de opção",
+    "descEn": "Unset option value"
+  },
+  {
+    "cmd": "spool <file>",
+    "descPt": "Gravar saída em ficheiro",
+    "descEn": "Log output to file"
+  },
+  {
+    "cmd": "getuid",
+    "descPt": "Obter ID do utilizador (Meterpreter)",
+    "descEn": "Get user ID (Meterpreter)"
+  },
+  {
+    "cmd": "sysinfo",
+    "descPt": "Informação do sistema (Meterpreter)",
+    "descEn": "System info (Meterpreter)"
+  },
+  {
+    "cmd": "hashdump",
+    "descPt": "Extrair hashes (Meterpreter)",
+    "descEn": "Dump hashes (Meterpreter)"
+  },
+  {
+    "cmd": "getsystem",
+    "descPt": "Escalar privilégios (Meterpreter)",
+    "descEn": "Escalate privileges (Meterpreter)"
+  },
+  {
+    "cmd": "migrate <pid>",
+    "descPt": "Migrar para outro processo",
+    "descEn": "Migrate to another process"
+  },
+  {
+    "cmd": "upload <file>",
+    "descPt": "Upload de ficheiro (Meterpreter)",
+    "descEn": "Upload file (Meterpreter)"
+  },
+  {
+    "cmd": "download <file>",
+    "descPt": "Download de ficheiro (Meterpreter)",
+    "descEn": "Download file (Meterpreter)"
+  },
+  {
+    "cmd": "shell",
+    "descPt": "Abrir shell no alvo",
+    "descEn": "Open shell on target"
+  }
+]

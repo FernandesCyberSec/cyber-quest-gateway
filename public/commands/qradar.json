@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "SELECT * FROM events LAST 1 HOURS",
+    "descPt": "Eventos da última hora",
+    "descEn": "Events from last hour"
+  },
+  {
+    "cmd": "SELECT sourceip, COUNT(*) FROM events GROUP BY sourceip",
+    "descPt": "Contar por IP de origem",
+    "descEn": "Count by source IP"
+  },
+  {
+    "cmd": "SELECT * FROM events WHERE severity > 5",
+    "descPt": "Eventos de severidade alta",
+    "descEn": "High severity events"
+  },
+  {
+    "cmd": "SELECT * FROM flows LAST 24 HOURS",
+    "descPt": "Fluxos das últimas 24 horas",
+    "descEn": "Flows from last 24 hours"
+  },
+  {
+    "cmd": "SELECT * FROM events WHERE LOGSOURCENAME(logsourceid) = 'Firewall'",
+    "descPt": "Eventos de uma log source",
+    "descEn": "Events from a log source"
+  },
+  {
+    "cmd": "SELECT username, COUNT(*) FROM events WHERE qid = 28250002 GROUP BY username",
+    "descPt": "Tentativas de login por user",
+    "descEn": "Login attempts by user"
+  },
+  {
+    "cmd": "SELECT * FROM events WHERE eventcount > 100",
+    "descPt": "Eventos com alta contagem",
+    "descEn": "Events with high count"
+  },
+  {
+    "cmd": "SELECT * FROM events WHERE INOFFENSE(*)",
+    "descPt": "Eventos associados a offenses",
+    "descEn": "Events associated with offenses"
+  },
+  {
+    "cmd": "SELECT * FROM events WHERE UTF8(payload) ILIKE '%error%'",
+    "descPt": "Pesquisar no payload",
+    "descEn": "Search in payload"
+  },
+  {
+    "cmd": "SELECT DATEFORMAT(starttime,'YYYY-MM-dd') as date, COUNT(*)",
+    "descPt": "Agrupar por data",
+    "descEn": "Group by date"
+  },
+  {
+    "cmd": "Offenses > All Offenses",
+    "descPt": "Ver todas as offenses",
+    "descEn": "View all offenses"
+  },
+  {
+    "cmd": "Offenses > My Offenses",
+    "descPt": "Offenses atribuídas a mim",
+    "descEn": "Offenses assigned to me"
+  },
+  {
+    "cmd": "Log Activity > Real Time",
+    "descPt": "Atividade de logs em tempo real",
+    "descEn": "Real-time log activity"
+  },
+  {
+    "cmd": "Network Activity > Real Time",
+    "descPt": "Atividade de rede em tempo real",
+    "descEn": "Real-time network activity"
+  },
+  {
+    "cmd": "Assets > Asset Profiles",
+    "descPt": "Perfis de ativos",
+    "descEn": "Asset profiles"
+  },
+  {
+    "cmd": "Admin > Log Sources",
+    "descPt": "Gerir log sources",
+    "descEn": "Manage log sources"
+  },
+  {
+    "cmd": "Admin > Auto Update",
+    "descPt": "Atualizações automáticas",
+    "descEn": "Auto updates"
+  },
+  {
+    "cmd": "Admin > DSM Editor",
+    "descPt": "Editor de DSM",
+    "descEn": "DSM editor"
+  },
+  {
+    "cmd": "Admin > Custom Rules",
+    "descPt": "Criar regras personalizadas",
+    "descEn": "Create custom rules"
+  },
+  {
+    "cmd": "Admin > Building Blocks",
+    "descPt": "Gerir building blocks",
+    "descEn": "Manage building blocks"
+  },
+  {
+    "cmd": "Admin > Reference Sets",
+    "descPt": "Gerir reference sets",
+    "descEn": "Manage reference sets"
+  },
+  {
+    "cmd": "Admin > Network Hierarchy",
+    "descPt": "Hierarquia de rede",
+    "descEn": "Network hierarchy"
+  },
+  {
+    "cmd": "Admin > System Settings",
+    "descPt": "Configurações do sistema",
+    "descEn": "System settings"
+  },
+  {
+    "cmd": "Admin > User Management",
+    "descPt": "Gestão de utilizadores",
+    "descEn": "User management"
+  },
+  {
+    "cmd": "API: GET /api/siem/offenses",
+    "descPt": "API: listar offenses",
+    "descEn": "API: list offenses"
+  },
+  {
+    "cmd": "API: GET /api/ariel/searches",
+    "descPt": "API: pesquisas Ariel",
+    "descEn": "API: Ariel searches"
+  },
+  {
+    "cmd": "API: POST /api/ariel/searches",
+    "descPt": "API: criar pesquisa Ariel",
+    "descEn": "API: create Ariel search"
+  },
+  {
+    "cmd": "API: GET /api/config/event_sources/log_source_management/log_sources",
+    "descPt": "API: log sources",
+    "descEn": "API: log sources"
+  },
+  {
+    "cmd": "API: GET /api/reference_data/sets",
+    "descPt": "API: reference sets",
+    "descEn": "API: reference sets"
+  },
+  {
+    "cmd": "API: POST /api/reference_data/sets/<name>",
+    "descPt": "API: adicionar a reference set",
+    "descEn": "API: add to reference set"
+  },
+  {
+    "cmd": "Pulse > Dashboard",
+    "descPt": "Dashboard de visão geral",
+    "descEn": "Overview dashboard"
+  },
+  {
+    "cmd": "Reports > Create Report",
+    "descPt": "Criar relatório",
+    "descEn": "Create report"
+  },
+  {
+    "cmd": "Reports > Schedule Report",
+    "descPt": "Agendar relatório",
+    "descEn": "Schedule report"
+  },
+  {
+    "cmd": "Rules > Rule Wizard",
+    "descPt": "Assistente de regras",
+    "descEn": "Rule wizard"
+  },
+  {
+    "cmd": "Rules > Event Rules",
+    "descPt": "Regras de eventos",
+    "descEn": "Event rules"
+  },
+  {
+    "cmd": "Rules > Flow Rules",
+    "descPt": "Regras de fluxos",
+    "descEn": "Flow rules"
+  },
+  {
+    "cmd": "Admin > Backup Recovery",
+    "descPt": "Backup e recuperação",
+    "descEn": "Backup and recovery"
+  },
+  {
+    "cmd": "Admin > Deploy Changes",
+    "descPt": "Aplicar alterações",
+    "descEn": "Deploy changes"
+  },
+  {
+    "cmd": "Admin > Health > System Notifications",
+    "descPt": "Notificações do sistema",
+    "descEn": "System notifications"
+  },
+  {
+    "cmd": "Search > Quick Filter",
+    "descPt": "Filtro rápido na pesquisa",
+    "descEn": "Quick search filter"
+  },
+  {
+    "cmd": "Right-click > Investigate",
+    "descPt": "Investigar evento/offense",
+    "descEn": "Investigate event/offense"
+  },
+  {
+    "cmd": "Right-click > Filter on field",
+    "descPt": "Filtrar por campo",
+    "descEn": "Filter on field"
+  },
+  {
+    "cmd": "Right-click > More Options > Copy",
+    "descPt": "Copiar dados do evento",
+    "descEn": "Copy event data"
+  },
+  {
+    "cmd": "Vulnerabilities > Scan Results",
+    "descPt": "Resultados de scan",
+    "descEn": "Scan results"
+  },
+  {
+    "cmd": "Risk Manager > Policy Monitor",
+    "descPt": "Monitor de políticas",
+    "descEn": "Policy monitor"
+  },
+  {
+    "cmd": "Use Case Manager",
+    "descPt": "Gestor de use cases",
+    "descEn": "Use case manager"
+  },
+  {
+    "cmd": "Admin > Extensions Management",
+    "descPt": "Gestão de extensões",
+    "descEn": "Extensions management"
+  },
+  {
+    "cmd": "QRadar Assistant",
+    "descPt": "Assistente QRadar",
+    "descEn": "QRadar assistant"
+  },
+  {
+    "cmd": "SELECT UNIQUECOUNT(destinationip) FROM events",
+    "descPt": "IPs destino únicos",
+    "descEn": "Unique destination IPs"
+  },
+  {
+    "cmd": "SELECT * FROM events ORDER BY starttime DESC LIMIT 100",
+    "descPt": "Últimos 100 eventos",
+    "descEn": "Last 100 events"
+  }
+]

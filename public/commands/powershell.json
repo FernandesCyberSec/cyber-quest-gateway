@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "Get-Help <cmdlet>",
+    "descPt": "Ajuda sobre cmdlet",
+    "descEn": "Help about cmdlet"
+  },
+  {
+    "cmd": "Get-Command *keyword*",
+    "descPt": "Procurar cmdlets",
+    "descEn": "Search cmdlets"
+  },
+  {
+    "cmd": "Get-Process",
+    "descPt": "Listar processos",
+    "descEn": "List processes"
+  },
+  {
+    "cmd": "Stop-Process -Name <name>",
+    "descPt": "Terminar processo",
+    "descEn": "Stop process"
+  },
+  {
+    "cmd": "Get-Service",
+    "descPt": "Listar serviços",
+    "descEn": "List services"
+  },
+  {
+    "cmd": "Start-Service / Stop-Service <name>",
+    "descPt": "Iniciar/parar serviço",
+    "descEn": "Start/stop service"
+  },
+  {
+    "cmd": "Get-EventLog -LogName Security -Newest 50",
+    "descPt": "Últimos 50 eventos de segurança",
+    "descEn": "Last 50 security events"
+  },
+  {
+    "cmd": "Get-WinEvent -FilterHashtable @{LogName='Security'}",
+    "descPt": "Eventos Windows filtrados",
+    "descEn": "Filtered Windows events"
+  },
+  {
+    "cmd": "Get-ADUser -Filter *",
+    "descPt": "Listar utilizadores AD",
+    "descEn": "List AD users"
+  },
+  {
+    "cmd": "Get-ADGroup -Filter *",
+    "descPt": "Listar grupos AD",
+    "descEn": "List AD groups"
+  },
+  {
+    "cmd": "Get-ADComputer -Filter *",
+    "descPt": "Listar computadores AD",
+    "descEn": "List AD computers"
+  },
+  {
+    "cmd": "Get-ADGroupMember -Identity <group>",
+    "descPt": "Membros de grupo AD",
+    "descEn": "AD group members"
+  },
+  {
+    "cmd": "New-ADUser -Name <name>",
+    "descPt": "Criar utilizador AD",
+    "descEn": "Create AD user"
+  },
+  {
+    "cmd": "Set-ADUser -Identity <user> -Enabled $true",
+    "descPt": "Ativar utilizador AD",
+    "descEn": "Enable AD user"
+  },
+  {
+    "cmd": "Get-NetAdapter",
+    "descPt": "Adaptadores de rede",
+    "descEn": "Network adapters"
+  },
+  {
+    "cmd": "Get-NetIPAddress",
+    "descPt": "Endereços IP",
+    "descEn": "IP addresses"
+  },
+  {
+    "cmd": "Test-NetConnection <host> -Port <port>",
+    "descPt": "Testar porta de rede",
+    "descEn": "Test network port"
+  },
+  {
+    "cmd": "Get-NetFirewallRule",
+    "descPt": "Regras de firewall",
+    "descEn": "Firewall rules"
+  },
+  {
+    "cmd": "New-NetFirewallRule -DisplayName <n> -Direction Inbound",
+    "descPt": "Criar regra de firewall",
+    "descEn": "Create firewall rule"
+  },
+  {
+    "cmd": "Get-ChildItem -Recurse",
+    "descPt": "Listar ficheiros recursivamente",
+    "descEn": "List files recursively"
+  },
+  {
+    "cmd": "Get-Content <file>",
+    "descPt": "Ler ficheiro",
+    "descEn": "Read file"
+  },
+  {
+    "cmd": "Set-Content / Add-Content <file>",
+    "descPt": "Escrever/adicionar a ficheiro",
+    "descEn": "Write/append to file"
+  },
+  {
+    "cmd": "Select-String -Pattern 'text' -Path *.log",
+    "descPt": "Pesquisar texto em ficheiros",
+    "descEn": "Search text in files"
+  },
+  {
+    "cmd": "$var | Where-Object { $_.Property -eq 'value' }",
+    "descPt": "Filtrar objetos",
+    "descEn": "Filter objects"
+  },
+  {
+    "cmd": "$var | Select-Object Name, Status",
+    "descPt": "Selecionar propriedades",
+    "descEn": "Select properties"
+  },
+  {
+    "cmd": "$var | Sort-Object Property",
+    "descPt": "Ordenar objetos",
+    "descEn": "Sort objects"
+  },
+  {
+    "cmd": "$var | Group-Object Property",
+    "descPt": "Agrupar objetos",
+    "descEn": "Group objects"
+  },
+  {
+    "cmd": "$var | Measure-Object -Sum -Average",
+    "descPt": "Medir/calcular valores",
+    "descEn": "Measure/calculate values"
+  },
+  {
+    "cmd": "$var | Export-Csv output.csv",
+    "descPt": "Exportar para CSV",
+    "descEn": "Export to CSV"
+  },
+  {
+    "cmd": "Import-Csv file.csv",
+    "descPt": "Importar de CSV",
+    "descEn": "Import from CSV"
+  },
+  {
+    "cmd": "ConvertTo-Json / ConvertFrom-Json",
+    "descPt": "Converter JSON",
+    "descEn": "Convert JSON"
+  },
+  {
+    "cmd": "Invoke-WebRequest -Uri <url>",
+    "descPt": "Pedido HTTP",
+    "descEn": "HTTP request"
+  },
+  {
+    "cmd": "Invoke-RestMethod -Uri <url>",
+    "descPt": "REST API call",
+    "descEn": "REST API call"
+  },
+  {
+    "cmd": "[System.Net.Dns]::GetHostEntry(<host>)",
+    "descPt": "Resolução DNS",
+    "descEn": "DNS resolution"
+  },
+  {
+    "cmd": "Get-FileHash -Algorithm SHA256 <file>",
+    "descPt": "Hash de ficheiro",
+    "descEn": "File hash"
+  },
+  {
+    "cmd": "Compress-Archive / Expand-Archive",
+    "descPt": "Comprimir/extrair ZIP",
+    "descEn": "Compress/extract ZIP"
+  },
+  {
+    "cmd": "Get-Acl / Set-Acl",
+    "descPt": "Permissões de ficheiro",
+    "descEn": "File permissions"
+  },
+  {
+    "cmd": "New-PSDrive -Name X -Root \\\\server\\share",
+    "descPt": "Mapear drive de rede",
+    "descEn": "Map network drive"
+  },
+  {
+    "cmd": "Enter-PSSession -ComputerName <host>",
+    "descPt": "Sessão remota PowerShell",
+    "descEn": "Remote PowerShell session"
+  },
+  {
+    "cmd": "Invoke-Command -ComputerName <host> -ScriptBlock {}",
+    "descPt": "Executar comando remoto",
+    "descEn": "Execute remote command"
+  },
+  {
+    "cmd": "Get-WmiObject Win32_OperatingSystem",
+    "descPt": "Info do SO via WMI",
+    "descEn": "OS info via WMI"
+  },
+  {
+    "cmd": "Get-CimInstance Win32_LogicalDisk",
+    "descPt": "Info de discos via CIM",
+    "descEn": "Disk info via CIM"
+  },
+  {
+    "cmd": "Get-ScheduledTask",
+    "descPt": "Listar tarefas agendadas",
+    "descEn": "List scheduled tasks"
+  },
+  {
+    "cmd": "Register-ScheduledTask",
+    "descPt": "Criar tarefa agendada",
+    "descEn": "Create scheduled task"
+  },
+  {
+    "cmd": "Get-LocalUser",
+    "descPt": "Utilizadores locais",
+    "descEn": "Local users"
+  },
+  {
+    "cmd": "Get-LocalGroup",
+    "descPt": "Grupos locais",
+    "descEn": "Local groups"
+  },
+  {
+    "cmd": "Get-GPO -All",
+    "descPt": "Listar Group Policies",
+    "descEn": "List Group Policies"
+  },
+  {
+    "cmd": "gpresult /R",
+    "descPt": "Resultado de Group Policy",
+    "descEn": "Group Policy result"
+  },
+  {
+    "cmd": "Set-ExecutionPolicy RemoteSigned",
+    "descPt": "Política de execução",
+    "descEn": "Execution policy"
+  },
+  {
+    "cmd": "try { ... } catch { ... } finally { ... }",
+    "descPt": "Tratamento de erros",
+    "descEn": "Error handling"
+  }
+]

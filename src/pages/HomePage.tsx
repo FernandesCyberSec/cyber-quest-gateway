@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const sections = [
@@ -8,7 +8,8 @@ const sections = [
   { icon: Code, path: "/programacao", titlePt: "Linguagens de Programação", titleEn: "Programming Languages", descPt: "Python, SQL, Rust, Bash e mais", descEn: "Python, SQL, Rust, Bash and more", color: "text-cyber-purple" },
   { icon: Terminal, path: "/ferramentas", titlePt: "Ferramentas de Segurança", titleEn: "Security Tools", descPt: "Nmap, Wireshark, Burp Suite e mais", descEn: "Nmap, Wireshark, Burp Suite and more", color: "text-warning" },
   { icon: Laptop, path: "/kali-parrot", titlePt: "Kali Linux & Parrot OS", titleEn: "Kali Linux & Parrot OS", descPt: "Instalação, ferramentas e uso diário", descEn: "Installation, tools and daily use", color: "text-primary" },
-  { icon: GraduationCap, path: "/cursos", titlePt: "Cursos Gratuitos", titleEn: "Free Courses", descPt: "CISCO, Google, Microsoft, CNCS", descEn: "CISCO, Google, Microsoft, CNCS", color: "text-cyber-blue" },
+  { icon: Wifi, path: "/redes", titlePt: "Segurança de Redes", titleEn: "Network Security", descPt: "Redes, protocolos e segurança", descEn: "Networks, protocols and security", color: "text-cyber-blue" },
+  { icon: GraduationCap, path: "/cursos", titlePt: "Cursos Gratuitos", titleEn: "Free Courses", descPt: "CISCO, Google, Microsoft, CNCS", descEn: "CISCO, Google, Microsoft, CNCS", color: "text-primary" },
 ];
 
 export default function HomePage() {
@@ -22,8 +23,8 @@ export default function HomePage() {
         </h1>
         <p className="text-muted-foreground max-w-2xl">
           {t(
-            "Plataforma de apoio para profissionais de cibersegurança em início de carreira com foco em Governance, Risk & Compliance. Conteúdo adaptado ao nível CET 5.",
-            "Support platform for cybersecurity professionals starting their career with focus on Governance, Risk & Compliance. Content adapted to EQF Level 5."
+            "Plataforma de apoio para estudantes e profissionais que se estão a iniciar no mundo da cibersegurança, com foco em Governance, Risk & Compliance. Conteúdo adaptado para quem tem experiência zero na área — ideal para quem está a dar os primeiros passos.",
+            "Support platform for students and professionals starting their journey in cybersecurity, with focus on Governance, Risk & Compliance. Content adapted for those with zero experience — ideal for beginners taking their first steps."
           )}
         </p>
       </div>
@@ -46,12 +47,12 @@ export default function HomePage() {
         <h2 className="font-mono font-semibold text-foreground mb-3">{t("Sobre esta plataforma", "About this platform")}</h2>
         <div className="text-sm text-muted-foreground space-y-2">
           <p>{t(
-            "Esta plataforma foi criada para apoiar quem está a iniciar uma carreira em cibersegurança com foco em GRC (Governance, Risk & Compliance). O conteúdo é especialmente dirigido a profissionais com formação CET nível 5 e experiência zero na área.",
-            "This platform was created to support those starting a career in cybersecurity with focus on GRC (Governance, Risk & Compliance). Content is especially aimed at professionals with EQF Level 5 training and zero experience."
+            "Esta plataforma foi criada para apoiar estudantes e profissionais que se estão a iniciar no mundo da cibersegurança com foco em GRC (Governance, Risk & Compliance). O conteúdo é especialmente dirigido a quem tem experiência zero na área e pretende construir bases sólidas.",
+            "This platform was created to support students and professionals starting their journey in cybersecurity with focus on GRC (Governance, Risk & Compliance). Content is especially aimed at those with zero experience who want to build solid foundations."
           )}</p>
           <p>{t(
-            "Inclui legislação europeia e portuguesa relevante, ferramentas SIEM, linguagens de programação, distribuições Linux de segurança e cursos gratuitos de entidades reconhecidas.",
-            "Includes relevant European and Portuguese legislation, SIEM tools, programming languages, security Linux distributions and free courses from recognized entities."
+            "Inclui legislação europeia e portuguesa relevante, ferramentas SIEM, linguagens de programação, distribuições Linux de segurança, segurança de redes e cursos gratuitos de entidades reconhecidas como CISCO, Google, Microsoft e CNCS.",
+            "Includes relevant European and Portuguese legislation, SIEM tools, programming languages, security Linux distributions, network security and free courses from recognized entities like CISCO, Google, Microsoft and CNCS."
           )}</p>
         </div>
       </div>

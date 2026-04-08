@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "SELECT * FROM table;",
+    "descPt": "Selecionar todos os registos",
+    "descEn": "Select all records"
+  },
+  {
+    "cmd": "SELECT col1, col2 FROM table;",
+    "descPt": "Selecionar colunas específicas",
+    "descEn": "Select specific columns"
+  },
+  {
+    "cmd": "SELECT DISTINCT col FROM table;",
+    "descPt": "Valores únicos",
+    "descEn": "Unique values"
+  },
+  {
+    "cmd": "SELECT * FROM table WHERE condition;",
+    "descPt": "Filtrar com WHERE",
+    "descEn": "Filter with WHERE"
+  },
+  {
+    "cmd": "SELECT * FROM table ORDER BY col ASC;",
+    "descPt": "Ordenar ascendente",
+    "descEn": "Sort ascending"
+  },
+  {
+    "cmd": "SELECT * FROM table LIMIT 10;",
+    "descPt": "Limitar resultados",
+    "descEn": "Limit results"
+  },
+  {
+    "cmd": "SELECT COUNT(*) FROM table;",
+    "descPt": "Contar registos",
+    "descEn": "Count records"
+  },
+  {
+    "cmd": "SELECT AVG(col) FROM table;",
+    "descPt": "Média de valores",
+    "descEn": "Average values"
+  },
+  {
+    "cmd": "SELECT SUM(col) FROM table;",
+    "descPt": "Soma de valores",
+    "descEn": "Sum values"
+  },
+  {
+    "cmd": "SELECT MAX(col), MIN(col) FROM table;",
+    "descPt": "Máximo e mínimo",
+    "descEn": "Max and min"
+  },
+  {
+    "cmd": "SELECT col, COUNT(*) FROM table GROUP BY col;",
+    "descPt": "Agrupar e contar",
+    "descEn": "Group and count"
+  },
+  {
+    "cmd": "SELECT * FROM t1 INNER JOIN t2 ON t1.id=t2.id;",
+    "descPt": "INNER JOIN",
+    "descEn": "INNER JOIN"
+  },
+  {
+    "cmd": "SELECT * FROM t1 LEFT JOIN t2 ON t1.id=t2.id;",
+    "descPt": "LEFT JOIN",
+    "descEn": "LEFT JOIN"
+  },
+  {
+    "cmd": "INSERT INTO table (col) VALUES (val);",
+    "descPt": "Inserir registo",
+    "descEn": "Insert record"
+  },
+  {
+    "cmd": "UPDATE table SET col=val WHERE id=1;",
+    "descPt": "Atualizar registo",
+    "descEn": "Update record"
+  },
+  {
+    "cmd": "DELETE FROM table WHERE condition;",
+    "descPt": "Apagar registo",
+    "descEn": "Delete record"
+  },
+  {
+    "cmd": "CREATE TABLE name (col TYPE);",
+    "descPt": "Criar tabela",
+    "descEn": "Create table"
+  },
+  {
+    "cmd": "ALTER TABLE name ADD col TYPE;",
+    "descPt": "Adicionar coluna",
+    "descEn": "Add column"
+  },
+  {
+    "cmd": "DROP TABLE name;",
+    "descPt": "Apagar tabela",
+    "descEn": "Drop table"
+  },
+  {
+    "cmd": "CREATE INDEX idx ON table(col);",
+    "descPt": "Criar índice",
+    "descEn": "Create index"
+  },
+  {
+    "cmd": "UNION SELECT",
+    "descPt": "Unir resultados de queries",
+    "descEn": "Union query results"
+  },
+  {
+    "cmd": "HAVING COUNT(*) > 5",
+    "descPt": "Filtrar grupos",
+    "descEn": "Filter groups"
+  },
+  {
+    "cmd": "LIKE '%pattern%'",
+    "descPt": "Pesquisar padrão",
+    "descEn": "Pattern search"
+  },
+  {
+    "cmd": "IN (val1, val2)",
+    "descPt": "Filtrar por lista",
+    "descEn": "Filter by list"
+  },
+  {
+    "cmd": "BETWEEN val1 AND val2",
+    "descPt": "Filtrar por intervalo",
+    "descEn": "Filter by range"
+  },
+  {
+    "cmd": "IS NULL / IS NOT NULL",
+    "descPt": "Verificar valores nulos",
+    "descEn": "Check null values"
+  },
+  {
+    "cmd": "COALESCE(col, default)",
+    "descPt": "Valor padrão para NULL",
+    "descEn": "Default value for NULL"
+  },
+  {
+    "cmd": "CASE WHEN cond THEN val END",
+    "descPt": "Expressão condicional",
+    "descEn": "Conditional expression"
+  },
+  {
+    "cmd": "CAST(col AS TYPE)",
+    "descPt": "Converter tipo de dados",
+    "descEn": "Cast data type"
+  },
+  {
+    "cmd": "SUBSTRING(col, start, len)",
+    "descPt": "Extrair substring",
+    "descEn": "Extract substring"
+  },
+  {
+    "cmd": "CONCAT(col1, col2)",
+    "descPt": "Concatenar strings",
+    "descEn": "Concatenate strings"
+  },
+  {
+    "cmd": "UPPER(col) / LOWER(col)",
+    "descPt": "Maiúsculas/minúsculas",
+    "descEn": "Upper/lower case"
+  },
+  {
+    "cmd": "TRIM(col)",
+    "descPt": "Remover espaços",
+    "descEn": "Remove whitespace"
+  },
+  {
+    "cmd": "LENGTH(col)",
+    "descPt": "Comprimento de string",
+    "descEn": "String length"
+  },
+  {
+    "cmd": "NOW() / CURRENT_TIMESTAMP",
+    "descPt": "Data/hora atual",
+    "descEn": "Current date/time"
+  },
+  {
+    "cmd": "DATE_FORMAT(col, '%Y-%m-%d')",
+    "descPt": "Formatar data",
+    "descEn": "Format date"
+  },
+  {
+    "cmd": "DATEDIFF(date1, date2)",
+    "descPt": "Diferença entre datas",
+    "descEn": "Date difference"
+  },
+  {
+    "cmd": "EXISTS (subquery)",
+    "descPt": "Verificar existência",
+    "descEn": "Check existence"
+  },
+  {
+    "cmd": "ANY / ALL (subquery)",
+    "descPt": "Comparar com subquery",
+    "descEn": "Compare with subquery"
+  },
+  {
+    "cmd": "WITH cte AS (SELECT ...)",
+    "descPt": "Common Table Expression",
+    "descEn": "Common Table Expression"
+  },
+  {
+    "cmd": "WINDOW FUNCTION: ROW_NUMBER()",
+    "descPt": "Numerar linhas",
+    "descEn": "Row numbering"
+  },
+  {
+    "cmd": "RANK() OVER (ORDER BY col)",
+    "descPt": "Ranking",
+    "descEn": "Ranking"
+  },
+  {
+    "cmd": "PARTITION BY col",
+    "descPt": "Particionar janela",
+    "descEn": "Partition window"
+  },
+  {
+    "cmd": "CREATE VIEW name AS SELECT ...",
+    "descPt": "Criar vista",
+    "descEn": "Create view"
+  },
+  {
+    "cmd": "CREATE PROCEDURE name()",
+    "descPt": "Criar procedimento",
+    "descEn": "Create procedure"
+  },
+  {
+    "cmd": "GRANT SELECT ON table TO user;",
+    "descPt": "Conceder permissões",
+    "descEn": "Grant permissions"
+  },
+  {
+    "cmd": "REVOKE SELECT ON table FROM user;",
+    "descPt": "Revogar permissões",
+    "descEn": "Revoke permissions"
+  },
+  {
+    "cmd": "BEGIN TRANSACTION; COMMIT;",
+    "descPt": "Transação",
+    "descEn": "Transaction"
+  },
+  {
+    "cmd": "ROLLBACK;",
+    "descPt": "Reverter transação",
+    "descEn": "Rollback transaction"
+  },
+  {
+    "cmd": "EXPLAIN SELECT ...",
+    "descPt": "Plano de execução",
+    "descEn": "Execution plan"
+  }
+]

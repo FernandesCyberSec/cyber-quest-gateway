@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "python3 script.py",
+    "descPt": "Executar script Python",
+    "descEn": "Run Python script"
+  },
+  {
+    "cmd": "pip install package",
+    "descPt": "Instalar pacote",
+    "descEn": "Install package"
+  },
+  {
+    "cmd": "pip list",
+    "descPt": "Listar pacotes instalados",
+    "descEn": "List installed packages"
+  },
+  {
+    "cmd": "pip freeze > requirements.txt",
+    "descPt": "Exportar dependências",
+    "descEn": "Export dependencies"
+  },
+  {
+    "cmd": "python3 -m venv env",
+    "descPt": "Criar ambiente virtual",
+    "descEn": "Create virtual environment"
+  },
+  {
+    "cmd": "source env/bin/activate",
+    "descPt": "Ativar venv",
+    "descEn": "Activate venv"
+  },
+  {
+    "cmd": "import socket",
+    "descPt": "Biblioteca de sockets",
+    "descEn": "Socket library"
+  },
+  {
+    "cmd": "import requests",
+    "descPt": "Biblioteca HTTP",
+    "descEn": "HTTP library"
+  },
+  {
+    "cmd": "import scapy.all",
+    "descPt": "Manipulação de pacotes",
+    "descEn": "Packet manipulation"
+  },
+  {
+    "cmd": "import nmap",
+    "descPt": "Interface Python para Nmap",
+    "descEn": "Python interface for Nmap"
+  },
+  {
+    "cmd": "import paramiko",
+    "descPt": "Cliente SSH em Python",
+    "descEn": "SSH client in Python"
+  },
+  {
+    "cmd": "import hashlib",
+    "descPt": "Funções de hashing",
+    "descEn": "Hashing functions"
+  },
+  {
+    "cmd": "import os",
+    "descPt": "Interação com o SO",
+    "descEn": "OS interaction"
+  },
+  {
+    "cmd": "import subprocess",
+    "descPt": "Executar comandos do sistema",
+    "descEn": "Execute system commands"
+  },
+  {
+    "cmd": "import sys",
+    "descPt": "Parâmetros do sistema",
+    "descEn": "System parameters"
+  },
+  {
+    "cmd": "import json",
+    "descPt": "Trabalhar com JSON",
+    "descEn": "Work with JSON"
+  },
+  {
+    "cmd": "import re",
+    "descPt": "Expressões regulares",
+    "descEn": "Regular expressions"
+  },
+  {
+    "cmd": "import base64",
+    "descPt": "Codificação Base64",
+    "descEn": "Base64 encoding"
+  },
+  {
+    "cmd": "import struct",
+    "descPt": "Dados binários",
+    "descEn": "Binary data"
+  },
+  {
+    "cmd": "import logging",
+    "descPt": "Sistema de logging",
+    "descEn": "Logging system"
+  },
+  {
+    "cmd": "import argparse",
+    "descPt": "Argumentos de linha de comando",
+    "descEn": "Command line arguments"
+  },
+  {
+    "cmd": "import threading",
+    "descPt": "Multi-threading",
+    "descEn": "Multi-threading"
+  },
+  {
+    "cmd": "import asyncio",
+    "descPt": "Programação assíncrona",
+    "descEn": "Asynchronous programming"
+  },
+  {
+    "cmd": "requests.get(url)",
+    "descPt": "Pedido HTTP GET",
+    "descEn": "HTTP GET request"
+  },
+  {
+    "cmd": "requests.post(url, data={})",
+    "descPt": "Pedido HTTP POST",
+    "descEn": "HTTP POST request"
+  },
+  {
+    "cmd": "socket.socket(AF_INET, SOCK_STREAM)",
+    "descPt": "Criar socket TCP",
+    "descEn": "Create TCP socket"
+  },
+  {
+    "cmd": "s.connect((host, port))",
+    "descPt": "Conectar socket",
+    "descEn": "Connect socket"
+  },
+  {
+    "cmd": "s.send(data.encode())",
+    "descPt": "Enviar dados pelo socket",
+    "descEn": "Send data through socket"
+  },
+  {
+    "cmd": "s.recv(1024)",
+    "descPt": "Receber dados do socket",
+    "descEn": "Receive data from socket"
+  },
+  {
+    "cmd": "hashlib.md5(b'text').hexdigest()",
+    "descPt": "Hash MD5",
+    "descEn": "MD5 hash"
+  },
+  {
+    "cmd": "hashlib.sha256(b'text').hexdigest()",
+    "descPt": "Hash SHA256",
+    "descEn": "SHA256 hash"
+  },
+  {
+    "cmd": "os.path.exists(path)",
+    "descPt": "Verificar se ficheiro existe",
+    "descEn": "Check if file exists"
+  },
+  {
+    "cmd": "os.listdir(path)",
+    "descPt": "Listar diretório",
+    "descEn": "List directory"
+  },
+  {
+    "cmd": "os.walk(path)",
+    "descPt": "Percorrer diretório recursivo",
+    "descEn": "Walk directory recursively"
+  },
+  {
+    "cmd": "subprocess.run(['cmd'], capture_output=True)",
+    "descPt": "Executar comando e capturar saída",
+    "descEn": "Run command and capture output"
+  },
+  {
+    "cmd": "open('file', 'r').read()",
+    "descPt": "Ler ficheiro",
+    "descEn": "Read file"
+  },
+  {
+    "cmd": "open('file', 'w').write(data)",
+    "descPt": "Escrever ficheiro",
+    "descEn": "Write file"
+  },
+  {
+    "cmd": "json.loads(string)",
+    "descPt": "Parse JSON de string",
+    "descEn": "Parse JSON from string"
+  },
+  {
+    "cmd": "json.dumps(obj, indent=2)",
+    "descPt": "Converter para JSON",
+    "descEn": "Convert to JSON"
+  },
+  {
+    "cmd": "re.findall(pattern, text)",
+    "descPt": "Encontrar todas as ocorrências",
+    "descEn": "Find all matches"
+  },
+  {
+    "cmd": "base64.b64encode(data)",
+    "descPt": "Codificar Base64",
+    "descEn": "Encode Base64"
+  },
+  {
+    "cmd": "base64.b64decode(data)",
+    "descPt": "Descodificar Base64",
+    "descEn": "Decode Base64"
+  },
+  {
+    "cmd": "from cryptography.fernet import Fernet",
+    "descPt": "Encriptação simétrica",
+    "descEn": "Symmetric encryption"
+  },
+  {
+    "cmd": "from bs4 import BeautifulSoup",
+    "descPt": "Web scraping HTML",
+    "descEn": "HTML web scraping"
+  },
+  {
+    "cmd": "import pwntools",
+    "descPt": "Framework de exploit",
+    "descEn": "Exploit framework"
+  },
+  {
+    "cmd": "from scapy.all import *",
+    "descPt": "Importar Scapy completo",
+    "descEn": "Import full Scapy"
+  },
+  {
+    "cmd": "sr1(IP(dst=target)/ICMP())",
+    "descPt": "Scapy: enviar ping",
+    "descEn": "Scapy: send ping"
+  },
+  {
+    "cmd": "sniff(iface='eth0', count=10)",
+    "descPt": "Scapy: capturar pacotes",
+    "descEn": "Scapy: capture packets"
+  },
+  {
+    "cmd": "wrpcap('file.pcap', packets)",
+    "descPt": "Scapy: gravar pcap",
+    "descEn": "Scapy: save pcap"
+  },
+  {
+    "cmd": "rdpcap('file.pcap')",
+    "descPt": "Scapy: ler pcap",
+    "descEn": "Scapy: read pcap"
+  }
+]

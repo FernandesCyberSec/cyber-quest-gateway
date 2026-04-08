@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "cargo new project",
+    "descPt": "Criar novo projeto",
+    "descEn": "Create new project"
+  },
+  {
+    "cmd": "cargo build",
+    "descPt": "Compilar projeto",
+    "descEn": "Build project"
+  },
+  {
+    "cmd": "cargo run",
+    "descPt": "Compilar e executar",
+    "descEn": "Build and run"
+  },
+  {
+    "cmd": "cargo test",
+    "descPt": "Executar testes",
+    "descEn": "Run tests"
+  },
+  {
+    "cmd": "cargo add package",
+    "descPt": "Adicionar dependência",
+    "descEn": "Add dependency"
+  },
+  {
+    "cmd": "cargo update",
+    "descPt": "Atualizar dependências",
+    "descEn": "Update dependencies"
+  },
+  {
+    "cmd": "cargo doc --open",
+    "descPt": "Gerar e abrir documentação",
+    "descEn": "Generate and open docs"
+  },
+  {
+    "cmd": "cargo clippy",
+    "descPt": "Linter de Rust",
+    "descEn": "Rust linter"
+  },
+  {
+    "cmd": "cargo fmt",
+    "descPt": "Formatar código",
+    "descEn": "Format code"
+  },
+  {
+    "cmd": "cargo bench",
+    "descPt": "Executar benchmarks",
+    "descEn": "Run benchmarks"
+  },
+  {
+    "cmd": "let x: i32 = 5;",
+    "descPt": "Declarar variável imutável",
+    "descEn": "Declare immutable variable"
+  },
+  {
+    "cmd": "let mut x = 5;",
+    "descPt": "Declarar variável mutável",
+    "descEn": "Declare mutable variable"
+  },
+  {
+    "cmd": "fn name(arg: Type) -> RetType",
+    "descPt": "Definir função",
+    "descEn": "Define function"
+  },
+  {
+    "cmd": "struct Name { field: Type }",
+    "descPt": "Definir struct",
+    "descEn": "Define struct"
+  },
+  {
+    "cmd": "enum Name { Variant1, Variant2 }",
+    "descPt": "Definir enum",
+    "descEn": "Define enum"
+  },
+  {
+    "cmd": "impl Name { fn method(&self) }",
+    "descPt": "Implementar métodos",
+    "descEn": "Implement methods"
+  },
+  {
+    "cmd": "trait Name { fn method(&self); }",
+    "descPt": "Definir trait",
+    "descEn": "Define trait"
+  },
+  {
+    "cmd": "match value { pattern => result }",
+    "descPt": "Pattern matching",
+    "descEn": "Pattern matching"
+  },
+  {
+    "cmd": "if let Some(x) = option",
+    "descPt": "If let para Option",
+    "descEn": "If let for Option"
+  },
+  {
+    "cmd": "Option<T> — Some(T) / None",
+    "descPt": "Tipo opcional",
+    "descEn": "Optional type"
+  },
+  {
+    "cmd": "Result<T, E> — Ok(T) / Err(E)",
+    "descPt": "Tipo resultado",
+    "descEn": "Result type"
+  },
+  {
+    "cmd": "? operator",
+    "descPt": "Propagar erros",
+    "descEn": "Propagate errors"
+  },
+  {
+    "cmd": "unwrap() / expect(msg)",
+    "descPt": "Extrair valor ou panic",
+    "descEn": "Extract value or panic"
+  },
+  {
+    "cmd": "Vec<T>::new()",
+    "descPt": "Criar vetor",
+    "descEn": "Create vector"
+  },
+  {
+    "cmd": "vec![1, 2, 3]",
+    "descPt": "Macro de vetor",
+    "descEn": "Vector macro"
+  },
+  {
+    "cmd": "HashMap::new()",
+    "descPt": "Criar hashmap",
+    "descEn": "Create hashmap"
+  },
+  {
+    "cmd": ".iter().map().collect()",
+    "descPt": "Iterador com transformação",
+    "descEn": "Iterator with transformation"
+  },
+  {
+    "cmd": ".filter(|x| condition)",
+    "descPt": "Filtrar iterador",
+    "descEn": "Filter iterator"
+  },
+  {
+    "cmd": "String::from(\"text\")",
+    "descPt": "Criar String",
+    "descEn": "Create String"
+  },
+  {
+    "cmd": "&str vs String",
+    "descPt": "Referência vs owned string",
+    "descEn": "Reference vs owned string"
+  },
+  {
+    "cmd": "println!(\"{}\", var)",
+    "descPt": "Imprimir formatado",
+    "descEn": "Formatted print"
+  },
+  {
+    "cmd": "format!(\"{}\", var)",
+    "descPt": "Formatar string",
+    "descEn": "Format string"
+  },
+  {
+    "cmd": "use std::io::Read;",
+    "descPt": "Importar trait",
+    "descEn": "Import trait"
+  },
+  {
+    "cmd": "use std::fs;",
+    "descPt": "Operações de ficheiros",
+    "descEn": "File operations"
+  },
+  {
+    "cmd": "use std::net::TcpStream;",
+    "descPt": "Conexão TCP",
+    "descEn": "TCP connection"
+  },
+  {
+    "cmd": "use std::thread;",
+    "descPt": "Threading",
+    "descEn": "Threading"
+  },
+  {
+    "cmd": "use tokio::runtime;",
+    "descPt": "Runtime assíncrono",
+    "descEn": "Async runtime"
+  },
+  {
+    "cmd": "async fn / .await",
+    "descPt": "Funções assíncronas",
+    "descEn": "Async functions"
+  },
+  {
+    "cmd": "Arc<Mutex<T>>",
+    "descPt": "Partilha thread-safe",
+    "descEn": "Thread-safe sharing"
+  },
+  {
+    "cmd": "Box<dyn Trait>",
+    "descPt": "Trait object dinâmico",
+    "descEn": "Dynamic trait object"
+  },
+  {
+    "cmd": "lifetime: 'a",
+    "descPt": "Anotação de lifetime",
+    "descEn": "Lifetime annotation"
+  },
+  {
+    "cmd": "derive(Debug, Clone)",
+    "descPt": "Derivar traits automáticas",
+    "descEn": "Derive automatic traits"
+  },
+  {
+    "cmd": "#[test]",
+    "descPt": "Atributo de teste",
+    "descEn": "Test attribute"
+  },
+  {
+    "cmd": "#[cfg(test)]",
+    "descPt": "Compilação condicional",
+    "descEn": "Conditional compilation"
+  },
+  {
+    "cmd": "mod module_name;",
+    "descPt": "Declarar módulo",
+    "descEn": "Declare module"
+  },
+  {
+    "cmd": "pub fn / pub struct",
+    "descPt": "Visibilidade pública",
+    "descEn": "Public visibility"
+  },
+  {
+    "cmd": "unsafe { ... }",
+    "descPt": "Bloco unsafe",
+    "descEn": "Unsafe block"
+  },
+  {
+    "cmd": "macro_rules! name",
+    "descPt": "Definir macro",
+    "descEn": "Define macro"
+  },
+  {
+    "cmd": "serde_json::from_str()",
+    "descPt": "Deserializar JSON",
+    "descEn": "Deserialize JSON"
+  },
+  {
+    "cmd": "reqwest::get(url).await?",
+    "descPt": "HTTP GET assíncrono",
+    "descEn": "Async HTTP GET"
+  }
+]

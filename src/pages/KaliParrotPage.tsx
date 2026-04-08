@@ -1,6 +1,8 @@
+import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { QuizCard, QuizQuestion } from "@/components/QuizCard";
+import { CommandList, Command } from "@/components/CommandList";
 
 const distros = [
   {
@@ -26,28 +28,16 @@ const distros = [
       "7. Update: sudo apt update && sudo apt upgrade",
     ],
     toolsPt: [
-      "Nmap — Scanner de rede",
-      "Wireshark — Análise de pacotes",
-      "Burp Suite — Testes web",
-      "Metasploit — Framework de exploits",
-      "John the Ripper — Cracking de passwords",
-      "Aircrack-ng — Testes WiFi",
-      "SQLMap — SQL Injection automatizado",
-      "Hydra — Brute force",
-      "Nikto — Scanner web",
-      "Gobuster — Enumeração de diretórios",
+      "Nmap — Scanner de rede", "Wireshark — Análise de pacotes", "Burp Suite — Testes web",
+      "Metasploit — Framework de exploits", "John the Ripper — Cracking de passwords",
+      "Aircrack-ng — Testes WiFi", "SQLMap — SQL Injection automatizado",
+      "Hydra — Brute force", "Nikto — Scanner web", "Gobuster — Enumeração de diretórios",
     ],
     toolsEn: [
-      "Nmap — Network scanner",
-      "Wireshark — Packet analysis",
-      "Burp Suite — Web testing",
-      "Metasploit — Exploit framework",
-      "John the Ripper — Password cracking",
-      "Aircrack-ng — WiFi testing",
-      "SQLMap — Automated SQL Injection",
-      "Hydra — Brute force",
-      "Nikto — Web scanner",
-      "Gobuster — Directory enumeration",
+      "Nmap — Network scanner", "Wireshark — Packet analysis", "Burp Suite — Web testing",
+      "Metasploit — Exploit framework", "John the Ripper — Password cracking",
+      "Aircrack-ng — WiFi testing", "SQLMap — Automated SQL Injection",
+      "Hydra — Brute force", "Nikto — Web scanner", "Gobuster — Directory enumeration",
     ],
   },
   {
@@ -73,17 +63,13 @@ const distros = [
       "7. AnonSurf included for network anonymity",
     ],
     toolsPt: [
-      "Inclui a maioria das ferramentas do Kali",
-      "AnonSurf — Anonimato via Tor",
-      "Ambiente MATE (mais leve)",
-      "Ferramentas de desenvolvimento integradas",
+      "Inclui a maioria das ferramentas do Kali", "AnonSurf — Anonimato via Tor",
+      "Ambiente MATE (mais leve)", "Ferramentas de desenvolvimento integradas",
       "Edição Home para uso diário seguro",
     ],
     toolsEn: [
-      "Includes most Kali tools",
-      "AnonSurf — Anonymity via Tor",
-      "MATE desktop (lighter)",
-      "Integrated development tools",
+      "Includes most Kali tools", "AnonSurf — Anonymity via Tor",
+      "MATE desktop (lighter)", "Integrated development tools",
       "Home edition for secure daily use",
     ],
   },
@@ -91,6 +77,14 @@ const distros = [
 
 export default function KaliParrotPage() {
   const { t } = useLang();
+  const [linuxCmds, setLinuxCmds] = useState<Command[]>([]);
+
+  useEffect(() => {
+    fetch("/commands/linux-cli.json")
+      .then((r) => r.json())
+      .then(setLinuxCmds);
+  }, []);
+
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
@@ -103,10 +97,12 @@ export default function KaliParrotPage() {
       </div>
 
       <Tabs defaultValue="kali" className="w-full">
-        <TabsList className="bg-secondary">
+        <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="kali">Kali Linux</TabsTrigger>
           <TabsTrigger value="parrot">Parrot OS</TabsTrigger>
-          <TabsTrigger value="quiz">{t("Quiz", "Quiz")}</TabsTrigger>
+          <TabsTrigger value="linux-cli">{t("Comandos Linux", "Linux Commands")}</TabsTrigger>
+          <TabsTrigger value="quiz-kali">{t("Quiz Kali", "Kali Quiz")}</TabsTrigger>
+          <TabsTrigger value="quiz-parrot">{t("Quiz Parrot", "Parrot Quiz")}</TabsTrigger>
         </TabsList>
 
         {distros.map((d) => (
@@ -140,8 +136,25 @@ export default function KaliParrotPage() {
           </TabsContent>
         ))}
 
-        <TabsContent value="quiz" className="space-y-6 mt-6">
-          <QuizCard jsonPath="/quiz-data/kali-parrot.json" titlePt="Quiz Kali & Parrot (1000 Perguntas)" titleEn="Kali & Parrot Quiz (1000 Questions)" sessionSize={15} />
+        <TabsContent value="linux-cli" className="space-y-6 mt-6">
+          {linuxCmds.length > 0 && (
+            <CommandList
+              commands={linuxCmds}
+              titlePt="100 Comandos Linux Essenciais"
+              titleEn="100 Essential Linux Commands"
+              showCount={50}
+              pdfTitlePt="100 Comandos Linux — Guia Completo"
+              pdfTitleEn="100 Linux Commands — Complete Guide"
+            />
+          )}
+        </TabsContent>
+
+        <TabsContent value="quiz-kali" className="space-y-6 mt-6">
+          <QuizCard jsonPath="/quiz-data/kali-parrot.json" titlePt="Quiz Kali Linux (1000 Perguntas)" titleEn="Kali Linux Quiz (1000 Questions)" sessionSize={20} />
+        </TabsContent>
+
+        <TabsContent value="quiz-parrot" className="space-y-6 mt-6">
+          <QuizCard jsonPath="/quiz-data/kali-parrot.json" titlePt="Quiz Parrot OS (1000 Perguntas)" titleEn="Parrot OS Quiz (1000 Questions)" sessionSize={20} />
         </TabsContent>
       </Tabs>
     </div>

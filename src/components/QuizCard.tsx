@@ -30,7 +30,7 @@ function shuffleArray<T>(arr: T[]): T[] {
   return a;
 }
 
-export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 10 }: QuizCardProps) {
+export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 20 }: QuizCardProps) {
   const { t } = useLang();
   const [allQuestions, setAllQuestions] = useState<QuizQuestion[]>(inlineQuestions || []);
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);

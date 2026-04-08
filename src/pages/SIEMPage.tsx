@@ -1,6 +1,8 @@
+import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard, QuizQuestion } from "@/components/QuizCard";
 import { FlashcardDeck, Flashcard } from "@/components/FlashcardDeck";
+import { CommandList, Command } from "@/components/CommandList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const siemTools = [
@@ -10,6 +12,7 @@ const siemTools = [
     descEn: "Market-leading platform for security data analysis. Offers real-time search, monitoring and analysis.",
     stepsPt: ["Instalar via Docker ou pacote oficial", "Configurar inputs (syslog, ficheiros, APIs)", "Criar índices para diferentes fontes", "Usar SPL (Search Processing Language) para queries", "Configurar alertas e dashboards"],
     stepsEn: ["Install via Docker or official package", "Configure inputs (syslog, files, APIs)", "Create indexes for different sources", "Use SPL (Search Processing Language) for queries", "Configure alerts and dashboards"],
+    cmdFile: "splunk",
   },
   {
     name: "Wazuh",
@@ -17,6 +20,7 @@ const siemTools = [
     descEn: "Open-source platform for threat detection, integrity monitoring and incident response. Free and widely used.",
     stepsPt: ["Instalar Wazuh Server (pode ser via Docker)", "Instalar agentes nos endpoints", "Configurar regras de deteção", "Integrar com Elastic Stack para visualização", "Configurar Active Response para ações automáticas"],
     stepsEn: ["Install Wazuh Server (can use Docker)", "Install agents on endpoints", "Configure detection rules", "Integrate with Elastic Stack for visualization", "Configure Active Response for automated actions"],
+    cmdFile: "wazuh",
   },
   {
     name: "IBM QRadar",
@@ -24,6 +28,7 @@ const siemTools = [
     descEn: "IBM enterprise SIEM with advanced event correlation and behavior analysis.",
     stepsPt: ["Disponível como Community Edition gratuita", "Configurar log sources", "Criar regras de correlação", "Analisar offenses (incidentes correlacionados)", "Usar AQL (Ariel Query Language) para pesquisas"],
     stepsEn: ["Available as free Community Edition", "Configure log sources", "Create correlation rules", "Analyze offenses (correlated incidents)", "Use AQL (Ariel Query Language) for searches"],
+    cmdFile: "qradar",
   },
   {
     name: "Elastic SIEM (ELK)",
@@ -31,6 +36,7 @@ const siemTools = [
     descEn: "Open-source stack (Elasticsearch, Logstash, Kibana) widely used for SIEM. Flexible and extensible.",
     stepsPt: ["Instalar Elasticsearch, Logstash e Kibana", "Configurar Beats para recolha de logs", "Criar index patterns no Kibana", "Usar KQL para pesquisas", "Ativar Security app para funcionalidades SIEM"],
     stepsEn: ["Install Elasticsearch, Logstash and Kibana", "Configure Beats for log collection", "Create index patterns in Kibana", "Use KQL for searches", "Enable Security app for SIEM features"],
+    cmdFile: "elastic",
   },
 ];
 
@@ -43,6 +49,16 @@ const siemFlashcards: Flashcard[] = [
 
 export default function SIEMPage() {
   const { t } = useLang();
+  const [commandsData, setCommandsData] = useState<Record<string, Command[]>>({});
+
+  useEffect(() => {
+    siemTools.forEach((tool) => {
+      fetch(`/commands/${tool.cmdFile}.json`)
+        .then((r) => r.json())
+        .then((data) => setCommandsData((prev) => ({ ...prev, [tool.cmdFile]: data })));
+    });
+  }, []);
+
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
@@ -55,8 +71,9 @@ export default function SIEMPage() {
       </div>
 
       <Tabs defaultValue="tools" className="w-full">
-        <TabsList className="bg-secondary">
+        <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="tools">{t("Ferramentas", "Tools")}</TabsTrigger>
+          <TabsTrigger value="commands">{t("Comandos", "Commands")}</TabsTrigger>
           <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes")}</TabsTrigger>
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
@@ -81,6 +98,22 @@ export default function SIEMPage() {
           ))}
         </TabsContent>
 
+        <TabsContent value="commands" className="space-y-6 mt-6">
+          {siemTools.map((tool) => (
+            commandsData[tool.cmdFile] && (
+              <CommandList
+                key={tool.cmdFile}
+                commands={commandsData[tool.cmdFile]}
+                titlePt={`${tool.name} — 50 Comandos Mais Usados`}
+                titleEn={`${tool.name} — 50 Most Used Commands`}
+                showCount={50}
+                pdfTitlePt={`${tool.name} — 100 Comandos Mais Usados`}
+                pdfTitleEn={`${tool.name} — 100 Most Used Commands`}
+              />
+            )
+          ))}
+        </TabsContent>
+
         <TabsContent value="quizzes" className="space-y-6 mt-6">
           <div className="grid gap-4 md:grid-cols-2">
             {[
@@ -91,13 +124,13 @@ export default function SIEMPage() {
             ].map((t2) => (
               <div key={t2.file} className="p-4 rounded-lg border border-border bg-card">
                 <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t2.label} — 50 {t("Perguntas", "Questions")}</h3>
-                <QuizCard jsonPath={`/quiz-data/${t2.file}.json`} titlePt={`Quiz ${t2.label}`} titleEn={`${t2.label} Quiz`} sessionSize={10} />
+                <QuizCard jsonPath={`/quiz-data/${t2.file}.json`} titlePt={`Quiz ${t2.label}`} titleEn={`${t2.label} Quiz`} sessionSize={20} />
               </div>
             ))}
           </div>
           <div className="p-4 rounded-lg border border-border bg-card">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo — 1000 Perguntas", "Full Quiz — 1000 Questions")}</h3>
-            <QuizCard jsonPath="/quiz-data/siem.json" titlePt="Quiz SIEM Completo" titleEn="Full SIEM Quiz" sessionSize={15} />
+            <QuizCard jsonPath="/quiz-data/siem.json" titlePt="Quiz SIEM Completo" titleEn="Full SIEM Quiz" sessionSize={20} />
           </div>
         </TabsContent>
 
