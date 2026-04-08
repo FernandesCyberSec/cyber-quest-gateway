@@ -1,0 +1,492 @@
+[
+  {
+    "cmd": "ping -c 4 <host>",
+    "descPt": "Testar conectividade ICMP",
+    "descEn": "Test ICMP connectivity"
+  },
+  {
+    "cmd": "traceroute <host>",
+    "descPt": "Traçar rota de pacotes",
+    "descEn": "Trace packet route"
+  },
+  {
+    "cmd": "mtr <host>",
+    "descPt": "Traceroute em tempo real",
+    "descEn": "Real-time traceroute"
+  },
+  {
+    "cmd": "dig <domain>",
+    "descPt": "Consulta DNS detalhada",
+    "descEn": "Detailed DNS query"
+  },
+  {
+    "cmd": "dig <domain> ANY",
+    "descPt": "Todos os registos DNS",
+    "descEn": "All DNS records"
+  },
+  {
+    "cmd": "dig +short <domain>",
+    "descPt": "DNS resumido",
+    "descEn": "Short DNS query"
+  },
+  {
+    "cmd": "nslookup <domain>",
+    "descPt": "Consulta DNS simples",
+    "descEn": "Simple DNS lookup"
+  },
+  {
+    "cmd": "whois <domain>",
+    "descPt": "Informação WHOIS do domínio",
+    "descEn": "Domain WHOIS information"
+  },
+  {
+    "cmd": "host <domain>",
+    "descPt": "Resolução DNS rápida",
+    "descEn": "Quick DNS resolution"
+  },
+  {
+    "cmd": "arp -a",
+    "descPt": "Tabela ARP",
+    "descEn": "ARP table"
+  },
+  {
+    "cmd": "ip addr show",
+    "descPt": "Interfaces de rede",
+    "descEn": "Network interfaces"
+  },
+  {
+    "cmd": "ip route show",
+    "descPt": "Tabela de routing",
+    "descEn": "Routing table"
+  },
+  {
+    "cmd": "ip link show",
+    "descPt": "Estado das interfaces",
+    "descEn": "Interface status"
+  },
+  {
+    "cmd": "ip neigh show",
+    "descPt": "Vizinhos (ARP/NDP)",
+    "descEn": "Neighbors (ARP/NDP)"
+  },
+  {
+    "cmd": "ss -tulnp",
+    "descPt": "Sockets/portas abertas",
+    "descEn": "Open sockets/ports"
+  },
+  {
+    "cmd": "netstat -rn",
+    "descPt": "Tabela de routing (netstat)",
+    "descEn": "Routing table (netstat)"
+  },
+  {
+    "cmd": "netstat -an",
+    "descPt": "Todas as conexões",
+    "descEn": "All connections"
+  },
+  {
+    "cmd": "tcpdump -i eth0",
+    "descPt": "Capturar pacotes na interface",
+    "descEn": "Capture packets on interface"
+  },
+  {
+    "cmd": "tcpdump -i eth0 port 80",
+    "descPt": "Capturar tráfego na porta 80",
+    "descEn": "Capture traffic on port 80"
+  },
+  {
+    "cmd": "tcpdump -i eth0 -w capture.pcap",
+    "descPt": "Gravar captura em ficheiro",
+    "descEn": "Save capture to file"
+  },
+  {
+    "cmd": "tcpdump -r capture.pcap",
+    "descPt": "Ler captura de ficheiro",
+    "descEn": "Read capture from file"
+  },
+  {
+    "cmd": "tcpdump -i eth0 host <ip>",
+    "descPt": "Capturar tráfego de um host",
+    "descEn": "Capture traffic from a host"
+  },
+  {
+    "cmd": "tcpdump -i eth0 -n -c 100",
+    "descPt": "Capturar 100 pacotes sem DNS",
+    "descEn": "Capture 100 packets without DNS"
+  },
+  {
+    "cmd": "iptables -L -n -v",
+    "descPt": "Listar regras de firewall",
+    "descEn": "List firewall rules"
+  },
+  {
+    "cmd": "iptables -A INPUT -s <ip> -j DROP",
+    "descPt": "Bloquear IP no firewall",
+    "descEn": "Block IP in firewall"
+  },
+  {
+    "cmd": "iptables -A INPUT -p tcp --dport 22 -j ACCEPT",
+    "descPt": "Permitir SSH",
+    "descEn": "Allow SSH"
+  },
+  {
+    "cmd": "iptables -P INPUT DROP",
+    "descPt": "Política padrão: negar",
+    "descEn": "Default policy: deny"
+  },
+  {
+    "cmd": "iptables -F",
+    "descPt": "Limpar todas as regras",
+    "descEn": "Flush all rules"
+  },
+  {
+    "cmd": "ufw enable",
+    "descPt": "Ativar UFW (firewall simples)",
+    "descEn": "Enable UFW (simple firewall)"
+  },
+  {
+    "cmd": "ufw allow 22/tcp",
+    "descPt": "Permitir porta 22 no UFW",
+    "descEn": "Allow port 22 in UFW"
+  },
+  {
+    "cmd": "ufw deny from <ip>",
+    "descPt": "Negar tráfego de IP no UFW",
+    "descEn": "Deny traffic from IP in UFW"
+  },
+  {
+    "cmd": "ufw status verbose",
+    "descPt": "Estado detalhado do UFW",
+    "descEn": "Detailed UFW status"
+  },
+  {
+    "cmd": "nftables list ruleset",
+    "descPt": "Listar regras nftables",
+    "descEn": "List nftables rules"
+  },
+  {
+    "cmd": "curl -I https://example.com",
+    "descPt": "Ver headers HTTP",
+    "descEn": "View HTTP headers"
+  },
+  {
+    "cmd": "curl -k https://example.com",
+    "descPt": "Ignorar erros de certificado",
+    "descEn": "Ignore certificate errors"
+  },
+  {
+    "cmd": "openssl s_client -connect host:443",
+    "descPt": "Testar conexão SSL/TLS",
+    "descEn": "Test SSL/TLS connection"
+  },
+  {
+    "cmd": "openssl x509 -in cert.pem -text",
+    "descPt": "Ver detalhes do certificado",
+    "descEn": "View certificate details"
+  },
+  {
+    "cmd": "openssl req -new -x509 -key key.pem",
+    "descPt": "Gerar certificado autoassinado",
+    "descEn": "Generate self-signed certificate"
+  },
+  {
+    "cmd": "ssh-keygen -t ed25519",
+    "descPt": "Gerar chave SSH Ed25519",
+    "descEn": "Generate SSH Ed25519 key"
+  },
+  {
+    "cmd": "ssh-copy-id user@host",
+    "descPt": "Copiar chave pública SSH",
+    "descEn": "Copy SSH public key"
+  },
+  {
+    "cmd": "ssh -L 8080:target:80 user@jump",
+    "descPt": "SSH tunnel (local forward)",
+    "descEn": "SSH tunnel (local forward)"
+  },
+  {
+    "cmd": "ssh -R 8080:localhost:80 user@host",
+    "descPt": "SSH tunnel (remote forward)",
+    "descEn": "SSH tunnel (remote forward)"
+  },
+  {
+    "cmd": "ssh -D 1080 user@host",
+    "descPt": "SSH SOCKS proxy",
+    "descEn": "SSH SOCKS proxy"
+  },
+  {
+    "cmd": "openvpn --config client.ovpn",
+    "descPt": "Conectar a VPN OpenVPN",
+    "descEn": "Connect to OpenVPN"
+  },
+  {
+    "cmd": "wg show",
+    "descPt": "Estado do WireGuard",
+    "descEn": "WireGuard status"
+  },
+  {
+    "cmd": "wg-quick up wg0",
+    "descPt": "Ativar interface WireGuard",
+    "descEn": "Enable WireGuard interface"
+  },
+  {
+    "cmd": "iwconfig",
+    "descPt": "Configuração WiFi",
+    "descEn": "WiFi configuration"
+  },
+  {
+    "cmd": "iwlist wlan0 scan",
+    "descPt": "Scan de redes WiFi",
+    "descEn": "WiFi network scan"
+  },
+  {
+    "cmd": "airmon-ng start wlan0",
+    "descPt": "Modo monitor WiFi",
+    "descEn": "WiFi monitor mode"
+  },
+  {
+    "cmd": "airodump-ng wlan0mon",
+    "descPt": "Capturar redes WiFi",
+    "descEn": "Capture WiFi networks"
+  },
+  {
+    "cmd": "aireplay-ng -0 5 -a <bssid> wlan0mon",
+    "descPt": "Deauthentication attack",
+    "descEn": "Deauthentication attack"
+  },
+  {
+    "cmd": "aircrack-ng -w wordlist.txt capture.cap",
+    "descPt": "Crack chave WiFi",
+    "descEn": "Crack WiFi key"
+  },
+  {
+    "cmd": "arpspoof -i eth0 -t <target> <gateway>",
+    "descPt": "ARP spoofing",
+    "descEn": "ARP spoofing"
+  },
+  {
+    "cmd": "ettercap -T -i eth0 -M arp",
+    "descPt": "Man-in-the-Middle ARP",
+    "descEn": "Man-in-the-Middle ARP"
+  },
+  {
+    "cmd": "bettercap -iface eth0",
+    "descPt": "Iniciar Bettercap",
+    "descEn": "Start Bettercap"
+  },
+  {
+    "cmd": "responder -I eth0",
+    "descPt": "Capturar hashes LLMNR/NBT-NS",
+    "descEn": "Capture LLMNR/NBT-NS hashes"
+  },
+  {
+    "cmd": "enum4linux <target>",
+    "descPt": "Enumeração SMB/NetBIOS",
+    "descEn": "SMB/NetBIOS enumeration"
+  },
+  {
+    "cmd": "smbclient -L //<target>",
+    "descPt": "Listar partilhas SMB",
+    "descEn": "List SMB shares"
+  },
+  {
+    "cmd": "snmpwalk -v2c -c public <target>",
+    "descPt": "Enumeração SNMP",
+    "descEn": "SNMP enumeration"
+  },
+  {
+    "cmd": "nbtscan <range>",
+    "descPt": "Scan NetBIOS",
+    "descEn": "NetBIOS scan"
+  },
+  {
+    "cmd": "hping3 -S <target> -p 80",
+    "descPt": "Craft pacotes TCP SYN",
+    "descEn": "Craft TCP SYN packets"
+  },
+  {
+    "cmd": "arping <ip>",
+    "descPt": "Ping ARP (Layer 2)",
+    "descEn": "ARP ping (Layer 2)"
+  },
+  {
+    "cmd": "fping -a -g 192.168.1.0/24",
+    "descPt": "Ping scan rápido de rede",
+    "descEn": "Fast network ping scan"
+  },
+  {
+    "cmd": "masscan -p1-65535 <target> --rate=1000",
+    "descPt": "Scan de portas ultra-rápido",
+    "descEn": "Ultra-fast port scan"
+  },
+  {
+    "cmd": "nikto -h <target>",
+    "descPt": "Scanner web Nikto",
+    "descEn": "Nikto web scanner"
+  },
+  {
+    "cmd": "gobuster dir -u <url> -w wordlist.txt",
+    "descPt": "Enumeração de diretórios web",
+    "descEn": "Web directory enumeration"
+  },
+  {
+    "cmd": "dirb <url> wordlist.txt",
+    "descPt": "Brute force de diretórios",
+    "descEn": "Directory brute force"
+  },
+  {
+    "cmd": "sqlmap -u '<url>' --dbs",
+    "descPt": "SQL Injection automático",
+    "descEn": "Automated SQL Injection"
+  },
+  {
+    "cmd": "hydra -l admin -P wordlist.txt <target> ssh",
+    "descPt": "Brute force SSH",
+    "descEn": "SSH brute force"
+  },
+  {
+    "cmd": "hydra -L users.txt -P pass.txt <target> http-post-form",
+    "descPt": "Brute force HTTP form",
+    "descEn": "HTTP form brute force"
+  },
+  {
+    "cmd": "medusa -h <target> -u admin -P wordlist.txt -M ssh",
+    "descPt": "Brute force Medusa",
+    "descEn": "Medusa brute force"
+  },
+  {
+    "cmd": "nc -lvnp 4444",
+    "descPt": "Netcat listener",
+    "descEn": "Netcat listener"
+  },
+  {
+    "cmd": "nc <target> 80",
+    "descPt": "Conectar a porta com netcat",
+    "descEn": "Connect to port with netcat"
+  },
+  {
+    "cmd": "socat TCP-LISTEN:8080,fork TCP:<target>:80",
+    "descPt": "Port forwarding com socat",
+    "descEn": "Port forwarding with socat"
+  },
+  {
+    "cmd": "proxychains nmap -sT <target>",
+    "descPt": "Nmap através de proxy",
+    "descEn": "Nmap through proxy"
+  },
+  {
+    "cmd": "tor",
+    "descPt": "Iniciar rede Tor",
+    "descEn": "Start Tor network"
+  },
+  {
+    "cmd": "torsocks curl <url>",
+    "descPt": "Pedido HTTP via Tor",
+    "descEn": "HTTP request via Tor"
+  },
+  {
+    "cmd": "dnsenum <domain>",
+    "descPt": "Enumeração DNS",
+    "descEn": "DNS enumeration"
+  },
+  {
+    "cmd": "dnsrecon -d <domain>",
+    "descPt": "Reconhecimento DNS",
+    "descEn": "DNS reconnaissance"
+  },
+  {
+    "cmd": "fierce --domain <domain>",
+    "descPt": "Brute force DNS de sub-domínios",
+    "descEn": "DNS subdomain brute force"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b google",
+    "descPt": "Recolha de emails/sub-domínios",
+    "descEn": "Email/subdomain harvesting"
+  },
+  {
+    "cmd": "dmitri -winseo <domain>",
+    "descPt": "Recolha de informação OSINT",
+    "descEn": "OSINT information gathering"
+  },
+  {
+    "cmd": "testssl.sh <host>:443",
+    "descPt": "Testar configuração SSL/TLS",
+    "descEn": "Test SSL/TLS configuration"
+  },
+  {
+    "cmd": "sslscan <host>:443",
+    "descPt": "Scan de cifras SSL",
+    "descEn": "SSL cipher scan"
+  },
+  {
+    "cmd": "fail2ban-client status",
+    "descPt": "Estado do Fail2ban",
+    "descEn": "Fail2ban status"
+  },
+  {
+    "cmd": "fail2ban-client status sshd",
+    "descPt": "IPs banidos do SSH",
+    "descEn": "SSH banned IPs"
+  },
+  {
+    "cmd": "snort -A console -q -c /etc/snort/snort.conf",
+    "descPt": "Iniciar Snort IDS",
+    "descEn": "Start Snort IDS"
+  },
+  {
+    "cmd": "suricata -c /etc/suricata/suricata.yaml -i eth0",
+    "descPt": "Iniciar Suricata IDS",
+    "descEn": "Start Suricata IDS"
+  },
+  {
+    "cmd": "zeek -i eth0",
+    "descPt": "Iniciar Zeek (Bro) IDS",
+    "descEn": "Start Zeek (Bro) IDS"
+  },
+  {
+    "cmd": "ipcalc 192.168.1.0/24",
+    "descPt": "Calcular sub-redes",
+    "descEn": "Calculate subnets"
+  },
+  {
+    "cmd": "ethtool eth0",
+    "descPt": "Info da interface de rede",
+    "descEn": "Network interface info"
+  },
+  {
+    "cmd": "nmap --script broadcast-dhcp-discover",
+    "descPt": "Descobrir servidores DHCP",
+    "descEn": "Discover DHCP servers"
+  },
+  {
+    "cmd": "macchanger -r eth0",
+    "descPt": "Mudar MAC aleatoriamente",
+    "descEn": "Change MAC randomly"
+  },
+  {
+    "cmd": "route -n",
+    "descPt": "Ver tabela de routing",
+    "descEn": "View routing table"
+  },
+  {
+    "cmd": "bridge fdb show",
+    "descPt": "Tabela MAC bridge",
+    "descEn": "Bridge MAC table"
+  },
+  {
+    "cmd": "tc qdisc show",
+    "descPt": "Configuração de QoS",
+    "descEn": "QoS configuration"
+  },
+  {
+    "cmd": "iperf3 -s / iperf3 -c <server>",
+    "descPt": "Testar largura de banda",
+    "descEn": "Test bandwidth"
+  },
+  {
+    "cmd": "nmap -sV --script=banner <target>",
+    "descPt": "Banner grabbing",
+    "descEn": "Banner grabbing"
+  }
+]

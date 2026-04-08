@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "hashcat -m 0 hash.txt wordlist.txt",
+    "descPt": "Crack MD5",
+    "descEn": "Crack MD5"
+  },
+  {
+    "cmd": "hashcat -m 100 hash.txt wordlist.txt",
+    "descPt": "Crack SHA1",
+    "descEn": "Crack SHA1"
+  },
+  {
+    "cmd": "hashcat -m 1000 hash.txt wordlist.txt",
+    "descPt": "Crack NTLM",
+    "descEn": "Crack NTLM"
+  },
+  {
+    "cmd": "hashcat -m 1400 hash.txt wordlist.txt",
+    "descPt": "Crack SHA256",
+    "descEn": "Crack SHA256"
+  },
+  {
+    "cmd": "hashcat -m 1800 hash.txt wordlist.txt",
+    "descPt": "Crack SHA512crypt (Linux)",
+    "descEn": "Crack SHA512crypt (Linux)"
+  },
+  {
+    "cmd": "hashcat -m 3200 hash.txt wordlist.txt",
+    "descPt": "Crack bcrypt",
+    "descEn": "Crack bcrypt"
+  },
+  {
+    "cmd": "hashcat -m 500 hash.txt wordlist.txt",
+    "descPt": "Crack MD5crypt",
+    "descEn": "Crack MD5crypt"
+  },
+  {
+    "cmd": "hashcat -m 5600 hash.txt wordlist.txt",
+    "descPt": "Crack NetNTLMv2",
+    "descEn": "Crack NetNTLMv2"
+  },
+  {
+    "cmd": "hashcat -m 2500 capture.hccapx wordlist.txt",
+    "descPt": "Crack WPA/WPA2",
+    "descEn": "Crack WPA/WPA2"
+  },
+  {
+    "cmd": "hashcat -m 13100 hash.txt wordlist.txt",
+    "descPt": "Crack Kerberoasting",
+    "descEn": "Crack Kerberoasting"
+  },
+  {
+    "cmd": "hashcat -a 0",
+    "descPt": "Modo dicionário",
+    "descEn": "Dictionary mode"
+  },
+  {
+    "cmd": "hashcat -a 1",
+    "descPt": "Modo combinação",
+    "descEn": "Combination mode"
+  },
+  {
+    "cmd": "hashcat -a 3",
+    "descPt": "Modo brute-force/máscara",
+    "descEn": "Brute-force/mask mode"
+  },
+  {
+    "cmd": "hashcat -a 6",
+    "descPt": "Dicionário + máscara",
+    "descEn": "Dictionary + mask"
+  },
+  {
+    "cmd": "hashcat -a 7",
+    "descPt": "Máscara + dicionário",
+    "descEn": "Mask + dictionary"
+  },
+  {
+    "cmd": "hashcat -a 3 ?a?a?a?a?a?a",
+    "descPt": "Brute-force 6 caracteres",
+    "descEn": "Brute-force 6 characters"
+  },
+  {
+    "cmd": "hashcat --show hash.txt",
+    "descPt": "Mostrar passwords encontradas",
+    "descEn": "Show found passwords"
+  },
+  {
+    "cmd": "hashcat --status",
+    "descPt": "Mostrar progresso",
+    "descEn": "Show progress"
+  },
+  {
+    "cmd": "hashcat -O",
+    "descPt": "Kernels otimizados (mais rápido)",
+    "descEn": "Optimized kernels (faster)"
+  },
+  {
+    "cmd": "hashcat -w 3",
+    "descPt": "Workload alto (GPU)",
+    "descEn": "High workload (GPU)"
+  },
+  {
+    "cmd": "hashcat -r rules/best64.rule",
+    "descPt": "Aplicar regras de mutação",
+    "descEn": "Apply mutation rules"
+  },
+  {
+    "cmd": "hashcat --force",
+    "descPt": "Forçar execução mesmo com avisos",
+    "descEn": "Force execution despite warnings"
+  },
+  {
+    "cmd": "hashcat -o cracked.txt",
+    "descPt": "Guardar resultados em ficheiro",
+    "descEn": "Save results to file"
+  },
+  {
+    "cmd": "hashcat --potfile-path pot.txt",
+    "descPt": "Potfile personalizado",
+    "descEn": "Custom potfile"
+  },
+  {
+    "cmd": "hashcat --session session1",
+    "descPt": "Nomear sessão",
+    "descEn": "Name session"
+  },
+  {
+    "cmd": "hashcat --restore",
+    "descPt": "Restaurar sessão anterior",
+    "descEn": "Restore previous session"
+  },
+  {
+    "cmd": "hashcat -b",
+    "descPt": "Benchmark do hardware",
+    "descEn": "Hardware benchmark"
+  },
+  {
+    "cmd": "hashcat --example-hashes",
+    "descPt": "Ver exemplos de hashes por modo",
+    "descEn": "View hash examples by mode"
+  },
+  {
+    "cmd": "hashcat --help",
+    "descPt": "Ver ajuda completa",
+    "descEn": "View full help"
+  },
+  {
+    "cmd": "hashcat -I",
+    "descPt": "Informação de dispositivos GPU",
+    "descEn": "GPU device information"
+  },
+  {
+    "cmd": "hashcat -m 0 -a 3 ?d?d?d?d?d?d",
+    "descPt": "Brute-force numérico 6 dígitos",
+    "descEn": "Numeric brute-force 6 digits"
+  },
+  {
+    "cmd": "hashcat -m 0 -a 3 ?u?l?l?l?l?d?d",
+    "descPt": "Máscara: Maiúsc+minúsc+dígitos",
+    "descEn": "Mask: Upper+lower+digits"
+  },
+  {
+    "cmd": "john hash.txt",
+    "descPt": "John: crack automático",
+    "descEn": "John: automatic crack"
+  },
+  {
+    "cmd": "john --wordlist=rockyou.txt hash.txt",
+    "descPt": "John: modo wordlist",
+    "descEn": "John: wordlist mode"
+  },
+  {
+    "cmd": "john --format=raw-md5 hash.txt",
+    "descPt": "John: especificar formato",
+    "descEn": "John: specify format"
+  },
+  {
+    "cmd": "john --show hash.txt",
+    "descPt": "John: mostrar cracked",
+    "descEn": "John: show cracked"
+  },
+  {
+    "cmd": "john --rules hash.txt",
+    "descPt": "John: aplicar regras",
+    "descEn": "John: apply rules"
+  },
+  {
+    "cmd": "john --incremental hash.txt",
+    "descPt": "John: modo incremental",
+    "descEn": "John: incremental mode"
+  },
+  {
+    "cmd": "john --list=formats",
+    "descPt": "John: listar formatos suportados",
+    "descEn": "John: list supported formats"
+  },
+  {
+    "cmd": "unshadow passwd shadow > hashes.txt",
+    "descPt": "Combinar passwd e shadow",
+    "descEn": "Combine passwd and shadow"
+  },
+  {
+    "cmd": "hashcat -m 7300 hash.txt wordlist.txt",
+    "descPt": "Crack IPMI2 RAKP",
+    "descEn": "Crack IPMI2 RAKP"
+  },
+  {
+    "cmd": "hashcat -m 22000 hash.hc22000 wordlist.txt",
+    "descPt": "Crack WPA/WPA2 (novo formato)",
+    "descEn": "Crack WPA/WPA2 (new format)"
+  },
+  {
+    "cmd": "hashcat -m 11300 hash.txt wordlist.txt",
+    "descPt": "Crack Bitcoin wallet",
+    "descEn": "Crack Bitcoin wallet"
+  },
+  {
+    "cmd": "hashcat -m 13000 hash.txt wordlist.txt",
+    "descPt": "Crack RAR5",
+    "descEn": "Crack RAR5"
+  },
+  {
+    "cmd": "hashcat -m 13400 hash.txt wordlist.txt",
+    "descPt": "Crack KeePass",
+    "descEn": "Crack KeePass"
+  },
+  {
+    "cmd": "hashcat -m 9600 hash.txt wordlist.txt",
+    "descPt": "Crack Office 2013",
+    "descEn": "Crack Office 2013"
+  },
+  {
+    "cmd": "hashcat -m 11600 hash.txt wordlist.txt",
+    "descPt": "Crack 7-Zip",
+    "descEn": "Crack 7-Zip"
+  },
+  {
+    "cmd": "hashcat --username hash.txt wordlist.txt",
+    "descPt": "Hash com username incluído",
+    "descEn": "Hash with username included"
+  },
+  {
+    "cmd": "hashcat -m 0 --hex-salt hash.txt wordlist.txt",
+    "descPt": "Salt em hexadecimal",
+    "descEn": "Hex salt"
+  },
+  {
+    "cmd": "hashcat --increment --increment-min 4",
+    "descPt": "Incrementar comprimento de máscara",
+    "descEn": "Increment mask length"
+  }
+]

@@ -1,0 +1,502 @@
+[
+  {
+    "cmd": "ls -la",
+    "descPt": "Listar ficheiros com detalhes",
+    "descEn": "List files with details"
+  },
+  {
+    "cmd": "cd /path",
+    "descPt": "Mudar de diretório",
+    "descEn": "Change directory"
+  },
+  {
+    "cmd": "pwd",
+    "descPt": "Mostrar diretório atual",
+    "descEn": "Show current directory"
+  },
+  {
+    "cmd": "mkdir -p dir/subdir",
+    "descPt": "Criar diretórios (recursivo)",
+    "descEn": "Create directories (recursive)"
+  },
+  {
+    "cmd": "rm -rf dir",
+    "descPt": "Remover recursivamente",
+    "descEn": "Remove recursively"
+  },
+  {
+    "cmd": "cp -r src dest",
+    "descPt": "Copiar recursivamente",
+    "descEn": "Copy recursively"
+  },
+  {
+    "cmd": "mv old new",
+    "descPt": "Mover/renomear",
+    "descEn": "Move/rename"
+  },
+  {
+    "cmd": "cat file",
+    "descPt": "Ver conteúdo de ficheiro",
+    "descEn": "View file contents"
+  },
+  {
+    "cmd": "less file",
+    "descPt": "Ver ficheiro com paginação",
+    "descEn": "View file with pagination"
+  },
+  {
+    "cmd": "head -n 20 file",
+    "descPt": "Primeiras 20 linhas",
+    "descEn": "First 20 lines"
+  },
+  {
+    "cmd": "tail -n 20 file",
+    "descPt": "Últimas 20 linhas",
+    "descEn": "Last 20 lines"
+  },
+  {
+    "cmd": "tail -f /var/log/syslog",
+    "descPt": "Seguir log em tempo real",
+    "descEn": "Follow log in real-time"
+  },
+  {
+    "cmd": "grep -r 'pattern' dir",
+    "descPt": "Pesquisar texto recursivamente",
+    "descEn": "Search text recursively"
+  },
+  {
+    "cmd": "grep -i 'pattern' file",
+    "descPt": "Pesquisar ignorando maiúsculas",
+    "descEn": "Case-insensitive search"
+  },
+  {
+    "cmd": "find / -name '*.conf'",
+    "descPt": "Encontrar ficheiros por nome",
+    "descEn": "Find files by name"
+  },
+  {
+    "cmd": "find / -perm -4000",
+    "descPt": "Encontrar ficheiros SUID",
+    "descEn": "Find SUID files"
+  },
+  {
+    "cmd": "find / -user root -writable",
+    "descPt": "Ficheiros de root com escrita",
+    "descEn": "Root-owned writable files"
+  },
+  {
+    "cmd": "chmod 755 file",
+    "descPt": "Alterar permissões",
+    "descEn": "Change permissions"
+  },
+  {
+    "cmd": "chmod +x script.sh",
+    "descPt": "Tornar executável",
+    "descEn": "Make executable"
+  },
+  {
+    "cmd": "chown user:group file",
+    "descPt": "Alterar proprietário",
+    "descEn": "Change owner"
+  },
+  {
+    "cmd": "sudo command",
+    "descPt": "Executar como root",
+    "descEn": "Execute as root"
+  },
+  {
+    "cmd": "su - user",
+    "descPt": "Mudar de utilizador",
+    "descEn": "Switch user"
+  },
+  {
+    "cmd": "whoami",
+    "descPt": "Mostrar utilizador atual",
+    "descEn": "Show current user"
+  },
+  {
+    "cmd": "id",
+    "descPt": "Mostrar UID, GID e grupos",
+    "descEn": "Show UID, GID and groups"
+  },
+  {
+    "cmd": "uname -a",
+    "descPt": "Informação do sistema",
+    "descEn": "System information"
+  },
+  {
+    "cmd": "hostname",
+    "descPt": "Nome do host",
+    "descEn": "Hostname"
+  },
+  {
+    "cmd": "ifconfig / ip addr",
+    "descPt": "Configuração de rede",
+    "descEn": "Network configuration"
+  },
+  {
+    "cmd": "ip route",
+    "descPt": "Tabela de routing",
+    "descEn": "Routing table"
+  },
+  {
+    "cmd": "netstat -tulnp",
+    "descPt": "Portas abertas e processos",
+    "descEn": "Open ports and processes"
+  },
+  {
+    "cmd": "ss -tulnp",
+    "descPt": "Sockets ativos (alternativa a netstat)",
+    "descEn": "Active sockets (netstat alternative)"
+  },
+  {
+    "cmd": "ping -c 4 host",
+    "descPt": "Testar conectividade",
+    "descEn": "Test connectivity"
+  },
+  {
+    "cmd": "traceroute host",
+    "descPt": "Traçar rota até host",
+    "descEn": "Trace route to host"
+  },
+  {
+    "cmd": "dig domain",
+    "descPt": "Consulta DNS detalhada",
+    "descEn": "Detailed DNS query"
+  },
+  {
+    "cmd": "nslookup domain",
+    "descPt": "Consulta DNS simples",
+    "descEn": "Simple DNS query"
+  },
+  {
+    "cmd": "wget url",
+    "descPt": "Download de ficheiro",
+    "descEn": "Download file"
+  },
+  {
+    "cmd": "curl -v url",
+    "descPt": "Pedido HTTP verboso",
+    "descEn": "Verbose HTTP request"
+  },
+  {
+    "cmd": "curl -X POST -d 'data' url",
+    "descPt": "Pedido POST",
+    "descEn": "POST request"
+  },
+  {
+    "cmd": "ssh user@host",
+    "descPt": "Conectar via SSH",
+    "descEn": "Connect via SSH"
+  },
+  {
+    "cmd": "ssh -L 8080:localhost:80 user@host",
+    "descPt": "Port forwarding local",
+    "descEn": "Local port forwarding"
+  },
+  {
+    "cmd": "scp file user@host:/path",
+    "descPt": "Copiar ficheiro via SSH",
+    "descEn": "Copy file via SSH"
+  },
+  {
+    "cmd": "ps aux",
+    "descPt": "Listar todos os processos",
+    "descEn": "List all processes"
+  },
+  {
+    "cmd": "ps aux | grep process",
+    "descPt": "Encontrar processo específico",
+    "descEn": "Find specific process"
+  },
+  {
+    "cmd": "kill -9 PID",
+    "descPt": "Terminar processo (forçado)",
+    "descEn": "Kill process (forced)"
+  },
+  {
+    "cmd": "top / htop",
+    "descPt": "Monitor de processos",
+    "descEn": "Process monitor"
+  },
+  {
+    "cmd": "df -h",
+    "descPt": "Espaço em disco",
+    "descEn": "Disk space"
+  },
+  {
+    "cmd": "du -sh dir",
+    "descPt": "Tamanho de diretório",
+    "descEn": "Directory size"
+  },
+  {
+    "cmd": "free -h",
+    "descPt": "Memória RAM disponível",
+    "descEn": "Available RAM"
+  },
+  {
+    "cmd": "apt update && apt upgrade",
+    "descPt": "Atualizar pacotes (Debian)",
+    "descEn": "Update packages (Debian)"
+  },
+  {
+    "cmd": "apt install package",
+    "descPt": "Instalar pacote",
+    "descEn": "Install package"
+  },
+  {
+    "cmd": "apt search package",
+    "descPt": "Pesquisar pacote",
+    "descEn": "Search package"
+  },
+  {
+    "cmd": "dpkg -l",
+    "descPt": "Listar pacotes instalados",
+    "descEn": "List installed packages"
+  },
+  {
+    "cmd": "systemctl status service",
+    "descPt": "Estado de um serviço",
+    "descEn": "Service status"
+  },
+  {
+    "cmd": "systemctl start/stop service",
+    "descPt": "Iniciar/parar serviço",
+    "descEn": "Start/stop service"
+  },
+  {
+    "cmd": "systemctl enable service",
+    "descPt": "Ativar serviço no boot",
+    "descEn": "Enable service at boot"
+  },
+  {
+    "cmd": "journalctl -u service",
+    "descPt": "Logs de um serviço",
+    "descEn": "Service logs"
+  },
+  {
+    "cmd": "journalctl -f",
+    "descPt": "Seguir logs do sistema",
+    "descEn": "Follow system logs"
+  },
+  {
+    "cmd": "crontab -e",
+    "descPt": "Editar tarefas agendadas",
+    "descEn": "Edit scheduled tasks"
+  },
+  {
+    "cmd": "crontab -l",
+    "descPt": "Listar tarefas agendadas",
+    "descEn": "List scheduled tasks"
+  },
+  {
+    "cmd": "tar -czf archive.tar.gz dir",
+    "descPt": "Comprimir diretório",
+    "descEn": "Compress directory"
+  },
+  {
+    "cmd": "tar -xzf archive.tar.gz",
+    "descPt": "Extrair arquivo",
+    "descEn": "Extract archive"
+  },
+  {
+    "cmd": "zip -r archive.zip dir",
+    "descPt": "Criar ZIP",
+    "descEn": "Create ZIP"
+  },
+  {
+    "cmd": "unzip archive.zip",
+    "descPt": "Extrair ZIP",
+    "descEn": "Extract ZIP"
+  },
+  {
+    "cmd": "awk '{print $1}' file",
+    "descPt": "Extrair primeira coluna",
+    "descEn": "Extract first column"
+  },
+  {
+    "cmd": "sed 's/old/new/g' file",
+    "descPt": "Substituir texto",
+    "descEn": "Replace text"
+  },
+  {
+    "cmd": "sort file",
+    "descPt": "Ordenar linhas",
+    "descEn": "Sort lines"
+  },
+  {
+    "cmd": "uniq -c",
+    "descPt": "Contar linhas únicas",
+    "descEn": "Count unique lines"
+  },
+  {
+    "cmd": "wc -l file",
+    "descPt": "Contar linhas",
+    "descEn": "Count lines"
+  },
+  {
+    "cmd": "cut -d':' -f1 /etc/passwd",
+    "descPt": "Extrair campo de ficheiro",
+    "descEn": "Extract field from file"
+  },
+  {
+    "cmd": "echo 'text' | base64",
+    "descPt": "Codificar em Base64",
+    "descEn": "Encode in Base64"
+  },
+  {
+    "cmd": "echo 'encoded' | base64 -d",
+    "descPt": "Descodificar Base64",
+    "descEn": "Decode Base64"
+  },
+  {
+    "cmd": "md5sum file",
+    "descPt": "Hash MD5 de ficheiro",
+    "descEn": "MD5 hash of file"
+  },
+  {
+    "cmd": "sha256sum file",
+    "descPt": "Hash SHA256 de ficheiro",
+    "descEn": "SHA256 hash of file"
+  },
+  {
+    "cmd": "openssl s_client -connect host:443",
+    "descPt": "Testar conexão SSL/TLS",
+    "descEn": "Test SSL/TLS connection"
+  },
+  {
+    "cmd": "iptables -L",
+    "descPt": "Listar regras de firewall",
+    "descEn": "List firewall rules"
+  },
+  {
+    "cmd": "iptables -A INPUT -p tcp --dport 22 -j ACCEPT",
+    "descPt": "Permitir SSH no firewall",
+    "descEn": "Allow SSH in firewall"
+  },
+  {
+    "cmd": "mount /dev/sda1 /mnt",
+    "descPt": "Montar partição",
+    "descEn": "Mount partition"
+  },
+  {
+    "cmd": "lsblk",
+    "descPt": "Listar dispositivos de bloco",
+    "descEn": "List block devices"
+  },
+  {
+    "cmd": "fdisk -l",
+    "descPt": "Listar partições",
+    "descEn": "List partitions"
+  },
+  {
+    "cmd": "useradd -m user",
+    "descPt": "Criar utilizador",
+    "descEn": "Create user"
+  },
+  {
+    "cmd": "passwd user",
+    "descPt": "Alterar password",
+    "descEn": "Change password"
+  },
+  {
+    "cmd": "usermod -aG group user",
+    "descPt": "Adicionar utilizador a grupo",
+    "descEn": "Add user to group"
+  },
+  {
+    "cmd": "groups user",
+    "descPt": "Ver grupos do utilizador",
+    "descEn": "View user groups"
+  },
+  {
+    "cmd": "cat /etc/passwd",
+    "descPt": "Ver utilizadores do sistema",
+    "descEn": "View system users"
+  },
+  {
+    "cmd": "cat /etc/shadow",
+    "descPt": "Ver hashes de passwords",
+    "descEn": "View password hashes"
+  },
+  {
+    "cmd": "last",
+    "descPt": "Últimos logins",
+    "descEn": "Last logins"
+  },
+  {
+    "cmd": "w",
+    "descPt": "Utilizadores atualmente logados",
+    "descEn": "Currently logged users"
+  },
+  {
+    "cmd": "history",
+    "descPt": "Histórico de comandos",
+    "descEn": "Command history"
+  },
+  {
+    "cmd": "alias ll='ls -la'",
+    "descPt": "Criar alias de comando",
+    "descEn": "Create command alias"
+  },
+  {
+    "cmd": "export VAR=value",
+    "descPt": "Definir variável de ambiente",
+    "descEn": "Set environment variable"
+  },
+  {
+    "cmd": "env",
+    "descPt": "Listar variáveis de ambiente",
+    "descEn": "List environment variables"
+  },
+  {
+    "cmd": "which command",
+    "descPt": "Localizar executável",
+    "descEn": "Locate executable"
+  },
+  {
+    "cmd": "file filename",
+    "descPt": "Identificar tipo de ficheiro",
+    "descEn": "Identify file type"
+  },
+  {
+    "cmd": "strings binary",
+    "descPt": "Extrair strings de binário",
+    "descEn": "Extract strings from binary"
+  },
+  {
+    "cmd": "strace command",
+    "descPt": "Rastrear chamadas de sistema",
+    "descEn": "Trace system calls"
+  },
+  {
+    "cmd": "lsof -i :80",
+    "descPt": "Processos a usar porta 80",
+    "descEn": "Processes using port 80"
+  },
+  {
+    "cmd": "nohup command &",
+    "descPt": "Executar em background persistente",
+    "descEn": "Run in persistent background"
+  },
+  {
+    "cmd": "screen / tmux",
+    "descPt": "Terminal multiplexer",
+    "descEn": "Terminal multiplexer"
+  },
+  {
+    "cmd": "diff file1 file2",
+    "descPt": "Comparar ficheiros",
+    "descEn": "Compare files"
+  },
+  {
+    "cmd": "xargs",
+    "descPt": "Construir comandos a partir de input",
+    "descEn": "Build commands from input"
+  },
+  {
+    "cmd": "tee output.txt",
+    "descPt": "Escrever para ficheiro e stdout",
+    "descEn": "Write to file and stdout"
+  }
+]

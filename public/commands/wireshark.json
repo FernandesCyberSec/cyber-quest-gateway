@@ -1,0 +1,477 @@
+[
+  {
+    "cmd": "ip.addr == x.x.x.x",
+    "descPt": "Filtrar por IP",
+    "descEn": "Filter by IP"
+  },
+  {
+    "cmd": "tcp.port == 80",
+    "descPt": "Filtrar por porta TCP",
+    "descEn": "Filter by TCP port"
+  },
+  {
+    "cmd": "udp.port == 53",
+    "descPt": "Filtrar tráfego DNS",
+    "descEn": "Filter DNS traffic"
+  },
+  {
+    "cmd": "http",
+    "descPt": "Filtrar tráfego HTTP",
+    "descEn": "Filter HTTP traffic"
+  },
+  {
+    "cmd": "http.request.method == \"GET\"",
+    "descPt": "Filtrar pedidos GET",
+    "descEn": "Filter GET requests"
+  },
+  {
+    "cmd": "http.request.method == \"POST\"",
+    "descPt": "Filtrar pedidos POST",
+    "descEn": "Filter POST requests"
+  },
+  {
+    "cmd": "tcp.flags.syn == 1",
+    "descPt": "Filtrar pacotes SYN",
+    "descEn": "Filter SYN packets"
+  },
+  {
+    "cmd": "tcp.flags.rst == 1",
+    "descPt": "Filtrar pacotes RST",
+    "descEn": "Filter RST packets"
+  },
+  {
+    "cmd": "dns",
+    "descPt": "Filtrar tráfego DNS",
+    "descEn": "Filter DNS traffic"
+  },
+  {
+    "cmd": "dns.qry.name contains \"example\"",
+    "descPt": "Filtrar queries DNS por nome",
+    "descEn": "Filter DNS queries by name"
+  },
+  {
+    "cmd": "ssl || tls",
+    "descPt": "Filtrar tráfego SSL/TLS",
+    "descEn": "Filter SSL/TLS traffic"
+  },
+  {
+    "cmd": "tls.handshake.type == 1",
+    "descPt": "Filtrar Client Hello TLS",
+    "descEn": "Filter TLS Client Hello"
+  },
+  {
+    "cmd": "icmp",
+    "descPt": "Filtrar tráfego ICMP",
+    "descEn": "Filter ICMP traffic"
+  },
+  {
+    "cmd": "arp",
+    "descPt": "Filtrar tráfego ARP",
+    "descEn": "Filter ARP traffic"
+  },
+  {
+    "cmd": "eth.addr == aa:bb:cc:dd:ee:ff",
+    "descPt": "Filtrar por MAC address",
+    "descEn": "Filter by MAC address"
+  },
+  {
+    "cmd": "ip.src == x.x.x.x",
+    "descPt": "Filtrar por IP de origem",
+    "descEn": "Filter by source IP"
+  },
+  {
+    "cmd": "ip.dst == x.x.x.x",
+    "descPt": "Filtrar por IP de destino",
+    "descEn": "Filter by destination IP"
+  },
+  {
+    "cmd": "tcp.analysis.retransmission",
+    "descPt": "Mostrar retransmissões TCP",
+    "descEn": "Show TCP retransmissions"
+  },
+  {
+    "cmd": "tcp.analysis.duplicate_ack",
+    "descPt": "Mostrar ACKs duplicados",
+    "descEn": "Show duplicate ACKs"
+  },
+  {
+    "cmd": "tcp.analysis.zero_window",
+    "descPt": "Mostrar janela zero",
+    "descEn": "Show zero window"
+  },
+  {
+    "cmd": "frame.len > 1000",
+    "descPt": "Frames maiores que 1000 bytes",
+    "descEn": "Frames larger than 1000 bytes"
+  },
+  {
+    "cmd": "ip.ttl < 10",
+    "descPt": "TTL baixo (possível traceroute)",
+    "descEn": "Low TTL (possible traceroute)"
+  },
+  {
+    "cmd": "http.response.code == 200",
+    "descPt": "Respostas HTTP 200 OK",
+    "descEn": "HTTP 200 OK responses"
+  },
+  {
+    "cmd": "http.response.code == 404",
+    "descPt": "Respostas HTTP 404",
+    "descEn": "HTTP 404 responses"
+  },
+  {
+    "cmd": "http.response.code >= 500",
+    "descPt": "Erros de servidor HTTP",
+    "descEn": "HTTP server errors"
+  },
+  {
+    "cmd": "http.host contains \"domain\"",
+    "descPt": "Filtrar por domínio HTTP",
+    "descEn": "Filter by HTTP domain"
+  },
+  {
+    "cmd": "http.content_type contains \"json\"",
+    "descPt": "Filtrar respostas JSON",
+    "descEn": "Filter JSON responses"
+  },
+  {
+    "cmd": "tcp.stream eq 5",
+    "descPt": "Seguir stream TCP nº 5",
+    "descEn": "Follow TCP stream #5"
+  },
+  {
+    "cmd": "!(arp or dns or icmp)",
+    "descPt": "Excluir ARP, DNS e ICMP",
+    "descEn": "Exclude ARP, DNS and ICMP"
+  },
+  {
+    "cmd": "ip.addr == 192.168.1.0/24",
+    "descPt": "Filtrar sub-rede",
+    "descEn": "Filter subnet"
+  },
+  {
+    "cmd": "frame.time >= \"2024-01-01\"",
+    "descPt": "Filtrar por data",
+    "descEn": "Filter by date"
+  },
+  {
+    "cmd": "tcp.len > 0",
+    "descPt": "Pacotes TCP com dados",
+    "descEn": "TCP packets with data"
+  },
+  {
+    "cmd": "ftp",
+    "descPt": "Filtrar tráfego FTP",
+    "descEn": "Filter FTP traffic"
+  },
+  {
+    "cmd": "smtp",
+    "descPt": "Filtrar tráfego SMTP",
+    "descEn": "Filter SMTP traffic"
+  },
+  {
+    "cmd": "ssh",
+    "descPt": "Filtrar tráfego SSH",
+    "descEn": "Filter SSH traffic"
+  },
+  {
+    "cmd": "dhcp",
+    "descPt": "Filtrar tráfego DHCP",
+    "descEn": "Filter DHCP traffic"
+  },
+  {
+    "cmd": "nbns",
+    "descPt": "Filtrar tráfego NetBIOS",
+    "descEn": "Filter NetBIOS traffic"
+  },
+  {
+    "cmd": "smb || smb2",
+    "descPt": "Filtrar tráfego SMB",
+    "descEn": "Filter SMB traffic"
+  },
+  {
+    "cmd": "rdp || tcp.port == 3389",
+    "descPt": "Filtrar tráfego RDP",
+    "descEn": "Filter RDP traffic"
+  },
+  {
+    "cmd": "tcp.flags.fin == 1",
+    "descPt": "Filtrar pacotes FIN",
+    "descEn": "Filter FIN packets"
+  },
+  {
+    "cmd": "tcp.flags.ack == 1",
+    "descPt": "Filtrar pacotes ACK",
+    "descEn": "Filter ACK packets"
+  },
+  {
+    "cmd": "ip.flags.mf == 1",
+    "descPt": "Fragmentos IP",
+    "descEn": "IP fragments"
+  },
+  {
+    "cmd": "http.cookie",
+    "descPt": "Pacotes com cookies HTTP",
+    "descEn": "Packets with HTTP cookies"
+  },
+  {
+    "cmd": "http.set_cookie",
+    "descPt": "Respostas que definem cookies",
+    "descEn": "Responses setting cookies"
+  },
+  {
+    "cmd": "http.authorization",
+    "descPt": "Pacotes com autenticação HTTP",
+    "descEn": "Packets with HTTP auth"
+  },
+  {
+    "cmd": "tcp.window_size == 0",
+    "descPt": "Janela TCP zero (congestionamento)",
+    "descEn": "Zero TCP window (congestion)"
+  },
+  {
+    "cmd": "ip.version == 6",
+    "descPt": "Filtrar tráfego IPv6",
+    "descEn": "Filter IPv6 traffic"
+  },
+  {
+    "cmd": "wlan",
+    "descPt": "Filtrar tráfego WiFi",
+    "descEn": "Filter WiFi traffic"
+  },
+  {
+    "cmd": "eapol",
+    "descPt": "Filtrar handshakes WPA",
+    "descEn": "Filter WPA handshakes"
+  },
+  {
+    "cmd": "data.len > 0",
+    "descPt": "Pacotes com payload",
+    "descEn": "Packets with payload"
+  },
+  {
+    "cmd": "Follow > TCP Stream",
+    "descPt": "Seguir conversa TCP completa",
+    "descEn": "Follow complete TCP conversation"
+  },
+  {
+    "cmd": "Follow > HTTP Stream",
+    "descPt": "Seguir conversa HTTP",
+    "descEn": "Follow HTTP conversation"
+  },
+  {
+    "cmd": "Statistics > Endpoints",
+    "descPt": "Ver todos os endpoints",
+    "descEn": "View all endpoints"
+  },
+  {
+    "cmd": "Statistics > Conversations",
+    "descPt": "Ver todas as conversas",
+    "descEn": "View all conversations"
+  },
+  {
+    "cmd": "Statistics > Protocol Hierarchy",
+    "descPt": "Hierarquia de protocolos",
+    "descEn": "Protocol hierarchy"
+  },
+  {
+    "cmd": "Statistics > I/O Graphs",
+    "descPt": "Gráficos de I/O",
+    "descEn": "I/O graphs"
+  },
+  {
+    "cmd": "File > Export Objects > HTTP",
+    "descPt": "Exportar objetos HTTP",
+    "descEn": "Export HTTP objects"
+  },
+  {
+    "cmd": "Edit > Find Packet",
+    "descPt": "Encontrar pacote por conteúdo",
+    "descEn": "Find packet by content"
+  },
+  {
+    "cmd": "Analyze > Expert Information",
+    "descPt": "Informação de especialista",
+    "descEn": "Expert information"
+  },
+  {
+    "cmd": "View > Coloring Rules",
+    "descPt": "Regras de coloração",
+    "descEn": "Coloring rules"
+  },
+  {
+    "cmd": "tshark -i eth0",
+    "descPt": "Captura em linha de comando",
+    "descEn": "Command-line capture"
+  },
+  {
+    "cmd": "tshark -r file.pcap",
+    "descPt": "Ler ficheiro pcap",
+    "descEn": "Read pcap file"
+  },
+  {
+    "cmd": "tshark -Y \"http\" -r file.pcap",
+    "descPt": "Filtrar pcap na CLI",
+    "descEn": "Filter pcap in CLI"
+  },
+  {
+    "cmd": "tshark -i eth0 -w capture.pcap",
+    "descPt": "Gravar captura",
+    "descEn": "Save capture"
+  },
+  {
+    "cmd": "tshark -T fields -e ip.src -e ip.dst",
+    "descPt": "Extrair campos específicos",
+    "descEn": "Extract specific fields"
+  },
+  {
+    "cmd": "capinfos file.pcap",
+    "descPt": "Informação sobre ficheiro pcap",
+    "descEn": "Info about pcap file"
+  },
+  {
+    "cmd": "editcap -c 1000 big.pcap split.pcap",
+    "descPt": "Dividir pcap grande",
+    "descEn": "Split large pcap"
+  },
+  {
+    "cmd": "mergecap -w out.pcap f1.pcap f2.pcap",
+    "descPt": "Juntar ficheiros pcap",
+    "descEn": "Merge pcap files"
+  },
+  {
+    "cmd": "dumpcap -i eth0 -b filesize:10000",
+    "descPt": "Captura com ring buffer",
+    "descEn": "Ring buffer capture"
+  },
+  {
+    "cmd": "http.user_agent contains \"Mozilla\"",
+    "descPt": "Filtrar por user-agent",
+    "descEn": "Filter by user-agent"
+  },
+  {
+    "cmd": "tcp.analysis.flags",
+    "descPt": "Problemas TCP detetados",
+    "descEn": "Detected TCP issues"
+  },
+  {
+    "cmd": "frame contains \"password\"",
+    "descPt": "Procurar texto nos pacotes",
+    "descEn": "Search text in packets"
+  },
+  {
+    "cmd": "ip.geoip.country == \"PT\"",
+    "descPt": "Filtrar por país GeoIP",
+    "descEn": "Filter by GeoIP country"
+  },
+  {
+    "cmd": "tcp.completeness == 31",
+    "descPt": "Conexões TCP completas",
+    "descEn": "Complete TCP connections"
+  },
+  {
+    "cmd": "sip",
+    "descPt": "Filtrar tráfego VoIP SIP",
+    "descEn": "Filter VoIP SIP traffic"
+  },
+  {
+    "cmd": "rtp",
+    "descPt": "Filtrar streams RTP",
+    "descEn": "Filter RTP streams"
+  },
+  {
+    "cmd": "snmp",
+    "descPt": "Filtrar tráfego SNMP",
+    "descEn": "Filter SNMP traffic"
+  },
+  {
+    "cmd": "ldap",
+    "descPt": "Filtrar tráfego LDAP",
+    "descEn": "Filter LDAP traffic"
+  },
+  {
+    "cmd": "kerberos",
+    "descPt": "Filtrar tráfego Kerberos",
+    "descEn": "Filter Kerberos traffic"
+  },
+  {
+    "cmd": "tcp.time_delta > 1",
+    "descPt": "Delays TCP > 1 segundo",
+    "descEn": "TCP delays > 1 second"
+  },
+  {
+    "cmd": "Telephony > VoIP Calls",
+    "descPt": "Analisar chamadas VoIP",
+    "descEn": "Analyze VoIP calls"
+  },
+  {
+    "cmd": "Wireless > WLAN Traffic",
+    "descPt": "Estatísticas de tráfego WiFi",
+    "descEn": "WiFi traffic statistics"
+  },
+  {
+    "cmd": "ip.checksum_bad.expert",
+    "descPt": "Checksums IP inválidos",
+    "descEn": "Invalid IP checksums"
+  },
+  {
+    "cmd": "http.request.uri contains \"admin\"",
+    "descPt": "Pedidos a páginas admin",
+    "descEn": "Requests to admin pages"
+  },
+  {
+    "cmd": "tcp.port in {80 443 8080}",
+    "descPt": "Filtrar múltiplas portas",
+    "descEn": "Filter multiple ports"
+  },
+  {
+    "cmd": "!(ip.addr == 10.0.0.0/8)",
+    "descPt": "Excluir rede privada",
+    "descEn": "Exclude private network"
+  },
+  {
+    "cmd": "ip.dsfield.dscp > 0",
+    "descPt": "Pacotes com QoS/DSCP",
+    "descEn": "Packets with QoS/DSCP"
+  },
+  {
+    "cmd": "bootp",
+    "descPt": "Filtrar tráfego BOOTP/DHCP",
+    "descEn": "Filter BOOTP/DHCP traffic"
+  },
+  {
+    "cmd": "ntp",
+    "descPt": "Filtrar tráfego NTP",
+    "descEn": "Filter NTP traffic"
+  },
+  {
+    "cmd": "ssdp",
+    "descPt": "Filtrar tráfego SSDP (UPnP)",
+    "descEn": "Filter SSDP (UPnP) traffic"
+  },
+  {
+    "cmd": "mdns",
+    "descPt": "Filtrar tráfego mDNS",
+    "descEn": "Filter mDNS traffic"
+  },
+  {
+    "cmd": "igmp",
+    "descPt": "Filtrar tráfego IGMP multicast",
+    "descEn": "Filter IGMP multicast traffic"
+  },
+  {
+    "cmd": "tcp.seq == 0",
+    "descPt": "Pacotes com seq=0 (início)",
+    "descEn": "Packets with seq=0 (start)"
+  },
+  {
+    "cmd": "Capture > Options > Interface",
+    "descPt": "Escolher interface de captura",
+    "descEn": "Choose capture interface"
+  },
+  {
+    "cmd": "Edit > Preferences > Protocols",
+    "descPt": "Configurar protocolos",
+    "descEn": "Configure protocols"
+  }
+]

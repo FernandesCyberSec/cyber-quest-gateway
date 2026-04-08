@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "index=main",
+    "descPt": "Pesquisar no índice main",
+    "descEn": "Search in main index"
+  },
+  {
+    "cmd": "index=* sourcetype=syslog",
+    "descPt": "Filtrar por sourcetype",
+    "descEn": "Filter by sourcetype"
+  },
+  {
+    "cmd": "| stats count by host",
+    "descPt": "Contar eventos por host",
+    "descEn": "Count events by host"
+  },
+  {
+    "cmd": "| stats count by src_ip",
+    "descPt": "Contar por IP de origem",
+    "descEn": "Count by source IP"
+  },
+  {
+    "cmd": "| table _time host source",
+    "descPt": "Mostrar campos em tabela",
+    "descEn": "Display fields in table"
+  },
+  {
+    "cmd": "| sort -_time",
+    "descPt": "Ordenar por tempo (desc)",
+    "descEn": "Sort by time (desc)"
+  },
+  {
+    "cmd": "| head 100",
+    "descPt": "Primeiros 100 resultados",
+    "descEn": "First 100 results"
+  },
+  {
+    "cmd": "| tail 50",
+    "descPt": "Últimos 50 resultados",
+    "descEn": "Last 50 results"
+  },
+  {
+    "cmd": "| where count > 10",
+    "descPt": "Filtrar onde count > 10",
+    "descEn": "Filter where count > 10"
+  },
+  {
+    "cmd": "| eval new_field=field1+field2",
+    "descPt": "Criar campo calculado",
+    "descEn": "Create calculated field"
+  },
+  {
+    "cmd": "| rex field=_raw \"(?<ip>\\d+\\.\\d+\\.\\d+\\.\\d+)\"",
+    "descPt": "Extrair campo com regex",
+    "descEn": "Extract field with regex"
+  },
+  {
+    "cmd": "| timechart count by sourcetype",
+    "descPt": "Gráfico temporal por sourcetype",
+    "descEn": "Time chart by sourcetype"
+  },
+  {
+    "cmd": "| chart count by status",
+    "descPt": "Gráfico por status",
+    "descEn": "Chart by status"
+  },
+  {
+    "cmd": "| dedup host",
+    "descPt": "Remover duplicados",
+    "descEn": "Remove duplicates"
+  },
+  {
+    "cmd": "| rename src_ip as SourceIP",
+    "descPt": "Renomear campo",
+    "descEn": "Rename field"
+  },
+  {
+    "cmd": "| transaction session_id",
+    "descPt": "Agrupar por transação",
+    "descEn": "Group by transaction"
+  },
+  {
+    "cmd": "| lookup <table> <field>",
+    "descPt": "Lookup em tabela externa",
+    "descEn": "Lookup in external table"
+  },
+  {
+    "cmd": "| inputlookup <table>",
+    "descPt": "Ler tabela de lookup",
+    "descEn": "Read lookup table"
+  },
+  {
+    "cmd": "| outputlookup <table>",
+    "descPt": "Gravar em tabela de lookup",
+    "descEn": "Write to lookup table"
+  },
+  {
+    "cmd": "earliest=-24h latest=now",
+    "descPt": "Últimas 24 horas",
+    "descEn": "Last 24 hours"
+  },
+  {
+    "cmd": "earliest=-7d@d latest=@d",
+    "descPt": "Últimos 7 dias",
+    "descEn": "Last 7 days"
+  },
+  {
+    "cmd": "| tstats count WHERE index=main",
+    "descPt": "Pesquisa acelerada",
+    "descEn": "Accelerated search"
+  },
+  {
+    "cmd": "| fields + host source",
+    "descPt": "Incluir apenas estes campos",
+    "descEn": "Include only these fields"
+  },
+  {
+    "cmd": "| fields - _raw",
+    "descPt": "Excluir campo _raw",
+    "descEn": "Exclude _raw field"
+  },
+  {
+    "cmd": "| fillnull value=0",
+    "descPt": "Preencher nulos com 0",
+    "descEn": "Fill nulls with 0"
+  },
+  {
+    "cmd": "| mvexpand field",
+    "descPt": "Expandir campo multivalor",
+    "descEn": "Expand multivalue field"
+  },
+  {
+    "cmd": "| append [search index=other]",
+    "descPt": "Juntar resultados de outra pesquisa",
+    "descEn": "Append results from another search"
+  },
+  {
+    "cmd": "| join type=inner host [search index=other]",
+    "descPt": "Join com outra pesquisa",
+    "descEn": "Join with another search"
+  },
+  {
+    "cmd": "| stats avg(response_time) by host",
+    "descPt": "Média de tempo de resposta",
+    "descEn": "Average response time"
+  },
+  {
+    "cmd": "| stats max(bytes) min(bytes) by src_ip",
+    "descPt": "Max e min de bytes",
+    "descEn": "Max and min bytes"
+  },
+  {
+    "cmd": "| stats dc(src_ip) as unique_ips",
+    "descPt": "IPs únicos",
+    "descEn": "Unique IPs"
+  },
+  {
+    "cmd": "| stats values(user) by host",
+    "descPt": "Valores únicos de user por host",
+    "descEn": "Unique user values by host"
+  },
+  {
+    "cmd": "| stats list(action) by user",
+    "descPt": "Lista de ações por user",
+    "descEn": "List of actions by user"
+  },
+  {
+    "cmd": "| eventstats avg(count) as avg_count",
+    "descPt": "Estatísticas por evento",
+    "descEn": "Per-event statistics"
+  },
+  {
+    "cmd": "| streamstats count as running_total",
+    "descPt": "Contagem acumulada",
+    "descEn": "Running count"
+  },
+  {
+    "cmd": "| rare limit=10 src_ip",
+    "descPt": "IPs mais raros",
+    "descEn": "Rarest IPs"
+  },
+  {
+    "cmd": "| top limit=10 user",
+    "descPt": "Top 10 utilizadores",
+    "descEn": "Top 10 users"
+  },
+  {
+    "cmd": "| cluster showcount=t",
+    "descPt": "Agrupar eventos similares",
+    "descEn": "Cluster similar events"
+  },
+  {
+    "cmd": "| anomalydetection field=count",
+    "descPt": "Detetar anomalias",
+    "descEn": "Detect anomalies"
+  },
+  {
+    "cmd": "| predict count future_timespan=24",
+    "descPt": "Prever valores futuros",
+    "descEn": "Predict future values"
+  },
+  {
+    "cmd": "| geom geo_countries featureIdField=country",
+    "descPt": "Mapa geográfico",
+    "descEn": "Geographic map"
+  },
+  {
+    "cmd": "| iplocation src_ip",
+    "descPt": "Geolocalizar IP",
+    "descEn": "Geolocate IP"
+  },
+  {
+    "cmd": "| eval severity=case(count>100,\"high\",count>10,\"medium\",1=1,\"low\")",
+    "descPt": "Campo condicional",
+    "descEn": "Conditional field"
+  },
+  {
+    "cmd": "| eval time_diff=now()-_time",
+    "descPt": "Diferença temporal",
+    "descEn": "Time difference"
+  },
+  {
+    "cmd": "| bin _time span=1h",
+    "descPt": "Agrupar tempo em intervalos",
+    "descEn": "Bin time into intervals"
+  },
+  {
+    "cmd": "| addinfo",
+    "descPt": "Adicionar info de pesquisa",
+    "descEn": "Add search info"
+  },
+  {
+    "cmd": "| abstract maxlines=5",
+    "descPt": "Resumo do evento",
+    "descEn": "Event summary"
+  },
+  {
+    "cmd": "| convert dur2sec(duration)",
+    "descPt": "Converter duração para segundos",
+    "descEn": "Convert duration to seconds"
+  },
+  {
+    "cmd": "| format",
+    "descPt": "Formatar resultados para subsearch",
+    "descEn": "Format results for subsearch"
+  },
+  {
+    "cmd": "| multisearch [search A] [search B]",
+    "descPt": "Múltiplas pesquisas paralelas",
+    "descEn": "Multiple parallel searches"
+  }
+]

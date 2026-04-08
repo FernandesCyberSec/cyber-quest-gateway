@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "Proxy > Intercept > On",
+    "descPt": "Ativar interceção de pedidos",
+    "descEn": "Enable request interception"
+  },
+  {
+    "cmd": "Proxy > HTTP History",
+    "descPt": "Ver histórico de pedidos",
+    "descEn": "View request history"
+  },
+  {
+    "cmd": "Target > Site Map",
+    "descPt": "Mapa do site alvo",
+    "descEn": "Target site map"
+  },
+  {
+    "cmd": "Target > Scope > Add",
+    "descPt": "Definir scope do alvo",
+    "descEn": "Define target scope"
+  },
+  {
+    "cmd": "Repeater > Send",
+    "descPt": "Reenviar pedido modificado",
+    "descEn": "Resend modified request"
+  },
+  {
+    "cmd": "Intruder > Positions",
+    "descPt": "Definir posições de ataque",
+    "descEn": "Define attack positions"
+  },
+  {
+    "cmd": "Intruder > Payloads",
+    "descPt": "Configurar payloads de ataque",
+    "descEn": "Configure attack payloads"
+  },
+  {
+    "cmd": "Intruder > Sniper",
+    "descPt": "Modo sniper (um parâmetro)",
+    "descEn": "Sniper mode (one parameter)"
+  },
+  {
+    "cmd": "Intruder > Battering Ram",
+    "descPt": "Mesmo payload em todas as posições",
+    "descEn": "Same payload in all positions"
+  },
+  {
+    "cmd": "Intruder > Pitchfork",
+    "descPt": "Payloads paralelos",
+    "descEn": "Parallel payloads"
+  },
+  {
+    "cmd": "Intruder > Cluster Bomb",
+    "descPt": "Todas as combinações de payloads",
+    "descEn": "All payload combinations"
+  },
+  {
+    "cmd": "Scanner > Active Scan",
+    "descPt": "Scan ativo de vulnerabilidades",
+    "descEn": "Active vulnerability scan"
+  },
+  {
+    "cmd": "Scanner > Passive Scan",
+    "descPt": "Scan passivo automático",
+    "descEn": "Automatic passive scan"
+  },
+  {
+    "cmd": "Decoder > Decode as Base64",
+    "descPt": "Descodificar Base64",
+    "descEn": "Decode Base64"
+  },
+  {
+    "cmd": "Decoder > URL Encode",
+    "descPt": "Codificar URL",
+    "descEn": "URL encode"
+  },
+  {
+    "cmd": "Decoder > HTML Encode",
+    "descPt": "Codificar HTML",
+    "descEn": "HTML encode"
+  },
+  {
+    "cmd": "Comparer > Words/Bytes",
+    "descPt": "Comparar respostas",
+    "descEn": "Compare responses"
+  },
+  {
+    "cmd": "Sequencer > Analyze",
+    "descPt": "Analisar aleatoriedade de tokens",
+    "descEn": "Analyze token randomness"
+  },
+  {
+    "cmd": "Extender > BApp Store",
+    "descPt": "Instalar extensões",
+    "descEn": "Install extensions"
+  },
+  {
+    "cmd": "Collaborator > Poll",
+    "descPt": "Verificar interações OOB",
+    "descEn": "Check OOB interactions"
+  },
+  {
+    "cmd": "Options > SSL/TLS",
+    "descPt": "Configurar SSL/TLS",
+    "descEn": "Configure SSL/TLS"
+  },
+  {
+    "cmd": "Options > Connections",
+    "descPt": "Configurar conexões upstream",
+    "descEn": "Configure upstream connections"
+  },
+  {
+    "cmd": "Match and Replace > Headers",
+    "descPt": "Substituir headers automaticamente",
+    "descEn": "Replace headers automatically"
+  },
+  {
+    "cmd": "Proxy > Options > Listeners",
+    "descPt": "Configurar listeners do proxy",
+    "descEn": "Configure proxy listeners"
+  },
+  {
+    "cmd": "Send to Repeater",
+    "descPt": "Enviar pedido para Repeater",
+    "descEn": "Send request to Repeater"
+  },
+  {
+    "cmd": "Send to Intruder",
+    "descPt": "Enviar pedido para Intruder",
+    "descEn": "Send request to Intruder"
+  },
+  {
+    "cmd": "Send to Scanner",
+    "descPt": "Enviar pedido para Scanner",
+    "descEn": "Send request to Scanner"
+  },
+  {
+    "cmd": "Send to Comparer",
+    "descPt": "Enviar para Comparer",
+    "descEn": "Send to Comparer"
+  },
+  {
+    "cmd": "Copy as curl command",
+    "descPt": "Copiar como comando curl",
+    "descEn": "Copy as curl command"
+  },
+  {
+    "cmd": "Render > HTML",
+    "descPt": "Renderizar resposta HTML",
+    "descEn": "Render HTML response"
+  },
+  {
+    "cmd": "Search > Response",
+    "descPt": "Pesquisar em respostas",
+    "descEn": "Search in responses"
+  },
+  {
+    "cmd": "Highlight requests",
+    "descPt": "Destacar pedidos com cores",
+    "descEn": "Highlight requests with colors"
+  },
+  {
+    "cmd": "Add comment to request",
+    "descPt": "Adicionar comentário ao pedido",
+    "descEn": "Add comment to request"
+  },
+  {
+    "cmd": "Filter > Show only in-scope",
+    "descPt": "Mostrar apenas in-scope",
+    "descEn": "Show only in-scope"
+  },
+  {
+    "cmd": "Engagement tools > Find comments",
+    "descPt": "Encontrar comentários HTML",
+    "descEn": "Find HTML comments"
+  },
+  {
+    "cmd": "Engagement tools > Find scripts",
+    "descPt": "Encontrar scripts",
+    "descEn": "Find scripts"
+  },
+  {
+    "cmd": "Engagement tools > Analyze target",
+    "descPt": "Analisar tecnologias do alvo",
+    "descEn": "Analyze target technologies"
+  },
+  {
+    "cmd": "Options > Session handling",
+    "descPt": "Gestão de sessões",
+    "descEn": "Session handling"
+  },
+  {
+    "cmd": "Options > Macro",
+    "descPt": "Gravar macro de autenticação",
+    "descEn": "Record authentication macro"
+  },
+  {
+    "cmd": "Logger > Capture",
+    "descPt": "Registar todo o tráfego",
+    "descEn": "Log all traffic"
+  },
+  {
+    "cmd": "Response > Edit",
+    "descPt": "Editar resposta do servidor",
+    "descEn": "Edit server response"
+  },
+  {
+    "cmd": "Options > Upstream Proxy",
+    "descPt": "Configurar proxy upstream",
+    "descEn": "Configure upstream proxy"
+  },
+  {
+    "cmd": "Options > SOCKS Proxy",
+    "descPt": "Configurar proxy SOCKS",
+    "descEn": "Configure SOCKS proxy"
+  },
+  {
+    "cmd": "User options > Display",
+    "descPt": "Configurar tema e fonte",
+    "descEn": "Configure theme and font"
+  },
+  {
+    "cmd": "Dashboard > Event log",
+    "descPt": "Ver log de eventos",
+    "descEn": "View event log"
+  },
+  {
+    "cmd": "Dashboard > Issue activity",
+    "descPt": "Ver issues encontradas",
+    "descEn": "View found issues"
+  },
+  {
+    "cmd": "Export > Save state",
+    "descPt": "Guardar estado do projeto",
+    "descEn": "Save project state"
+  },
+  {
+    "cmd": "Import > Restore state",
+    "descPt": "Restaurar estado do projeto",
+    "descEn": "Restore project state"
+  },
+  {
+    "cmd": "Proxy > WebSockets",
+    "descPt": "Intercetar WebSockets",
+    "descEn": "Intercept WebSockets"
+  },
+  {
+    "cmd": "DOM Invader",
+    "descPt": "Testar DOM XSS no browser",
+    "descEn": "Test DOM XSS in browser"
+  }
+]

@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "/var/ossec/bin/agent_control -l",
+    "descPt": "Listar agentes conectados",
+    "descEn": "List connected agents"
+  },
+  {
+    "cmd": "/var/ossec/bin/agent_control -i <id>",
+    "descPt": "Info sobre agente",
+    "descEn": "Agent info"
+  },
+  {
+    "cmd": "/var/ossec/bin/manage_agents",
+    "descPt": "Gerir agentes",
+    "descEn": "Manage agents"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-control start",
+    "descPt": "Iniciar Wazuh",
+    "descEn": "Start Wazuh"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-control stop",
+    "descPt": "Parar Wazuh",
+    "descEn": "Stop Wazuh"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-control restart",
+    "descPt": "Reiniciar Wazuh",
+    "descEn": "Restart Wazuh"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-control status",
+    "descPt": "Estado dos serviços",
+    "descEn": "Service status"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-logtest",
+    "descPt": "Testar regras e decoders",
+    "descEn": "Test rules and decoders"
+  },
+  {
+    "cmd": "/var/ossec/bin/util.sh addfile <file>",
+    "descPt": "Adicionar ficheiro para monitorizar",
+    "descEn": "Add file for monitoring"
+  },
+  {
+    "cmd": "cat /var/ossec/logs/ossec.log",
+    "descPt": "Ver log principal",
+    "descEn": "View main log"
+  },
+  {
+    "cmd": "cat /var/ossec/logs/alerts/alerts.json",
+    "descPt": "Ver alertas JSON",
+    "descEn": "View JSON alerts"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/ossec.conf",
+    "descPt": "Ver configuração principal",
+    "descEn": "View main configuration"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/rules/local_rules.xml",
+    "descPt": "Ver regras locais",
+    "descEn": "View local rules"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/decoders/local_decoder.xml",
+    "descPt": "Ver decoders locais",
+    "descEn": "View local decoders"
+  },
+  {
+    "cmd": "API: GET /agents",
+    "descPt": "API: listar agentes",
+    "descEn": "API: list agents"
+  },
+  {
+    "cmd": "API: GET /agents/summary/status",
+    "descPt": "API: resumo de agentes",
+    "descEn": "API: agents summary"
+  },
+  {
+    "cmd": "API: GET /rules",
+    "descPt": "API: listar regras",
+    "descEn": "API: list rules"
+  },
+  {
+    "cmd": "API: GET /decoders",
+    "descPt": "API: listar decoders",
+    "descEn": "API: list decoders"
+  },
+  {
+    "cmd": "API: GET /manager/status",
+    "descPt": "API: estado do manager",
+    "descEn": "API: manager status"
+  },
+  {
+    "cmd": "API: GET /security/users",
+    "descPt": "API: listar utilizadores",
+    "descEn": "API: list users"
+  },
+  {
+    "cmd": "API: PUT /agents/<id>/restart",
+    "descPt": "API: reiniciar agente",
+    "descEn": "API: restart agent"
+  },
+  {
+    "cmd": "API: DELETE /agents/<id>",
+    "descPt": "API: remover agente",
+    "descEn": "API: remove agent"
+  },
+  {
+    "cmd": "API: GET /sca/<agent_id>",
+    "descPt": "API: resultados SCA",
+    "descEn": "API: SCA results"
+  },
+  {
+    "cmd": "API: GET /vulnerability/<agent_id>",
+    "descPt": "API: vulnerabilidades do agente",
+    "descEn": "API: agent vulnerabilities"
+  },
+  {
+    "cmd": "API: GET /syscollector/<id>/packages",
+    "descPt": "API: pacotes instalados",
+    "descEn": "API: installed packages"
+  },
+  {
+    "cmd": "API: GET /overview/agents",
+    "descPt": "API: visão geral de agentes",
+    "descEn": "API: agents overview"
+  },
+  {
+    "cmd": "API: GET /cluster/status",
+    "descPt": "API: estado do cluster",
+    "descEn": "API: cluster status"
+  },
+  {
+    "cmd": "API: GET /cluster/nodes",
+    "descPt": "API: nós do cluster",
+    "descEn": "API: cluster nodes"
+  },
+  {
+    "cmd": "wazuh-agent -d",
+    "descPt": "Agente em modo debug",
+    "descEn": "Agent in debug mode"
+  },
+  {
+    "cmd": "/var/ossec/bin/wazuh-db",
+    "descPt": "Interagir com base de dados",
+    "descEn": "Interact with database"
+  },
+  {
+    "cmd": "syscheck > <directories>",
+    "descPt": "Configurar FIM (integridade)",
+    "descEn": "Configure FIM (integrity)"
+  },
+  {
+    "cmd": "rootcheck > <enabled>",
+    "descPt": "Ativar deteção de rootkits",
+    "descEn": "Enable rootkit detection"
+  },
+  {
+    "cmd": "active-response > <command>",
+    "descPt": "Configurar resposta ativa",
+    "descEn": "Configure active response"
+  },
+  {
+    "cmd": "localfile > <log_format>",
+    "descPt": "Configurar recolha de logs",
+    "descEn": "Configure log collection"
+  },
+  {
+    "cmd": "wodle name=\"vulnerability-detector\"",
+    "descPt": "Configurar deteção de vulnerabilidades",
+    "descEn": "Configure vulnerability detection"
+  },
+  {
+    "cmd": "wodle name=\"osquery\"",
+    "descPt": "Integrar osquery",
+    "descEn": "Integrate osquery"
+  },
+  {
+    "cmd": "wodle name=\"docker-listener\"",
+    "descPt": "Monitorizar Docker",
+    "descEn": "Monitor Docker"
+  },
+  {
+    "cmd": "wodle name=\"aws-s3\"",
+    "descPt": "Integrar AWS S3 logs",
+    "descEn": "Integrate AWS S3 logs"
+  },
+  {
+    "cmd": "labels > <label key=\"env\">",
+    "descPt": "Adicionar labels ao agente",
+    "descEn": "Add labels to agent"
+  },
+  {
+    "cmd": "sca > <policies>",
+    "descPt": "Configurar políticas SCA",
+    "descEn": "Configure SCA policies"
+  },
+  {
+    "cmd": "integration > virustotal",
+    "descPt": "Integrar VirusTotal",
+    "descEn": "Integrate VirusTotal"
+  },
+  {
+    "cmd": "integration > slack",
+    "descPt": "Integrar notificações Slack",
+    "descEn": "Integrate Slack notifications"
+  },
+  {
+    "cmd": "rule id=100001 level=10",
+    "descPt": "Criar regra personalizada",
+    "descEn": "Create custom rule"
+  },
+  {
+    "cmd": "<decoder name=\"custom\">",
+    "descPt": "Criar decoder personalizado",
+    "descEn": "Create custom decoder"
+  },
+  {
+    "cmd": "auth > <use_password>yes",
+    "descPt": "Autenticação com password",
+    "descEn": "Password authentication"
+  },
+  {
+    "cmd": "cluster > <node_type>master",
+    "descPt": "Configurar nó master",
+    "descEn": "Configure master node"
+  },
+  {
+    "cmd": "cluster > <node_type>worker",
+    "descPt": "Configurar nó worker",
+    "descEn": "Configure worker node"
+  },
+  {
+    "cmd": "email_notification > <smtp_server>",
+    "descPt": "Configurar alertas email",
+    "descEn": "Configure email alerts"
+  },
+  {
+    "cmd": "global > <email_to>",
+    "descPt": "Destinatários de alertas",
+    "descEn": "Alert recipients"
+  },
+  {
+    "cmd": "API: POST /security/user/authenticate",
+    "descPt": "API: autenticar",
+    "descEn": "API: authenticate"
+  }
+]

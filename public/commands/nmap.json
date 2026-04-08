@@ -1,0 +1,502 @@
+[
+  {
+    "cmd": "nmap <target>",
+    "descPt": "Scan básico a um alvo",
+    "descEn": "Basic scan of a target"
+  },
+  {
+    "cmd": "nmap -sS <target>",
+    "descPt": "SYN scan (stealth)",
+    "descEn": "SYN scan (stealth)"
+  },
+  {
+    "cmd": "nmap -sT <target>",
+    "descPt": "TCP connect scan",
+    "descEn": "TCP connect scan"
+  },
+  {
+    "cmd": "nmap -sU <target>",
+    "descPt": "Scan UDP",
+    "descEn": "UDP scan"
+  },
+  {
+    "cmd": "nmap -sV <target>",
+    "descPt": "Deteção de versão de serviços",
+    "descEn": "Service version detection"
+  },
+  {
+    "cmd": "nmap -O <target>",
+    "descPt": "Deteção de sistema operativo",
+    "descEn": "OS detection"
+  },
+  {
+    "cmd": "nmap -A <target>",
+    "descPt": "Scan agressivo (OS, versão, scripts, traceroute)",
+    "descEn": "Aggressive scan (OS, version, scripts, traceroute)"
+  },
+  {
+    "cmd": "nmap -sC <target>",
+    "descPt": "Scripts NSE padrão",
+    "descEn": "Default NSE scripts"
+  },
+  {
+    "cmd": "nmap -p 80,443 <target>",
+    "descPt": "Scan de portas específicas",
+    "descEn": "Scan specific ports"
+  },
+  {
+    "cmd": "nmap -p- <target>",
+    "descPt": "Scan de todas as 65535 portas",
+    "descEn": "Scan all 65535 ports"
+  },
+  {
+    "cmd": "nmap -sn <target>",
+    "descPt": "Ping scan (descoberta de hosts)",
+    "descEn": "Ping scan (host discovery)"
+  },
+  {
+    "cmd": "nmap -Pn <target>",
+    "descPt": "Ignorar descoberta de host",
+    "descEn": "Skip host discovery"
+  },
+  {
+    "cmd": "nmap -T4 <target>",
+    "descPt": "Timing agressivo (mais rápido)",
+    "descEn": "Aggressive timing (faster)"
+  },
+  {
+    "cmd": "nmap -T0 <target>",
+    "descPt": "Timing paranóico (muito lento)",
+    "descEn": "Paranoid timing (very slow)"
+  },
+  {
+    "cmd": "nmap --top-ports 100 <target>",
+    "descPt": "Scan das 100 portas mais comuns",
+    "descEn": "Scan top 100 most common ports"
+  },
+  {
+    "cmd": "nmap -sN <target>",
+    "descPt": "TCP Null scan",
+    "descEn": "TCP Null scan"
+  },
+  {
+    "cmd": "nmap -sF <target>",
+    "descPt": "TCP FIN scan",
+    "descEn": "TCP FIN scan"
+  },
+  {
+    "cmd": "nmap -sX <target>",
+    "descPt": "TCP Xmas scan",
+    "descEn": "TCP Xmas scan"
+  },
+  {
+    "cmd": "nmap -sA <target>",
+    "descPt": "TCP ACK scan (detetar firewall)",
+    "descEn": "TCP ACK scan (detect firewall)"
+  },
+  {
+    "cmd": "nmap -sW <target>",
+    "descPt": "TCP Window scan",
+    "descEn": "TCP Window scan"
+  },
+  {
+    "cmd": "nmap --script vuln <target>",
+    "descPt": "Scripts de vulnerabilidades",
+    "descEn": "Vulnerability scripts"
+  },
+  {
+    "cmd": "nmap --script http-enum <target>",
+    "descPt": "Enumeração HTTP",
+    "descEn": "HTTP enumeration"
+  },
+  {
+    "cmd": "nmap --script smb-enum-shares <target>",
+    "descPt": "Enumerar partilhas SMB",
+    "descEn": "Enumerate SMB shares"
+  },
+  {
+    "cmd": "nmap --script ssl-heartbleed <target>",
+    "descPt": "Verificar Heartbleed",
+    "descEn": "Check Heartbleed"
+  },
+  {
+    "cmd": "nmap -oN output.txt <target>",
+    "descPt": "Saída em formato normal",
+    "descEn": "Normal format output"
+  },
+  {
+    "cmd": "nmap -oX output.xml <target>",
+    "descPt": "Saída em XML",
+    "descEn": "XML output"
+  },
+  {
+    "cmd": "nmap -oG output.gnmap <target>",
+    "descPt": "Saída grepable",
+    "descEn": "Grepable output"
+  },
+  {
+    "cmd": "nmap -oA results <target>",
+    "descPt": "Todos os formatos de saída",
+    "descEn": "All output formats"
+  },
+  {
+    "cmd": "nmap -v <target>",
+    "descPt": "Modo verboso",
+    "descEn": "Verbose mode"
+  },
+  {
+    "cmd": "nmap -vv <target>",
+    "descPt": "Modo muito verboso",
+    "descEn": "Very verbose mode"
+  },
+  {
+    "cmd": "nmap -d <target>",
+    "descPt": "Modo debug",
+    "descEn": "Debug mode"
+  },
+  {
+    "cmd": "nmap -6 <target>",
+    "descPt": "Scan IPv6",
+    "descEn": "IPv6 scan"
+  },
+  {
+    "cmd": "nmap --traceroute <target>",
+    "descPt": "Traceroute ao alvo",
+    "descEn": "Traceroute to target"
+  },
+  {
+    "cmd": "nmap -iL targets.txt",
+    "descPt": "Ler alvos de ficheiro",
+    "descEn": "Read targets from file"
+  },
+  {
+    "cmd": "nmap --exclude <ip>",
+    "descPt": "Excluir host do scan",
+    "descEn": "Exclude host from scan"
+  },
+  {
+    "cmd": "nmap -sP 192.168.1.0/24",
+    "descPt": "Descoberta de rede",
+    "descEn": "Network discovery"
+  },
+  {
+    "cmd": "nmap --script-updatedb",
+    "descPt": "Atualizar base de dados de scripts",
+    "descEn": "Update script database"
+  },
+  {
+    "cmd": "nmap --script-help <script>",
+    "descPt": "Ajuda sobre um script",
+    "descEn": "Help for a script"
+  },
+  {
+    "cmd": "nmap -f <target>",
+    "descPt": "Fragmentar pacotes",
+    "descEn": "Fragment packets"
+  },
+  {
+    "cmd": "nmap --mtu 24 <target>",
+    "descPt": "MTU personalizado",
+    "descEn": "Custom MTU"
+  },
+  {
+    "cmd": "nmap -D RND:10 <target>",
+    "descPt": "Scan com decoys aleatórios",
+    "descEn": "Scan with random decoys"
+  },
+  {
+    "cmd": "nmap -S <ip> <target>",
+    "descPt": "Spoofar IP de origem",
+    "descEn": "Spoof source IP"
+  },
+  {
+    "cmd": "nmap --spoof-mac 0 <target>",
+    "descPt": "Spoofar MAC address",
+    "descEn": "Spoof MAC address"
+  },
+  {
+    "cmd": "nmap -g 53 <target>",
+    "descPt": "Usar porta de origem específica",
+    "descEn": "Use specific source port"
+  },
+  {
+    "cmd": "nmap --data-length 25 <target>",
+    "descPt": "Adicionar dados aleatórios aos pacotes",
+    "descEn": "Add random data to packets"
+  },
+  {
+    "cmd": "nmap --max-retries 1 <target>",
+    "descPt": "Limitar retransmissões",
+    "descEn": "Limit retransmissions"
+  },
+  {
+    "cmd": "nmap --min-rate 1000 <target>",
+    "descPt": "Taxa mínima de pacotes por segundo",
+    "descEn": "Minimum packet rate per second"
+  },
+  {
+    "cmd": "nmap --max-rate 500 <target>",
+    "descPt": "Taxa máxima de pacotes por segundo",
+    "descEn": "Maximum packet rate per second"
+  },
+  {
+    "cmd": "nmap --host-timeout 30s <target>",
+    "descPt": "Timeout por host",
+    "descEn": "Per-host timeout"
+  },
+  {
+    "cmd": "nmap --script-timeout 10s <target>",
+    "descPt": "Timeout por script",
+    "descEn": "Per-script timeout"
+  },
+  {
+    "cmd": "nmap -sI zombie <target>",
+    "descPt": "Idle/Zombie scan",
+    "descEn": "Idle/Zombie scan"
+  },
+  {
+    "cmd": "nmap --script dns-brute <target>",
+    "descPt": "Brute force DNS",
+    "descEn": "DNS brute force"
+  },
+  {
+    "cmd": "nmap --script http-title <target>",
+    "descPt": "Obter títulos HTTP",
+    "descEn": "Get HTTP titles"
+  },
+  {
+    "cmd": "nmap --script ftp-anon <target>",
+    "descPt": "Verificar FTP anónimo",
+    "descEn": "Check anonymous FTP"
+  },
+  {
+    "cmd": "nmap --script ssh-auth-methods <target>",
+    "descPt": "Métodos de autenticação SSH",
+    "descEn": "SSH authentication methods"
+  },
+  {
+    "cmd": "nmap -p 445 --script smb-vuln* <target>",
+    "descPt": "Vulnerabilidades SMB",
+    "descEn": "SMB vulnerabilities"
+  },
+  {
+    "cmd": "nmap --script mysql-info <target>",
+    "descPt": "Informação MySQL",
+    "descEn": "MySQL information"
+  },
+  {
+    "cmd": "nmap --script snmp-info <target>",
+    "descPt": "Informação SNMP",
+    "descEn": "SNMP information"
+  },
+  {
+    "cmd": "nmap --script banner <target>",
+    "descPt": "Capturar banners de serviços",
+    "descEn": "Capture service banners"
+  },
+  {
+    "cmd": "nmap --script whois-ip <target>",
+    "descPt": "Informação WHOIS",
+    "descEn": "WHOIS information"
+  },
+  {
+    "cmd": "nmap --script broadcast-dhcp-discover",
+    "descPt": "Descobrir servidores DHCP",
+    "descEn": "Discover DHCP servers"
+  },
+  {
+    "cmd": "nmap --script http-methods <target>",
+    "descPt": "Métodos HTTP permitidos",
+    "descEn": "Allowed HTTP methods"
+  },
+  {
+    "cmd": "nmap --script http-headers <target>",
+    "descPt": "Headers HTTP do servidor",
+    "descEn": "Server HTTP headers"
+  },
+  {
+    "cmd": "nmap --script ssl-enum-ciphers <target>",
+    "descPt": "Enumerar cifras SSL/TLS",
+    "descEn": "Enumerate SSL/TLS ciphers"
+  },
+  {
+    "cmd": "nmap --script ssl-cert <target>",
+    "descPt": "Informação do certificado SSL",
+    "descEn": "SSL certificate information"
+  },
+  {
+    "cmd": "nmap -p 80 --script http-robots.txt <target>",
+    "descPt": "Verificar robots.txt",
+    "descEn": "Check robots.txt"
+  },
+  {
+    "cmd": "nmap --script http-sql-injection <target>",
+    "descPt": "Detetar SQL Injection",
+    "descEn": "Detect SQL Injection"
+  },
+  {
+    "cmd": "nmap --script http-xssed <target>",
+    "descPt": "Verificar XSS reportados",
+    "descEn": "Check reported XSS"
+  },
+  {
+    "cmd": "nmap --script firewall-bypass <target>",
+    "descPt": "Tentar bypass de firewall",
+    "descEn": "Attempt firewall bypass"
+  },
+  {
+    "cmd": "nmap --script auth <target>",
+    "descPt": "Scripts de autenticação",
+    "descEn": "Authentication scripts"
+  },
+  {
+    "cmd": "nmap --script default,safe <target>",
+    "descPt": "Scripts padrão e seguros",
+    "descEn": "Default and safe scripts"
+  },
+  {
+    "cmd": "nmap --script intrusive <target>",
+    "descPt": "Scripts intrusivos",
+    "descEn": "Intrusive scripts"
+  },
+  {
+    "cmd": "nmap -sV --version-intensity 5 <target>",
+    "descPt": "Intensidade de deteção de versão",
+    "descEn": "Version detection intensity"
+  },
+  {
+    "cmd": "nmap -O --osscan-guess <target>",
+    "descPt": "Adivinhar SO agressivamente",
+    "descEn": "Aggressively guess OS"
+  },
+  {
+    "cmd": "nmap --reason <target>",
+    "descPt": "Mostrar razão do estado das portas",
+    "descEn": "Show reason for port states"
+  },
+  {
+    "cmd": "nmap --open <target>",
+    "descPt": "Mostrar apenas portas abertas",
+    "descEn": "Show only open ports"
+  },
+  {
+    "cmd": "nmap --packet-trace <target>",
+    "descPt": "Mostrar pacotes enviados/recebidos",
+    "descEn": "Show packets sent/received"
+  },
+  {
+    "cmd": "nmap --iflist",
+    "descPt": "Listar interfaces e rotas",
+    "descEn": "List interfaces and routes"
+  },
+  {
+    "cmd": "nmap -e eth0 <target>",
+    "descPt": "Especificar interface de rede",
+    "descEn": "Specify network interface"
+  },
+  {
+    "cmd": "nmap --resume scan.gnmap",
+    "descPt": "Retomar scan interrompido",
+    "descEn": "Resume interrupted scan"
+  },
+  {
+    "cmd": "nmap --script-args user=admin <target>",
+    "descPt": "Passar argumentos a scripts",
+    "descEn": "Pass arguments to scripts"
+  },
+  {
+    "cmd": "nmap -sL 192.168.1.0/24",
+    "descPt": "Listar alvos sem scan",
+    "descEn": "List targets without scanning"
+  },
+  {
+    "cmd": "nmap --dns-servers 8.8.8.8 <target>",
+    "descPt": "Usar servidor DNS específico",
+    "descEn": "Use specific DNS server"
+  },
+  {
+    "cmd": "nmap -n <target>",
+    "descPt": "Não resolver DNS",
+    "descEn": "No DNS resolution"
+  },
+  {
+    "cmd": "nmap -R <target>",
+    "descPt": "Resolver DNS sempre",
+    "descEn": "Always resolve DNS"
+  },
+  {
+    "cmd": "nmap -sV -p 21 --script ftp-vsftpd-backdoor <target>",
+    "descPt": "Verificar backdoor vsftpd",
+    "descEn": "Check vsftpd backdoor"
+  },
+  {
+    "cmd": "nmap -p 139,445 --script smb-os-discovery <target>",
+    "descPt": "Descoberta de SO via SMB",
+    "descEn": "OS discovery via SMB"
+  },
+  {
+    "cmd": "nmap --script http-vuln-cve2017-5638 <target>",
+    "descPt": "Verificar Apache Struts CVE",
+    "descEn": "Check Apache Struts CVE"
+  },
+  {
+    "cmd": "nmap --script broadcast-ping",
+    "descPt": "Broadcast ping na rede",
+    "descEn": "Network broadcast ping"
+  },
+  {
+    "cmd": "nmap --script targets-sniffer",
+    "descPt": "Sniffar alvos na rede",
+    "descEn": "Sniff targets on network"
+  },
+  {
+    "cmd": "nmap -PR 192.168.1.0/24",
+    "descPt": "ARP ping scan",
+    "descEn": "ARP ping scan"
+  },
+  {
+    "cmd": "nmap -PU <target>",
+    "descPt": "UDP ping",
+    "descEn": "UDP ping"
+  },
+  {
+    "cmd": "nmap -PE <target>",
+    "descPt": "ICMP echo ping",
+    "descEn": "ICMP echo ping"
+  },
+  {
+    "cmd": "nmap -PP <target>",
+    "descPt": "ICMP timestamp ping",
+    "descEn": "ICMP timestamp ping"
+  },
+  {
+    "cmd": "nmap -PM <target>",
+    "descPt": "ICMP netmask ping",
+    "descEn": "ICMP netmask ping"
+  },
+  {
+    "cmd": "nmap --script ipv6-node-info <target>",
+    "descPt": "Informação de nó IPv6",
+    "descEn": "IPv6 node information"
+  },
+  {
+    "cmd": "nmap --stylesheet nmap.xsl -oX out.xml <target>",
+    "descPt": "XML com folha de estilos",
+    "descEn": "XML with stylesheet"
+  },
+  {
+    "cmd": "nmap --webxml -oX out.xml <target>",
+    "descPt": "XML com referência web XSL",
+    "descEn": "XML with web XSL reference"
+  },
+  {
+    "cmd": "nmap --stats-every 10s <target>",
+    "descPt": "Mostrar progresso periódico",
+    "descEn": "Show periodic progress"
+  },
+  {
+    "cmd": "nmap --append-output -oN out.txt <target>",
+    "descPt": "Adicionar ao ficheiro de saída",
+    "descEn": "Append to output file"
+  }
+]
