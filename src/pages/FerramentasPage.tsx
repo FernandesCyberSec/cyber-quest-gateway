@@ -1,54 +1,36 @@
+import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard, QuizQuestion } from "@/components/QuizCard";
 import { FlashcardDeck, Flashcard } from "@/components/FlashcardDeck";
+import { CommandList, Command } from "@/components/CommandList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const tools = [
-  {
-    name: "Nmap",
-    descPt: "Scanner de rede open-source para descoberta de hosts, portas e serviços. Ferramenta fundamental de reconhecimento.",
-    descEn: "Open-source network scanner for host, port and service discovery. Fundamental reconnaissance tool.",
-    cmdsPt: ["nmap -sV <ip> — Deteção de versão de serviços", "nmap -sS <ip> — TCP SYN scan (stealth)", "nmap -O <ip> — Deteção de sistema operativo", "nmap -sC <ip> — Scripts NSE padrão", "nmap -A <ip> — Scan agressivo completo"],
-    cmdsEn: ["nmap -sV <ip> — Service version detection", "nmap -sS <ip> — TCP SYN scan (stealth)", "nmap -O <ip> — OS detection", "nmap -sC <ip> — Default NSE scripts", "nmap -A <ip> — Aggressive full scan"],
-  },
-  {
-    name: "Wireshark",
-    descPt: "Analisador de protocolos de rede. Captura e analisa pacotes em tempo real. Essencial para análise de tráfego.",
-    descEn: "Network protocol analyzer. Captures and analyzes packets in real-time. Essential for traffic analysis.",
-    cmdsPt: ["Filtros: http, tcp.port==443, ip.addr==x.x.x.x", "Seguir streams TCP/HTTP para ver conversas", "Estatísticas > Endpoints para visão geral", "Exportar objetos HTTP para análise de ficheiros", "Colorir regras para identificar padrões"],
-    cmdsEn: ["Filters: http, tcp.port==443, ip.addr==x.x.x.x", "Follow TCP/HTTP streams to see conversations", "Statistics > Endpoints for overview", "Export HTTP objects for file analysis", "Coloring rules to identify patterns"],
-  },
-  {
-    name: "Burp Suite",
-    descPt: "Plataforma de testes de segurança web. Inclui proxy, scanner e diversas ferramentas para análise de aplicações web.",
-    descEn: "Web security testing platform. Includes proxy, scanner and various tools for web application analysis.",
-    cmdsPt: ["Configurar proxy no browser (127.0.0.1:8080)", "Interceptar e modificar pedidos HTTP", "Usar Repeater para testar payloads", "Scanner automático de vulnerabilidades (Pro)", "Intruder para ataques de força bruta"],
-    cmdsEn: ["Configure browser proxy (127.0.0.1:8080)", "Intercept and modify HTTP requests", "Use Repeater to test payloads", "Automatic vulnerability scanner (Pro)", "Intruder for brute force attacks"],
-  },
-  {
-    name: "Metasploit",
-    descPt: "Framework de penetration testing. Contém exploits, payloads e ferramentas auxiliares para testes de segurança.",
-    descEn: "Penetration testing framework. Contains exploits, payloads and auxiliary tools for security testing.",
-    cmdsPt: ["msfconsole — Iniciar o Metasploit", "search <termo> — Procurar módulos", "use <módulo> — Selecionar módulo", "show options — Ver opções configuráveis", "exploit / run — Executar o módulo"],
-    cmdsEn: ["msfconsole — Start Metasploit", "search <term> — Search modules", "use <module> — Select module", "show options — View configurable options", "exploit / run — Execute module"],
-  },
-  {
-    name: "Hashcat / John the Ripper",
-    descPt: "Ferramentas de cracking de passwords. Usadas em testes de segurança para avaliar a força de palavras-passe.",
-    descEn: "Password cracking tools. Used in security tests to assess password strength.",
-    cmdsPt: ["hashcat -m 0 hash.txt wordlist.txt — MD5", "john --wordlist=rockyou.txt hash.txt", "hashcat -m 1000 — NTLM hashes", "Suporta GPU acceleration para velocidade", "Usar com permissão — apenas em testes autorizados"],
-    cmdsEn: ["hashcat -m 0 hash.txt wordlist.txt — MD5", "john --wordlist=rockyou.txt hash.txt", "hashcat -m 1000 — NTLM hashes", "Supports GPU acceleration for speed", "Use with permission — authorized tests only"],
-  },
+  { name: "Nmap", cmdFile: "nmap", descPt: "Scanner de rede open-source para descoberta de hosts, portas e serviços.", descEn: "Open-source network scanner for host, port and service discovery." },
+  { name: "Wireshark", cmdFile: "wireshark", descPt: "Analisador de protocolos de rede. Captura e analisa pacotes em tempo real.", descEn: "Network protocol analyzer. Captures and analyzes packets in real-time." },
+  { name: "Burp Suite", cmdFile: "burpsuite", descPt: "Plataforma de testes de segurança web. Inclui proxy, scanner e diversas ferramentas.", descEn: "Web security testing platform. Includes proxy, scanner and various tools." },
+  { name: "Metasploit", cmdFile: "metasploit", descPt: "Framework de penetration testing. Contém exploits, payloads e ferramentas auxiliares.", descEn: "Penetration testing framework. Contains exploits, payloads and auxiliary tools." },
+  { name: "Hashcat / John", cmdFile: "hashcat", descPt: "Ferramentas de cracking de passwords para testes de segurança.", descEn: "Password cracking tools for security testing." },
 ];
 
 const toolsFlashcards: Flashcard[] = [
-  { frontPt: "O que é um scan SYN?", frontEn: "What is a SYN scan?", backPt: "Scan 'stealth' que envia pacotes SYN sem completar o handshake TCP. Mais rápido e menos detetável que um connect scan.", backEn: "Stealth scan that sends SYN packets without completing the TCP handshake. Faster and less detectable than a connect scan." },
-  { frontPt: "O que é um proxy de interceção?", frontEn: "What is an interception proxy?", backPt: "Ferramenta (ex: Burp Suite) que se coloca entre o browser e o servidor, permitindo ver e modificar pedidos HTTP/HTTPS.", backEn: "Tool (e.g., Burp Suite) placed between browser and server, allowing to view and modify HTTP/HTTPS requests." },
-  { frontPt: "O que é um exploit?", frontEn: "What is an exploit?", backPt: "Código ou técnica que tira partido de uma vulnerabilidade num sistema para executar ações não autorizadas.", backEn: "Code or technique that takes advantage of a vulnerability in a system to execute unauthorized actions." },
+  { frontPt: "O que é um scan SYN?", frontEn: "What is a SYN scan?", backPt: "Scan 'stealth' que envia pacotes SYN sem completar o handshake TCP. Mais rápido e menos detetável.", backEn: "Stealth scan that sends SYN packets without completing the TCP handshake. Faster and less detectable." },
+  { frontPt: "O que é um proxy de interceção?", frontEn: "What is an interception proxy?", backPt: "Ferramenta (ex: Burp Suite) entre browser e servidor, permitindo ver e modificar pedidos HTTP/HTTPS.", backEn: "Tool (e.g., Burp Suite) between browser and server, allowing to view and modify HTTP/HTTPS requests." },
+  { frontPt: "O que é um exploit?", frontEn: "What is an exploit?", backPt: "Código ou técnica que tira partido de uma vulnerabilidade num sistema.", backEn: "Code or technique that takes advantage of a vulnerability in a system." },
 ];
 
 export default function FerramentasPage() {
   const { t } = useLang();
+  const [commandsData, setCommandsData] = useState<Record<string, Command[]>>({});
+
+  useEffect(() => {
+    tools.forEach((tool) => {
+      fetch(`/commands/${tool.cmdFile}.json`)
+        .then((r) => r.json())
+        .then((data) => setCommandsData((prev) => ({ ...prev, [tool.cmdFile]: data })));
+    });
+  }, []);
+
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
@@ -61,8 +43,9 @@ export default function FerramentasPage() {
       </div>
 
       <Tabs defaultValue="tools" className="w-full">
-        <TabsList className="bg-secondary">
+        <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="tools">{t("Ferramentas", "Tools")}</TabsTrigger>
+          <TabsTrigger value="commands">{t("Comandos", "Commands")}</TabsTrigger>
           <TabsTrigger value="quiz">{t("Quiz", "Quiz")}</TabsTrigger>
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
@@ -71,18 +54,24 @@ export default function FerramentasPage() {
           {tools.map((tool) => (
             <div key={tool.name} className="rounded-lg border border-border bg-card p-5">
               <h3 className="font-mono font-semibold text-warning text-lg mb-2">{tool.name}</h3>
-              <p className="text-sm text-muted-foreground mb-4">{t(tool.descPt, tool.descEn)}</p>
-              <h4 className="font-mono text-xs text-primary font-semibold mb-2 uppercase tracking-wider">
-                {t("Comandos / Dicas", "Commands / Tips")}
-              </h4>
-              <div className="space-y-1.5">
-                {(t(tool.cmdsPt.join("||"), tool.cmdsEn.join("||"))).split("||").map((cmd, i) => (
-                  <div key={i} className="text-sm font-mono text-muted-foreground bg-muted rounded px-3 py-1.5">
-                    {cmd}
-                  </div>
-                ))}
-              </div>
+              <p className="text-sm text-muted-foreground">{t(tool.descPt, tool.descEn)}</p>
             </div>
+          ))}
+        </TabsContent>
+
+        <TabsContent value="commands" className="space-y-6 mt-6">
+          {tools.map((tool) => (
+            commandsData[tool.cmdFile] && (
+              <CommandList
+                key={tool.cmdFile}
+                commands={commandsData[tool.cmdFile]}
+                titlePt={`${tool.name} — 50 Comandos Mais Usados`}
+                titleEn={`${tool.name} — 50 Most Used Commands`}
+                showCount={50}
+                pdfTitlePt={`${tool.name} — 100 Comandos Mais Usados`}
+                pdfTitleEn={`${tool.name} — 100 Most Used Commands`}
+              />
+            )
           ))}
         </TabsContent>
 
@@ -97,13 +86,13 @@ export default function FerramentasPage() {
             ].map((t2) => (
               <div key={t2.file} className="p-4 rounded-lg border border-border bg-card">
                 <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t2.label} — 50 {t("Perguntas", "Questions")}</h3>
-                <QuizCard jsonPath={`/quiz-data/${t2.file}.json`} titlePt={`Quiz ${t2.label}`} titleEn={`${t2.label} Quiz`} sessionSize={10} />
+                <QuizCard jsonPath={`/quiz-data/${t2.file}.json`} titlePt={`Quiz ${t2.label}`} titleEn={`${t2.label} Quiz`} sessionSize={20} />
               </div>
             ))}
           </div>
           <div className="p-4 rounded-lg border border-border bg-card">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo — 1000 Perguntas", "Full Quiz — 1000 Questions")}</h3>
-            <QuizCard jsonPath="/quiz-data/ferramentas.json" titlePt="Quiz Ferramentas Completo" titleEn="Full Tools Quiz" sessionSize={15} />
+            <QuizCard jsonPath="/quiz-data/ferramentas.json" titlePt="Quiz Ferramentas Completo" titleEn="Full Tools Quiz" sessionSize={20} />
           </div>
         </TabsContent>
 

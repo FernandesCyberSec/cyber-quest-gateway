@@ -26,7 +26,7 @@ export default function LegislacaoPage() {
       </div>
 
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="bg-secondary">
+        <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="overview">{t("Resumo", "Overview")}</TabsTrigger>
           <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes")}</TabsTrigger>
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
@@ -97,13 +97,13 @@ export default function LegislacaoPage() {
         </TabsContent>
 
         <TabsContent value="quizzes" className="space-y-6 mt-6">
-          <QuizCard jsonPath="/quiz-data/nis2.json" titlePt="Quiz NIS2 (50 Perguntas)" titleEn="NIS2 Quiz (50 Questions)" sessionSize={15} />
-          <QuizCard jsonPath="/quiz-data/dora.json" titlePt="Quiz DORA (50 Perguntas)" titleEn="DORA Quiz (50 Questions)" sessionSize={15} />
-          <QuizCard jsonPath="/quiz-data/iso27001.json" titlePt="Quiz ISO 27001 (50 Perguntas)" titleEn="ISO 27001 Quiz (50 Questions)" sessionSize={15} />
+          <QuizCard jsonPath="/quiz-data/nis2.json" titlePt="Quiz NIS2 (50 Perguntas)" titleEn="NIS2 Quiz (50 Questions)" sessionSize={20} />
+          <QuizCard jsonPath="/quiz-data/dora.json" titlePt="Quiz DORA (50 Perguntas)" titleEn="DORA Quiz (50 Questions)" sessionSize={20} />
+          <QuizCard jsonPath="/quiz-data/iso27001.json" titlePt="Quiz ISO 27001 (50 Perguntas)" titleEn="ISO 27001 Quiz (50 Questions)" sessionSize={20} />
           <div className="mt-6 p-4 rounded-lg border border-border bg-card">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo — 1000 Perguntas", "Full Quiz — 1000 Questions")}</h3>
             <p className="text-xs text-muted-foreground mb-3">{t("Perguntas aleatórias de toda a legislação.", "Random questions from all legislation.")}</p>
-            <QuizCard jsonPath="/quiz-data/legislacao.json" titlePt="Quiz Legislação" titleEn="Legislation Quiz" sessionSize={15} />
+            <QuizCard jsonPath="/quiz-data/legislacao.json" titlePt="Quiz Legislação" titleEn="Legislation Quiz" sessionSize={20} />
           </div>
         </TabsContent>
 
