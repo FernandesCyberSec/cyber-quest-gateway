@@ -42,7 +42,7 @@ function generatePdfHtml(title: string, commands: Command[], lang: "pt" | "en"):
 <h1>${title}</h1>
 <table><thead><tr><th>#</th><th>${lang === "pt" ? "Comando" : "Command"}</th><th>${lang === "pt" ? "Descrição" : "Description"}</th></tr></thead>
 <tbody>${rows}</tbody></table>
-<p class="footer">CyberStart GRC — ${lang === "pt" ? "Gerado automaticamente" : "Auto-generated"}</p>
+<p class="footer">CyberStart Student — ${lang === "pt" ? "Gerado automaticamente" : "Auto-generated"}</p>
 </body></html>`;
 }
 
