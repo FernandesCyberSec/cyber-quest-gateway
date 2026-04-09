@@ -38,11 +38,10 @@ export default function HomePage() {
       </div>
 
       <div className="mt-10 rounded-lg border border-border bg-card p-6">
-        <h2 className="font-mono font-semibold text-foreground mb-3">{t("Sobre esta plataforma", "About this platform")}</h2>
         <div className="text-sm text-muted-foreground space-y-2">
           <p>{t(
-            "Esta plataforma foi especialmente desenhada para apoiar estudantes e profissionais com pouco ou nenhum conhecimento que se iniciaram no maravilhoso e fascinante mundo da cibersegurança. O conteúdo é dirigido a quem pretende construir bases sólidas nesta área.",
-            "This platform was specially designed to support students and professionals with little or no knowledge who have started their journey in the wonderful and fascinating world of cybersecurity. Content is aimed at those who want to build solid foundations in this field."
+            "Plataforma especialmente desenhada para pessoas com pouco ou nenhum conhecimento em cibersegurança como estudantes e profissionais que se iniciaram no maravilhoso e fascinante mundo da cibersegurança. O conteúdo é dirigido a quem pretende construir bases sólidas nesta área.",
+            "Platform specially designed for people with little or no cybersecurity knowledge, such as students and professionals who have started their journey in the wonderful and fascinating world of cybersecurity. Content is aimed at those who want to build solid foundations in this field."
           )}</p>
           <p>{t(
             "Inclui legislação europeia e portuguesa relevante, ferramentas SIEM, linguagens de programação, distribuições Linux de segurança, segurança de redes e cursos gratuitos de entidades reconhecidas como CISCO, Google, Microsoft e CNCS.",
