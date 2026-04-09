@@ -3,6 +3,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { QuizCard, QuizQuestion } from "@/components/QuizCard";
 import { CommandList, Command } from "@/components/CommandList";
+import { ConfigPdfButton } from "@/components/ConfigPdfButton";
 
 const distros = [
   {
@@ -39,6 +40,26 @@ const distros = [
       "Aircrack-ng — WiFi testing", "SQLMap — Automated SQL Injection",
       "Hydra — Brute force", "Nikto — Web scanner", "Gobuster — Directory enumeration",
     ],
+    configSections: [
+      { titlePt: "Configuração Inicial", titleEn: "Initial Setup", items: [
+        { pt: "Alterar password padrão: passwd", en: "Change default password: passwd" },
+        { pt: "Atualizar sistema: sudo apt update && sudo apt full-upgrade -y", en: "Update system: sudo apt update && sudo apt full-upgrade -y" },
+        { pt: "Instalar guest additions (VM): sudo apt install virtualbox-guest-x11", en: "Install guest additions (VM): sudo apt install virtualbox-guest-x11" },
+        { pt: "Configurar teclado PT: sudo dpkg-reconfigure keyboard-configuration", en: "Configure keyboard: sudo dpkg-reconfigure keyboard-configuration" },
+      ]},
+      { titlePt: "Configuração de Rede", titleEn: "Network Configuration", items: [
+        { pt: "Verificar interfaces: ip a", en: "Check interfaces: ip a" },
+        { pt: "Modo monitor WiFi: sudo airmon-ng start wlan0", en: "WiFi monitor mode: sudo airmon-ng start wlan0" },
+        { pt: "Configurar IP estático: sudo nano /etc/network/interfaces", en: "Configure static IP: sudo nano /etc/network/interfaces" },
+        { pt: "VPN: sudo openvpn --config ficheiro.ovpn", en: "VPN: sudo openvpn --config file.ovpn" },
+      ]},
+      { titlePt: "Gestão de Ferramentas", titleEn: "Tool Management", items: [
+        { pt: "Listar categorias: apt list --installed | grep kali-tools", en: "List categories: apt list --installed | grep kali-tools" },
+        { pt: "Instalar tudo: sudo apt install kali-linux-everything", en: "Install everything: sudo apt install kali-linux-everything" },
+        { pt: "Metapackages: kali-tools-web, kali-tools-wireless, kali-tools-forensics", en: "Metapackages: kali-tools-web, kali-tools-wireless, kali-tools-forensics" },
+        { pt: "Atualizar Metasploit: sudo msfupdate", en: "Update Metasploit: sudo msfupdate" },
+      ]},
+    ],
   },
   {
     name: "Parrot OS",
@@ -71,6 +92,24 @@ const distros = [
       "Includes most Kali tools", "AnonSurf — Anonymity via Tor",
       "MATE desktop (lighter)", "Integrated development tools",
       "Home edition for secure daily use",
+    ],
+    configSections: [
+      { titlePt: "Configuração Inicial", titleEn: "Initial Setup", items: [
+        { pt: "Atualizar sistema: sudo parrot-upgrade", en: "Update system: sudo parrot-upgrade" },
+        { pt: "Configurar repositórios: /etc/apt/sources.list.d/parrot.list", en: "Configure repos: /etc/apt/sources.list.d/parrot.list" },
+        { pt: "Instalar guest additions (VM): sudo apt install virtualbox-guest-utils", en: "Install guest additions (VM): sudo apt install virtualbox-guest-utils" },
+      ]},
+      { titlePt: "AnonSurf e Privacidade", titleEn: "AnonSurf & Privacy", items: [
+        { pt: "Iniciar AnonSurf: sudo anonsurf start", en: "Start AnonSurf: sudo anonsurf start" },
+        { pt: "Parar AnonSurf: sudo anonsurf stop", en: "Stop AnonSurf: sudo anonsurf stop" },
+        { pt: "Verificar IP: sudo anonsurf myip", en: "Check IP: sudo anonsurf myip" },
+        { pt: "Mudar identidade Tor: sudo anonsurf change", en: "Change Tor identity: sudo anonsurf change" },
+      ]},
+      { titlePt: "Gestão de Ferramentas", titleEn: "Tool Management", items: [
+        { pt: "Instalar ferramentas: sudo apt install parrot-tools-full", en: "Install tools: sudo apt install parrot-tools-full" },
+        { pt: "Ferramentas web: sudo apt install parrot-tools-web", en: "Web tools: sudo apt install parrot-tools-web" },
+        { pt: "Ferramentas wireless: sudo apt install parrot-tools-wireless", en: "Wireless tools: sudo apt install parrot-tools-wireless" },
+      ]},
     ],
   },
 ];
@@ -108,7 +147,16 @@ export default function KaliParrotPage() {
         {distros.map((d) => (
           <TabsContent key={d.name} value={d.name === "Kali Linux" ? "kali" : "parrot"} className="space-y-6 mt-6">
             <div className="rounded-lg border border-border bg-card p-5">
-              <h3 className="font-mono font-semibold text-primary text-lg mb-2">{d.name}</h3>
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="font-mono font-semibold text-primary text-lg">{d.name}</h3>
+                {linuxCmds.length > 0 && (
+                  <ConfigPdfButton data={{
+                    toolName: d.name,
+                    configSections: d.configSections,
+                    commands: linuxCmds,
+                  }} />
+                )}
+              </div>
               <p className="text-sm text-muted-foreground mb-4">{t(d.descPt, d.descEn)}</p>
 
               <h4 className="font-mono text-xs text-cyber-blue font-semibold mb-2 uppercase tracking-wider">
@@ -125,13 +173,27 @@ export default function KaliParrotPage() {
               <h4 className="font-mono text-xs text-primary font-semibold mb-2 uppercase tracking-wider">
                 {t("Ferramentas Principais", "Main Tools")}
               </h4>
-              <div className="grid sm:grid-cols-2 gap-1.5">
+              <div className="grid sm:grid-cols-2 gap-1.5 mb-6">
                 {(t(d.toolsPt.join("||"), d.toolsEn.join("||"))).split("||").map((tool, i) => (
                   <div key={i} className="text-sm text-muted-foreground flex items-start gap-2">
                     <span className="text-primary">›</span>{tool}
                   </div>
                 ))}
               </div>
+
+              <h4 className="font-mono text-xs text-cyber-blue font-semibold mb-2 uppercase tracking-wider">
+                {t("Configuração Detalhada", "Detailed Configuration")}
+              </h4>
+              {d.configSections.map((section, si) => (
+                <div key={si} className="mb-3">
+                  <h5 className="text-sm font-semibold text-foreground mb-1">{t(section.titlePt, section.titleEn)}</h5>
+                  <ul className="space-y-1">
+                    {section.items.map((item, ii) => (
+                      <li key={ii} className="text-xs text-muted-foreground bg-muted rounded px-3 py-1.5 font-mono">{t(item.pt, item.en)}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </TabsContent>
         ))}
