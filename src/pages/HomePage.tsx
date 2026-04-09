@@ -21,12 +21,6 @@ export default function HomePage() {
           <span className="text-gradient-cyber">CyberStart</span>{" "}
           <span className="text-foreground">Student</span>
         </h1>
-        <p className="text-muted-foreground max-w-2xl">
-          {t(
-            "Plataforma especialmente desenhada para pessoas com pouco ou nenhum conhecimento em cibersegurança como estudantes e profissionais que se iniciaram no maravilhoso e fascinante mundo da cibersegurança.",
-            "Platform specially designed for people with little or no cybersecurity knowledge, such as students and professionals who have started their journey in the wonderful and fascinating world of cybersecurity."
-          )}
-        </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
