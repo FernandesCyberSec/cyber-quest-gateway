@@ -19,12 +19,12 @@ export default function HomePage() {
       <div className="mb-10">
         <h1 className="text-3xl md:text-4xl font-mono font-bold mb-3">
           <span className="text-gradient-cyber">CyberStart</span>{" "}
-          <span className="text-foreground">GRC</span>
+          <span className="text-foreground">Student</span>
         </h1>
         <p className="text-muted-foreground max-w-2xl">
           {t(
-            "Plataforma de apoio para estudantes e profissionais que se estão a iniciar no mundo da cibersegurança, com foco em Governance, Risk & Compliance. Conteúdo adaptado para quem tem experiência zero na área — ideal para quem está a dar os primeiros passos.",
-            "Support platform for students and professionals starting their journey in cybersecurity, with focus on Governance, Risk & Compliance. Content adapted for those with zero experience — ideal for beginners taking their first steps."
+            "Plataforma especialmente desenhada para pessoas com pouco ou nenhum conhecimento em cibersegurança como estudantes e profissionais que se iniciaram no maravilhoso e fascinante mundo da cibersegurança.",
+            "Platform specially designed for people with little or no cybersecurity knowledge, such as students and professionals who have started their journey in the wonderful and fascinating world of cybersecurity."
           )}
         </p>
       </div>
@@ -47,8 +47,8 @@ export default function HomePage() {
         <h2 className="font-mono font-semibold text-foreground mb-3">{t("Sobre esta plataforma", "About this platform")}</h2>
         <div className="text-sm text-muted-foreground space-y-2">
           <p>{t(
-            "Esta plataforma foi criada para apoiar estudantes e profissionais que se estão a iniciar no mundo da cibersegurança com foco em GRC (Governance, Risk & Compliance). O conteúdo é especialmente dirigido a quem tem experiência zero na área e pretende construir bases sólidas.",
-            "This platform was created to support students and professionals starting their journey in cybersecurity with focus on GRC (Governance, Risk & Compliance). Content is especially aimed at those with zero experience who want to build solid foundations."
+            "Esta plataforma foi especialmente desenhada para apoiar estudantes e profissionais com pouco ou nenhum conhecimento que se iniciaram no maravilhoso e fascinante mundo da cibersegurança. O conteúdo é dirigido a quem pretende construir bases sólidas nesta área.",
+            "This platform was specially designed to support students and professionals with little or no knowledge who have started their journey in the wonderful and fascinating world of cybersecurity. Content is aimed at those who want to build solid foundations in this field."
           )}</p>
           <p>{t(
             "Inclui legislação europeia e portuguesa relevante, ferramentas SIEM, linguagens de programação, distribuições Linux de segurança, segurança de redes e cursos gratuitos de entidades reconhecidas como CISCO, Google, Microsoft e CNCS.",
