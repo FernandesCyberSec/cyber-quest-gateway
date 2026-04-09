@@ -19,12 +19,12 @@ export default function HomePage() {
       <div className="mb-10">
         <h1 className="text-3xl md:text-4xl font-mono font-bold mb-3">
           <span className="text-gradient-cyber">CyberStart</span>{" "}
-          <span className="text-foreground">GRC</span>
+          <span className="text-foreground">Student</span>
         </h1>
         <p className="text-muted-foreground max-w-2xl">
           {t(
-            "Plataforma de apoio para estudantes e profissionais que se estão a iniciar no mundo da cibersegurança, com foco em Governance, Risk & Compliance. Conteúdo adaptado para quem tem experiência zero na área — ideal para quem está a dar os primeiros passos.",
-            "Support platform for students and professionals starting their journey in cybersecurity, with focus on Governance, Risk & Compliance. Content adapted for those with zero experience — ideal for beginners taking their first steps."
+            "Plataforma especialmente desenhada para pessoas com pouco ou nenhum conhecimento em cibersegurança como estudantes e profissionais que se iniciaram no maravilhoso e fascinante mundo da cibersegurança.",
+            "Platform specially designed for people with little or no cybersecurity knowledge, such as students and professionals who have started their journey in the wonderful and fascinating world of cybersecurity."
           )}
         </p>
       </div>
