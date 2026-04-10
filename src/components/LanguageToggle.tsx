@@ -3,13 +3,23 @@ import { useLang } from "@/contexts/LanguageContext";
 export function LanguageToggle() {
   const { lang, setLang } = useLang();
   return (
-    <button
-      onClick={() => setLang(lang === "pt" ? "en" : "pt")}
-      className="flex items-center gap-1.5 rounded-md border border-border bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground hover:bg-muted transition-colors"
-    >
-      <span className={lang === "pt" ? "text-primary font-bold" : ""}>PT</span>
-      <span className="text-muted-foreground">/</span>
-      <span className={lang === "en" ? "text-primary font-bold" : ""}>EN</span>
-    </button>
+    <div className="flex items-center gap-1">
+      <button
+        onClick={() => setLang("pt")}
+        className={`rounded-md px-1.5 py-1 text-lg transition-all ${lang === "pt" ? "ring-2 ring-primary scale-110" : "opacity-50 hover:opacity-80"}`}
+        title="Português"
+        aria-label="Português"
+      >
+        🇵🇹
+      </button>
+      <button
+        onClick={() => setLang("en")}
+        className={`rounded-md px-1.5 py-1 text-lg transition-all ${lang === "en" ? "ring-2 ring-primary scale-110" : "opacity-50 hover:opacity-80"}`}
+        title="English"
+        aria-label="English"
+      >
+        🇬🇧
+      </button>
+    </div>
   );
 }
