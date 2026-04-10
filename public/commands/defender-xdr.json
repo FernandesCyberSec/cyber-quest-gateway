@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "Connect-MsolService",
+    "descPt": "Conectar ao Microsoft 365",
+    "descEn": "Connect to Microsoft 365"
+  },
+  {
+    "cmd": "Get-MgSecurityAlert",
+    "descPt": "Listar alertas de segurança",
+    "descEn": "List security alerts"
+  },
+  {
+    "cmd": "Get-MgSecurityIncident",
+    "descPt": "Listar incidentes",
+    "descEn": "List incidents"
+  },
+  {
+    "cmd": "Get-MgDeviceManagementManagedDevice",
+    "descPt": "Listar dispositivos geridos",
+    "descEn": "List managed devices"
+  },
+  {
+    "cmd": "New-MgSecurityTiIndicator",
+    "descPt": "Criar indicador de ameaça",
+    "descEn": "Create threat indicator"
+  },
+  {
+    "cmd": "Get-MgSecurityTiIndicator",
+    "descPt": "Listar indicadores de ameaça",
+    "descEn": "List threat indicators"
+  },
+  {
+    "cmd": "Start-MgSecurityCaseEdiscovery",
+    "descPt": "Iniciar eDiscovery",
+    "descEn": "Start eDiscovery"
+  },
+  {
+    "cmd": "Get-MgSecurityCaseEdiscovery",
+    "descPt": "Ver casos eDiscovery",
+    "descEn": "View eDiscovery cases"
+  },
+  {
+    "cmd": "Invoke-MgGraphRequest -Uri '/security/alerts_v2'",
+    "descPt": "API Graph - alertas",
+    "descEn": "Graph API - alerts"
+  },
+  {
+    "cmd": "Invoke-MgGraphRequest -Uri '/security/incidents'",
+    "descPt": "API Graph - incidentes",
+    "descEn": "Graph API - incidents"
+  },
+  {
+    "cmd": "security.microsoft.com > Incidents & alerts",
+    "descPt": "Portal - gerir incidentes",
+    "descEn": "Portal - manage incidents"
+  },
+  {
+    "cmd": "security.microsoft.com > Hunting > Advanced hunting",
+    "descPt": "Portal - threat hunting avançado",
+    "descEn": "Portal - advanced threat hunting"
+  },
+  {
+    "cmd": "security.microsoft.com > Actions & submissions",
+    "descPt": "Portal - ações e submissões",
+    "descEn": "Portal - actions & submissions"
+  },
+  {
+    "cmd": "security.microsoft.com > Threat analytics",
+    "descPt": "Portal - análise de ameaças",
+    "descEn": "Portal - threat analytics"
+  },
+  {
+    "cmd": "security.microsoft.com > Endpoints > Device inventory",
+    "descPt": "Portal - inventário de dispositivos",
+    "descEn": "Portal - device inventory"
+  },
+  {
+    "cmd": "security.microsoft.com > Endpoints > Vulnerability management",
+    "descPt": "Portal - gestão de vulnerabilidades",
+    "descEn": "Portal - vulnerability management"
+  },
+  {
+    "cmd": "security.microsoft.com > Email & collaboration > Explorer",
+    "descPt": "Portal - explorador de email",
+    "descEn": "Portal - email explorer"
+  },
+  {
+    "cmd": "security.microsoft.com > Identities",
+    "descPt": "Portal - proteção de identidades",
+    "descEn": "Portal - identity protection"
+  },
+  {
+    "cmd": "security.microsoft.com > Cloud apps",
+    "descPt": "Portal - segurança cloud apps",
+    "descEn": "Portal - cloud app security"
+  },
+  {
+    "cmd": "KQL: DeviceProcessEvents | where FileName == 'cmd.exe'",
+    "descPt": "KQL - pesquisar processos",
+    "descEn": "KQL - search processes"
+  },
+  {
+    "cmd": "KQL: EmailEvents | where SenderFromAddress contains '@'",
+    "descPt": "KQL - pesquisar emails",
+    "descEn": "KQL - search emails"
+  },
+  {
+    "cmd": "KQL: IdentityLogonEvents | where LogonType == 'Interactive'",
+    "descPt": "KQL - eventos de logon",
+    "descEn": "KQL - logon events"
+  },
+  {
+    "cmd": "KQL: CloudAppEvents | where ActionType == 'FileDownloaded'",
+    "descPt": "KQL - eventos cloud apps",
+    "descEn": "KQL - cloud app events"
+  },
+  {
+    "cmd": "KQL: DeviceNetworkEvents | where RemotePort == 443",
+    "descPt": "KQL - eventos de rede",
+    "descEn": "KQL - network events"
+  },
+  {
+    "cmd": "KQL: AlertEvidence | where EntityType == 'File'",
+    "descPt": "KQL - evidência de alertas",
+    "descEn": "KQL - alert evidence"
+  },
+  {
+    "cmd": "Get-MgSecurityAttackSimulation",
+    "descPt": "Ver simulações de ataque",
+    "descEn": "View attack simulations"
+  },
+  {
+    "cmd": "Start-MgSecurityAttackSimulation",
+    "descPt": "Iniciar simulação de ataque",
+    "descEn": "Start attack simulation"
+  },
+  {
+    "cmd": "security.microsoft.com > Settings > Endpoints > Advanced features",
+    "descPt": "Portal - funcionalidades avançadas",
+    "descEn": "Portal - advanced features"
+  },
+  {
+    "cmd": "security.microsoft.com > Secure Score",
+    "descPt": "Portal - pontuação segura",
+    "descEn": "Portal - secure score"
+  },
+  {
+    "cmd": "security.microsoft.com > Learning hub",
+    "descPt": "Portal - centro de aprendizagem",
+    "descEn": "Portal - learning hub"
+  },
+  {
+    "cmd": "Set-MgDeviceManagementDeviceCompliancePolicy",
+    "descPt": "Definir política de compliance",
+    "descEn": "Set compliance policy"
+  },
+  {
+    "cmd": "New-MgSecurityCaseEdiscoverySearch",
+    "descPt": "Criar pesquisa eDiscovery",
+    "descEn": "Create eDiscovery search"
+  },
+  {
+    "cmd": "Get-MgSecurityAlert -Filter \"severity eq 'high'\"",
+    "descPt": "Filtrar alertas por severidade",
+    "descEn": "Filter alerts by severity"
+  },
+  {
+    "cmd": "KQL: DeviceFileEvents | where SHA256 == 'hash'",
+    "descPt": "KQL - pesquisar por hash",
+    "descEn": "KQL - search by hash"
+  },
+  {
+    "cmd": "KQL: DeviceRegistryEvents | where RegistryKey contains 'Run'",
+    "descPt": "KQL - eventos de registo",
+    "descEn": "KQL - registry events"
+  },
+  {
+    "cmd": "security.microsoft.com > Reports",
+    "descPt": "Portal - relatórios",
+    "descEn": "Portal - reports"
+  },
+  {
+    "cmd": "New-MgSecurityCaseEdiscoveryHold",
+    "descPt": "Criar hold de eDiscovery",
+    "descEn": "Create eDiscovery hold"
+  },
+  {
+    "cmd": "Get-MgSecuritySecureScore",
+    "descPt": "Obter Secure Score",
+    "descEn": "Get Secure Score"
+  },
+  {
+    "cmd": "Invoke-MgGraphRequest -Uri '/security/runHuntingQuery'",
+    "descPt": "API - executar hunting query",
+    "descEn": "API - run hunting query"
+  },
+  {
+    "cmd": "security.microsoft.com > Permissions & roles",
+    "descPt": "Portal - permissões e roles",
+    "descEn": "Portal - permissions & roles"
+  },
+  {
+    "cmd": "KQL: DeviceImageLoadEvents | where FileName == 'amsi.dll'",
+    "descPt": "KQL - carregamento de DLLs",
+    "descEn": "KQL - DLL loading"
+  },
+  {
+    "cmd": "security.microsoft.com > Rules > Custom detection rules",
+    "descPt": "Portal - regras de deteção",
+    "descEn": "Portal - detection rules"
+  },
+  {
+    "cmd": "Get-MgSecuritySubjectRightsRequest",
+    "descPt": "Ver pedidos de direitos",
+    "descEn": "View rights requests"
+  },
+  {
+    "cmd": "security.microsoft.com > Data loss prevention",
+    "descPt": "Portal - prevenção perda de dados",
+    "descEn": "Portal - data loss prevention"
+  },
+  {
+    "cmd": "KQL: DeviceLogonEvents | where IsLocalAdmin == true",
+    "descPt": "KQL - logons de admin",
+    "descEn": "KQL - admin logons"
+  },
+  {
+    "cmd": "security.microsoft.com > Endpoints > Configuration management",
+    "descPt": "Portal - gestão configuração",
+    "descEn": "Portal - config management"
+  },
+  {
+    "cmd": "Connect-MgGraph -Scopes 'SecurityEvents.Read.All'",
+    "descPt": "Conectar Microsoft Graph",
+    "descEn": "Connect Microsoft Graph"
+  },
+  {
+    "cmd": "KQL: UrlClickEvents | where ActionType == 'ClickBlocked'",
+    "descPt": "KQL - cliques bloqueados",
+    "descEn": "KQL - blocked clicks"
+  },
+  {
+    "cmd": "security.microsoft.com > Partner catalog",
+    "descPt": "Portal - catálogo de parceiros",
+    "descEn": "Portal - partner catalog"
+  },
+  {
+    "cmd": "security.microsoft.com > Evaluation lab",
+    "descPt": "Portal - laboratório de avaliação",
+    "descEn": "Portal - evaluation lab"
+  }
+]

@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/agents'",
+    "descPt": "API - listar agentes",
+    "descEn": "API - list agents"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/threats'",
+    "descPt": "API - listar ameaças",
+    "descEn": "API - list threats"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/threats/mitigate/kill'",
+    "descPt": "API - matar processo ameaça",
+    "descEn": "API - kill threat process"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/threats/mitigate/quarantine'",
+    "descPt": "API - quarentena de ameaça",
+    "descEn": "API - quarantine threat"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/threats/mitigate/rollback-remediation'",
+    "descPt": "API - rollback de ameaça",
+    "descEn": "API - rollback threat"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/agents/actions/disconnect'",
+    "descPt": "API - isolar agente da rede",
+    "descEn": "API - disconnect agent from network"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/agents/actions/connect'",
+    "descPt": "API - reconectar agente",
+    "descEn": "API - reconnect agent"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/agents/actions/initiate-scan'",
+    "descPt": "API - iniciar scan",
+    "descEn": "API - initiate scan"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/activities'",
+    "descPt": "API - listar atividades",
+    "descEn": "API - list activities"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/groups'",
+    "descPt": "API - listar grupos",
+    "descEn": "API - list groups"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/groups'",
+    "descPt": "API - criar grupo",
+    "descEn": "API - create group"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/policies'",
+    "descPt": "API - listar políticas",
+    "descEn": "API - list policies"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/sites'",
+    "descPt": "API - listar sites",
+    "descEn": "API - list sites"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/users'",
+    "descPt": "API - listar utilizadores",
+    "descEn": "API - list users"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/dv/init-query'",
+    "descPt": "API - iniciar Deep Visibility query",
+    "descEn": "API - init Deep Visibility query"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/dv/query-status'",
+    "descPt": "API - estado da query DV",
+    "descEn": "API - DV query status"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/dv/events'",
+    "descPt": "API - resultados Deep Visibility",
+    "descEn": "API - Deep Visibility results"
+  },
+  {
+    "cmd": "S1QL: EventType = 'Process Creation'",
+    "descPt": "S1QL - eventos de criação de processo",
+    "descEn": "S1QL - process creation events"
+  },
+  {
+    "cmd": "S1QL: SrcProcName = 'powershell.exe'",
+    "descPt": "S1QL - processos PowerShell",
+    "descEn": "S1QL - PowerShell processes"
+  },
+  {
+    "cmd": "S1QL: DstPort = 4444",
+    "descPt": "S1QL - tráfego na porta 4444",
+    "descEn": "S1QL - traffic on port 4444"
+  },
+  {
+    "cmd": "S1QL: FileFullName Contains 'mimikatz'",
+    "descPt": "S1QL - pesquisar mimikatz",
+    "descEn": "S1QL - search mimikatz"
+  },
+  {
+    "cmd": "S1QL: EventType = 'DNS' AND DnsRequest Contains 'malware'",
+    "descPt": "S1QL - queries DNS suspeitas",
+    "descEn": "S1QL - suspicious DNS queries"
+  },
+  {
+    "cmd": "Singularity Console > Sentinels > Endpoints",
+    "descPt": "Consola - gerir endpoints",
+    "descEn": "Console - manage endpoints"
+  },
+  {
+    "cmd": "Singularity Console > Incidents",
+    "descPt": "Consola - gerir incidentes",
+    "descEn": "Console - manage incidents"
+  },
+  {
+    "cmd": "Singularity Console > Visibility > Deep Visibility",
+    "descPt": "Consola - Deep Visibility",
+    "descEn": "Console - Deep Visibility"
+  },
+  {
+    "cmd": "Singularity Console > Ranger",
+    "descPt": "Consola - descoberta de rede",
+    "descEn": "Console - network discovery"
+  },
+  {
+    "cmd": "Singularity Console > Storyline",
+    "descPt": "Consola - storyline de ataque",
+    "descEn": "Console - attack storyline"
+  },
+  {
+    "cmd": "sentinelctl status",
+    "descPt": "Ver estado do agente (Linux)",
+    "descEn": "View agent status (Linux)"
+  },
+  {
+    "cmd": "sentinelctl version",
+    "descPt": "Ver versão do agente",
+    "descEn": "View agent version"
+  },
+  {
+    "cmd": "sentinelctl control set-passphrase PASS",
+    "descPt": "Definir passphrase do agente",
+    "descEn": "Set agent passphrase"
+  },
+  {
+    "cmd": "sentinelctl config server-url SET URL",
+    "descPt": "Configurar URL do servidor",
+    "descEn": "Set server URL"
+  },
+  {
+    "cmd": "Singularity Console > Automation > Response Automation",
+    "descPt": "Consola - automação de resposta",
+    "descEn": "Console - response automation"
+  },
+  {
+    "cmd": "Singularity Console > Star Custom Rules",
+    "descPt": "Consola - regras Star personalizadas",
+    "descEn": "Console - custom Star rules"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/exclusions'",
+    "descPt": "API - listar exclusões",
+    "descEn": "API - list exclusions"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/exclusions'",
+    "descPt": "API - criar exclusão",
+    "descEn": "API - create exclusion"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/agents/actions/restart-machine'",
+    "descPt": "API - reiniciar máquina",
+    "descEn": "API - restart machine"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/agents/actions/shutdown'",
+    "descPt": "API - desligar máquina",
+    "descEn": "API - shutdown machine"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/installed-applications'",
+    "descPt": "API - aplicações instaladas",
+    "descEn": "API - installed applications"
+  },
+  {
+    "cmd": "Singularity Console > Application Management",
+    "descPt": "Consola - gestão de aplicações",
+    "descEn": "Console - application management"
+  },
+  {
+    "cmd": "curl -X POST 'https://MGMT/web/api/v2.1/agents/actions/fetch-files'",
+    "descPt": "API - recolher ficheiros do agente",
+    "descEn": "API - fetch agent files"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/remote-scripts/status'",
+    "descPt": "API - estado de scripts remotos",
+    "descEn": "API - remote script status"
+  },
+  {
+    "cmd": "Singularity Console > Reports",
+    "descPt": "Consola - relatórios",
+    "descEn": "Console - reports"
+  },
+  {
+    "cmd": "Singularity Console > Marketplace",
+    "descPt": "Consola - marketplace de integrações",
+    "descEn": "Console - integrations marketplace"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/private/threats/ioc-create-rules'",
+    "descPt": "API - criar regras IOC",
+    "descEn": "API - create IOC rules"
+  },
+  {
+    "cmd": "Singularity Console > Settings > Notifications",
+    "descPt": "Consola - configurar notificações",
+    "descEn": "Console - configure notifications"
+  },
+  {
+    "cmd": "S1QL: EventType = 'Registry Value Modified'",
+    "descPt": "S1QL - modificações de registo",
+    "descEn": "S1QL - registry modifications"
+  },
+  {
+    "cmd": "Singularity Console > Network Control",
+    "descPt": "Consola - controlo de rede",
+    "descEn": "Console - network control"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/rogues'",
+    "descPt": "API - dispositivos rogue",
+    "descEn": "API - rogue devices"
+  },
+  {
+    "cmd": "Singularity Console > Forensics",
+    "descPt": "Consola - forense",
+    "descEn": "Console - forensics"
+  },
+  {
+    "cmd": "curl -X GET 'https://MGMT/web/api/v2.1/tasks'",
+    "descPt": "API - listar tarefas",
+    "descEn": "API - list tasks"
+  }
+]

@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/incidents/get_incidents'",
+    "descPt": "API - listar incidentes",
+    "descEn": "API - list incidents"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/alerts/get_alerts'",
+    "descPt": "API - listar alertas",
+    "descEn": "API - list alerts"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/endpoints/get_endpoint'",
+    "descPt": "API - listar endpoints",
+    "descEn": "API - list endpoints"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/endpoints/isolate'",
+    "descPt": "API - isolar endpoint",
+    "descEn": "API - isolate endpoint"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/endpoints/unisolate'",
+    "descPt": "API - remover isolamento",
+    "descEn": "API - remove isolation"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/endpoints/scan'",
+    "descPt": "API - iniciar scan",
+    "descEn": "API - start scan"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/xql/start_xql_query'",
+    "descPt": "API - executar query XQL",
+    "descEn": "API - run XQL query"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/xql/get_query_results'",
+    "descPt": "API - obter resultados XQL",
+    "descEn": "API - get XQL results"
+  },
+  {
+    "cmd": "Cortex Console > Incident Management",
+    "descPt": "Consola - gerir incidentes",
+    "descEn": "Console - manage incidents"
+  },
+  {
+    "cmd": "Cortex Console > Alerts Table",
+    "descPt": "Consola - tabela de alertas",
+    "descEn": "Console - alerts table"
+  },
+  {
+    "cmd": "Cortex Console > Action Center",
+    "descPt": "Consola - centro de ações",
+    "descEn": "Console - action center"
+  },
+  {
+    "cmd": "Cortex Console > Endpoints > Endpoint Management",
+    "descPt": "Consola - gestão de endpoints",
+    "descEn": "Console - endpoint management"
+  },
+  {
+    "cmd": "Cortex Console > Investigation > Query Center (XQL)",
+    "descPt": "Consola - centro de queries XQL",
+    "descEn": "Console - XQL query center"
+  },
+  {
+    "cmd": "XQL: dataset = xdr_data | filter event_type = PROCESS",
+    "descPt": "XQL - filtrar processos",
+    "descEn": "XQL - filter processes"
+  },
+  {
+    "cmd": "XQL: dataset = xdr_data | filter action_network_connection_state = ESTABLISHED",
+    "descPt": "XQL - conexões estabelecidas",
+    "descEn": "XQL - established connections"
+  },
+  {
+    "cmd": "XQL: preset = network_story | filter dst_port = 443",
+    "descPt": "XQL - tráfego HTTPS",
+    "descEn": "XQL - HTTPS traffic"
+  },
+  {
+    "cmd": "XQL: dataset = xdr_data | filter event_type = FILE",
+    "descPt": "XQL - eventos de ficheiros",
+    "descEn": "XQL - file events"
+  },
+  {
+    "cmd": "XQL: dataset = xdr_data | filter event_type = REGISTRY",
+    "descPt": "XQL - eventos de registo",
+    "descEn": "XQL - registry events"
+  },
+  {
+    "cmd": "XQL: preset = identity_story",
+    "descPt": "XQL - eventos de identidade",
+    "descEn": "XQL - identity events"
+  },
+  {
+    "cmd": "Cortex Console > Rules > BIOC Rules",
+    "descPt": "Consola - regras BIOC",
+    "descEn": "Console - BIOC rules"
+  },
+  {
+    "cmd": "Cortex Console > Rules > IOC Rules",
+    "descPt": "Consola - regras IOC",
+    "descEn": "Console - IOC rules"
+  },
+  {
+    "cmd": "Cortex Console > Rules > Correlation Rules",
+    "descPt": "Consola - regras de correlação",
+    "descEn": "Console - correlation rules"
+  },
+  {
+    "cmd": "Cortex Console > Policies > Endpoint Security Policy",
+    "descPt": "Consola - política de endpoint",
+    "descEn": "Console - endpoint policy"
+  },
+  {
+    "cmd": "Cortex Console > Policies > Exception Policy",
+    "descPt": "Consola - política de exceções",
+    "descEn": "Console - exception policy"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/audits/management_logs'",
+    "descPt": "API - logs de auditoria",
+    "descEn": "API - audit logs"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/distributions/get_versions'",
+    "descPt": "API - versões de agente",
+    "descEn": "API - agent versions"
+  },
+  {
+    "cmd": "cortex-xdr-agent --version",
+    "descPt": "Ver versão do agente",
+    "descEn": "View agent version"
+  },
+  {
+    "cmd": "cortex-xdr-agent --status",
+    "descPt": "Ver estado do agente",
+    "descEn": "View agent status"
+  },
+  {
+    "cmd": "sc query cyserver",
+    "descPt": "Verificar serviço (Windows)",
+    "descEn": "Check service (Windows)"
+  },
+  {
+    "cmd": "systemctl status traps_pmd",
+    "descPt": "Verificar serviço (Linux)",
+    "descEn": "Check service (Linux)"
+  },
+  {
+    "cmd": "Cortex Console > Forensics",
+    "descPt": "Consola - forense",
+    "descEn": "Console - forensics"
+  },
+  {
+    "cmd": "Cortex Console > Threat Intelligence Management",
+    "descPt": "Consola - gestão de threat intel",
+    "descEn": "Console - threat intel management"
+  },
+  {
+    "cmd": "Cortex Console > Assets > Host Inventory",
+    "descPt": "Consola - inventário de hosts",
+    "descEn": "Console - host inventory"
+  },
+  {
+    "cmd": "Cortex Console > Response > Live Terminal",
+    "descPt": "Consola - terminal ao vivo",
+    "descEn": "Console - live terminal"
+  },
+  {
+    "cmd": "Cortex Console > Response > Script Library",
+    "descPt": "Consola - biblioteca de scripts",
+    "descEn": "Console - script library"
+  },
+  {
+    "cmd": "Cortex Console > Reports",
+    "descPt": "Consola - relatórios",
+    "descEn": "Console - reports"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/scripts/get_scripts'",
+    "descPt": "API - listar scripts",
+    "descEn": "API - list scripts"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/scripts/run_script'",
+    "descPt": "API - executar script",
+    "descEn": "API - run script"
+  },
+  {
+    "cmd": "Cortex Console > Star Rules",
+    "descPt": "Consola - regras Star",
+    "descEn": "Console - Star rules"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/host_groups'",
+    "descPt": "API - grupos de hosts",
+    "descEn": "API - host groups"
+  },
+  {
+    "cmd": "XQL: dataset = cloud_audit_logs | filter cloud_provider = AWS",
+    "descPt": "XQL - logs de auditoria cloud",
+    "descEn": "XQL - cloud audit logs"
+  },
+  {
+    "cmd": "Cortex Console > Identity Threat Module",
+    "descPt": "Consola - módulo de ameaças identidade",
+    "descEn": "Console - identity threat module"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/rbac/get_roles'",
+    "descPt": "API - listar roles",
+    "descEn": "API - list roles"
+  },
+  {
+    "cmd": "Cortex Console > Dashboards",
+    "descPt": "Consola - dashboards",
+    "descEn": "Console - dashboards"
+  },
+  {
+    "cmd": "Cortex Console > Broker VM",
+    "descPt": "Consola - Broker VM",
+    "descEn": "Console - Broker VM"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/device_control/get_violations'",
+    "descPt": "API - violações controlo dispositivos",
+    "descEn": "API - device control violations"
+  },
+  {
+    "cmd": "XQL: dataset = xdr_data | filter agent_hostname = 'server01'",
+    "descPt": "XQL - filtrar por hostname",
+    "descEn": "XQL - filter by hostname"
+  },
+  {
+    "cmd": "Cortex Console > Connected Sources",
+    "descPt": "Consola - fontes conectadas",
+    "descEn": "Console - connected sources"
+  },
+  {
+    "cmd": "Cortex Console > Marketplace",
+    "descPt": "Consola - marketplace",
+    "descEn": "Console - marketplace"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.paloaltonetworks.com/public_api/v1/get_healthcheck'",
+    "descPt": "API - health check",
+    "descEn": "API - health check"
+  }
+]

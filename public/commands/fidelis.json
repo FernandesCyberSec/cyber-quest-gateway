@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "fidelis-cli status",
+    "descPt": "Verificar estado do sistema",
+    "descEn": "Check system status"
+  },
+  {
+    "cmd": "fidelis-cli sensor list",
+    "descPt": "Listar sensores",
+    "descEn": "List sensors"
+  },
+  {
+    "cmd": "fidelis-cli alert list",
+    "descPt": "Listar alertas",
+    "descEn": "List alerts"
+  },
+  {
+    "cmd": "fidelis-cli alert get ID",
+    "descPt": "Obter detalhes de alerta",
+    "descEn": "Get alert details"
+  },
+  {
+    "cmd": "fidelis-cli policy list",
+    "descPt": "Listar políticas",
+    "descEn": "List policies"
+  },
+  {
+    "cmd": "fidelis-cli policy create",
+    "descPt": "Criar nova política",
+    "descEn": "Create new policy"
+  },
+  {
+    "cmd": "fidelis-cli report generate",
+    "descPt": "Gerar relatório",
+    "descEn": "Generate report"
+  },
+  {
+    "cmd": "fidelis-cli user list",
+    "descPt": "Listar utilizadores",
+    "descEn": "List users"
+  },
+  {
+    "cmd": "fidelis-cli session list",
+    "descPt": "Listar sessões ativas",
+    "descEn": "List active sessions"
+  },
+  {
+    "cmd": "fidelis-cli endpoint list",
+    "descPt": "Listar endpoints",
+    "descEn": "List endpoints"
+  },
+  {
+    "cmd": "fidelis-cli endpoint scan ID",
+    "descPt": "Analisar endpoint específico",
+    "descEn": "Scan specific endpoint"
+  },
+  {
+    "cmd": "fidelis-cli network capture start",
+    "descPt": "Iniciar captura de rede",
+    "descEn": "Start network capture"
+  },
+  {
+    "cmd": "fidelis-cli network capture stop",
+    "descPt": "Parar captura de rede",
+    "descEn": "Stop network capture"
+  },
+  {
+    "cmd": "fidelis-cli deception deploy",
+    "descPt": "Implementar armadilhas de engano",
+    "descEn": "Deploy deception traps"
+  },
+  {
+    "cmd": "fidelis-cli threat-feed update",
+    "descPt": "Atualizar feeds de ameaças",
+    "descEn": "Update threat feeds"
+  },
+  {
+    "cmd": "fidelis-cli investigation create",
+    "descPt": "Criar nova investigação",
+    "descEn": "Create new investigation"
+  },
+  {
+    "cmd": "fidelis-cli investigation list",
+    "descPt": "Listar investigações",
+    "descEn": "List investigations"
+  },
+  {
+    "cmd": "fidelis-cli sandbox submit FILE",
+    "descPt": "Submeter ficheiro para sandbox",
+    "descEn": "Submit file to sandbox"
+  },
+  {
+    "cmd": "fidelis-cli sandbox results ID",
+    "descPt": "Ver resultados de sandbox",
+    "descEn": "View sandbox results"
+  },
+  {
+    "cmd": "fidelis-cli config export",
+    "descPt": "Exportar configuração",
+    "descEn": "Export configuration"
+  },
+  {
+    "cmd": "fidelis-cli config import FILE",
+    "descPt": "Importar configuração",
+    "descEn": "Import configuration"
+  },
+  {
+    "cmd": "fidelis-cli log search --query='...'",
+    "descPt": "Pesquisar nos logs",
+    "descEn": "Search logs"
+  },
+  {
+    "cmd": "fidelis-cli dashboard overview",
+    "descPt": "Ver dashboard geral",
+    "descEn": "View overview dashboard"
+  },
+  {
+    "cmd": "fidelis-cli rule list",
+    "descPt": "Listar regras de deteção",
+    "descEn": "List detection rules"
+  },
+  {
+    "cmd": "fidelis-cli rule create",
+    "descPt": "Criar regra de deteção",
+    "descEn": "Create detection rule"
+  },
+  {
+    "cmd": "fidelis-cli rule enable ID",
+    "descPt": "Ativar regra",
+    "descEn": "Enable rule"
+  },
+  {
+    "cmd": "fidelis-cli rule disable ID",
+    "descPt": "Desativar regra",
+    "descEn": "Disable rule"
+  },
+  {
+    "cmd": "fidelis-cli endpoint isolate ID",
+    "descPt": "Isolar endpoint",
+    "descEn": "Isolate endpoint"
+  },
+  {
+    "cmd": "fidelis-cli endpoint unisolate ID",
+    "descPt": "Remover isolamento",
+    "descEn": "Remove isolation"
+  },
+  {
+    "cmd": "fidelis-cli asset list",
+    "descPt": "Listar ativos",
+    "descEn": "List assets"
+  },
+  {
+    "cmd": "fidelis-cli asset group list",
+    "descPt": "Listar grupos de ativos",
+    "descEn": "List asset groups"
+  },
+  {
+    "cmd": "fidelis-cli incident list",
+    "descPt": "Listar incidentes",
+    "descEn": "List incidents"
+  },
+  {
+    "cmd": "fidelis-cli incident close ID",
+    "descPt": "Fechar incidente",
+    "descEn": "Close incident"
+  },
+  {
+    "cmd": "fidelis-cli pcap download ID",
+    "descPt": "Descarregar captura PCAP",
+    "descEn": "Download PCAP capture"
+  },
+  {
+    "cmd": "fidelis-cli metadata search",
+    "descPt": "Pesquisar metadados",
+    "descEn": "Search metadata"
+  },
+  {
+    "cmd": "fidelis-cli collector list",
+    "descPt": "Listar coletores",
+    "descEn": "List collectors"
+  },
+  {
+    "cmd": "fidelis-cli collector restart ID",
+    "descPt": "Reiniciar coletor",
+    "descEn": "Restart collector"
+  },
+  {
+    "cmd": "curl https://fidelis-server/api/v1/alerts",
+    "descPt": "API REST - listar alertas",
+    "descEn": "REST API - list alerts"
+  },
+  {
+    "cmd": "curl https://fidelis-server/api/v1/endpoints",
+    "descPt": "API REST - listar endpoints",
+    "descEn": "REST API - list endpoints"
+  },
+  {
+    "cmd": "fidelis-cli backup create",
+    "descPt": "Criar backup",
+    "descEn": "Create backup"
+  },
+  {
+    "cmd": "fidelis-cli backup restore FILE",
+    "descPt": "Restaurar backup",
+    "descEn": "Restore backup"
+  },
+  {
+    "cmd": "fidelis-cli update check",
+    "descPt": "Verificar atualizações",
+    "descEn": "Check for updates"
+  },
+  {
+    "cmd": "fidelis-cli update apply",
+    "descPt": "Aplicar atualizações",
+    "descEn": "Apply updates"
+  },
+  {
+    "cmd": "fidelis-cli license info",
+    "descPt": "Ver informação de licença",
+    "descEn": "View license info"
+  },
+  {
+    "cmd": "fidelis-cli certificate renew",
+    "descPt": "Renovar certificados",
+    "descEn": "Renew certificates"
+  },
+  {
+    "cmd": "fidelis-cli integration list",
+    "descPt": "Listar integrações",
+    "descEn": "List integrations"
+  },
+  {
+    "cmd": "fidelis-cli playbook list",
+    "descPt": "Listar playbooks",
+    "descEn": "List playbooks"
+  },
+  {
+    "cmd": "fidelis-cli playbook run ID",
+    "descPt": "Executar playbook",
+    "descEn": "Run playbook"
+  },
+  {
+    "cmd": "fidelis-cli report schedule",
+    "descPt": "Agendar relatório",
+    "descEn": "Schedule report"
+  },
+  {
+    "cmd": "fidelis-cli health check",
+    "descPt": "Verificação de saúde do sistema",
+    "descEn": "System health check"
+  }
+]

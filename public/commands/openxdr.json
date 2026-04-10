@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "docker-compose up -d",
+    "descPt": "Iniciar OpenXDR via Docker",
+    "descEn": "Start OpenXDR via Docker"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/status",
+    "descPt": "Verificar estado",
+    "descEn": "Check status"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/alerts",
+    "descPt": "Listar alertas",
+    "descEn": "List alerts"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/incidents",
+    "descPt": "Listar incidentes",
+    "descEn": "List incidents"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/investigation",
+    "descPt": "Criar investigação",
+    "descEn": "Create investigation"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/endpoints",
+    "descPt": "Listar endpoints",
+    "descEn": "List endpoints"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/sensors",
+    "descPt": "Listar sensores",
+    "descEn": "List sensors"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/sensor",
+    "descPt": "Registar sensor",
+    "descEn": "Register sensor"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/rules",
+    "descPt": "Listar regras",
+    "descEn": "List rules"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/rule",
+    "descPt": "Criar regra",
+    "descEn": "Create rule"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/playbooks",
+    "descPt": "Listar playbooks",
+    "descEn": "List playbooks"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/playbook",
+    "descPt": "Criar playbook",
+    "descEn": "Create playbook"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/threat-intel",
+    "descPt": "Ver threat intelligence",
+    "descEn": "View threat intelligence"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/threat-intel/feed",
+    "descPt": "Adicionar feed de ameaças",
+    "descEn": "Add threat feed"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/reports",
+    "descPt": "Listar relatórios",
+    "descEn": "List reports"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/report/generate",
+    "descPt": "Gerar relatório",
+    "descEn": "Generate report"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/users",
+    "descPt": "Listar utilizadores",
+    "descEn": "List users"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/user",
+    "descPt": "Criar utilizador",
+    "descEn": "Create user"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/integrations",
+    "descPt": "Listar integrações",
+    "descEn": "List integrations"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/integration",
+    "descPt": "Adicionar integração",
+    "descEn": "Add integration"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/dashboards",
+    "descPt": "Listar dashboards",
+    "descEn": "List dashboards"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/assets",
+    "descPt": "Listar ativos",
+    "descEn": "List assets"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/asset",
+    "descPt": "Registar ativo",
+    "descEn": "Register asset"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/vulnerabilities",
+    "descPt": "Listar vulnerabilidades",
+    "descEn": "List vulnerabilities"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/logs",
+    "descPt": "Ver logs do sistema",
+    "descEn": "View system logs"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/correlation/rules",
+    "descPt": "Listar regras de correlação",
+    "descEn": "List correlation rules"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/correlation/rule",
+    "descPt": "Criar regra de correlação",
+    "descEn": "Create correlation rule"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/response/actions",
+    "descPt": "Listar ações de resposta",
+    "descEn": "List response actions"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/response/action",
+    "descPt": "Executar ação de resposta",
+    "descEn": "Execute response action"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/forensics",
+    "descPt": "Ver dados forenses",
+    "descEn": "View forensic data"
+  },
+  {
+    "cmd": "systemctl start openxdr",
+    "descPt": "Iniciar serviço OpenXDR",
+    "descEn": "Start OpenXDR service"
+  },
+  {
+    "cmd": "systemctl stop openxdr",
+    "descPt": "Parar serviço OpenXDR",
+    "descEn": "Stop OpenXDR service"
+  },
+  {
+    "cmd": "systemctl restart openxdr",
+    "descPt": "Reiniciar serviço",
+    "descEn": "Restart service"
+  },
+  {
+    "cmd": "docker logs openxdr --tail 100",
+    "descPt": "Ver últimos logs",
+    "descEn": "View recent logs"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/config",
+    "descPt": "Ver configuração",
+    "descEn": "View configuration"
+  },
+  {
+    "cmd": "curl -X PUT http://localhost:8080/api/v1/config",
+    "descPt": "Atualizar configuração",
+    "descEn": "Update configuration"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/audit",
+    "descPt": "Ver trilha de auditoria",
+    "descEn": "View audit trail"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/health",
+    "descPt": "Verificação de saúde",
+    "descEn": "Health check"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/metrics",
+    "descPt": "Ver métricas",
+    "descEn": "View metrics"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/notifications",
+    "descPt": "Listar notificações",
+    "descEn": "List notifications"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/scan",
+    "descPt": "Iniciar scan de rede",
+    "descEn": "Start network scan"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/compliance",
+    "descPt": "Ver estado de compliance",
+    "descEn": "View compliance status"
+  },
+  {
+    "cmd": "docker-compose down",
+    "descPt": "Parar containers",
+    "descEn": "Stop containers"
+  },
+  {
+    "cmd": "docker-compose restart",
+    "descPt": "Reiniciar containers",
+    "descEn": "Restart containers"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/backup",
+    "descPt": "Ver backups",
+    "descEn": "View backups"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/backup",
+    "descPt": "Criar backup",
+    "descEn": "Create backup"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/backup/restore",
+    "descPt": "Restaurar backup",
+    "descEn": "Restore backup"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/license",
+    "descPt": "Ver licença",
+    "descEn": "View license"
+  },
+  {
+    "cmd": "curl http://localhost:8080/api/v1/agents",
+    "descPt": "Listar agentes",
+    "descEn": "List agents"
+  },
+  {
+    "cmd": "curl -X POST http://localhost:8080/api/v1/agent/deploy",
+    "descPt": "Implementar agente",
+    "descEn": "Deploy agent"
+  }
+]
