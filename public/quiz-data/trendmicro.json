@@ -1,0 +1,27 @@
+[
+  {
+    "questionPt": "O que é o Trend Micro Vision One?",
+    "questionEn": "What is Trend Micro Vision One?",
+    "options": [
+      {
+        "pt": "Plataforma XDR da Trend Micro",
+        "en": "Trend Micro XDR platform"
+      },
+      {
+        "pt": "Antivírus pessoal",
+        "en": "Personal antivirus"
+      },
+      {
+        "pt": "Gestor de ficheiros",
+        "en": "File manager"
+      },
+      {
+        "pt": "Servidor DNS",
+        "en": "DNS server"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Trend Micro Vision One é a plataforma XDR que oferece visibilidade e proteção unificadas.",
+    "explanationEn": "Trend Micro Vision One is the XDR platform offering unified visibility and protection."
+  }
+]

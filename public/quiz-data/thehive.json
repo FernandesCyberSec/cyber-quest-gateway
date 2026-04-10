@@ -1,0 +1,27 @@
+[
+  {
+    "questionPt": "O que é o TheHive?",
+    "questionEn": "What is TheHive?",
+    "options": [
+      {
+        "pt": "Plataforma de resposta a incidentes",
+        "en": "Incident response platform"
+      },
+      {
+        "pt": "Scanner de vulnerabilidades",
+        "en": "Vulnerability scanner"
+      },
+      {
+        "pt": "Firewall",
+        "en": "Firewall"
+      },
+      {
+        "pt": "VPN",
+        "en": "VPN"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "TheHive é uma plataforma escalável de resposta a incidentes de segurança.",
+    "explanationEn": "TheHive is a scalable security incident response platform."
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "questionPt": "O que é o Fidelis Elevate?",
+    "questionEn": "What is Fidelis Elevate?",
+    "options": [
+      {
+        "pt": "Plataforma de deteção e resposta",
+        "en": "Detection and response platform"
+      },
+      {
+        "pt": "Editor de texto",
+        "en": "Text editor"
+      },
+      {
+        "pt": "Sistema operativo",
+        "en": "Operating system"
+      },
+      {
+        "pt": "Base de dados",
+        "en": "Database"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Fidelis Elevate é uma plataforma XDR para deteção e resposta a ameaças.",
+    "explanationEn": "Fidelis Elevate is an XDR platform for threat detection and response."
+  }
+]

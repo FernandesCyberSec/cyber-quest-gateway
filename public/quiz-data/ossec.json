@@ -1,0 +1,27 @@
+[
+  {
+    "questionPt": "O que é o OSSEC?",
+    "questionEn": "What is OSSEC?",
+    "options": [
+      {
+        "pt": "Sistema de deteção de intrusão baseado em host",
+        "en": "Host-based intrusion detection system"
+      },
+      {
+        "pt": "Firewall de rede",
+        "en": "Network firewall"
+      },
+      {
+        "pt": "Servidor web",
+        "en": "Web server"
+      },
+      {
+        "pt": "Gestor de passwords",
+        "en": "Password manager"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "OSSEC é um HIDS open-source para monitorização e deteção de intrusões.",
+    "explanationEn": "OSSEC is an open-source HIDS for monitoring and intrusion detection."
+  }
+]
