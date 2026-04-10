@@ -1,0 +1,27 @@
+[
+  {
+    "questionPt": "O que é o Microsoft Defender XDR?",
+    "questionEn": "What is Microsoft Defender XDR?",
+    "options": [
+      {
+        "pt": "Plataforma XDR integrada da Microsoft",
+        "en": "Microsoft's integrated XDR platform"
+      },
+      {
+        "pt": "Antivírus gratuito",
+        "en": "Free antivirus"
+      },
+      {
+        "pt": "Browser",
+        "en": "Browser"
+      },
+      {
+        "pt": "Office Suite",
+        "en": "Office Suite"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Microsoft Defender XDR é a plataforma XDR integrada que combina endpoint, email, identidade e cloud.",
+    "explanationEn": "Microsoft Defender XDR is the integrated XDR platform combining endpoint, email, identity and cloud."
+  }
+]

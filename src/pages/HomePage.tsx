@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 const sections = [
   { icon: BookOpen, path: "/legislacao", titlePt: "Legislação", titleEn: "Legislation", descPt: "NIS2, DORA, ISO 27001 e mais", descEn: "NIS2, DORA, ISO 27001 and more", color: "text-primary" },
-  { icon: Shield, path: "/siem", titlePt: "Ferramentas SIEM", titleEn: "SIEM Tools", descPt: "Splunk, Wazuh, QRadar e mais", descEn: "Splunk, Wazuh, QRadar and more", color: "text-cyber-blue" },
+  { icon: Shield, path: "/siem", titlePt: "EDR, XDR, SIEM, SOAR", titleEn: "EDR, XDR, SIEM, SOAR", descPt: "Splunk, Wazuh, CrowdStrike e mais", descEn: "Splunk, Wazuh, CrowdStrike and more", color: "text-cyber-blue" },
   { icon: Code, path: "/programacao", titlePt: "Linguagens de Programação", titleEn: "Programming Languages", descPt: "Python, SQL, Rust, Bash e mais", descEn: "Python, SQL, Rust, Bash and more", color: "text-cyber-purple" },
   { icon: Terminal, path: "/ferramentas", titlePt: "Ferramentas de Segurança", titleEn: "Security Tools", descPt: "Nmap, Wireshark, Burp Suite e mais", descEn: "Nmap, Wireshark, Burp Suite and more", color: "text-warning" },
   { icon: Laptop, path: "/kali-parrot", titlePt: "Kali Linux & Parrot OS", titleEn: "Kali Linux & Parrot OS", descPt: "Instalação, ferramentas e uso diário", descEn: "Installation, tools and daily use", color: "text-primary" },

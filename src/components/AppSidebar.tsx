@@ -20,7 +20,7 @@ export function AppSidebar() {
   const items = [
     { title: t("Início", "Home"), url: "/", icon: Home },
     { title: t("Legislação", "Legislation"), url: "/legislacao", icon: BookOpen },
-    { title: t("SIEM", "SIEM"), url: "/siem", icon: Shield },
+    { title: t("EDR/XDR/SIEM/SOAR", "EDR/XDR/SIEM/SOAR"), url: "/siem", icon: Shield },
     { title: t("Programação", "Programming"), url: "/programacao", icon: Code },
     { title: t("Ferramentas", "Tools"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },
@@ -34,7 +34,7 @@ export function AppSidebar() {
         <div className="p-4">
           {!collapsed && (
             <div className="font-mono text-sm font-bold text-gradient-cyber">
-              CyberStart GRC
+              CyberStart Student
             </div>
           )}
           {collapsed && (

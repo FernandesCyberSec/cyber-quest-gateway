@@ -1,0 +1,27 @@
+[
+  {
+    "questionPt": "O que é o Cortex XDR?",
+    "questionEn": "What is Cortex XDR?",
+    "options": [
+      {
+        "pt": "Plataforma XDR da Palo Alto Networks",
+        "en": "Palo Alto Networks XDR platform"
+      },
+      {
+        "pt": "Scanner de rede",
+        "en": "Network scanner"
+      },
+      {
+        "pt": "Proxy reverso",
+        "en": "Reverse proxy"
+      },
+      {
+        "pt": "CDN",
+        "en": "CDN"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Cortex XDR é a plataforma de deteção e resposta estendida da Palo Alto Networks.",
+    "explanationEn": "Cortex XDR is Palo Alto Networks' extended detection and response platform."
+  }
+]

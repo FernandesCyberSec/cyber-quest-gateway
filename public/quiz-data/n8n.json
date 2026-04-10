@@ -1,0 +1,52 @@
+[
+  {
+    "questionPt": "O que é o n8n?",
+    "questionEn": "What is n8n?",
+    "options": [
+      {
+        "pt": "Plataforma de automação de workflows",
+        "en": "Workflow automation platform"
+      },
+      {
+        "pt": "Firewall de rede",
+        "en": "Network firewall"
+      },
+      {
+        "pt": "Antivírus empresarial",
+        "en": "Enterprise antivirus"
+      },
+      {
+        "pt": "Base de dados NoSQL",
+        "en": "NoSQL database"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "O n8n é uma plataforma de automação de workflows de código aberto.",
+    "explanationEn": "n8n is an open-source workflow automation platform."
+  },
+  {
+    "questionPt": "Qual é a porta padrão do n8n?",
+    "questionEn": "What is n8n's default port?",
+    "options": [
+      {
+        "pt": "5678",
+        "en": "5678"
+      },
+      {
+        "pt": "8080",
+        "en": "8080"
+      },
+      {
+        "pt": "3000",
+        "en": "3000"
+      },
+      {
+        "pt": "9200",
+        "en": "9200"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "O n8n utiliza a porta 5678 por padrão.",
+    "explanationEn": "n8n uses port 5678 by default."
+  }
+]

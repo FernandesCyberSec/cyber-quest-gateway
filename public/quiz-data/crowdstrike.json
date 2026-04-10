@@ -1,0 +1,27 @@
+[
+  {
+    "questionPt": "O que é o CrowdStrike Falcon?",
+    "questionEn": "What is CrowdStrike Falcon?",
+    "options": [
+      {
+        "pt": "Plataforma XDR cloud-native",
+        "en": "Cloud-native XDR platform"
+      },
+      {
+        "pt": "Firewall",
+        "en": "Firewall"
+      },
+      {
+        "pt": "VPN",
+        "en": "VPN"
+      },
+      {
+        "pt": "Antivírus básico",
+        "en": "Basic antivirus"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "CrowdStrike Falcon é uma plataforma XDR cloud-native líder de mercado.",
+    "explanationEn": "CrowdStrike Falcon is a market-leading cloud-native XDR platform."
+  }
+]

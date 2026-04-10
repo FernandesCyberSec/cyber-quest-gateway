@@ -81,6 +81,23 @@ export default function LegislacaoPage() {
                 { pt: "5 funções: Identificar, Proteger, Detetar, Responder, Recuperar", en: "5 functions: Identify, Protect, Detect, Respond, Recover" },
               ],
             },
+            {
+              title: "NIST Cybersecurity Framework (CSF) 2.0",
+              pts: [
+                { pt: "Framework publicado pelo National Institute of Standards and Technology (EUA)", en: "Framework published by the National Institute of Standards and Technology (USA)" },
+                { pt: "Versão 2.0 lançada em fevereiro de 2024, substituindo a versão 1.1", en: "Version 2.0 released February 2024, replacing version 1.1" },
+                { pt: "6 funções principais: Govern, Identify, Protect, Detect, Respond, Recover", en: "6 core functions: Govern, Identify, Protect, Detect, Respond, Recover" },
+                { pt: "A função Govern (nova na v2.0) abrange estratégia, políticas, gestão de risco e supervisão", en: "The Govern function (new in v2.0) covers strategy, policies, risk management and oversight" },
+                { pt: "Aplicável a todas as organizações independentemente do tamanho ou setor", en: "Applicable to all organizations regardless of size or sector" },
+                { pt: "Define perfis organizacionais (Organization Profiles) para alinhar com objetivos de negócio", en: "Defines Organization Profiles to align with business objectives" },
+                { pt: "Inclui tiers de implementação (Partial, Risk Informed, Repeatable, Adaptive)", en: "Includes implementation tiers (Partial, Risk Informed, Repeatable, Adaptive)" },
+                { pt: "Integra-se com ISO 27001, COBIT, CIS Controls e outros frameworks", en: "Integrates with ISO 27001, COBIT, CIS Controls and other frameworks" },
+                { pt: "Disponível gratuitamente em nist.gov/cyberframework", en: "Available for free at nist.gov/cyberframework" },
+                { pt: "Amplamente utilizado como referência global para programas de cibersegurança", en: "Widely used as a global reference for cybersecurity programs" },
+                { pt: "Inclui referências informativas que mapeiam para outros standards e guidelines", en: "Includes informative references mapping to other standards and guidelines" },
+                { pt: "Suporta gestão de risco da cadeia de fornecimento (supply chain)", en: "Supports supply chain risk management" },
+              ],
+            },
           ].map((leg) => (
             <div key={leg.title} className="rounded-lg border border-border bg-card p-5">
               <h3 className="font-mono font-semibold text-primary mb-3">{leg.title}</h3>

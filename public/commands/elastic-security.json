@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "curl -X GET 'localhost:9200/_cluster/health?pretty'",
+    "descPt": "Verificar saúde do cluster",
+    "descEn": "Check cluster health"
+  },
+  {
+    "cmd": "curl -X GET 'localhost:9200/_cat/indices?v'",
+    "descPt": "Listar índices",
+    "descEn": "List indices"
+  },
+  {
+    "cmd": "curl -X GET 'localhost:9200/.siem-signals-*/_search'",
+    "descPt": "Pesquisar sinais SIEM",
+    "descEn": "Search SIEM signals"
+  },
+  {
+    "cmd": "kibana > Security > Detections > Rules",
+    "descPt": "Gerir regras de deteção",
+    "descEn": "Manage detection rules"
+  },
+  {
+    "cmd": "kibana > Security > Overview",
+    "descPt": "Dashboard de segurança",
+    "descEn": "Security dashboard"
+  },
+  {
+    "cmd": "kibana > Security > Hosts",
+    "descPt": "Analisar hosts",
+    "descEn": "Analyze hosts"
+  },
+  {
+    "cmd": "kibana > Security > Network",
+    "descPt": "Analisar tráfego de rede",
+    "descEn": "Analyze network traffic"
+  },
+  {
+    "cmd": "kibana > Security > Timelines",
+    "descPt": "Criar timeline de investigação",
+    "descEn": "Create investigation timeline"
+  },
+  {
+    "cmd": "kibana > Security > Cases",
+    "descPt": "Gerir casos de segurança",
+    "descEn": "Manage security cases"
+  },
+  {
+    "cmd": "kibana > Security > Endpoints",
+    "descPt": "Gerir endpoints",
+    "descEn": "Manage endpoints"
+  },
+  {
+    "cmd": "elastic-agent install",
+    "descPt": "Instalar Elastic Agent",
+    "descEn": "Install Elastic Agent"
+  },
+  {
+    "cmd": "elastic-agent enroll --url=URL --enrollment-token=TOKEN",
+    "descPt": "Registar agente",
+    "descEn": "Enroll agent"
+  },
+  {
+    "cmd": "elastic-agent status",
+    "descPt": "Verificar estado do agente",
+    "descEn": "Check agent status"
+  },
+  {
+    "cmd": "elastic-agent restart",
+    "descPt": "Reiniciar agente",
+    "descEn": "Restart agent"
+  },
+  {
+    "cmd": "systemctl start elastic-agent",
+    "descPt": "Iniciar serviço do agente",
+    "descEn": "Start agent service"
+  },
+  {
+    "cmd": "systemctl stop elastic-agent",
+    "descPt": "Parar serviço do agente",
+    "descEn": "Stop agent service"
+  },
+  {
+    "cmd": "curl -X POST 'localhost:9200/_security/api_key'",
+    "descPt": "Criar API key",
+    "descEn": "Create API key"
+  },
+  {
+    "cmd": "curl -X GET 'localhost:9200/_security/_authenticate'",
+    "descPt": "Verificar autenticação",
+    "descEn": "Check authentication"
+  },
+  {
+    "cmd": "curl -X PUT 'localhost:9200/_security/user/nome'",
+    "descPt": "Criar utilizador",
+    "descEn": "Create user"
+  },
+  {
+    "cmd": "curl -X PUT 'localhost:9200/_security/role/nome'",
+    "descPt": "Criar role",
+    "descEn": "Create role"
+  },
+  {
+    "cmd": "curl -X GET 'localhost:5601/api/detection_engine/rules/_find'",
+    "descPt": "Listar regras via API",
+    "descEn": "List rules via API"
+  },
+  {
+    "cmd": "curl -X POST 'localhost:5601/api/detection_engine/rules'",
+    "descPt": "Criar regra via API",
+    "descEn": "Create rule via API"
+  },
+  {
+    "cmd": "curl -X PUT 'localhost:5601/api/detection_engine/rules'",
+    "descPt": "Atualizar regra via API",
+    "descEn": "Update rule via API"
+  },
+  {
+    "cmd": "curl -X POST 'localhost:5601/api/detection_engine/rules/_bulk_action'",
+    "descPt": "Ações em lote",
+    "descEn": "Bulk actions"
+  },
+  {
+    "cmd": "curl -X GET 'localhost:5601/api/cases'",
+    "descPt": "Listar casos",
+    "descEn": "List cases"
+  },
+  {
+    "cmd": "curl -X POST 'localhost:5601/api/cases'",
+    "descPt": "Criar caso",
+    "descEn": "Create case"
+  },
+  {
+    "cmd": "curl -X GET 'localhost:5601/api/timeline'",
+    "descPt": "Listar timelines",
+    "descEn": "List timelines"
+  },
+  {
+    "cmd": "curl -X POST 'localhost:5601/api/timeline'",
+    "descPt": "Criar timeline",
+    "descEn": "Create timeline"
+  },
+  {
+    "cmd": "filebeat modules enable elasticsearch",
+    "descPt": "Ativar módulo Elasticsearch",
+    "descEn": "Enable Elasticsearch module"
+  },
+  {
+    "cmd": "filebeat modules enable system",
+    "descPt": "Ativar módulo system",
+    "descEn": "Enable system module"
+  },
+  {
+    "cmd": "filebeat setup --index-management",
+    "descPt": "Configurar gestão de índices",
+    "descEn": "Setup index management"
+  },
+  {
+    "cmd": "metricbeat modules enable system",
+    "descPt": "Ativar métricas de sistema",
+    "descEn": "Enable system metrics"
+  },
+  {
+    "cmd": "auditbeat setup",
+    "descPt": "Configurar Auditbeat",
+    "descEn": "Setup Auditbeat"
+  },
+  {
+    "cmd": "packetbeat setup",
+    "descPt": "Configurar Packetbeat",
+    "descEn": "Setup Packetbeat"
+  },
+  {
+    "cmd": "curl 'localhost:9200/.lists-*/_search'",
+    "descPt": "Pesquisar listas de deteção",
+    "descEn": "Search detection lists"
+  },
+  {
+    "cmd": "curl -X POST 'localhost:5601/api/lists'",
+    "descPt": "Criar lista de exceções",
+    "descEn": "Create exception list"
+  },
+  {
+    "cmd": "kibana > Security > Explore > Hosts > Anomalies",
+    "descPt": "Ver anomalias de hosts",
+    "descEn": "View host anomalies"
+  },
+  {
+    "cmd": "kibana > Security > Explore > Network > Flows",
+    "descPt": "Ver fluxos de rede",
+    "descEn": "View network flows"
+  },
+  {
+    "cmd": "kibana > Security > Manage > Rules",
+    "descPt": "Gerir regras",
+    "descEn": "Manage rules"
+  },
+  {
+    "cmd": "kibana > Security > Investigate > Timelines",
+    "descPt": "Investigar timelines",
+    "descEn": "Investigate timelines"
+  },
+  {
+    "cmd": "curl 'localhost:9200/_ml/anomaly_detectors'",
+    "descPt": "Listar jobs ML",
+    "descEn": "List ML jobs"
+  },
+  {
+    "cmd": "curl -X PUT 'localhost:9200/_ml/anomaly_detectors/nome'",
+    "descPt": "Criar job ML",
+    "descEn": "Create ML job"
+  },
+  {
+    "cmd": "kibana > Security > Alerts",
+    "descPt": "Ver alertas de segurança",
+    "descEn": "View security alerts"
+  },
+  {
+    "cmd": "kibana > Stack Management > Fleet",
+    "descPt": "Gerir Fleet",
+    "descEn": "Manage Fleet"
+  },
+  {
+    "cmd": "kibana > Stack Management > Fleet > Agent policies",
+    "descPt": "Gerir políticas de agente",
+    "descEn": "Manage agent policies"
+  },
+  {
+    "cmd": "curl 'localhost:5601/api/fleet/agents'",
+    "descPt": "Listar agentes Fleet",
+    "descEn": "List Fleet agents"
+  },
+  {
+    "cmd": "curl 'localhost:5601/api/fleet/agent_policies'",
+    "descPt": "Listar políticas Fleet",
+    "descEn": "List Fleet policies"
+  },
+  {
+    "cmd": "curl -X POST 'localhost:5601/api/fleet/epm/packages/endpoint/install'",
+    "descPt": "Instalar integração Endpoint",
+    "descEn": "Install Endpoint integration"
+  },
+  {
+    "cmd": "kibana > Security > Manage > Trusted applications",
+    "descPt": "Gerir apps confiáveis",
+    "descEn": "Manage trusted apps"
+  },
+  {
+    "cmd": "kibana > Security > Manage > Event filters",
+    "descPt": "Gerir filtros de eventos",
+    "descEn": "Manage event filters"
+  }
+]

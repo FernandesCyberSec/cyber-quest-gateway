@@ -1,0 +1,27 @@
+[
+  {
+    "questionPt": "O que é o SentinelOne Singularity?",
+    "questionEn": "What is SentinelOne Singularity?",
+    "options": [
+      {
+        "pt": "Plataforma XDR autónoma com IA",
+        "en": "Autonomous AI-powered XDR platform"
+      },
+      {
+        "pt": "Antivírus tradicional",
+        "en": "Traditional antivirus"
+      },
+      {
+        "pt": "VPN",
+        "en": "VPN"
+      },
+      {
+        "pt": "WAF",
+        "en": "WAF"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "SentinelOne Singularity é uma plataforma XDR autónoma alimentada por inteligência artificial.",
+    "explanationEn": "SentinelOne Singularity is an autonomous AI-powered XDR platform."
+  }
+]

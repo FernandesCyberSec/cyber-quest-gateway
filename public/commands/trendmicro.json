@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/workbench/alerts'",
+    "descPt": "API - listar alertas",
+    "descEn": "API - list alerts"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/workbench/incidents'",
+    "descPt": "API - listar incidentes",
+    "descEn": "API - list incidents"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/endpointSecurity/endpoints'",
+    "descPt": "API - listar endpoints",
+    "descEn": "API - list endpoints"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/response/endpoints/isolate'",
+    "descPt": "API - isolar endpoint",
+    "descEn": "API - isolate endpoint"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/response/endpoints/restore'",
+    "descPt": "API - restaurar endpoint",
+    "descEn": "API - restore endpoint"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/search/endpointActivities'",
+    "descPt": "API - pesquisar atividades",
+    "descEn": "API - search activities"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/eicar/suspiciousObjects'",
+    "descPt": "API - objetos suspeitos",
+    "descEn": "API - suspicious objects"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/response/endpoints/collectFile'",
+    "descPt": "API - recolher ficheiro",
+    "descEn": "API - collect file"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/response/endpoints/runScript'",
+    "descPt": "API - executar script",
+    "descEn": "API - run script"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/sae/detectionRules'",
+    "descPt": "API - regras de deteção",
+    "descEn": "API - detection rules"
+  },
+  {
+    "cmd": "Vision One > XDR Threat Investigation > Workbench",
+    "descPt": "Consola - workbench de alertas",
+    "descEn": "Console - alerts workbench"
+  },
+  {
+    "cmd": "Vision One > Search > Endpoint Activity Data",
+    "descPt": "Consola - pesquisar atividades",
+    "descEn": "Console - search activities"
+  },
+  {
+    "cmd": "Vision One > Search > Email Activity Data",
+    "descPt": "Consola - atividades de email",
+    "descEn": "Console - email activities"
+  },
+  {
+    "cmd": "Vision One > Observed Attack Techniques",
+    "descPt": "Consola - técnicas de ataque",
+    "descEn": "Console - attack techniques"
+  },
+  {
+    "cmd": "Vision One > Threat Intelligence > IOC Sweeping",
+    "descPt": "Consola - varrimento de IOCs",
+    "descEn": "Console - IOC sweeping"
+  },
+  {
+    "cmd": "Vision One > Response Management",
+    "descPt": "Consola - gestão de resposta",
+    "descEn": "Console - response management"
+  },
+  {
+    "cmd": "Vision One > Risk Insights > Operations Dashboard",
+    "descPt": "Consola - dashboard operacional",
+    "descEn": "Console - operations dashboard"
+  },
+  {
+    "cmd": "Vision One > Attack Surface > Risk Index",
+    "descPt": "Consola - índice de risco",
+    "descEn": "Console - risk index"
+  },
+  {
+    "cmd": "Vision One > Executive Dashboard",
+    "descPt": "Consola - dashboard executivo",
+    "descEn": "Console - executive dashboard"
+  },
+  {
+    "cmd": "Vision One > Endpoint Security > Policy Management",
+    "descPt": "Consola - gestão de políticas",
+    "descEn": "Console - policy management"
+  },
+  {
+    "cmd": "Vision One > Detection Model Management",
+    "descPt": "Consola - gestão de modelos de deteção",
+    "descEn": "Console - detection model management"
+  },
+  {
+    "cmd": "Vision One > Playbooks",
+    "descPt": "Consola - playbooks SOAR",
+    "descEn": "Console - SOAR playbooks"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/oat/detections'",
+    "descPt": "API - deteções OAT",
+    "descEn": "API - OAT detections"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/sandbox/submit'",
+    "descPt": "API - submeter para sandbox",
+    "descEn": "API - submit to sandbox"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/sandbox/analysisResults'",
+    "descPt": "API - resultados sandbox",
+    "descEn": "API - sandbox results"
+  },
+  {
+    "cmd": "Vision One > Cloud Security > Container Protection",
+    "descPt": "Consola - proteção de containers",
+    "descEn": "Console - container protection"
+  },
+  {
+    "cmd": "Vision One > Network Security",
+    "descPt": "Consola - segurança de rede",
+    "descEn": "Console - network security"
+  },
+  {
+    "cmd": "Vision One > Email Security",
+    "descPt": "Consola - segurança de email",
+    "descEn": "Console - email security"
+  },
+  {
+    "cmd": "Vision One > Automation Center",
+    "descPt": "Consola - centro de automação",
+    "descEn": "Console - automation center"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/audit/logs'",
+    "descPt": "API - logs de auditoria",
+    "descEn": "API - audit logs"
+  },
+  {
+    "cmd": "Vision One > Third-Party Integration",
+    "descPt": "Consola - integrações terceiros",
+    "descEn": "Console - third-party integrations"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/response/emails/delete'",
+    "descPt": "API - eliminar email",
+    "descEn": "API - delete email"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/response/emails/quarantine'",
+    "descPt": "API - quarentena email",
+    "descEn": "API - quarantine email"
+  },
+  {
+    "cmd": "Vision One > Zero Trust Secure Access",
+    "descPt": "Consola - acesso zero trust",
+    "descEn": "Console - zero trust access"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/asrm/riskIndicators'",
+    "descPt": "API - indicadores de risco",
+    "descEn": "API - risk indicators"
+  },
+  {
+    "cmd": "Vision One > Reports",
+    "descPt": "Consola - relatórios",
+    "descEn": "Console - reports"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/accounts'",
+    "descPt": "API - listar contas",
+    "descEn": "API - list accounts"
+  },
+  {
+    "cmd": "Vision One > Product Connector",
+    "descPt": "Consola - conector de produto",
+    "descEn": "Console - product connector"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/response/suspiciousObjects'",
+    "descPt": "API - adicionar objeto suspeito",
+    "descEn": "API - add suspicious object"
+  },
+  {
+    "cmd": "Vision One > Forensics",
+    "descPt": "Consola - forense",
+    "descEn": "Console - forensics"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/healthcheck'",
+    "descPt": "API - health check",
+    "descEn": "API - health check"
+  },
+  {
+    "cmd": "Vision One > Asset Visibility",
+    "descPt": "Consola - visibilidade de ativos",
+    "descEn": "Console - asset visibility"
+  },
+  {
+    "cmd": "Vision One > Notifications",
+    "descPt": "Consola - notificações",
+    "descEn": "Console - notifications"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.xdr.trendmicro.com/v3.0/search/networkActivities'",
+    "descPt": "API - atividades de rede",
+    "descEn": "API - network activities"
+  },
+  {
+    "cmd": "Vision One > Risk Metrics",
+    "descPt": "Consola - métricas de risco",
+    "descEn": "Console - risk metrics"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/threatIntelligence/reports'",
+    "descPt": "API - relatórios de ameaças",
+    "descEn": "API - threat reports"
+  },
+  {
+    "cmd": "Vision One > Account Management",
+    "descPt": "Consola - gestão de contas",
+    "descEn": "Console - account management"
+  },
+  {
+    "cmd": "Vision One > Compliance",
+    "descPt": "Consola - compliance",
+    "descEn": "Console - compliance"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.xdr.trendmicro.com/v3.0/connectorsHealth'",
+    "descPt": "API - saúde de conectores",
+    "descEn": "API - connectors health"
+  },
+  {
+    "cmd": "Vision One > Custom Intelligence",
+    "descPt": "Consola - inteligência personalizada",
+    "descEn": "Console - custom intelligence"
+  }
+]

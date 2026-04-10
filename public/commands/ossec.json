@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "/var/ossec/bin/ossec-control start",
+    "descPt": "Iniciar OSSEC",
+    "descEn": "Start OSSEC"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-control stop",
+    "descPt": "Parar OSSEC",
+    "descEn": "Stop OSSEC"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-control restart",
+    "descPt": "Reiniciar OSSEC",
+    "descEn": "Restart OSSEC"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-control status",
+    "descPt": "Verificar estado",
+    "descEn": "Check status"
+  },
+  {
+    "cmd": "/var/ossec/bin/manage_agents",
+    "descPt": "Gerir agentes",
+    "descEn": "Manage agents"
+  },
+  {
+    "cmd": "/var/ossec/bin/agent_control -l",
+    "descPt": "Listar agentes conectados",
+    "descEn": "List connected agents"
+  },
+  {
+    "cmd": "/var/ossec/bin/agent_control -i ID",
+    "descPt": "Informação de agente",
+    "descEn": "Agent information"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-logtest",
+    "descPt": "Testar regras de log",
+    "descEn": "Test log rules"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/ossec.conf",
+    "descPt": "Ver configuração principal",
+    "descEn": "View main configuration"
+  },
+  {
+    "cmd": "cat /var/ossec/rules/local_rules.xml",
+    "descPt": "Ver regras locais",
+    "descEn": "View local rules"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/decoder.xml",
+    "descPt": "Ver decoders",
+    "descEn": "View decoders"
+  },
+  {
+    "cmd": "tail -f /var/ossec/logs/alerts/alerts.log",
+    "descPt": "Ver alertas em tempo real",
+    "descEn": "View real-time alerts"
+  },
+  {
+    "cmd": "tail -f /var/ossec/logs/ossec.log",
+    "descPt": "Ver logs do OSSEC",
+    "descEn": "View OSSEC logs"
+  },
+  {
+    "cmd": "cat /var/ossec/logs/active-responses.log",
+    "descPt": "Ver respostas ativas",
+    "descEn": "View active responses"
+  },
+  {
+    "cmd": "/var/ossec/bin/syscheck_control -l",
+    "descPt": "Listar alterações de ficheiros",
+    "descEn": "List file changes"
+  },
+  {
+    "cmd": "/var/ossec/bin/rootcheck_control -l",
+    "descPt": "Ver resultados do rootcheck",
+    "descEn": "View rootcheck results"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-logtest -v",
+    "descPt": "Teste de logs detalhado",
+    "descEn": "Verbose log test"
+  },
+  {
+    "cmd": "grep -r 'level=\"[0-9]\"' /var/ossec/rules/",
+    "descPt": "Pesquisar regras por nível",
+    "descEn": "Search rules by level"
+  },
+  {
+    "cmd": "/var/ossec/bin/agent_control -R ID",
+    "descPt": "Reiniciar agente remoto",
+    "descEn": "Restart remote agent"
+  },
+  {
+    "cmd": "/var/ossec/bin/clear_stats -a",
+    "descPt": "Limpar estatísticas",
+    "descEn": "Clear statistics"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/shared/agent.conf",
+    "descPt": "Ver configuração partilhada de agentes",
+    "descEn": "View shared agent config"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-maild",
+    "descPt": "Verificar serviço de email",
+    "descEn": "Check email service"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-dbd",
+    "descPt": "Verificar serviço de base de dados",
+    "descEn": "Check database service"
+  },
+  {
+    "cmd": "apt install ossec-hids",
+    "descPt": "Instalar OSSEC via apt",
+    "descEn": "Install OSSEC via apt"
+  },
+  {
+    "cmd": "./install.sh",
+    "descPt": "Instalar OSSEC a partir do código fonte",
+    "descEn": "Install OSSEC from source"
+  },
+  {
+    "cmd": "/var/ossec/bin/manage_agents -l",
+    "descPt": "Listar todos os agentes",
+    "descEn": "List all agents"
+  },
+  {
+    "cmd": "/var/ossec/bin/manage_agents -a",
+    "descPt": "Adicionar novo agente",
+    "descEn": "Add new agent"
+  },
+  {
+    "cmd": "/var/ossec/bin/manage_agents -e ID",
+    "descPt": "Extrair chave de agente",
+    "descEn": "Extract agent key"
+  },
+  {
+    "cmd": "/var/ossec/bin/manage_agents -r ID",
+    "descPt": "Remover agente",
+    "descEn": "Remove agent"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/internal_options.conf",
+    "descPt": "Ver opções internas",
+    "descEn": "View internal options"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-analysisd -t",
+    "descPt": "Testar configuração de análise",
+    "descEn": "Test analysis config"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-syscheckd -t",
+    "descPt": "Testar configuração do syscheck",
+    "descEn": "Test syscheck config"
+  },
+  {
+    "cmd": "cat /var/ossec/queue/rids/sender_counter",
+    "descPt": "Ver contador de eventos",
+    "descEn": "View event counter"
+  },
+  {
+    "cmd": "/var/ossec/bin/util.sh adduser",
+    "descPt": "Adicionar utilizador web",
+    "descEn": "Add web user"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/lists/audit-keys",
+    "descPt": "Ver listas CDB",
+    "descEn": "View CDB lists"
+  },
+  {
+    "cmd": "/var/ossec/bin/syscheck_update -l",
+    "descPt": "Atualizar base de dados syscheck",
+    "descEn": "Update syscheck database"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/ossec.conf | grep '<email'",
+    "descPt": "Ver configuração de email",
+    "descEn": "View email config"
+  },
+  {
+    "cmd": "ls /var/ossec/rules/",
+    "descPt": "Listar ficheiros de regras",
+    "descEn": "List rule files"
+  },
+  {
+    "cmd": "ls /var/ossec/etc/decoders/",
+    "descPt": "Listar decoders",
+    "descEn": "List decoders"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-control enable client-syslog",
+    "descPt": "Ativar client-syslog",
+    "descEn": "Enable client-syslog"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-remoted -t",
+    "descPt": "Testar configuração remota",
+    "descEn": "Test remote config"
+  },
+  {
+    "cmd": "cat /var/ossec/logs/archives/archives.log",
+    "descPt": "Ver arquivo de logs",
+    "descEn": "View log archive"
+  },
+  {
+    "cmd": "zcat /var/ossec/logs/archives/archives.log.gz",
+    "descPt": "Ver arquivo comprimido",
+    "descEn": "View compressed archive"
+  },
+  {
+    "cmd": "/var/ossec/bin/agent_upgrade -a ID",
+    "descPt": "Atualizar agente",
+    "descEn": "Upgrade agent"
+  },
+  {
+    "cmd": "cat /var/ossec/etc/client.keys",
+    "descPt": "Ver chaves de agentes",
+    "descEn": "View agent keys"
+  },
+  {
+    "cmd": "docker run -d --name ossec wazuh/ossec",
+    "descPt": "Executar OSSEC via Docker",
+    "descEn": "Run OSSEC via Docker"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-reportd",
+    "descPt": "Gerar relatório",
+    "descEn": "Generate report"
+  },
+  {
+    "cmd": "cat /var/ossec/var/run/.agent_info",
+    "descPt": "Ver info do agente local",
+    "descEn": "View local agent info"
+  },
+  {
+    "cmd": "find /var/ossec/logs -name '*.log' -mtime -1",
+    "descPt": "Logs das últimas 24h",
+    "descEn": "Logs from last 24h"
+  },
+  {
+    "cmd": "/var/ossec/bin/ossec-makelists",
+    "descPt": "Compilar listas CDB",
+    "descEn": "Compile CDB lists"
+  }
+]

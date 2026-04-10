@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "falconctl -g --cid",
+    "descPt": "Ver Customer ID do sensor",
+    "descEn": "View sensor Customer ID"
+  },
+  {
+    "cmd": "falconctl -s --cid=CID",
+    "descPt": "Configurar Customer ID",
+    "descEn": "Set Customer ID"
+  },
+  {
+    "cmd": "systemctl start falcon-sensor",
+    "descPt": "Iniciar sensor Falcon",
+    "descEn": "Start Falcon sensor"
+  },
+  {
+    "cmd": "systemctl stop falcon-sensor",
+    "descPt": "Parar sensor Falcon",
+    "descEn": "Stop Falcon sensor"
+  },
+  {
+    "cmd": "systemctl status falcon-sensor",
+    "descPt": "Verificar estado do sensor",
+    "descEn": "Check sensor status"
+  },
+  {
+    "cmd": "falconctl -g --aid",
+    "descPt": "Ver Agent ID",
+    "descEn": "View Agent ID"
+  },
+  {
+    "cmd": "falconctl -g --version",
+    "descPt": "Ver versão do sensor",
+    "descEn": "View sensor version"
+  },
+  {
+    "cmd": "falconctl -g --rfm-state",
+    "descPt": "Ver estado RFM",
+    "descEn": "View RFM state"
+  },
+  {
+    "cmd": "falconctl -s --tags='tag1,tag2'",
+    "descPt": "Definir tags do sensor",
+    "descEn": "Set sensor tags"
+  },
+  {
+    "cmd": "falconctl -g --tags",
+    "descPt": "Ver tags do sensor",
+    "descEn": "View sensor tags"
+  },
+  {
+    "cmd": "falconctl -d -f --aid",
+    "descPt": "Desinstalar sensor",
+    "descEn": "Uninstall sensor"
+  },
+  {
+    "cmd": "sudo dpkg -i falcon-sensor.deb",
+    "descPt": "Instalar sensor em Debian/Ubuntu",
+    "descEn": "Install sensor on Debian/Ubuntu"
+  },
+  {
+    "cmd": "sudo rpm -i falcon-sensor.rpm",
+    "descPt": "Instalar sensor em RHEL/CentOS",
+    "descEn": "Install sensor on RHEL/CentOS"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.crowdstrike.com/devices/queries/devices/v1'",
+    "descPt": "API - pesquisar dispositivos",
+    "descEn": "API - query devices"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.crowdstrike.com/detects/queries/detects/v1'",
+    "descPt": "API - listar deteções",
+    "descEn": "API - list detections"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.crowdstrike.com/oauth2/token'",
+    "descPt": "API - obter token OAuth2",
+    "descEn": "API - get OAuth2 token"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.crowdstrike.com/incidents/queries/incidents/v1'",
+    "descPt": "API - listar incidentes",
+    "descEn": "API - list incidents"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.crowdstrike.com/real-time-response/combined/batch-init-session/v1'",
+    "descPt": "API - iniciar sessão RTR batch",
+    "descEn": "API - init RTR batch session"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.crowdstrike.com/policy/queries/prevention/v1'",
+    "descPt": "API - listar políticas de prevenção",
+    "descEn": "API - list prevention policies"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.crowdstrike.com/indicators/queries/iocs/v1'",
+    "descPt": "API - listar IOCs",
+    "descEn": "API - list IOCs"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.crowdstrike.com/indicators/entities/iocs/v1'",
+    "descPt": "API - criar IOC",
+    "descEn": "API - create IOC"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.crowdstrike.com/intel/combined/actors/v1'",
+    "descPt": "API - listar threat actors",
+    "descEn": "API - list threat actors"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.crowdstrike.com/vulnerabilities/combined/vulnerabilities/v1'",
+    "descPt": "API - listar vulnerabilidades",
+    "descEn": "API - list vulnerabilities"
+  },
+  {
+    "cmd": "Falcon Console > Investigate > Host Search",
+    "descPt": "Pesquisar hosts na consola",
+    "descEn": "Search hosts in console"
+  },
+  {
+    "cmd": "Falcon Console > Detections",
+    "descPt": "Ver deteções na consola",
+    "descEn": "View detections in console"
+  },
+  {
+    "cmd": "Falcon Console > Incidents",
+    "descPt": "Gerir incidentes",
+    "descEn": "Manage incidents"
+  },
+  {
+    "cmd": "Falcon Console > Discover > Applications",
+    "descPt": "Descobrir aplicações",
+    "descEn": "Discover applications"
+  },
+  {
+    "cmd": "Falcon Console > Endpoint Security > Firewall Management",
+    "descPt": "Gerir firewall",
+    "descEn": "Manage firewall"
+  },
+  {
+    "cmd": "Falcon Console > Response Policies",
+    "descPt": "Gerir políticas de resposta",
+    "descEn": "Manage response policies"
+  },
+  {
+    "cmd": "falconctl -g --provisioning-token",
+    "descPt": "Ver token de aprovisionamento",
+    "descEn": "View provisioning token"
+  },
+  {
+    "cmd": "Falcon Console > Real Time Response",
+    "descPt": "Iniciar sessão RTR",
+    "descEn": "Start RTR session"
+  },
+  {
+    "cmd": "RTR > runscript -CloudFile='script.ps1'",
+    "descPt": "Executar script cloud em RTR",
+    "descEn": "Run cloud script in RTR"
+  },
+  {
+    "cmd": "RTR > get 'C:\\path\\to\\file'",
+    "descPt": "Descarregar ficheiro via RTR",
+    "descEn": "Download file via RTR"
+  },
+  {
+    "cmd": "RTR > put 'file.exe'",
+    "descPt": "Enviar ficheiro via RTR",
+    "descEn": "Upload file via RTR"
+  },
+  {
+    "cmd": "RTR > netstat",
+    "descPt": "Ver conexões de rede via RTR",
+    "descEn": "View network connections via RTR"
+  },
+  {
+    "cmd": "RTR > ps",
+    "descPt": "Listar processos via RTR",
+    "descEn": "List processes via RTR"
+  },
+  {
+    "cmd": "RTR > kill PID",
+    "descPt": "Terminar processo via RTR",
+    "descEn": "Kill process via RTR"
+  },
+  {
+    "cmd": "RTR > reg query HKLM\\...",
+    "descPt": "Consultar registo Windows via RTR",
+    "descEn": "Query Windows registry via RTR"
+  },
+  {
+    "cmd": "Falcon Console > FileVantage",
+    "descPt": "Monitorização de integridade de ficheiros",
+    "descEn": "File integrity monitoring"
+  },
+  {
+    "cmd": "Falcon Console > Zero Trust Assessment",
+    "descPt": "Ver avaliação Zero Trust",
+    "descEn": "View Zero Trust assessment"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.crowdstrike.com/sensors/queries/installers/v1'",
+    "descPt": "API - listar instaladores",
+    "descEn": "API - list installers"
+  },
+  {
+    "cmd": "curl -X PATCH 'https://api.crowdstrike.com/devices/entities/devices/v2'",
+    "descPt": "API - atualizar dispositivo",
+    "descEn": "API - update device"
+  },
+  {
+    "cmd": "curl -X POST 'https://api.crowdstrike.com/devices/entities/devices-actions/v2'",
+    "descPt": "API - ação em dispositivo",
+    "descEn": "API - device action"
+  },
+  {
+    "cmd": "Falcon Console > Custom IOAs",
+    "descPt": "Gerir IOAs personalizados",
+    "descEn": "Manage custom IOAs"
+  },
+  {
+    "cmd": "Falcon Console > Dashboards",
+    "descPt": "Ver dashboards",
+    "descEn": "View dashboards"
+  },
+  {
+    "cmd": "Falcon Console > Spotlight > Vulnerabilities",
+    "descPt": "Ver vulnerabilidades Spotlight",
+    "descEn": "View Spotlight vulnerabilities"
+  },
+  {
+    "cmd": "Falcon Console > Identity Protection",
+    "descPt": "Ver proteção de identidade",
+    "descEn": "View identity protection"
+  },
+  {
+    "cmd": "Falcon Console > Cloud Security > Posture Management",
+    "descPt": "Gerir postura cloud",
+    "descEn": "Manage cloud posture"
+  },
+  {
+    "cmd": "Falcon Console > Horizon > AWS/Azure/GCP",
+    "descPt": "Monitorizar cloud providers",
+    "descEn": "Monitor cloud providers"
+  },
+  {
+    "cmd": "curl -X GET 'https://api.crowdstrike.com/spotlight/combined/vulnerabilities/v1'",
+    "descPt": "API - vulnerabilidades Spotlight",
+    "descEn": "API - Spotlight vulnerabilities"
+  }
+]
