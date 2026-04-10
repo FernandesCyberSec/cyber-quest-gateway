@@ -34,7 +34,7 @@ export function AppSidebar() {
         <div className="p-4">
           {!collapsed && (
             <div className="font-mono text-sm font-bold text-gradient-cyber">
-              CyberStart GRC
+              CyberStart Student
             </div>
           )}
           {collapsed && (
