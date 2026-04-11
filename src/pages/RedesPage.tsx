@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard } from "@/components/QuizCard";
-import { FlashcardDeck, Flashcard } from "@/components/FlashcardDeck";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { CommandList, Command } from "@/components/CommandList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Wifi, Shield, Server, Globe, Lock } from "lucide-react";

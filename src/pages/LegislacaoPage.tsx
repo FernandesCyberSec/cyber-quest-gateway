@@ -1,6 +1,6 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { QuizCard, QuizQuestion } from "@/components/QuizCard";
-import { FlashcardDeck, Flashcard } from "@/components/FlashcardDeck";
+import { QuizCard } from "@/components/QuizCard";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 
