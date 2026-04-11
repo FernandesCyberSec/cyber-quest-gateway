@@ -1,252 +1,252 @@
 [
   {
-    "cmd": "defectdojo command 1",
-    "descPt": "Comando 1 do DefectDojo",
-    "descEn": "DefectDojo command 1"
+    "cmd": "git clone https://github.com/DefectDojo/django-DefectDojo.git",
+    "descPt": "Clonar repositório DefectDojo",
+    "descEn": "Clone DefectDojo repository"
   },
   {
-    "cmd": "defectdojo command 2",
-    "descPt": "Comando 2 do DefectDojo",
-    "descEn": "DefectDojo command 2"
+    "cmd": "cd django-DefectDojo && docker-compose up -d",
+    "descPt": "Iniciar DefectDojo via Docker",
+    "descEn": "Start DefectDojo via Docker"
   },
   {
-    "cmd": "defectdojo command 3",
-    "descPt": "Comando 3 do DefectDojo",
-    "descEn": "DefectDojo command 3"
+    "cmd": "docker-compose down",
+    "descPt": "Parar DefectDojo",
+    "descEn": "Stop DefectDojo"
   },
   {
-    "cmd": "defectdojo command 4",
-    "descPt": "Comando 4 do DefectDojo",
-    "descEn": "DefectDojo command 4"
+    "cmd": "docker-compose logs -f",
+    "descPt": "Ver logs em tempo real",
+    "descEn": "View real-time logs"
   },
   {
-    "cmd": "defectdojo command 5",
-    "descPt": "Comando 5 do DefectDojo",
-    "descEn": "DefectDojo command 5"
+    "cmd": "docker-compose restart",
+    "descPt": "Reiniciar todos os serviços",
+    "descEn": "Restart all services"
   },
   {
-    "cmd": "defectdojo command 6",
-    "descPt": "Comando 6 do DefectDojo",
-    "descEn": "DefectDojo command 6"
+    "cmd": "docker exec -it defectdojo-django bash",
+    "descPt": "Aceder ao shell do container Django",
+    "descEn": "Access Django container shell"
   },
   {
-    "cmd": "defectdojo command 7",
-    "descPt": "Comando 7 do DefectDojo",
-    "descEn": "DefectDojo command 7"
+    "cmd": "docker exec defectdojo-django python manage.py createsuperuser",
+    "descPt": "Criar utilizador administrador",
+    "descEn": "Create admin user"
   },
   {
-    "cmd": "defectdojo command 8",
-    "descPt": "Comando 8 do DefectDojo",
-    "descEn": "DefectDojo command 8"
+    "cmd": "docker exec defectdojo-django python manage.py migrate",
+    "descPt": "Executar migrações de base de dados",
+    "descEn": "Run database migrations"
   },
   {
-    "cmd": "defectdojo command 9",
-    "descPt": "Comando 9 do DefectDojo",
-    "descEn": "DefectDojo command 9"
+    "cmd": "docker exec defectdojo-django python manage.py collectstatic --noinput",
+    "descPt": "Recolher ficheiros estáticos",
+    "descEn": "Collect static files"
   },
   {
-    "cmd": "defectdojo command 10",
-    "descPt": "Comando 10 do DefectDojo",
-    "descEn": "DefectDojo command 10"
+    "cmd": "docker exec defectdojo-django python manage.py changepassword admin",
+    "descPt": "Alterar password do admin",
+    "descEn": "Change admin password"
   },
   {
-    "cmd": "defectdojo command 11",
-    "descPt": "Comando 11 do DefectDojo",
-    "descEn": "DefectDojo command 11"
+    "cmd": "docker exec defectdojo-django python manage.py dumpdata > backup.json",
+    "descPt": "Exportar dados para JSON",
+    "descEn": "Export data to JSON"
   },
   {
-    "cmd": "defectdojo command 12",
-    "descPt": "Comando 12 do DefectDojo",
-    "descEn": "DefectDojo command 12"
+    "cmd": "docker exec defectdojo-django python manage.py loaddata backup.json",
+    "descPt": "Importar dados de JSON",
+    "descEn": "Import data from JSON"
   },
   {
-    "cmd": "defectdojo command 13",
-    "descPt": "Comando 13 do DefectDojo",
-    "descEn": "DefectDojo command 13"
+    "cmd": "docker exec defectdojo-django python manage.py dbshell",
+    "descPt": "Abrir shell da base de dados",
+    "descEn": "Open database shell"
   },
   {
-    "cmd": "defectdojo command 14",
-    "descPt": "Comando 14 do DefectDojo",
-    "descEn": "DefectDojo command 14"
+    "cmd": "docker exec defectdojo-django python manage.py shell",
+    "descPt": "Abrir shell Django",
+    "descEn": "Open Django shell"
   },
   {
-    "cmd": "defectdojo command 15",
-    "descPt": "Comando 15 do DefectDojo",
-    "descEn": "DefectDojo command 15"
+    "cmd": "curl -X POST http://localhost:8080/api/v2/import-scan/ -H 'Authorization: Token <token>' -F 'scan_type=Nmap Scan' -F 'file=@scan.xml'",
+    "descPt": "Importar scan Nmap via API",
+    "descEn": "Import Nmap scan via API"
   },
   {
-    "cmd": "defectdojo command 16",
-    "descPt": "Comando 16 do DefectDojo",
-    "descEn": "DefectDojo command 16"
+    "cmd": "curl http://localhost:8080/api/v2/products/ -H 'Authorization: Token <token>'",
+    "descPt": "Listar produtos via API",
+    "descEn": "List products via API"
   },
   {
-    "cmd": "defectdojo command 17",
-    "descPt": "Comando 17 do DefectDojo",
-    "descEn": "DefectDojo command 17"
+    "cmd": "curl http://localhost:8080/api/v2/findings/ -H 'Authorization: Token <token>'",
+    "descPt": "Listar findings via API",
+    "descEn": "List findings via API"
   },
   {
-    "cmd": "defectdojo command 18",
-    "descPt": "Comando 18 do DefectDojo",
-    "descEn": "DefectDojo command 18"
+    "cmd": "curl http://localhost:8080/api/v2/engagements/ -H 'Authorization: Token <token>'",
+    "descPt": "Listar engagements via API",
+    "descEn": "List engagements via API"
   },
   {
-    "cmd": "defectdojo command 19",
-    "descPt": "Comando 19 do DefectDojo",
-    "descEn": "DefectDojo command 19"
+    "cmd": "curl -X POST http://localhost:8080/api/v2/products/ -H 'Authorization: Token <token>' -d '{\"name\":\"App\",\"prod_type\":1}'",
+    "descPt": "Criar produto via API",
+    "descEn": "Create product via API"
   },
   {
-    "cmd": "defectdojo command 20",
-    "descPt": "Comando 20 do DefectDojo",
-    "descEn": "DefectDojo command 20"
+    "cmd": "docker exec defectdojo-django python manage.py test dojo.unittests",
+    "descPt": "Executar testes unitários",
+    "descEn": "Run unit tests"
   },
   {
-    "cmd": "defectdojo command 21",
-    "descPt": "Comando 21 do DefectDojo",
-    "descEn": "DefectDojo command 21"
+    "cmd": "docker exec defectdojo-django python manage.py flush --noinput",
+    "descPt": "Limpar base de dados",
+    "descEn": "Clear database"
   },
   {
-    "cmd": "defectdojo command 22",
-    "descPt": "Comando 22 do DefectDojo",
-    "descEn": "DefectDojo command 22"
+    "cmd": "docker exec defectdojo-django pip list | grep django",
+    "descPt": "Ver versão do Django",
+    "descEn": "View Django version"
   },
   {
-    "cmd": "defectdojo command 23",
-    "descPt": "Comando 23 do DefectDojo",
-    "descEn": "DefectDojo command 23"
+    "cmd": "docker exec defectdojo-django python --version",
+    "descPt": "Ver versão do Python",
+    "descEn": "View Python version"
   },
   {
-    "cmd": "defectdojo command 24",
-    "descPt": "Comando 24 do DefectDojo",
-    "descEn": "DefectDojo command 24"
+    "cmd": "docker exec defectdojo-django cat dojo/settings/settings.dist.py | head -50",
+    "descPt": "Ver configuração principal",
+    "descEn": "View main configuration"
   },
   {
-    "cmd": "defectdojo command 25",
-    "descPt": "Comando 25 do DefectDojo",
-    "descEn": "DefectDojo command 25"
+    "cmd": "docker-compose exec postgres pg_dump -U defectdojo defectdojo > backup.sql",
+    "descPt": "Backup PostgreSQL",
+    "descEn": "PostgreSQL backup"
   },
   {
-    "cmd": "defectdojo command 26",
-    "descPt": "Comando 26 do DefectDojo",
-    "descEn": "DefectDojo command 26"
+    "cmd": "docker-compose exec postgres psql -U defectdojo -c '\\dt'",
+    "descPt": "Listar tabelas PostgreSQL",
+    "descEn": "List PostgreSQL tables"
   },
   {
-    "cmd": "defectdojo command 27",
-    "descPt": "Comando 27 do DefectDojo",
-    "descEn": "DefectDojo command 27"
+    "cmd": "docker-compose exec postgres psql -U defectdojo -c 'SELECT count(*) FROM dojo_finding;'",
+    "descPt": "Contar findings",
+    "descEn": "Count findings"
   },
   {
-    "cmd": "defectdojo command 28",
-    "descPt": "Comando 28 do DefectDojo",
-    "descEn": "DefectDojo command 28"
+    "cmd": "docker stats defectdojo-django defectdojo-postgres defectdojo-celery",
+    "descPt": "Monitorizar recursos dos containers",
+    "descEn": "Monitor container resources"
   },
   {
-    "cmd": "defectdojo command 29",
-    "descPt": "Comando 29 do DefectDojo",
-    "descEn": "DefectDojo command 29"
+    "cmd": "docker exec defectdojo-django python manage.py check --deploy",
+    "descPt": "Verificar configuração de produção",
+    "descEn": "Check production configuration"
   },
   {
-    "cmd": "defectdojo command 30",
-    "descPt": "Comando 30 do DefectDojo",
-    "descEn": "DefectDojo command 30"
+    "cmd": "docker exec defectdojo-celery celery -A dojo inspect active",
+    "descPt": "Ver tarefas Celery ativas",
+    "descEn": "View active Celery tasks"
   },
   {
-    "cmd": "defectdojo command 31",
-    "descPt": "Comando 31 do DefectDojo",
-    "descEn": "DefectDojo command 31"
+    "cmd": "docker exec defectdojo-celery celery -A dojo inspect scheduled",
+    "descPt": "Ver tarefas Celery agendadas",
+    "descEn": "View scheduled Celery tasks"
   },
   {
-    "cmd": "defectdojo command 32",
-    "descPt": "Comando 32 do DefectDojo",
-    "descEn": "DefectDojo command 32"
+    "cmd": "docker exec defectdojo-celery celery -A dojo purge",
+    "descPt": "Limpar fila de tarefas Celery",
+    "descEn": "Purge Celery task queue"
   },
   {
-    "cmd": "defectdojo command 33",
-    "descPt": "Comando 33 do DefectDojo",
-    "descEn": "DefectDojo command 33"
+    "cmd": "docker exec defectdojo-django python manage.py dedupe",
+    "descPt": "Executar deduplicação de findings",
+    "descEn": "Run findings deduplication"
   },
   {
-    "cmd": "defectdojo command 34",
-    "descPt": "Comando 34 do DefectDojo",
-    "descEn": "DefectDojo command 34"
+    "cmd": "docker volume ls | grep defectdojo",
+    "descPt": "Listar volumes Docker",
+    "descEn": "List Docker volumes"
   },
   {
-    "cmd": "defectdojo command 35",
-    "descPt": "Comando 35 do DefectDojo",
-    "descEn": "DefectDojo command 35"
+    "cmd": "docker-compose config",
+    "descPt": "Validar docker-compose.yml",
+    "descEn": "Validate docker-compose.yml"
   },
   {
-    "cmd": "defectdojo command 36",
-    "descPt": "Comando 36 do DefectDojo",
-    "descEn": "DefectDojo command 36"
+    "cmd": "docker-compose pull",
+    "descPt": "Atualizar imagens Docker",
+    "descEn": "Update Docker images"
   },
   {
-    "cmd": "defectdojo command 37",
-    "descPt": "Comando 37 do DefectDojo",
-    "descEn": "DefectDojo command 37"
+    "cmd": "docker exec defectdojo-django python manage.py showmigrations | grep '\\[ \\]'",
+    "descPt": "Ver migrações pendentes",
+    "descEn": "View pending migrations"
   },
   {
-    "cmd": "defectdojo command 38",
-    "descPt": "Comando 38 do DefectDojo",
-    "descEn": "DefectDojo command 38"
+    "cmd": "docker exec defectdojo-django cat requirements.txt",
+    "descPt": "Ver dependências Python",
+    "descEn": "View Python dependencies"
   },
   {
-    "cmd": "defectdojo command 39",
-    "descPt": "Comando 39 do DefectDojo",
-    "descEn": "DefectDojo command 39"
+    "cmd": "docker exec defectdojo-django python manage.py clearsessions",
+    "descPt": "Limpar sessões expiradas",
+    "descEn": "Clear expired sessions"
   },
   {
-    "cmd": "defectdojo command 40",
-    "descPt": "Comando 40 do DefectDojo",
-    "descEn": "DefectDojo command 40"
+    "cmd": "docker exec defectdojo-nginx cat /etc/nginx/nginx.conf",
+    "descPt": "Ver configuração Nginx",
+    "descEn": "View Nginx configuration"
   },
   {
-    "cmd": "defectdojo command 41",
-    "descPt": "Comando 41 do DefectDojo",
-    "descEn": "DefectDojo command 41"
+    "cmd": "docker exec defectdojo-nginx nginx -t",
+    "descPt": "Testar configuração Nginx",
+    "descEn": "Test Nginx configuration"
   },
   {
-    "cmd": "defectdojo command 42",
-    "descPt": "Comando 42 do DefectDojo",
-    "descEn": "DefectDojo command 42"
+    "cmd": "docker exec defectdojo-django python manage.py import_scan --type 'ZAP Scan' --file zap_report.xml --product_id 1",
+    "descPt": "Importar scan ZAP via CLI",
+    "descEn": "Import ZAP scan via CLI"
   },
   {
-    "cmd": "defectdojo command 43",
-    "descPt": "Comando 43 do DefectDojo",
-    "descEn": "DefectDojo command 43"
+    "cmd": "docker exec defectdojo-django python manage.py generate_report --product_id 1 --format pdf",
+    "descPt": "Gerar relatório PDF de produto",
+    "descEn": "Generate product PDF report"
   },
   {
-    "cmd": "defectdojo command 44",
-    "descPt": "Comando 44 do DefectDojo",
-    "descEn": "DefectDojo command 44"
+    "cmd": "curl http://localhost:8080/api/v2/tests/ -H 'Authorization: Token <token>'",
+    "descPt": "Listar testes via API",
+    "descEn": "List tests via API"
   },
   {
-    "cmd": "defectdojo command 45",
-    "descPt": "Comando 45 do DefectDojo",
-    "descEn": "DefectDojo command 45"
+    "cmd": "curl http://localhost:8080/api/v2/endpoint/ -H 'Authorization: Token <token>'",
+    "descPt": "Listar endpoints via API",
+    "descEn": "List endpoints via API"
   },
   {
-    "cmd": "defectdojo command 46",
-    "descPt": "Comando 46 do DefectDojo",
-    "descEn": "DefectDojo command 46"
+    "cmd": "docker-compose exec postgres psql -U defectdojo -c 'SELECT severity, count(*) FROM dojo_finding GROUP BY severity;'",
+    "descPt": "Contar findings por severidade",
+    "descEn": "Count findings by severity"
   },
   {
-    "cmd": "defectdojo command 47",
-    "descPt": "Comando 47 do DefectDojo",
-    "descEn": "DefectDojo command 47"
+    "cmd": "docker exec defectdojo-django env | grep DD_",
+    "descPt": "Ver variáveis de ambiente DefectDojo",
+    "descEn": "View DefectDojo environment variables"
   },
   {
-    "cmd": "defectdojo command 48",
-    "descPt": "Comando 48 do DefectDojo",
-    "descEn": "DefectDojo command 48"
+    "cmd": "docker-compose up -d --build",
+    "descPt": "Reconstruir e iniciar containers",
+    "descEn": "Rebuild and start containers"
   },
   {
-    "cmd": "defectdojo command 49",
-    "descPt": "Comando 49 do DefectDojo",
-    "descEn": "DefectDojo command 49"
+    "cmd": "docker exec defectdojo-django python manage.py export_findings --format csv --product_id 1 > findings.csv",
+    "descPt": "Exportar findings para CSV",
+    "descEn": "Export findings to CSV"
   },
   {
-    "cmd": "defectdojo command 50",
-    "descPt": "Comando 50 do DefectDojo",
-    "descEn": "DefectDojo command 50"
+    "cmd": "docker exec defectdojo-django tail -100 /var/log/defectdojo/django.log",
+    "descPt": "Ver últimas 100 linhas de log",
+    "descEn": "View last 100 log lines"
   }
 ]

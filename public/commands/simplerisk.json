@@ -1,252 +1,252 @@
 [
   {
-    "cmd": "simplerisk command 1",
-    "descPt": "Comando 1 do SimpleRisk",
-    "descEn": "SimpleRisk command 1"
+    "cmd": "docker pull simplerisk/simplerisk",
+    "descPt": "Descarregar imagem Docker do SimpleRisk",
+    "descEn": "Download SimpleRisk Docker image"
   },
   {
-    "cmd": "simplerisk command 2",
-    "descPt": "Comando 2 do SimpleRisk",
-    "descEn": "SimpleRisk command 2"
+    "cmd": "docker run -d -p 443:443 --name simplerisk simplerisk/simplerisk",
+    "descPt": "Iniciar container SimpleRisk",
+    "descEn": "Start SimpleRisk container"
   },
   {
-    "cmd": "simplerisk command 3",
-    "descPt": "Comando 3 do SimpleRisk",
-    "descEn": "SimpleRisk command 3"
+    "cmd": "docker stop simplerisk",
+    "descPt": "Parar container SimpleRisk",
+    "descEn": "Stop SimpleRisk container"
   },
   {
-    "cmd": "simplerisk command 4",
-    "descPt": "Comando 4 do SimpleRisk",
-    "descEn": "SimpleRisk command 4"
+    "cmd": "docker start simplerisk",
+    "descPt": "Iniciar container parado",
+    "descEn": "Start stopped container"
   },
   {
-    "cmd": "simplerisk command 5",
-    "descPt": "Comando 5 do SimpleRisk",
-    "descEn": "SimpleRisk command 5"
+    "cmd": "docker restart simplerisk",
+    "descPt": "Reiniciar container SimpleRisk",
+    "descEn": "Restart SimpleRisk container"
   },
   {
-    "cmd": "simplerisk command 6",
-    "descPt": "Comando 6 do SimpleRisk",
-    "descEn": "SimpleRisk command 6"
+    "cmd": "docker logs -f simplerisk",
+    "descPt": "Ver logs em tempo real",
+    "descEn": "View real-time logs"
   },
   {
-    "cmd": "simplerisk command 7",
-    "descPt": "Comando 7 do SimpleRisk",
-    "descEn": "SimpleRisk command 7"
+    "cmd": "docker exec -it simplerisk bash",
+    "descPt": "Aceder ao shell do container",
+    "descEn": "Access container shell"
   },
   {
-    "cmd": "simplerisk command 8",
-    "descPt": "Comando 8 do SimpleRisk",
-    "descEn": "SimpleRisk command 8"
+    "cmd": "docker exec simplerisk cat /etc/simplerisk/config.php",
+    "descPt": "Ver ficheiro de configuração",
+    "descEn": "View configuration file"
   },
   {
-    "cmd": "simplerisk command 9",
-    "descPt": "Comando 9 do SimpleRisk",
-    "descEn": "SimpleRisk command 9"
+    "cmd": "docker exec simplerisk mysql -u simplerisk -p simplerisk -e 'SELECT * FROM user;'",
+    "descPt": "Listar utilizadores na base de dados",
+    "descEn": "List users in database"
   },
   {
-    "cmd": "simplerisk command 10",
-    "descPt": "Comando 10 do SimpleRisk",
-    "descEn": "SimpleRisk command 10"
+    "cmd": "docker exec simplerisk mysqldump -u root simplerisk > backup.sql",
+    "descPt": "Fazer backup da base de dados",
+    "descEn": "Backup database"
   },
   {
-    "cmd": "simplerisk command 11",
-    "descPt": "Comando 11 do SimpleRisk",
-    "descEn": "SimpleRisk command 11"
+    "cmd": "docker exec simplerisk php /var/www/simplerisk/cron/cron.php",
+    "descPt": "Executar tarefas cron manualmente",
+    "descEn": "Run cron tasks manually"
   },
   {
-    "cmd": "simplerisk command 12",
-    "descPt": "Comando 12 do SimpleRisk",
-    "descEn": "SimpleRisk command 12"
+    "cmd": "docker exec simplerisk apache2ctl -t",
+    "descPt": "Testar configuração Apache",
+    "descEn": "Test Apache configuration"
   },
   {
-    "cmd": "simplerisk command 13",
-    "descPt": "Comando 13 do SimpleRisk",
-    "descEn": "SimpleRisk command 13"
+    "cmd": "docker exec simplerisk apache2ctl restart",
+    "descPt": "Reiniciar Apache",
+    "descEn": "Restart Apache"
   },
   {
-    "cmd": "simplerisk command 14",
-    "descPt": "Comando 14 do SimpleRisk",
-    "descEn": "SimpleRisk command 14"
+    "cmd": "docker exec simplerisk cat /var/log/apache2/error.log",
+    "descPt": "Ver logs de erro Apache",
+    "descEn": "View Apache error logs"
   },
   {
-    "cmd": "simplerisk command 15",
-    "descPt": "Comando 15 do SimpleRisk",
-    "descEn": "SimpleRisk command 15"
+    "cmd": "docker exec simplerisk php -v",
+    "descPt": "Ver versão do PHP",
+    "descEn": "View PHP version"
   },
   {
-    "cmd": "simplerisk command 16",
-    "descPt": "Comando 16 do SimpleRisk",
-    "descEn": "SimpleRisk command 16"
+    "cmd": "docker exec simplerisk mysql --version",
+    "descPt": "Ver versão do MySQL",
+    "descEn": "View MySQL version"
   },
   {
-    "cmd": "simplerisk command 17",
-    "descPt": "Comando 17 do SimpleRisk",
-    "descEn": "SimpleRisk command 17"
+    "cmd": "docker exec simplerisk cat /var/www/simplerisk/includes/version.php",
+    "descPt": "Ver versão do SimpleRisk",
+    "descEn": "View SimpleRisk version"
   },
   {
-    "cmd": "simplerisk command 18",
-    "descPt": "Comando 18 do SimpleRisk",
-    "descEn": "SimpleRisk command 18"
+    "cmd": "docker exec simplerisk ls /var/www/simplerisk/extras/",
+    "descPt": "Listar extras/módulos instalados",
+    "descEn": "List installed extras/modules"
   },
   {
-    "cmd": "simplerisk command 19",
-    "descPt": "Comando 19 do SimpleRisk",
-    "descEn": "SimpleRisk command 19"
+    "cmd": "docker exec simplerisk cat /etc/php/php.ini | grep upload_max",
+    "descPt": "Ver limite de upload PHP",
+    "descEn": "View PHP upload limit"
   },
   {
-    "cmd": "simplerisk command 20",
-    "descPt": "Comando 20 do SimpleRisk",
-    "descEn": "SimpleRisk command 20"
+    "cmd": "docker exec simplerisk du -sh /var/www/simplerisk/",
+    "descPt": "Ver tamanho da instalação",
+    "descEn": "View installation size"
   },
   {
-    "cmd": "simplerisk command 21",
-    "descPt": "Comando 21 do SimpleRisk",
-    "descEn": "SimpleRisk command 21"
+    "cmd": "curl -k https://localhost/api/v2/whoami",
+    "descPt": "Testar autenticação da API",
+    "descEn": "Test API authentication"
   },
   {
-    "cmd": "simplerisk command 22",
-    "descPt": "Comando 22 do SimpleRisk",
-    "descEn": "SimpleRisk command 22"
+    "cmd": "curl -k -X GET https://localhost/api/v2/risk/view?id=1",
+    "descPt": "Ver risco por ID via API",
+    "descEn": "View risk by ID via API"
   },
   {
-    "cmd": "simplerisk command 23",
-    "descPt": "Comando 23 do SimpleRisk",
-    "descEn": "SimpleRisk command 23"
+    "cmd": "curl -k -X POST https://localhost/api/v2/risk/add -d 'subject=Test'",
+    "descPt": "Adicionar risco via API",
+    "descEn": "Add risk via API"
   },
   {
-    "cmd": "simplerisk command 24",
-    "descPt": "Comando 24 do SimpleRisk",
-    "descEn": "SimpleRisk command 24"
+    "cmd": "docker exec simplerisk mysql -u root simplerisk -e 'SHOW TABLES;'",
+    "descPt": "Listar tabelas da base de dados",
+    "descEn": "List database tables"
   },
   {
-    "cmd": "simplerisk command 25",
-    "descPt": "Comando 25 do SimpleRisk",
-    "descEn": "SimpleRisk command 25"
+    "cmd": "docker exec simplerisk mysql -u root simplerisk -e 'SELECT * FROM risks;'",
+    "descPt": "Listar todos os riscos",
+    "descEn": "List all risks"
   },
   {
-    "cmd": "simplerisk command 26",
-    "descPt": "Comando 26 do SimpleRisk",
-    "descEn": "SimpleRisk command 26"
+    "cmd": "docker exec simplerisk mysql -u root simplerisk -e 'SELECT * FROM frameworks;'",
+    "descPt": "Listar frameworks de compliance",
+    "descEn": "List compliance frameworks"
   },
   {
-    "cmd": "simplerisk command 27",
-    "descPt": "Comando 27 do SimpleRisk",
-    "descEn": "SimpleRisk command 27"
+    "cmd": "docker exec simplerisk mysql -u root simplerisk -e 'SELECT * FROM controls;'",
+    "descPt": "Listar controlos de segurança",
+    "descEn": "List security controls"
   },
   {
-    "cmd": "simplerisk command 28",
-    "descPt": "Comando 28 do SimpleRisk",
-    "descEn": "SimpleRisk command 28"
+    "cmd": "docker exec simplerisk mysql -u root simplerisk -e 'SELECT * FROM assessments;'",
+    "descPt": "Listar avaliações",
+    "descEn": "List assessments"
   },
   {
-    "cmd": "simplerisk command 29",
-    "descPt": "Comando 29 do SimpleRisk",
-    "descEn": "SimpleRisk command 29"
+    "cmd": "docker cp simplerisk:/var/www/simplerisk/includes/config.php ./",
+    "descPt": "Copiar configuração para host",
+    "descEn": "Copy configuration to host"
   },
   {
-    "cmd": "simplerisk command 30",
-    "descPt": "Comando 30 do SimpleRisk",
-    "descEn": "SimpleRisk command 30"
+    "cmd": "docker exec simplerisk certbot --apache -d simplerisk.example.com",
+    "descPt": "Configurar SSL com Let's Encrypt",
+    "descEn": "Configure SSL with Let's Encrypt"
   },
   {
-    "cmd": "simplerisk command 31",
-    "descPt": "Comando 31 do SimpleRisk",
-    "descEn": "SimpleRisk command 31"
+    "cmd": "docker exec simplerisk openssl req -new -x509 -days 365 -keyout key.pem -out cert.pem",
+    "descPt": "Gerar certificado SSL autoassinado",
+    "descEn": "Generate self-signed SSL certificate"
   },
   {
-    "cmd": "simplerisk command 32",
-    "descPt": "Comando 32 do SimpleRisk",
-    "descEn": "SimpleRisk command 32"
+    "cmd": "docker exec simplerisk cat /etc/crontab",
+    "descPt": "Ver tarefas cron configuradas",
+    "descEn": "View configured cron tasks"
   },
   {
-    "cmd": "simplerisk command 33",
-    "descPt": "Comando 33 do SimpleRisk",
-    "descEn": "SimpleRisk command 33"
+    "cmd": "docker exec simplerisk tail -100 /var/log/syslog",
+    "descPt": "Ver últimas 100 linhas do syslog",
+    "descEn": "View last 100 syslog lines"
   },
   {
-    "cmd": "simplerisk command 34",
-    "descPt": "Comando 34 do SimpleRisk",
-    "descEn": "SimpleRisk command 34"
+    "cmd": "docker exec simplerisk php /var/www/simplerisk/cron/cron_backup.php",
+    "descPt": "Executar backup automático",
+    "descEn": "Run automatic backup"
   },
   {
-    "cmd": "simplerisk command 35",
-    "descPt": "Comando 35 do SimpleRisk",
-    "descEn": "SimpleRisk command 35"
+    "cmd": "docker exec simplerisk a2enmod ssl",
+    "descPt": "Ativar módulo SSL no Apache",
+    "descEn": "Enable Apache SSL module"
   },
   {
-    "cmd": "simplerisk command 36",
-    "descPt": "Comando 36 do SimpleRisk",
-    "descEn": "SimpleRisk command 36"
+    "cmd": "docker exec simplerisk a2enmod rewrite",
+    "descPt": "Ativar mod_rewrite no Apache",
+    "descEn": "Enable Apache mod_rewrite"
   },
   {
-    "cmd": "simplerisk command 37",
-    "descPt": "Comando 37 do SimpleRisk",
-    "descEn": "SimpleRisk command 37"
+    "cmd": "docker exec simplerisk mysql -u root -e 'CREATE DATABASE simplerisk_test;'",
+    "descPt": "Criar base de dados de teste",
+    "descEn": "Create test database"
   },
   {
-    "cmd": "simplerisk command 38",
-    "descPt": "Comando 38 do SimpleRisk",
-    "descEn": "SimpleRisk command 38"
+    "cmd": "docker exec simplerisk mysql -u root simplerisk -e 'SELECT COUNT(*) FROM risks;'",
+    "descPt": "Contar riscos registados",
+    "descEn": "Count registered risks"
   },
   {
-    "cmd": "simplerisk command 39",
-    "descPt": "Comando 39 do SimpleRisk",
-    "descEn": "SimpleRisk command 39"
+    "cmd": "docker exec simplerisk php -m | grep mysql",
+    "descPt": "Verificar módulo MySQL do PHP",
+    "descEn": "Check PHP MySQL module"
   },
   {
-    "cmd": "simplerisk command 40",
-    "descPt": "Comando 40 do SimpleRisk",
-    "descEn": "SimpleRisk command 40"
+    "cmd": "docker exec simplerisk cat /var/www/simplerisk/.htaccess",
+    "descPt": "Ver regras .htaccess",
+    "descEn": "View .htaccess rules"
   },
   {
-    "cmd": "simplerisk command 41",
-    "descPt": "Comando 41 do SimpleRisk",
-    "descEn": "SimpleRisk command 41"
+    "cmd": "docker exec simplerisk find /var/www/simplerisk -name '*.log' -mtime -1",
+    "descPt": "Encontrar logs recentes",
+    "descEn": "Find recent logs"
   },
   {
-    "cmd": "simplerisk command 42",
-    "descPt": "Comando 42 do SimpleRisk",
-    "descEn": "SimpleRisk command 42"
+    "cmd": "docker exec simplerisk cat /proc/1/cmdline | tr '\\0' ' '",
+    "descPt": "Ver processo principal do container",
+    "descEn": "View container main process"
   },
   {
-    "cmd": "simplerisk command 43",
-    "descPt": "Comando 43 do SimpleRisk",
-    "descEn": "SimpleRisk command 43"
+    "cmd": "docker exec simplerisk netstat -tlnp",
+    "descPt": "Ver portas abertas no container",
+    "descEn": "View open ports in container"
   },
   {
-    "cmd": "simplerisk command 44",
-    "descPt": "Comando 44 do SimpleRisk",
-    "descEn": "SimpleRisk command 44"
+    "cmd": "docker inspect simplerisk --format='{{.State.Status}}'",
+    "descPt": "Ver estado do container",
+    "descEn": "View container status"
   },
   {
-    "cmd": "simplerisk command 45",
-    "descPt": "Comando 45 do SimpleRisk",
-    "descEn": "SimpleRisk command 45"
+    "cmd": "docker exec simplerisk apt-get update && apt-get upgrade -y",
+    "descPt": "Atualizar pacotes do sistema",
+    "descEn": "Update system packages"
   },
   {
-    "cmd": "simplerisk command 46",
-    "descPt": "Comando 46 do SimpleRisk",
-    "descEn": "SimpleRisk command 46"
+    "cmd": "docker exec simplerisk chown -R www-data:www-data /var/www/simplerisk",
+    "descPt": "Corrigir permissões de ficheiros",
+    "descEn": "Fix file permissions"
   },
   {
-    "cmd": "simplerisk command 47",
-    "descPt": "Comando 47 do SimpleRisk",
-    "descEn": "SimpleRisk command 47"
+    "cmd": "docker exec simplerisk mysql -u root simplerisk -e 'SELECT * FROM audit_log ORDER BY id DESC LIMIT 20;'",
+    "descPt": "Ver últimas 20 entradas do audit log",
+    "descEn": "View last 20 audit log entries"
   },
   {
-    "cmd": "simplerisk command 48",
-    "descPt": "Comando 48 do SimpleRisk",
-    "descEn": "SimpleRisk command 48"
+    "cmd": "docker exec simplerisk df -h /var/www/simplerisk",
+    "descPt": "Ver espaço usado pela aplicação",
+    "descEn": "View application disk usage"
   },
   {
-    "cmd": "simplerisk command 49",
-    "descPt": "Comando 49 do SimpleRisk",
-    "descEn": "SimpleRisk command 49"
+    "cmd": "docker exec simplerisk free -m",
+    "descPt": "Ver memória disponível",
+    "descEn": "View available memory"
   },
   {
-    "cmd": "simplerisk command 50",
-    "descPt": "Comando 50 do SimpleRisk",
-    "descEn": "SimpleRisk command 50"
+    "cmd": "docker exec simplerisk top -bn1 | head -20",
+    "descPt": "Ver processos ativos",
+    "descEn": "View active processes"
   }
 ]
