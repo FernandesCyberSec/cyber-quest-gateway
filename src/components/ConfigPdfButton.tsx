@@ -55,6 +55,7 @@ ${configHtml}
 <table><thead><tr><th>#</th><th>${lang === "pt" ? "Comando" : "Command"}</th><th>${lang === "pt" ? "Descrição" : "Description"}</th></tr></thead>
 <tbody>${cmdRows}</tbody></table>
 <p class="footer">CyberStart Student — ${lang === "pt" ? "Gerado automaticamente" : "Auto-generated"}</p>
+<p style="position:fixed;bottom:10px;right:20px;font-size:9px;color:#94a3b8;">Designed with 💙 by jpg.fernandes@gmail.com</p>
 </body></html>`;
 }
 

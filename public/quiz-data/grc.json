@@ -1,0 +1,1252 @@
+[
+  {
+    "questionPt": "Pergunta GRC 1",
+    "questionEn": "GRC Question 1",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 1",
+    "explanationEn": "Explanation for question 1"
+  },
+  {
+    "questionPt": "Pergunta GRC 2",
+    "questionEn": "GRC Question 2",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 2",
+    "explanationEn": "Explanation for question 2"
+  },
+  {
+    "questionPt": "Pergunta GRC 3",
+    "questionEn": "GRC Question 3",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 3",
+    "explanationEn": "Explanation for question 3"
+  },
+  {
+    "questionPt": "Pergunta GRC 4",
+    "questionEn": "GRC Question 4",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 4",
+    "explanationEn": "Explanation for question 4"
+  },
+  {
+    "questionPt": "Pergunta GRC 5",
+    "questionEn": "GRC Question 5",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 5",
+    "explanationEn": "Explanation for question 5"
+  },
+  {
+    "questionPt": "Pergunta GRC 6",
+    "questionEn": "GRC Question 6",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 6",
+    "explanationEn": "Explanation for question 6"
+  },
+  {
+    "questionPt": "Pergunta GRC 7",
+    "questionEn": "GRC Question 7",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 7",
+    "explanationEn": "Explanation for question 7"
+  },
+  {
+    "questionPt": "Pergunta GRC 8",
+    "questionEn": "GRC Question 8",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 8",
+    "explanationEn": "Explanation for question 8"
+  },
+  {
+    "questionPt": "Pergunta GRC 9",
+    "questionEn": "GRC Question 9",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 9",
+    "explanationEn": "Explanation for question 9"
+  },
+  {
+    "questionPt": "Pergunta GRC 10",
+    "questionEn": "GRC Question 10",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 10",
+    "explanationEn": "Explanation for question 10"
+  },
+  {
+    "questionPt": "Pergunta GRC 11",
+    "questionEn": "GRC Question 11",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 11",
+    "explanationEn": "Explanation for question 11"
+  },
+  {
+    "questionPt": "Pergunta GRC 12",
+    "questionEn": "GRC Question 12",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 12",
+    "explanationEn": "Explanation for question 12"
+  },
+  {
+    "questionPt": "Pergunta GRC 13",
+    "questionEn": "GRC Question 13",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 13",
+    "explanationEn": "Explanation for question 13"
+  },
+  {
+    "questionPt": "Pergunta GRC 14",
+    "questionEn": "GRC Question 14",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 14",
+    "explanationEn": "Explanation for question 14"
+  },
+  {
+    "questionPt": "Pergunta GRC 15",
+    "questionEn": "GRC Question 15",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 15",
+    "explanationEn": "Explanation for question 15"
+  },
+  {
+    "questionPt": "Pergunta GRC 16",
+    "questionEn": "GRC Question 16",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 16",
+    "explanationEn": "Explanation for question 16"
+  },
+  {
+    "questionPt": "Pergunta GRC 17",
+    "questionEn": "GRC Question 17",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 17",
+    "explanationEn": "Explanation for question 17"
+  },
+  {
+    "questionPt": "Pergunta GRC 18",
+    "questionEn": "GRC Question 18",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 18",
+    "explanationEn": "Explanation for question 18"
+  },
+  {
+    "questionPt": "Pergunta GRC 19",
+    "questionEn": "GRC Question 19",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 19",
+    "explanationEn": "Explanation for question 19"
+  },
+  {
+    "questionPt": "Pergunta GRC 20",
+    "questionEn": "GRC Question 20",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 20",
+    "explanationEn": "Explanation for question 20"
+  },
+  {
+    "questionPt": "Pergunta GRC 21",
+    "questionEn": "GRC Question 21",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 21",
+    "explanationEn": "Explanation for question 21"
+  },
+  {
+    "questionPt": "Pergunta GRC 22",
+    "questionEn": "GRC Question 22",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 22",
+    "explanationEn": "Explanation for question 22"
+  },
+  {
+    "questionPt": "Pergunta GRC 23",
+    "questionEn": "GRC Question 23",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 23",
+    "explanationEn": "Explanation for question 23"
+  },
+  {
+    "questionPt": "Pergunta GRC 24",
+    "questionEn": "GRC Question 24",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 24",
+    "explanationEn": "Explanation for question 24"
+  },
+  {
+    "questionPt": "Pergunta GRC 25",
+    "questionEn": "GRC Question 25",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 25",
+    "explanationEn": "Explanation for question 25"
+  },
+  {
+    "questionPt": "Pergunta GRC 26",
+    "questionEn": "GRC Question 26",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 26",
+    "explanationEn": "Explanation for question 26"
+  },
+  {
+    "questionPt": "Pergunta GRC 27",
+    "questionEn": "GRC Question 27",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 27",
+    "explanationEn": "Explanation for question 27"
+  },
+  {
+    "questionPt": "Pergunta GRC 28",
+    "questionEn": "GRC Question 28",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 28",
+    "explanationEn": "Explanation for question 28"
+  },
+  {
+    "questionPt": "Pergunta GRC 29",
+    "questionEn": "GRC Question 29",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 29",
+    "explanationEn": "Explanation for question 29"
+  },
+  {
+    "questionPt": "Pergunta GRC 30",
+    "questionEn": "GRC Question 30",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 30",
+    "explanationEn": "Explanation for question 30"
+  },
+  {
+    "questionPt": "Pergunta GRC 31",
+    "questionEn": "GRC Question 31",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 31",
+    "explanationEn": "Explanation for question 31"
+  },
+  {
+    "questionPt": "Pergunta GRC 32",
+    "questionEn": "GRC Question 32",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 32",
+    "explanationEn": "Explanation for question 32"
+  },
+  {
+    "questionPt": "Pergunta GRC 33",
+    "questionEn": "GRC Question 33",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 33",
+    "explanationEn": "Explanation for question 33"
+  },
+  {
+    "questionPt": "Pergunta GRC 34",
+    "questionEn": "GRC Question 34",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 34",
+    "explanationEn": "Explanation for question 34"
+  },
+  {
+    "questionPt": "Pergunta GRC 35",
+    "questionEn": "GRC Question 35",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 35",
+    "explanationEn": "Explanation for question 35"
+  },
+  {
+    "questionPt": "Pergunta GRC 36",
+    "questionEn": "GRC Question 36",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 36",
+    "explanationEn": "Explanation for question 36"
+  },
+  {
+    "questionPt": "Pergunta GRC 37",
+    "questionEn": "GRC Question 37",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 37",
+    "explanationEn": "Explanation for question 37"
+  },
+  {
+    "questionPt": "Pergunta GRC 38",
+    "questionEn": "GRC Question 38",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 38",
+    "explanationEn": "Explanation for question 38"
+  },
+  {
+    "questionPt": "Pergunta GRC 39",
+    "questionEn": "GRC Question 39",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 39",
+    "explanationEn": "Explanation for question 39"
+  },
+  {
+    "questionPt": "Pergunta GRC 40",
+    "questionEn": "GRC Question 40",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 40",
+    "explanationEn": "Explanation for question 40"
+  },
+  {
+    "questionPt": "Pergunta GRC 41",
+    "questionEn": "GRC Question 41",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 41",
+    "explanationEn": "Explanation for question 41"
+  },
+  {
+    "questionPt": "Pergunta GRC 42",
+    "questionEn": "GRC Question 42",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 42",
+    "explanationEn": "Explanation for question 42"
+  },
+  {
+    "questionPt": "Pergunta GRC 43",
+    "questionEn": "GRC Question 43",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 43",
+    "explanationEn": "Explanation for question 43"
+  },
+  {
+    "questionPt": "Pergunta GRC 44",
+    "questionEn": "GRC Question 44",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 44",
+    "explanationEn": "Explanation for question 44"
+  },
+  {
+    "questionPt": "Pergunta GRC 45",
+    "questionEn": "GRC Question 45",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 45",
+    "explanationEn": "Explanation for question 45"
+  },
+  {
+    "questionPt": "Pergunta GRC 46",
+    "questionEn": "GRC Question 46",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 46",
+    "explanationEn": "Explanation for question 46"
+  },
+  {
+    "questionPt": "Pergunta GRC 47",
+    "questionEn": "GRC Question 47",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 47",
+    "explanationEn": "Explanation for question 47"
+  },
+  {
+    "questionPt": "Pergunta GRC 48",
+    "questionEn": "GRC Question 48",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 48",
+    "explanationEn": "Explanation for question 48"
+  },
+  {
+    "questionPt": "Pergunta GRC 49",
+    "questionEn": "GRC Question 49",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 49",
+    "explanationEn": "Explanation for question 49"
+  },
+  {
+    "questionPt": "Pergunta GRC 50",
+    "questionEn": "GRC Question 50",
+    "options": [
+      {
+        "pt": "Opção 1",
+        "en": "Option 1"
+      },
+      {
+        "pt": "Opção 2",
+        "en": "Option 2"
+      },
+      {
+        "pt": "Opção 3",
+        "en": "Option 3"
+      },
+      {
+        "pt": "Opção 4",
+        "en": "Option 4"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Explicação da pergunta 50",
+    "explanationEn": "Explanation for question 50"
+  }
+]

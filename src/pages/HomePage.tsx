@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const sections = [
@@ -9,6 +9,8 @@ const sections = [
   { icon: Terminal, path: "/ferramentas", titlePt: "Ferramentas de Segurança", titleEn: "Security Tools", descPt: "Nmap, Wireshark, Burp Suite e mais", descEn: "Nmap, Wireshark, Burp Suite and more", color: "text-warning" },
   { icon: Laptop, path: "/kali-parrot", titlePt: "Kali Linux & Parrot OS", titleEn: "Kali Linux & Parrot OS", descPt: "Instalação, ferramentas e uso diário", descEn: "Installation, tools and daily use", color: "text-primary" },
   { icon: Wifi, path: "/redes", titlePt: "Segurança de Redes", titleEn: "Network Security", descPt: "Redes, protocolos e segurança", descEn: "Networks, protocols and security", color: "text-cyber-blue" },
+  { icon: Search, path: "/osint", titlePt: "OSINT", titleEn: "OSINT", descPt: "Maltego, Shodan, theHarvester e mais", descEn: "Maltego, Shodan, theHarvester and more", color: "text-warning" },
+  { icon: ClipboardCheck, path: "/grc", titlePt: "GRC", titleEn: "GRC", descPt: "Governance, Risk & Compliance", descEn: "Governance, Risk & Compliance", color: "text-cyber-purple" },
   { icon: GraduationCap, path: "/cursos", titlePt: "Cursos Gratuitos", titleEn: "Free Courses", descPt: "CISCO, Google, Microsoft, CNCS", descEn: "CISCO, Google, Microsoft, CNCS", color: "text-primary" },
 ];
 
@@ -37,18 +39,6 @@ export default function HomePage() {
         ))}
       </div>
 
-      <div className="mt-10 rounded-lg border border-border bg-card p-6">
-        <div className="text-sm text-muted-foreground space-y-2">
-          <p>{t(
-            "Plataforma especialmente desenhada para pessoas com pouco ou nenhum conhecimento em cibersegurança como estudantes e profissionais que se iniciaram no maravilhoso e fascinante mundo da cibersegurança. O conteúdo é dirigido a quem pretende construir bases sólidas nesta área.",
-            "Platform specially designed for people with little or no cybersecurity knowledge, such as students and professionals who have started their journey in the wonderful and fascinating world of cybersecurity. Content is aimed at those who want to build solid foundations in this field."
-          )}</p>
-          <p>{t(
-            "Inclui legislação europeia e portuguesa relevante, ferramentas SIEM, linguagens de programação, distribuições Linux de segurança, segurança de redes e cursos gratuitos de entidades reconhecidas como CISCO, Google, Microsoft e CNCS.",
-            "Includes relevant European and Portuguese legislation, SIEM tools, programming languages, security Linux distributions, network security and free courses from recognized entities like CISCO, Google, Microsoft and CNCS."
-          )}</p>
-        </div>
-      </div>
     </div>
   );
 }
