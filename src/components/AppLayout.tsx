@@ -4,12 +4,11 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { Disclaimer } from "@/components/Disclaimer";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useLang } from "@/contexts/LanguageContext";
-import { RefreshCw, Sparkles } from "lucide-react";
+import { RefreshCw, Sparkles, Download } from "lucide-react";
 import { toast } from "sonner";
+import { Link } from "react-router-dom";
 
-// All JSON data files that need cache-busting reload
 const DATA_FILES = [
-  // Quiz data
   "/quiz-data/osint.json", "/quiz-data/grc.json", "/quiz-data/bash.json",
   "/quiz-data/burpsuite.json", "/quiz-data/cortex-xdr.json", "/quiz-data/crowdstrike.json",
   "/quiz-data/defender-xdr.json", "/quiz-data/dora.json", "/quiz-data/elastic.json",
@@ -21,7 +20,6 @@ const DATA_FILES = [
   "/quiz-data/rust.json", "/quiz-data/sentinelone.json", "/quiz-data/siem.json",
   "/quiz-data/splunk.json", "/quiz-data/sql.json", "/quiz-data/thehive.json",
   "/quiz-data/trendmicro.json", "/quiz-data/wazuh.json", "/quiz-data/wireshark.json",
-  // Command data
   "/commands/bash.json", "/commands/burpsuite.json", "/commands/ciso-assistant.json",
   "/commands/cortex-xdr.json", "/commands/crowdstrike.json", "/commands/defectdojo.json",
   "/commands/defender-xdr.json", "/commands/elastic.json", "/commands/elastic-security.json",
@@ -48,19 +46,17 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const handleUpdateContent = async () => {
     setUpdating(true);
     toast.info(t(
-      "A atualizar todas as bases de dados de perguntas, comandos e links…",
-      "Updating all question databases, commands and links…"
+      "A atualizar todas as bases de dados…",
+      "Updating all databases…"
     ));
 
     try {
-      // Cache-bust all JSON data files to force fresh reload
       const bustParam = `?v=${Date.now()}`;
       const fetches = DATA_FILES.map(f =>
         fetch(f + bustParam).then(r => r.ok ? r.json() : null).catch(() => null)
       );
       await Promise.all(fetches);
 
-      // Clear service worker / browser caches if available
       if ('caches' in window) {
         const names = await caches.keys();
         await Promise.all(names.map(n => caches.delete(n)));
@@ -82,38 +78,49 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full">
+      <div className="min-h-screen flex w-full bg-background">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-14 flex items-center justify-between border-b border-border px-4 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-            <div className="flex items-center gap-3">
-              <SidebarTrigger className="text-muted-foreground hover:text-foreground" />
+          {/* Premium header */}
+          <header className="h-14 flex items-center justify-between border-b border-border/50 px-3 md:px-5 glass sticky top-0 z-40">
+            <div className="flex items-center gap-2 md:gap-3">
+              <SidebarTrigger className="text-muted-foreground hover:text-foreground transition-colors" />
+              <div className="h-5 w-px bg-border/50 hidden sm:block" />
               <LanguageToggle />
+              <div className="h-5 w-px bg-border/50 hidden sm:block" />
               <button
                 onClick={handleUpdateContent}
                 disabled={updating}
-                className="flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary/20 transition-colors disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded-lg border border-primary/20 bg-primary/5 px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 transition-all duration-200 disabled:opacity-50"
                 title={t("Atualizar conteúdos", "Update content")}
               >
                 <Sparkles className={`h-3.5 w-3.5 ${updating ? "animate-spin" : ""}`} />
-                {t("Atualizar Conteúdos", "Update Content")}
+                <span className="hidden sm:inline">{t("Atualizar", "Update")}</span>
               </button>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <Link
+                to="/install"
+                className="flex items-center gap-1.5 rounded-lg border border-accent/20 bg-accent/5 px-2.5 py-1.5 text-xs font-medium text-accent hover:bg-accent/10 transition-all duration-200"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{t("Instalar App", "Install App")}</span>
+              </Link>
               <button
                 onClick={handleRefresh}
-                className="flex items-center gap-1.5 rounded-md border border-border bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground hover:bg-muted transition-colors"
-                title={t("Atualizar conteúdo", "Refresh content")}
+                className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-secondary/50 px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200"
+                title={t("Recarregar", "Reload")}
               >
                 <RefreshCw className="h-3.5 w-3.5" />
-                {t("Atualizar", "Refresh")}
               </button>
             </div>
           </header>
-          <main className="flex-1 p-6 md:p-8 pb-16">
+
+          <main className="flex-1 p-4 md:p-8 pb-16">
             {children}
           </main>
-          <footer className="text-right px-4 py-2 text-[10px] text-muted-foreground/60">
+
+          <footer className="text-right px-4 py-2 text-[10px] text-muted-foreground/40 border-t border-border/30">
             Designed with 💙 by jpg.fernandes@gmail.com
           </footer>
         </div>

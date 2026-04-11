@@ -1,44 +1,84 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const sections = [
-  { icon: BookOpen, path: "/legislacao", titlePt: "Legislação", titleEn: "Legislation", descPt: "NIS2, DORA, ISO 27001 e mais", descEn: "NIS2, DORA, ISO 27001 and more", color: "text-primary" },
-  { icon: Shield, path: "/siem", titlePt: "EDR, XDR, SIEM, SOAR", titleEn: "EDR, XDR, SIEM, SOAR", descPt: "Splunk, Wazuh, CrowdStrike e mais", descEn: "Splunk, Wazuh, CrowdStrike and more", color: "text-cyber-blue" },
-  { icon: Code, path: "/programacao", titlePt: "Linguagens de Programação", titleEn: "Programming Languages", descPt: "Python, SQL, Rust, Bash e mais", descEn: "Python, SQL, Rust, Bash and more", color: "text-cyber-purple" },
-  { icon: Terminal, path: "/ferramentas", titlePt: "Ferramentas de Segurança", titleEn: "Security Tools", descPt: "Nmap, Wireshark, Burp Suite e mais", descEn: "Nmap, Wireshark, Burp Suite and more", color: "text-warning" },
-  { icon: Laptop, path: "/kali-parrot", titlePt: "Kali Linux & Parrot OS", titleEn: "Kali Linux & Parrot OS", descPt: "Instalação, ferramentas e uso diário", descEn: "Installation, tools and daily use", color: "text-primary" },
-  { icon: Wifi, path: "/redes", titlePt: "Segurança de Redes", titleEn: "Network Security", descPt: "Redes, protocolos e segurança", descEn: "Networks, protocols and security", color: "text-cyber-blue" },
-  { icon: Search, path: "/osint", titlePt: "OSINT", titleEn: "OSINT", descPt: "Maltego, Shodan, theHarvester e mais", descEn: "Maltego, Shodan, theHarvester and more", color: "text-warning" },
-  { icon: ClipboardCheck, path: "/grc", titlePt: "GRC", titleEn: "GRC", descPt: "Governance, Risk & Compliance", descEn: "Governance, Risk & Compliance", color: "text-cyber-purple" },
-  { icon: GraduationCap, path: "/cursos", titlePt: "Cursos Gratuitos", titleEn: "Free Courses", descPt: "CISCO, Google, Microsoft, CNCS", descEn: "CISCO, Google, Microsoft, CNCS", color: "text-primary" },
+  { icon: BookOpen, path: "/legislacao", titlePt: "Legislação", titleEn: "Legislation", descPt: "NIS2, DORA, ISO 27001 e mais", descEn: "NIS2, DORA, ISO 27001 and more", gradient: "from-emerald-500/20 to-teal-500/10" },
+  { icon: Shield, path: "/siem", titlePt: "EDR, XDR, SIEM, SOAR", titleEn: "EDR, XDR, SIEM, SOAR", descPt: "Splunk, Wazuh, CrowdStrike e mais", descEn: "Splunk, Wazuh, CrowdStrike and more", gradient: "from-sky-500/20 to-blue-500/10" },
+  { icon: Code, path: "/programacao", titlePt: "Programação", titleEn: "Programming", descPt: "Python, SQL, Rust, Bash e mais", descEn: "Python, SQL, Rust, Bash and more", gradient: "from-violet-500/20 to-purple-500/10" },
+  { icon: Terminal, path: "/ferramentas", titlePt: "Ferramentas", titleEn: "Security Tools", descPt: "Nmap, Wireshark, Burp Suite e mais", descEn: "Nmap, Wireshark, Burp Suite and more", gradient: "from-amber-500/20 to-orange-500/10" },
+  { icon: Laptop, path: "/kali-parrot", titlePt: "Kali & Parrot", titleEn: "Kali & Parrot", descPt: "Instalação, ferramentas e uso diário", descEn: "Installation, tools and daily use", gradient: "from-emerald-500/20 to-green-500/10" },
+  { icon: Wifi, path: "/redes", titlePt: "Segurança de Redes", titleEn: "Network Security", descPt: "Redes, protocolos e segurança", descEn: "Networks, protocols and security", gradient: "from-cyan-500/20 to-sky-500/10" },
+  { icon: Search, path: "/osint", titlePt: "OSINT", titleEn: "OSINT", descPt: "Maltego, Shodan, theHarvester e mais", descEn: "Maltego, Shodan, theHarvester and more", gradient: "from-amber-500/20 to-yellow-500/10" },
+  { icon: ClipboardCheck, path: "/grc", titlePt: "GRC", titleEn: "GRC", descPt: "Governance, Risk & Compliance", descEn: "Governance, Risk & Compliance", gradient: "from-violet-500/20 to-indigo-500/10" },
+  { icon: GraduationCap, path: "/cursos", titlePt: "Cursos Gratuitos", titleEn: "Free Courses", descPt: "CISCO, Google, Microsoft, CNCS", descEn: "CISCO, Google, Microsoft, CNCS", gradient: "from-emerald-500/20 to-teal-500/10" },
 ];
 
 export default function HomePage() {
   const { t } = useLang();
   return (
-    <div className="max-w-5xl mx-auto">
-      <div className="mb-10">
-        <h1 className="text-3xl md:text-4xl font-mono font-bold mb-3">
-          <span className="text-gradient-cyber">CyberStart</span>{" "}
-          <span className="text-foreground">Student</span>
-        </h1>
+    <div className="max-w-6xl mx-auto animate-fade-in">
+      {/* Hero Section */}
+      <div className="relative mb-12 md:mb-16">
+        <div className="absolute -top-20 -left-20 w-72 h-72 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-10 right-0 w-56 h-56 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+        
+        <div className="relative">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
+              <Lock className="h-3 w-3 text-primary" />
+              <span className="text-xs font-medium text-primary">
+                {t("Plataforma Educativa", "Educational Platform")}
+              </span>
+            </div>
+          </div>
+          
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+            <span className="text-gradient-cyber">Cyber</span>
+            <span className="text-foreground">Start</span>
+            <span className="block text-2xl sm:text-3xl md:text-4xl font-semibold text-muted-foreground mt-1">
+              Student
+            </span>
+          </h1>
+          
+          <p className="text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
+            {t(
+              "A tua plataforma de cibersegurança. Comandos, quizzes, flashcards e recursos gratuitos num só lugar.",
+              "Your cybersecurity platform. Commands, quizzes, flashcards and free resources in one place."
+            )}
+          </p>
+        </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {sections.map((s) => (
+      {/* Section Grid */}
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {sections.map((s, i) => (
           <Link
             key={s.path}
             to={s.path}
-            className="group rounded-lg border border-border bg-card p-5 hover:border-primary/40 hover:glow-green transition-all"
+            className={`group relative overflow-hidden rounded-xl border border-border/60 bg-card p-5 md:p-6 card-hover animate-slide-up`}
+            style={{ animationDelay: `${i * 60}ms` }}
           >
-            <s.icon className={`h-8 w-8 mb-3 ${s.color} group-hover:scale-110 transition-transform`} />
-            <h2 className="font-mono font-semibold text-foreground mb-1">{t(s.titlePt, s.titleEn)}</h2>
-            <p className="text-sm text-muted-foreground">{t(s.descPt, s.descEn)}</p>
+            <div className={`absolute inset-0 bg-gradient-to-br ${s.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+            
+            <div className="relative">
+              <div className="flex items-start justify-between mb-4">
+                <div className="rounded-lg bg-muted/50 p-2.5 group-hover:bg-primary/10 transition-colors duration-300">
+                  <s.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors duration-300" />
+                </div>
+                <ArrowRight className="h-4 w-4 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
+              </div>
+              
+              <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">
+                {t(s.titlePt, s.titleEn)}
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {t(s.descPt, s.descEn)}
+              </p>
+            </div>
           </Link>
         ))}
       </div>
-
     </div>
   );
 }
