@@ -38,7 +38,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 title={t("Atualizar conteúdo com IA", "Update content with AI")}
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                {t("Atualizar com IA", "AI Update")}
+                {t("Atualizar Conteúdos", "Update Content")}
               </button>
             </div>
             <div className="flex items-center gap-3">

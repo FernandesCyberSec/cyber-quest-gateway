@@ -14,6 +14,7 @@ import KaliParrotPage from "./pages/KaliParrotPage";
 import CursosPage from "./pages/CursosPage";
 import RedesPage from "./pages/RedesPage";
 import OSINTPage from "./pages/OSINTPage";
+import GRCPage from "./pages/GRCPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ const App = () => (
               <Route path="/redes" element={<RedesPage />} />
               <Route path="/cursos" element={<CursosPage />} />
               <Route path="/osint" element={<OSINTPage />} />
+              <Route path="/grc" element={<GRCPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AppLayout>
