@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Download, Smartphone, Monitor, Apple, Chrome } from "lucide-react";
+import { Download, Smartphone, Monitor, Chrome, Globe, Shield } from "lucide-react";
 import { useState, useEffect } from "react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -34,8 +34,74 @@ export default function InstallPage() {
     setDeferredPrompt(null);
   };
 
+  const browsers = [
+    {
+      title: "Android / Chrome",
+      icon: <Chrome className="h-5 w-5 text-accent" />,
+      steps: [
+        t("Abre no Chrome", "Open in Chrome"),
+        t("Toca no menu ⋮", "Tap menu ⋮"),
+        t("Seleciona 'Instalar app'", "Select 'Install app'"),
+      ],
+    },
+    {
+      title: "Android / Firefox",
+      icon: <Globe className="h-5 w-5 text-accent" />,
+      steps: [
+        t("Abre no Firefox", "Open in Firefox"),
+        t("Toca no menu ⋮", "Tap menu ⋮"),
+        t("Seleciona 'Instalar'", "Select 'Install'"),
+      ],
+    },
+    {
+      title: "Android / Brave",
+      icon: <Shield className="h-5 w-5 text-accent" />,
+      steps: [
+        t("Abre no Brave", "Open in Brave"),
+        t("Toca no menu ⋮", "Tap menu ⋮"),
+        t("Seleciona 'Instalar app'", "Select 'Install app'"),
+      ],
+    },
+    {
+      title: "iPhone / iPad (Safari)",
+      icon: <Smartphone className="h-5 w-5 text-accent" />,
+      steps: [
+        t("Abre no Safari", "Open in Safari"),
+        t("Toca em Partilhar ↑", "Tap Share ↑"),
+        t("Seleciona 'Ecrã principal'", "Select 'Add to Home Screen'"),
+      ],
+    },
+    {
+      title: t("Desktop — Chrome / Edge", "Desktop — Chrome / Edge"),
+      icon: <Monitor className="h-5 w-5 text-accent" />,
+      steps: [
+        t("Clica no ícone de instalação na barra de endereço", "Click the install icon in the address bar"),
+        t("Confirma a instalação", "Confirm installation"),
+        t("A app abre como programa nativo", "The app opens as a native program"),
+      ],
+    },
+    {
+      title: t("Desktop — Firefox", "Desktop — Firefox"),
+      icon: <Globe className="h-5 w-5 text-accent" />,
+      steps: [
+        t("O Firefox não suporta instalação PWA nativamente", "Firefox doesn't natively support PWA installation"),
+        t("Instala a extensão 'PWA for Firefox' (progressive-web-apps)", "Install the 'PWA for Firefox' extension (progressive-web-apps)"),
+        t("Após instalar a extensão, clica no ícone e seleciona 'Instalar'", "After installing the extension, click the icon and select 'Install'"),
+      ],
+    },
+    {
+      title: t("Desktop — Brave", "Desktop — Brave"),
+      icon: <Shield className="h-5 w-5 text-accent" />,
+      steps: [
+        t("Clica no ícone de instalação na barra de endereço", "Click the install icon in the address bar"),
+        t("Ou vai a Menu → 'Instalar CyberStart Student…'", "Or go to Menu → 'Install CyberStart Student…'"),
+        t("Confirma a instalação", "Confirm installation"),
+      ],
+    },
+  ];
+
   return (
-    <div className="max-w-2xl mx-auto animate-fade-in">
+    <div className="max-w-3xl mx-auto animate-fade-in">
       <div className="text-center mb-10">
         <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-primary/10 mb-4">
           <Download className="h-8 w-8 text-primary" />
@@ -58,7 +124,7 @@ export default function InstallPage() {
           </p>
         </div>
       ) : deferredPrompt ? (
-        <div className="text-center">
+        <div className="text-center mb-8">
           <button
             onClick={handleInstall}
             className="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-4 text-lg font-semibold text-primary-foreground hover:brightness-110 transition-all shadow-lg shadow-primary/20"
@@ -74,45 +140,20 @@ export default function InstallPage() {
           {t("Como instalar manualmente", "How to install manually")}
         </h2>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {/* Android / Chrome */}
-          <div className="rounded-xl border border-border/50 bg-card p-5">
-            <div className="flex items-center gap-2 mb-3">
-              <Chrome className="h-5 w-5 text-accent" />
-              <h3 className="font-semibold text-foreground text-sm">Android / Chrome</h3>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {browsers.map((b) => (
+            <div key={b.title} className="rounded-xl border border-border/50 bg-card p-5">
+              <div className="flex items-center gap-2 mb-3">
+                {b.icon}
+                <h3 className="font-semibold text-foreground text-sm">{b.title}</h3>
+              </div>
+              <ol className="text-sm text-muted-foreground space-y-1.5 list-decimal list-inside">
+                {b.steps.map((s, i) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ol>
             </div>
-            <ol className="text-sm text-muted-foreground space-y-1.5 list-decimal list-inside">
-              <li>{t("Abre no Chrome", "Open in Chrome")}</li>
-              <li>{t("Toca no menu ⋮", "Tap menu ⋮")}</li>
-              <li>{t("Seleciona 'Instalar app'", "Select 'Install app'")}</li>
-            </ol>
-          </div>
-
-          {/* iOS / Safari */}
-          <div className="rounded-xl border border-border/50 bg-card p-5">
-            <div className="flex items-center gap-2 mb-3">
-              <Apple className="h-5 w-5 text-accent" />
-              <h3 className="font-semibold text-foreground text-sm">iPhone / iPad</h3>
-            </div>
-            <ol className="text-sm text-muted-foreground space-y-1.5 list-decimal list-inside">
-              <li>{t("Abre no Safari", "Open in Safari")}</li>
-              <li>{t("Toca em Partilhar ↑", "Tap Share ↑")}</li>
-              <li>{t("Seleciona 'Ecrã principal'", "Select 'Add to Home Screen'")}</li>
-            </ol>
-          </div>
-
-          {/* Desktop */}
-          <div className="rounded-xl border border-border/50 bg-card p-5 sm:col-span-2">
-            <div className="flex items-center gap-2 mb-3">
-              <Monitor className="h-5 w-5 text-accent" />
-              <h3 className="font-semibold text-foreground text-sm">{t("Computador", "Desktop")}</h3>
-            </div>
-            <ol className="text-sm text-muted-foreground space-y-1.5 list-decimal list-inside">
-              <li>{t("No Chrome/Edge, clica no ícone de instalação na barra de endereço", "In Chrome/Edge, click the install icon in the address bar")}</li>
-              <li>{t("Confirma a instalação", "Confirm installation")}</li>
-              <li>{t("A app abre como programa nativo", "The app opens as a native program")}</li>
-            </ol>
-          </div>
+          ))}
         </div>
 
         <div className="flex items-start gap-2 rounded-xl border border-border/30 bg-muted/30 p-4 mt-6">
