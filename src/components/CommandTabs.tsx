@@ -28,27 +28,29 @@ export function CommandTabs({ tools, commandsData }: CommandTabsProps) {
           <button
             key={tool.cmdFile}
             onClick={() => setSelectedTool(selectedTool === tool.cmdFile ? null : tool.cmdFile)}
-            className={`flex items-center justify-between rounded-lg border p-3 text-left text-sm font-mono font-medium transition-colors ${
+            className={`flex items-center justify-between rounded-xl border p-3.5 text-left text-sm font-medium transition-all duration-200 ${
               selectedTool === tool.cmdFile
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-muted"
+                ? "border-primary/40 bg-primary/10 text-primary shadow-sm"
+                : "border-border/50 bg-card text-foreground hover:border-primary/30 hover:bg-muted/50"
             }`}
           >
             <span>{tool.name}</span>
-            <ChevronRight className={`h-4 w-4 transition-transform ${selectedTool === tool.cmdFile ? "rotate-90" : ""}`} />
+            <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${selectedTool === tool.cmdFile ? "rotate-90" : ""}`} />
           </button>
         ))}
       </div>
 
       {selectedTool && commandsData[selectedTool] && (
-        <CommandList
-          commands={commandsData[selectedTool]}
-          titlePt={`${availableTools.find(t2 => t2.cmdFile === selectedTool)?.name} — 50 ${t("Comandos Mais Usados", "Most Used Commands")}`}
-          titleEn={`${availableTools.find(t2 => t2.cmdFile === selectedTool)?.name} — 50 Most Used Commands`}
-          showCount={50}
-          pdfTitlePt={`${availableTools.find(t2 => t2.cmdFile === selectedTool)?.name} — Todos os Comandos`}
-          pdfTitleEn={`${availableTools.find(t2 => t2.cmdFile === selectedTool)?.name} — All Commands`}
-        />
+        <div className="animate-fade-in">
+          <CommandList
+            commands={commandsData[selectedTool]}
+            titlePt={`${availableTools.find(t2 => t2.cmdFile === selectedTool)?.name} — 50 ${t("Comandos Mais Usados", "Most Used Commands")}`}
+            titleEn={`${availableTools.find(t2 => t2.cmdFile === selectedTool)?.name} — 50 Most Used Commands`}
+            showCount={50}
+            pdfTitlePt={`${availableTools.find(t2 => t2.cmdFile === selectedTool)?.name} — Todos os Comandos`}
+            pdfTitleEn={`${availableTools.find(t2 => t2.cmdFile === selectedTool)?.name} — All Commands`}
+          />
+        </div>
       )}
     </div>
   );

@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useLang } from "@/contexts/LanguageContext";
-import { CheckCircle, XCircle, Loader2 } from "lucide-react";
+import { CheckCircle, XCircle, Loader2, Shuffle } from "lucide-react";
 
 export interface QuizQuestion {
   questionPt: string;
@@ -13,11 +13,9 @@ export interface QuizQuestion {
 
 interface QuizCardProps {
   questions?: QuizQuestion[];
-  /** Path to JSON file in public/ (e.g. "/quiz-data/python.json") */
   jsonPath?: string;
   titlePt: string;
   titleEn: string;
-  /** How many questions per session (default 10) */
   sessionSize?: number;
 }
 
@@ -30,6 +28,20 @@ function shuffleArray<T>(arr: T[]): T[] {
   return a;
 }
 
+function validateQuestion(q: unknown): q is QuizQuestion {
+  if (!q || typeof q !== "object") return false;
+  const o = q as Record<string, unknown>;
+  return (
+    typeof o.questionPt === "string" &&
+    typeof o.questionEn === "string" &&
+    Array.isArray(o.options) &&
+    o.options.length >= 2 &&
+    typeof o.correctIndex === "number" &&
+    o.correctIndex >= 0 &&
+    o.correctIndex < (o.options as unknown[]).length
+  );
+}
+
 export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 20 }: QuizCardProps) {
   const { t } = useLang();
   const [allQuestions, setAllQuestions] = useState<QuizQuestion[]>(inlineQuestions || []);
@@ -40,37 +52,37 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
-  // Load from JSON if needed
   useEffect(() => {
     if (jsonPath && (!inlineQuestions || inlineQuestions.length === 0)) {
       setLoading(true);
       fetch(jsonPath)
-        .then(r => r.json())
-        .then((data: QuizQuestion[]) => {
-          setAllQuestions(data);
-          setSessionQuestions(shuffleArray(data).slice(0, sessionSize));
+        .then(r => {
+          if (!r.ok) throw new Error("Failed to load");
+          return r.json();
+        })
+        .then((data: unknown[]) => {
+          const valid = data.filter(validateQuestion) as QuizQuestion[];
+          setAllQuestions(valid);
+          setSessionQuestions(shuffleArray(valid).slice(0, sessionSize));
           setLoading(false);
         })
         .catch(() => setLoading(false));
     } else if (inlineQuestions && inlineQuestions.length > 0) {
-      setAllQuestions(inlineQuestions);
+      const valid = inlineQuestions.filter(validateQuestion);
+      setAllQuestions(valid);
       setSessionQuestions(
-        inlineQuestions.length > sessionSize
-          ? shuffleArray(inlineQuestions).slice(0, sessionSize)
-          : inlineQuestions
+        valid.length > sessionSize ? shuffleArray(valid).slice(0, sessionSize) : valid
       );
     }
   }, [jsonPath, sessionSize]);
 
-  // Sync inline questions changes
   useEffect(() => {
     if (inlineQuestions && inlineQuestions.length > 0) {
-      setAllQuestions(inlineQuestions);
+      const valid = inlineQuestions.filter(validateQuestion);
+      setAllQuestions(valid);
       if (sessionQuestions.length === 0) {
         setSessionQuestions(
-          inlineQuestions.length > sessionSize
-            ? shuffleArray(inlineQuestions).slice(0, sessionSize)
-            : inlineQuestions
+          valid.length > sessionSize ? shuffleArray(valid).slice(0, sessionSize) : valid
         );
       }
     }
@@ -79,11 +91,11 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
   const questions = sessionQuestions;
   const q = questions[current];
 
-  const handleSelect = (i: number) => {
+  const handleSelect = useCallback((i: number) => {
     if (selected !== null) return;
     setSelected(i);
-    if (i === q.correctIndex) setScore((s) => s + 1);
-  };
+    if (q && i === q.correctIndex) setScore((s) => s + 1);
+  }, [selected, q]);
 
   const next = () => {
     if (current + 1 >= questions.length) {
@@ -104,7 +116,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
 
   if (loading) {
     return (
-      <div className="rounded-lg border border-border bg-card p-6 flex items-center justify-center gap-2">
+      <div className="rounded-xl border border-border/50 bg-card p-8 flex items-center justify-center gap-3">
         <Loader2 className="h-5 w-5 animate-spin text-primary" />
         <span className="text-muted-foreground text-sm">{t("A carregar perguntas…", "Loading questions…")}</span>
       </div>
@@ -114,79 +126,89 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
   if (questions.length === 0) return null;
 
   if (finished) {
+    const pct = Math.round((score / questions.length) * 100);
     return (
-      <div className="rounded-lg border border-border bg-card p-6 glow-green">
-        <h3 className="font-mono text-lg font-bold text-primary mb-3">
-          {t("Resultado", "Result")}
-        </h3>
-        <p className="text-2xl font-bold text-foreground mb-2">
+      <div className="rounded-xl border border-border/50 bg-card p-8 text-center">
+        <div className={`inline-flex items-center justify-center h-20 w-20 rounded-full mb-4 ${pct >= 70 ? "bg-primary/10" : "bg-destructive/10"}`}>
+          <span className={`text-3xl font-bold ${pct >= 70 ? "text-primary" : "text-destructive"}`}>{pct}%</span>
+        </div>
+        <h3 className="text-lg font-semibold text-foreground mb-1">
           {score}/{questions.length}
-        </p>
-        <p className="text-sm text-muted-foreground mb-4">
+        </h3>
+        <p className="text-sm text-muted-foreground mb-6">
           {allQuestions.length > sessionSize &&
             t(
               `Respondeste a ${sessionSize} de ${allQuestions.length} perguntas disponíveis.`,
               `You answered ${sessionSize} of ${allQuestions.length} available questions.`
             )}
         </p>
-        <button onClick={reset} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity">
-          {t("Novo Quiz (perguntas aleatórias)", "New Quiz (random questions)")}
+        <button onClick={reset} className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:brightness-110 transition-all">
+          {t("Novo Quiz", "New Quiz")}
         </button>
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-border bg-card p-6">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="font-mono text-sm font-semibold text-primary">{t(titlePt, titleEn)}</h3>
-        <div className="flex items-center gap-3">
+    <div className="rounded-xl border border-border/50 bg-card p-5 md:p-6">
+      <div className="flex items-center justify-between mb-5 flex-wrap gap-2">
+        <h3 className="text-sm font-semibold text-foreground">{t(titlePt, titleEn)}</h3>
+        <div className="flex items-center gap-2">
           <button
             onClick={reset}
-            className="rounded-md border border-border px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-all"
             title={t("Baralhar perguntas", "Shuffle questions")}
           >
-            🔀 {t("Baralhar", "Shuffle")}
+            <Shuffle className="h-3 w-3" />
+            {t("Baralhar", "Shuffle")}
           </button>
           {allQuestions.length > sessionSize && (
-            <span className="text-xs text-muted-foreground">
-              {t(`${allQuestions.length} perguntas`, `${allQuestions.length} questions`)}
+            <span className="text-[11px] text-muted-foreground/70 tabular-nums">
+              {allQuestions.length} {t("perguntas", "questions")}
             </span>
           )}
-          <span className="text-xs text-muted-foreground">{current + 1}/{questions.length}</span>
+          <span className="text-xs font-medium text-muted-foreground tabular-nums bg-muted rounded-md px-2 py-0.5">
+            {current + 1}/{questions.length}
+          </span>
         </div>
       </div>
-      <p className="text-foreground font-medium mb-4">{t(q.questionPt, q.questionEn)}</p>
-      <div className="space-y-2 mb-4">
+
+      <p className="text-foreground font-medium mb-5 leading-relaxed">{t(q.questionPt, q.questionEn)}</p>
+
+      <div className="space-y-2 mb-5">
         {q.options.map((opt, i) => {
-          let cls = "w-full text-left rounded-md border px-4 py-2.5 text-sm transition-colors ";
+          let cls = "w-full text-left rounded-lg border px-4 py-3 text-sm transition-all duration-200 ";
           if (selected === null) {
-            cls += "border-border hover:border-primary/50 hover:bg-secondary text-foreground";
+            cls += "border-border/60 hover:border-primary/40 hover:bg-muted/50 text-foreground cursor-pointer";
           } else if (i === q.correctIndex) {
-            cls += "border-primary bg-primary/10 text-primary";
+            cls += "border-primary/60 bg-primary/10 text-primary";
           } else if (i === selected) {
-            cls += "border-destructive bg-destructive/10 text-destructive";
+            cls += "border-destructive/60 bg-destructive/10 text-destructive";
           } else {
-            cls += "border-border text-muted-foreground opacity-50";
+            cls += "border-border/30 text-muted-foreground/50";
           }
           return (
-            <button key={i} onClick={() => handleSelect(i)} className={cls}>
-              <span className="flex items-center gap-2">
-                {selected !== null && i === q.correctIndex && <CheckCircle className="h-4 w-4" />}
-                {selected !== null && i === selected && i !== q.correctIndex && <XCircle className="h-4 w-4" />}
-                {t(opt.pt, opt.en)}
+            <button key={i} onClick={() => handleSelect(i)} className={cls} disabled={selected !== null}>
+              <span className="flex items-center gap-2.5">
+                <span className="flex-shrink-0 h-5 w-5 rounded-full border border-current/20 flex items-center justify-center text-[10px] font-bold">
+                  {String.fromCharCode(65 + i)}
+                </span>
+                {selected !== null && i === q.correctIndex && <CheckCircle className="h-4 w-4 flex-shrink-0" />}
+                {selected !== null && i === selected && i !== q.correctIndex && <XCircle className="h-4 w-4 flex-shrink-0" />}
+                <span>{t(opt.pt, opt.en)}</span>
               </span>
             </button>
           );
         })}
       </div>
+
       {selected !== null && (
-        <div className="mb-4 rounded-md bg-muted p-3 text-sm text-muted-foreground">
+        <div className="mb-5 rounded-lg bg-muted/50 border border-border/30 p-4 text-sm text-muted-foreground leading-relaxed">
           {t(q.explanationPt, q.explanationEn)}
         </div>
       )}
       {selected !== null && (
-        <button onClick={next} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity">
+        <button onClick={next} className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:brightness-110 transition-all">
           {current + 1 < questions.length ? t("Próxima", "Next") : t("Ver Resultado", "See Result")}
         </button>
       )}

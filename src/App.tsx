@@ -15,6 +15,7 @@ import CursosPage from "./pages/CursosPage";
 import RedesPage from "./pages/RedesPage";
 import OSINTPage from "./pages/OSINTPage";
 import GRCPage from "./pages/GRCPage";
+import InstallPage from "./pages/InstallPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +39,7 @@ const App = () => (
               <Route path="/cursos" element={<CursosPage />} />
               <Route path="/osint" element={<OSINTPage />} />
               <Route path="/grc" element={<GRCPage />} />
+              <Route path="/install" element={<InstallPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AppLayout>
