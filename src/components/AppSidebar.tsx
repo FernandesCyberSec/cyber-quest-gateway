@@ -42,6 +42,10 @@ const DATA_FILES = [
   "/commands/splunk.json", "/commands/sql.json", "/commands/theharvester.json",
   "/commands/thehive.json", "/commands/trendmicro.json", "/commands/wazuh.json",
   "/commands/wireshark.json",
+  "/flashcard-data/programacao.json", "/flashcard-data/ferramentas.json",
+  "/flashcard-data/grc.json", "/flashcard-data/osint.json",
+  "/flashcard-data/legislacao.json", "/flashcard-data/siem.json",
+  "/flashcard-data/redes.json", "/flashcard-data/kali-parrot.json",
 ];
 
 export function AppSidebar() {
@@ -56,7 +60,7 @@ export function AppSidebar() {
     { title: "EDR/XDR/SIEM", url: "/siem", icon: Shield },
     { title: "OSINT", url: "/osint", icon: Search },
     { title: t("Programação", "Programming"), url: "/programacao", icon: Code },
-    { title: t("Ferramentas", "Tools"), url: "/ferramentas", icon: Terminal },
+    { title: t("Ferramentas de Segurança", "Security Tools"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },
     { title: t("Redes", "Networks"), url: "/redes", icon: Wifi },
     { title: "GRC", url: "/grc", icon: ClipboardCheck },

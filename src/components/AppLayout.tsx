@@ -33,6 +33,10 @@ const DATA_FILES = [
   "/commands/splunk.json", "/commands/sql.json", "/commands/theharvester.json",
   "/commands/thehive.json", "/commands/trendmicro.json", "/commands/wazuh.json",
   "/commands/wireshark.json",
+  "/flashcard-data/programacao.json", "/flashcard-data/ferramentas.json",
+  "/flashcard-data/grc.json", "/flashcard-data/osint.json",
+  "/flashcard-data/legislacao.json", "/flashcard-data/siem.json",
+  "/flashcard-data/redes.json", "/flashcard-data/kali-parrot.json",
 ];
 
 export function AppLayout({ children }: { children: ReactNode }) {
@@ -78,7 +82,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-background">
+      <div className="min-h-screen flex w-full bg-background watermark-shield">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           {/* Premium header */}

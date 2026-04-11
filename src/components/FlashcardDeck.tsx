@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
-import { RotateCcw, ChevronLeft, ChevronRight, FlipVertical } from "lucide-react";
+import { RotateCcw, ChevronLeft, ChevronRight, FlipVertical, Shuffle } from "lucide-react";
 
 export interface Flashcard {
   frontPt: string;
@@ -10,15 +10,48 @@ export interface Flashcard {
 }
 
 interface FlashcardDeckProps {
-  cards: Flashcard[];
+  cards?: Flashcard[];
+  jsonPath?: string;
   titlePt: string;
   titleEn: string;
 }
 
-export function FlashcardDeck({ cards, titlePt, titleEn }: FlashcardDeckProps) {
+function shuffleArray<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn }: FlashcardDeckProps) {
   const { t } = useLang();
+  const [allCards, setAllCards] = useState<Flashcard[]>(propCards || []);
+  const [cards, setCards] = useState<Flashcard[]>([]);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+
+  useEffect(() => {
+    if (jsonPath) {
+      fetch(jsonPath)
+        .then((r) => r.json())
+        .then((data: Flashcard[]) => {
+          setAllCards(data);
+          setCards(shuffleArray(data).slice(0, 20));
+        })
+        .catch(() => {});
+    } else if (propCards) {
+      setAllCards(propCards);
+      setCards(propCards);
+    }
+  }, [jsonPath, propCards]);
+
+  const handleShuffle = () => {
+    setCards(shuffleArray(allCards).slice(0, 20));
+    setIndex(0);
+    setFlipped(false);
+  };
 
   if (!cards || cards.length === 0) return null;
   const card = cards[index];
@@ -28,9 +61,16 @@ export function FlashcardDeck({ cards, titlePt, titleEn }: FlashcardDeckProps) {
     <div className="rounded-xl border border-border/50 bg-card p-5 md:p-6">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-semibold text-foreground">{t(titlePt, titleEn)}</h3>
-        <span className="text-xs font-medium text-muted-foreground tabular-nums bg-muted rounded-md px-2 py-0.5">
-          {index + 1}/{cards.length}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium text-muted-foreground tabular-nums bg-muted rounded-md px-2 py-0.5">
+            {index + 1}/{cards.length}
+          </span>
+          {allCards.length > 20 && (
+            <span className="text-[10px] text-muted-foreground/60">
+              ({allCards.length} {t("total", "total")})
+            </span>
+          )}
+        </div>
       </div>
       
       <button
@@ -57,8 +97,16 @@ export function FlashcardDeck({ cards, titlePt, titleEn }: FlashcardDeckProps) {
         <button
           onClick={() => { setIndex(0); setFlipped(false); }}
           className="rounded-lg p-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
+          title={t("Recomeçar", "Restart")}
         >
           <RotateCcw className="h-4 w-4" />
+        </button>
+        <button
+          onClick={handleShuffle}
+          className="rounded-lg p-2 text-primary hover:text-primary hover:bg-primary/10 transition-all"
+          title={t("Baralhar", "Shuffle")}
+        >
+          <Shuffle className="h-4 w-4" />
         </button>
         <button
           onClick={() => { setIndex(Math.min(cards.length - 1, index + 1)); setFlipped(false); }}

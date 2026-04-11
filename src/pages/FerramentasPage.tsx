@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
-import { QuizCard, QuizQuestion } from "@/components/QuizCard";
-import { FlashcardDeck, Flashcard } from "@/components/FlashcardDeck";
+import { QuizCard } from "@/components/QuizCard";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { CommandList, Command } from "@/components/CommandList";
 import { CommandTabs } from "@/components/CommandTabs";
 import { ConfigPdfButton } from "@/components/ConfigPdfButton";
@@ -106,11 +106,6 @@ const tools = [
   },
 ];
 
-const toolsFlashcards: Flashcard[] = [
-  { frontPt: "O que é um scan SYN?", frontEn: "What is a SYN scan?", backPt: "Scan 'stealth' que envia pacotes SYN sem completar o handshake TCP. Mais rápido e menos detetável.", backEn: "Stealth scan that sends SYN packets without completing the TCP handshake. Faster and less detectable." },
-  { frontPt: "O que é um proxy de interceção?", frontEn: "What is an interception proxy?", backPt: "Ferramenta (ex: Burp Suite) entre browser e servidor, permitindo ver e modificar pedidos HTTP/HTTPS.", backEn: "Tool (e.g., Burp Suite) between browser and server, allowing to view and modify HTTP/HTTPS requests." },
-  { frontPt: "O que é um exploit?", frontEn: "What is an exploit?", backPt: "Código ou técnica que tira partido de uma vulnerabilidade num sistema.", backEn: "Code or technique that takes advantage of a vulnerability in a system." },
-];
 
 export default function FerramentasPage() {
   const { t } = useLang();
@@ -201,7 +196,7 @@ export default function FerramentasPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck cards={toolsFlashcards} titlePt="Flashcards — Ferramentas" titleEn="Flashcards — Tools" />
+          <FlashcardDeck jsonPath="/flashcard-data/ferramentas.json" titlePt="Flashcards — Ferramentas de Segurança (1000)" titleEn="Flashcards — Security Tools (1000)" />
         </TabsContent>
       </Tabs>
     </div>

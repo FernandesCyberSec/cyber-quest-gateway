@@ -1,16 +1,8 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { QuizCard, QuizQuestion } from "@/components/QuizCard";
-import { FlashcardDeck, Flashcard } from "@/components/FlashcardDeck";
+import { QuizCard } from "@/components/QuizCard";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const flashcards: Flashcard[] = [
-  { frontPt: "O que é a NIS2?", frontEn: "What is NIS2?", backPt: "Diretiva europeia (2022/2555) que estabelece medidas para um nível elevado comum de cibersegurança na UE. Entrou em vigor em jan. 2023.", backEn: "European directive (2022/2555) establishing measures for a high common level of cybersecurity in the EU. Entered into force Jan 2023." },
-  { frontPt: "O que é o DORA?", frontEn: "What is DORA?", backPt: "Digital Operational Resilience Act — regulamento que garante que entidades financeiras possam resistir a perturbações operacionais relacionadas com TIC.", backEn: "Digital Operational Resilience Act — regulation ensuring financial entities can withstand ICT-related operational disruptions." },
-  { frontPt: "O que é um SGSI?", frontEn: "What is an ISMS?", backPt: "Sistema de Gestão de Segurança da Informação — framework de políticas e procedimentos para gerir sistematicamente dados sensíveis (ISO 27001).", backEn: "Information Security Management System — framework of policies and procedures to systematically manage sensitive data (ISO 27001)." },
-  { frontPt: "O que é o RGPD?", frontEn: "What is GDPR?", backPt: "Regulamento Geral sobre a Proteção de Dados — legislação da UE sobre proteção de dados pessoais. Coimas até 4% do volume de negócios global.", backEn: "General Data Protection Regulation — EU legislation on personal data protection. Fines up to 4% of global turnover." },
-  { frontPt: "O que é o CNCS?", frontEn: "What is CNCS?", backPt: "Centro Nacional de Cibersegurança — autoridade nacional de cibersegurança em Portugal, responsável pela implementação da estratégia nacional.", backEn: "National Cybersecurity Centre — Portugal's national cybersecurity authority, responsible for implementing the national strategy." },
-  { frontPt: "CIA Triad", frontEn: "CIA Triad", backPt: "Confidencialidade, Integridade e Disponibilidade — os três pilares fundamentais da segurança da informação.", backEn: "Confidentiality, Integrity and Availability — the three fundamental pillars of information security." },
-];
 
 export default function LegislacaoPage() {
   const { t } = useLang();
@@ -125,7 +117,7 @@ export default function LegislacaoPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck cards={flashcards} titlePt="Flashcards — Legislação" titleEn="Flashcards — Legislation" />
+          <FlashcardDeck jsonPath="/flashcard-data/legislacao.json" titlePt="Flashcards — Legislação (1000)" titleEn="Flashcards — Legislation (1000)" />
         </TabsContent>
       </Tabs>
     </div>
