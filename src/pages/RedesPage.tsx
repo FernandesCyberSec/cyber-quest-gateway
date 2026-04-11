@@ -55,6 +55,17 @@ const ciscoResources = [
   { namePt: "Cisco Skills for All — Cursos gratuitos", nameEn: "Cisco Skills for All — Free courses", url: "https://skillsforall.com" },
 ];
 
+const microsoftResources = [
+  { namePt: "Microsoft Learn — Fundamentos de Redes", nameEn: "Microsoft Learn — Networking Fundamentals", url: "https://learn.microsoft.com/en-us/training/paths/az-900-describe-azure-architecture-services/" },
+  { namePt: "Microsoft Security — Cursos gratuitos de segurança", nameEn: "Microsoft Security — Free security courses", url: "https://learn.microsoft.com/en-us/training/browse/?terms=security" },
+  { namePt: "Azure Network Security — Segurança de rede na cloud", nameEn: "Azure Network Security — Cloud network security", url: "https://learn.microsoft.com/en-us/azure/networking/" },
+  { namePt: "Microsoft Defender for Endpoint — Proteção de endpoints", nameEn: "Microsoft Defender for Endpoint — Endpoint protection", url: "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/" },
+  { namePt: "SC-200 — Certificação Security Operations Analyst", nameEn: "SC-200 — Security Operations Analyst Certification", url: "https://learn.microsoft.com/en-us/certifications/security-operations-analyst/" },
+  { namePt: "Microsoft Sentinel — SIEM cloud-native", nameEn: "Microsoft Sentinel — Cloud-native SIEM", url: "https://learn.microsoft.com/en-us/azure/sentinel/" },
+  { namePt: "Azure Firewall — Documentação oficial", nameEn: "Azure Firewall — Official documentation", url: "https://learn.microsoft.com/en-us/azure/firewall/" },
+  { namePt: "Microsoft 365 Defender — Proteção integrada", nameEn: "Microsoft 365 Defender — Integrated protection", url: "https://learn.microsoft.com/en-us/microsoft-365/security/defender/" },
+];
+
 export default function RedesPage() {
   const { t } = useLang();
   const [networkCmds, setNetworkCmds] = useState<Command[]>([]);
@@ -86,6 +97,7 @@ export default function RedesPage() {
           <TabsTrigger value="quiz">{t("Quiz (1000 perguntas)", "Quiz (1000 questions)")}</TabsTrigger>
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
           <TabsTrigger value="recursos">{t("Recursos Cisco", "Cisco Resources")}</TabsTrigger>
+          <TabsTrigger value="microsoft">{t("Recursos Microsoft", "Microsoft Resources")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="docs" className="space-y-6 mt-6">
