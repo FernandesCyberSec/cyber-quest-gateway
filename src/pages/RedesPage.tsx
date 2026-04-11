@@ -164,6 +164,30 @@ export default function RedesPage() {
             </div>
           </div>
         </TabsContent>
+
+        <TabsContent value="microsoft" className="space-y-4 mt-6">
+          <div className="rounded-lg border border-border bg-card p-5">
+            <h3 className="font-mono font-semibold text-primary text-lg mb-4">
+              {t("Recursos Microsoft (Gratuitos)", "Microsoft Resources (Free)")}
+            </h3>
+            <div className="space-y-3">
+              {microsoftResources.map((res, i) => (
+                <a
+                  key={i}
+                  href={res.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block rounded-md border border-border bg-muted p-3 hover:border-primary/50 transition-colors"
+                >
+                  <span className="text-sm font-medium text-foreground">
+                    {t(res.namePt, res.nameEn)}
+                  </span>
+                  <span className="block text-xs text-muted-foreground mt-1">{res.url}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </TabsContent>
       </Tabs>
     </div>
   );

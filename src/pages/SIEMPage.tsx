@@ -3,6 +3,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard } from "@/components/QuizCard";
 import { FlashcardDeck, Flashcard } from "@/components/FlashcardDeck";
 import { CommandList, Command } from "@/components/CommandList";
+import { CommandTabs } from "@/components/CommandTabs";
 import { ConfigPdfButton } from "@/components/ConfigPdfButton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -354,19 +355,10 @@ export default function SIEMPage() {
         </TabsContent>
 
         <TabsContent value="commands" className="space-y-6 mt-6">
-          {allTools.map((tool) => (
-            commandsData[tool.cmdFile] && (
-              <CommandList
-                key={tool.cmdFile}
-                commands={commandsData[tool.cmdFile]}
-                titlePt={`${tool.name} — 50 Comandos Mais Usados`}
-                titleEn={`${tool.name} — 50 Most Used Commands`}
-                showCount={50}
-                pdfTitlePt={`${tool.name} — Todos os Comandos`}
-                pdfTitleEn={`${tool.name} — All Commands`}
-              />
-            )
-          ))}
+          <CommandTabs
+            tools={allTools.map(tool => ({ name: tool.name, cmdFile: tool.cmdFile }))}
+            commandsData={commandsData}
+          />
         </TabsContent>
 
         <TabsContent value="quizzes" className="space-y-6 mt-6">
