@@ -1,252 +1,252 @@
 [
   {
-    "cmd": "ciso-assistant command 1",
-    "descPt": "Comando 1 do CISO Assistant",
-    "descEn": "CISO Assistant command 1"
+    "cmd": "git clone https://github.com/intuitem/ciso-assistant-community.git",
+    "descPt": "Clonar repositório CISO Assistant",
+    "descEn": "Clone CISO Assistant repository"
   },
   {
-    "cmd": "ciso-assistant command 2",
-    "descPt": "Comando 2 do CISO Assistant",
-    "descEn": "CISO Assistant command 2"
+    "cmd": "cd ciso-assistant-community && docker compose up -d",
+    "descPt": "Iniciar CISO Assistant via Docker",
+    "descEn": "Start CISO Assistant via Docker"
   },
   {
-    "cmd": "ciso-assistant command 3",
-    "descPt": "Comando 3 do CISO Assistant",
-    "descEn": "CISO Assistant command 3"
+    "cmd": "docker compose down",
+    "descPt": "Parar CISO Assistant",
+    "descEn": "Stop CISO Assistant"
   },
   {
-    "cmd": "ciso-assistant command 4",
-    "descPt": "Comando 4 do CISO Assistant",
-    "descEn": "CISO Assistant command 4"
+    "cmd": "docker compose logs -f",
+    "descPt": "Ver logs em tempo real",
+    "descEn": "View real-time logs"
   },
   {
-    "cmd": "ciso-assistant command 5",
-    "descPt": "Comando 5 do CISO Assistant",
-    "descEn": "CISO Assistant command 5"
+    "cmd": "docker compose restart",
+    "descPt": "Reiniciar todos os serviços",
+    "descEn": "Restart all services"
   },
   {
-    "cmd": "ciso-assistant command 6",
-    "descPt": "Comando 6 do CISO Assistant",
-    "descEn": "CISO Assistant command 6"
+    "cmd": "docker compose pull && docker compose up -d",
+    "descPt": "Atualizar para última versão",
+    "descEn": "Update to latest version"
   },
   {
-    "cmd": "ciso-assistant command 7",
-    "descPt": "Comando 7 do CISO Assistant",
-    "descEn": "CISO Assistant command 7"
+    "cmd": "docker exec -it ciso-assistant-backend bash",
+    "descPt": "Aceder ao shell do backend",
+    "descEn": "Access backend shell"
   },
   {
-    "cmd": "ciso-assistant command 8",
-    "descPt": "Comando 8 do CISO Assistant",
-    "descEn": "CISO Assistant command 8"
+    "cmd": "docker exec ciso-assistant-backend python manage.py createsuperuser",
+    "descPt": "Criar utilizador administrador",
+    "descEn": "Create admin user"
   },
   {
-    "cmd": "ciso-assistant command 9",
-    "descPt": "Comando 9 do CISO Assistant",
-    "descEn": "CISO Assistant command 9"
+    "cmd": "docker exec ciso-assistant-backend python manage.py migrate",
+    "descPt": "Executar migrações de base de dados",
+    "descEn": "Run database migrations"
   },
   {
-    "cmd": "ciso-assistant command 10",
-    "descPt": "Comando 10 do CISO Assistant",
-    "descEn": "CISO Assistant command 10"
+    "cmd": "docker exec ciso-assistant-backend python manage.py collectstatic",
+    "descPt": "Recolher ficheiros estáticos",
+    "descEn": "Collect static files"
   },
   {
-    "cmd": "ciso-assistant command 11",
-    "descPt": "Comando 11 do CISO Assistant",
-    "descEn": "CISO Assistant command 11"
+    "cmd": "docker exec ciso-assistant-backend python manage.py shell",
+    "descPt": "Abrir shell Django interativo",
+    "descEn": "Open interactive Django shell"
   },
   {
-    "cmd": "ciso-assistant command 12",
-    "descPt": "Comando 12 do CISO Assistant",
-    "descEn": "CISO Assistant command 12"
+    "cmd": "docker exec ciso-assistant-backend python manage.py loaddata fixtures/",
+    "descPt": "Carregar dados iniciais",
+    "descEn": "Load initial data"
   },
   {
-    "cmd": "ciso-assistant command 13",
-    "descPt": "Comando 13 do CISO Assistant",
-    "descEn": "CISO Assistant command 13"
+    "cmd": "docker exec ciso-assistant-backend python manage.py dumpdata > backup.json",
+    "descPt": "Exportar dados para JSON",
+    "descEn": "Export data to JSON"
   },
   {
-    "cmd": "ciso-assistant command 14",
-    "descPt": "Comando 14 do CISO Assistant",
-    "descEn": "CISO Assistant command 14"
+    "cmd": "docker exec ciso-assistant-backend python manage.py loaddata backup.json",
+    "descPt": "Importar dados de JSON",
+    "descEn": "Import data from JSON"
   },
   {
-    "cmd": "ciso-assistant command 15",
-    "descPt": "Comando 15 do CISO Assistant",
-    "descEn": "CISO Assistant command 15"
+    "cmd": "docker exec ciso-assistant-backend python manage.py changepassword admin",
+    "descPt": "Alterar password do admin",
+    "descEn": "Change admin password"
   },
   {
-    "cmd": "ciso-assistant command 16",
-    "descPt": "Comando 16 do CISO Assistant",
-    "descEn": "CISO Assistant command 16"
+    "cmd": "docker exec ciso-assistant-backend python manage.py flush",
+    "descPt": "Limpar base de dados (cuidado!)",
+    "descEn": "Clear database (caution!)"
   },
   {
-    "cmd": "ciso-assistant command 17",
-    "descPt": "Comando 17 do CISO Assistant",
-    "descEn": "CISO Assistant command 17"
+    "cmd": "docker exec ciso-assistant-backend python manage.py showmigrations",
+    "descPt": "Ver estado das migrações",
+    "descEn": "View migration status"
   },
   {
-    "cmd": "ciso-assistant command 18",
-    "descPt": "Comando 18 do CISO Assistant",
-    "descEn": "CISO Assistant command 18"
+    "cmd": "curl http://localhost:8000/api/",
+    "descPt": "Testar endpoint da API",
+    "descEn": "Test API endpoint"
   },
   {
-    "cmd": "ciso-assistant command 19",
-    "descPt": "Comando 19 do CISO Assistant",
-    "descEn": "CISO Assistant command 19"
+    "cmd": "curl http://localhost:8000/api/iam/login/ -X POST -d '{\"email\":\"admin@example.com\",\"password\":\"admin\"}'",
+    "descPt": "Autenticar via API",
+    "descEn": "Authenticate via API"
   },
   {
-    "cmd": "ciso-assistant command 20",
-    "descPt": "Comando 20 do CISO Assistant",
-    "descEn": "CISO Assistant command 20"
+    "cmd": "docker exec ciso-assistant-backend pip list",
+    "descPt": "Listar pacotes Python instalados",
+    "descEn": "List installed Python packages"
   },
   {
-    "cmd": "ciso-assistant command 21",
-    "descPt": "Comando 21 do CISO Assistant",
-    "descEn": "CISO Assistant command 21"
+    "cmd": "docker exec ciso-assistant-backend python --version",
+    "descPt": "Ver versão do Python",
+    "descEn": "View Python version"
   },
   {
-    "cmd": "ciso-assistant command 22",
-    "descPt": "Comando 22 do CISO Assistant",
-    "descEn": "CISO Assistant command 22"
+    "cmd": "docker exec ciso-assistant-backend cat requirements.txt",
+    "descPt": "Ver dependências do projeto",
+    "descEn": "View project dependencies"
   },
   {
-    "cmd": "ciso-assistant command 23",
-    "descPt": "Comando 23 do CISO Assistant",
-    "descEn": "CISO Assistant command 23"
+    "cmd": "docker exec ciso-assistant-backend python manage.py test",
+    "descPt": "Executar testes unitários",
+    "descEn": "Run unit tests"
   },
   {
-    "cmd": "ciso-assistant command 24",
-    "descPt": "Comando 24 do CISO Assistant",
-    "descEn": "CISO Assistant command 24"
+    "cmd": "docker exec ciso-assistant-backend python manage.py dbshell",
+    "descPt": "Abrir shell da base de dados",
+    "descEn": "Open database shell"
   },
   {
-    "cmd": "ciso-assistant command 25",
-    "descPt": "Comando 25 do CISO Assistant",
-    "descEn": "CISO Assistant command 25"
+    "cmd": "docker compose exec backend cat .env",
+    "descPt": "Ver variáveis de ambiente",
+    "descEn": "View environment variables"
   },
   {
-    "cmd": "ciso-assistant command 26",
-    "descPt": "Comando 26 do CISO Assistant",
-    "descEn": "CISO Assistant command 26"
+    "cmd": "docker compose exec frontend cat /etc/nginx/nginx.conf",
+    "descPt": "Ver configuração Nginx do frontend",
+    "descEn": "View frontend Nginx configuration"
   },
   {
-    "cmd": "ciso-assistant command 27",
-    "descPt": "Comando 27 do CISO Assistant",
-    "descEn": "CISO Assistant command 27"
+    "cmd": "docker stats ciso-assistant-backend ciso-assistant-frontend",
+    "descPt": "Monitorizar recursos dos containers",
+    "descEn": "Monitor container resources"
   },
   {
-    "cmd": "ciso-assistant command 28",
-    "descPt": "Comando 28 do CISO Assistant",
-    "descEn": "CISO Assistant command 28"
+    "cmd": "docker volume ls | grep ciso",
+    "descPt": "Listar volumes Docker",
+    "descEn": "List Docker volumes"
   },
   {
-    "cmd": "ciso-assistant command 29",
-    "descPt": "Comando 29 do CISO Assistant",
-    "descEn": "CISO Assistant command 29"
+    "cmd": "docker network ls | grep ciso",
+    "descPt": "Listar redes Docker",
+    "descEn": "List Docker networks"
   },
   {
-    "cmd": "ciso-assistant command 30",
-    "descPt": "Comando 30 do CISO Assistant",
-    "descEn": "CISO Assistant command 30"
+    "cmd": "docker exec ciso-assistant-backend python manage.py check --deploy",
+    "descPt": "Verificar configuração de produção",
+    "descEn": "Check production configuration"
   },
   {
-    "cmd": "ciso-assistant command 31",
-    "descPt": "Comando 31 do CISO Assistant",
-    "descEn": "CISO Assistant command 31"
+    "cmd": "docker compose exec backend python manage.py export_library iso27001",
+    "descPt": "Exportar framework ISO 27001",
+    "descEn": "Export ISO 27001 framework"
   },
   {
-    "cmd": "ciso-assistant command 32",
-    "descPt": "Comando 32 do CISO Assistant",
-    "descEn": "CISO Assistant command 32"
+    "cmd": "docker compose exec backend python manage.py import_library nis2.yaml",
+    "descPt": "Importar framework NIS2",
+    "descEn": "Import NIS2 framework"
   },
   {
-    "cmd": "ciso-assistant command 33",
-    "descPt": "Comando 33 do CISO Assistant",
-    "descEn": "CISO Assistant command 33"
+    "cmd": "docker compose config",
+    "descPt": "Validar docker-compose.yml",
+    "descEn": "Validate docker-compose.yml"
   },
   {
-    "cmd": "ciso-assistant command 34",
-    "descPt": "Comando 34 do CISO Assistant",
-    "descEn": "CISO Assistant command 34"
+    "cmd": "docker exec ciso-assistant-backend ls core/fixtures/",
+    "descPt": "Listar fixtures disponíveis",
+    "descEn": "List available fixtures"
   },
   {
-    "cmd": "ciso-assistant command 35",
-    "descPt": "Comando 35 do CISO Assistant",
-    "descEn": "CISO Assistant command 35"
+    "cmd": "docker exec ciso-assistant-backend python manage.py makemigrations",
+    "descPt": "Criar novas migrações",
+    "descEn": "Create new migrations"
   },
   {
-    "cmd": "ciso-assistant command 36",
-    "descPt": "Comando 36 do CISO Assistant",
-    "descEn": "CISO Assistant command 36"
+    "cmd": "docker compose exec backend tail -f /var/log/gunicorn/error.log",
+    "descPt": "Monitorizar logs de erro Gunicorn",
+    "descEn": "Monitor Gunicorn error logs"
   },
   {
-    "cmd": "ciso-assistant command 37",
-    "descPt": "Comando 37 do CISO Assistant",
-    "descEn": "CISO Assistant command 37"
+    "cmd": "docker exec ciso-assistant-backend python manage.py inspectdb",
+    "descPt": "Inspecionar esquema da base de dados",
+    "descEn": "Inspect database schema"
   },
   {
-    "cmd": "ciso-assistant command 38",
-    "descPt": "Comando 38 do CISO Assistant",
-    "descEn": "CISO Assistant command 38"
+    "cmd": "docker exec ciso-assistant-backend python manage.py clearsessions",
+    "descPt": "Limpar sessões expiradas",
+    "descEn": "Clear expired sessions"
   },
   {
-    "cmd": "ciso-assistant command 39",
-    "descPt": "Comando 39 do CISO Assistant",
-    "descEn": "CISO Assistant command 39"
+    "cmd": "git -C ciso-assistant-community pull origin main",
+    "descPt": "Atualizar código fonte",
+    "descEn": "Update source code"
   },
   {
-    "cmd": "ciso-assistant command 40",
-    "descPt": "Comando 40 do CISO Assistant",
-    "descEn": "CISO Assistant command 40"
+    "cmd": "git -C ciso-assistant-community log --oneline -10",
+    "descPt": "Ver últimos 10 commits",
+    "descEn": "View last 10 commits"
   },
   {
-    "cmd": "ciso-assistant command 41",
-    "descPt": "Comando 41 do CISO Assistant",
-    "descEn": "CISO Assistant command 41"
+    "cmd": "docker exec ciso-assistant-backend du -sh /app/",
+    "descPt": "Ver tamanho da aplicação",
+    "descEn": "View application size"
   },
   {
-    "cmd": "ciso-assistant command 42",
-    "descPt": "Comando 42 do CISO Assistant",
-    "descEn": "CISO Assistant command 42"
+    "cmd": "docker exec ciso-assistant-backend cat /proc/1/environ | tr '\\0' '\\n'",
+    "descPt": "Ver variáveis de ambiente do processo",
+    "descEn": "View process environment variables"
   },
   {
-    "cmd": "ciso-assistant command 43",
-    "descPt": "Comando 43 do CISO Assistant",
-    "descEn": "CISO Assistant command 43"
+    "cmd": "docker compose exec db psql -U postgres -c '\\dt'",
+    "descPt": "Listar tabelas PostgreSQL",
+    "descEn": "List PostgreSQL tables"
   },
   {
-    "cmd": "ciso-assistant command 44",
-    "descPt": "Comando 44 do CISO Assistant",
-    "descEn": "CISO Assistant command 44"
+    "cmd": "docker compose exec db psql -U postgres -c 'SELECT count(*) FROM core_riskassessment;'",
+    "descPt": "Contar avaliações de risco",
+    "descEn": "Count risk assessments"
   },
   {
-    "cmd": "ciso-assistant command 45",
-    "descPt": "Comando 45 do CISO Assistant",
-    "descEn": "CISO Assistant command 45"
+    "cmd": "docker compose exec db pg_dump -U postgres ciso > backup.sql",
+    "descPt": "Backup PostgreSQL",
+    "descEn": "PostgreSQL backup"
   },
   {
-    "cmd": "ciso-assistant command 46",
-    "descPt": "Comando 46 do CISO Assistant",
-    "descEn": "CISO Assistant command 46"
+    "cmd": "docker compose exec db psql -U postgres ciso < backup.sql",
+    "descPt": "Restaurar backup PostgreSQL",
+    "descEn": "Restore PostgreSQL backup"
   },
   {
-    "cmd": "ciso-assistant command 47",
-    "descPt": "Comando 47 do CISO Assistant",
-    "descEn": "CISO Assistant command 47"
+    "cmd": "docker compose exec backend python manage.py generate_report --format pdf",
+    "descPt": "Gerar relatório PDF",
+    "descEn": "Generate PDF report"
   },
   {
-    "cmd": "ciso-assistant command 48",
-    "descPt": "Comando 48 do CISO Assistant",
-    "descEn": "CISO Assistant command 48"
+    "cmd": "docker compose exec backend python manage.py send_test_email",
+    "descPt": "Enviar email de teste",
+    "descEn": "Send test email"
   },
   {
-    "cmd": "ciso-assistant command 49",
-    "descPt": "Comando 49 do CISO Assistant",
-    "descEn": "CISO Assistant command 49"
+    "cmd": "docker exec ciso-assistant-backend cat /app/VERSION",
+    "descPt": "Ver versão do CISO Assistant",
+    "descEn": "View CISO Assistant version"
   },
   {
-    "cmd": "ciso-assistant command 50",
-    "descPt": "Comando 50 do CISO Assistant",
-    "descEn": "CISO Assistant command 50"
+    "cmd": "docker compose up -d --build",
+    "descPt": "Reconstruir e iniciar containers",
+    "descEn": "Rebuild and start containers"
   }
 ]

@@ -1,252 +1,252 @@
 [
   {
-    "cmd": "openrmf command 1",
-    "descPt": "Comando 1 do OpenRMF",
-    "descEn": "OpenRMF command 1"
+    "cmd": "git clone https://github.com/Cingulara/openrmf-web.git",
+    "descPt": "Clonar repositório OpenRMF",
+    "descEn": "Clone OpenRMF repository"
   },
   {
-    "cmd": "openrmf command 2",
-    "descPt": "Comando 2 do OpenRMF",
-    "descEn": "OpenRMF command 2"
+    "cmd": "docker-compose up -d",
+    "descPt": "Iniciar OpenRMF via Docker Compose",
+    "descEn": "Start OpenRMF via Docker Compose"
   },
   {
-    "cmd": "openrmf command 3",
-    "descPt": "Comando 3 do OpenRMF",
-    "descEn": "OpenRMF command 3"
+    "cmd": "docker-compose down",
+    "descPt": "Parar todos os serviços OpenRMF",
+    "descEn": "Stop all OpenRMF services"
   },
   {
-    "cmd": "openrmf command 4",
-    "descPt": "Comando 4 do OpenRMF",
-    "descEn": "OpenRMF command 4"
+    "cmd": "docker-compose logs -f",
+    "descPt": "Ver logs em tempo real",
+    "descEn": "View real-time logs"
   },
   {
-    "cmd": "openrmf command 5",
-    "descPt": "Comando 5 do OpenRMF",
-    "descEn": "OpenRMF command 5"
+    "cmd": "docker-compose restart",
+    "descPt": "Reiniciar todos os serviços",
+    "descEn": "Restart all services"
   },
   {
-    "cmd": "openrmf command 6",
-    "descPt": "Comando 6 do OpenRMF",
-    "descEn": "OpenRMF command 6"
+    "cmd": "docker-compose pull && docker-compose up -d",
+    "descPt": "Atualizar para última versão",
+    "descEn": "Update to latest version"
   },
   {
-    "cmd": "openrmf command 7",
-    "descPt": "Comando 7 do OpenRMF",
-    "descEn": "OpenRMF command 7"
+    "cmd": "docker exec -it openrmf-web bash",
+    "descPt": "Aceder ao shell do container web",
+    "descEn": "Access web container shell"
   },
   {
-    "cmd": "openrmf command 8",
-    "descPt": "Comando 8 do OpenRMF",
-    "descEn": "OpenRMF command 8"
+    "cmd": "docker exec -it openrmf-api bash",
+    "descPt": "Aceder ao shell do container API",
+    "descEn": "Access API container shell"
   },
   {
-    "cmd": "openrmf command 9",
-    "descPt": "Comando 9 do OpenRMF",
-    "descEn": "OpenRMF command 9"
+    "cmd": "curl http://localhost:8080/api/",
+    "descPt": "Testar endpoint da API",
+    "descEn": "Test API endpoint"
   },
   {
-    "cmd": "openrmf command 10",
-    "descPt": "Comando 10 do OpenRMF",
-    "descEn": "OpenRMF command 10"
+    "cmd": "curl http://localhost:8080/api/artifacts/",
+    "descPt": "Listar artefactos via API",
+    "descEn": "List artifacts via API"
   },
   {
-    "cmd": "openrmf command 11",
-    "descPt": "Comando 11 do OpenRMF",
-    "descEn": "OpenRMF command 11"
+    "cmd": "curl -X POST http://localhost:8080/api/artifacts/ -F 'file=@checklist.ckl'",
+    "descPt": "Importar checklist STIG via API",
+    "descEn": "Import STIG checklist via API"
   },
   {
-    "cmd": "openrmf command 12",
-    "descPt": "Comando 12 do OpenRMF",
-    "descEn": "OpenRMF command 12"
+    "cmd": "docker exec openrmf-mongo mongodump --out /backup/",
+    "descPt": "Fazer backup MongoDB",
+    "descEn": "Backup MongoDB"
   },
   {
-    "cmd": "openrmf command 13",
-    "descPt": "Comando 13 do OpenRMF",
-    "descEn": "OpenRMF command 13"
+    "cmd": "docker exec openrmf-mongo mongorestore /backup/",
+    "descPt": "Restaurar backup MongoDB",
+    "descEn": "Restore MongoDB backup"
   },
   {
-    "cmd": "openrmf command 14",
-    "descPt": "Comando 14 do OpenRMF",
-    "descEn": "OpenRMF command 14"
+    "cmd": "docker exec openrmf-mongo mongo --eval 'db.stats()'",
+    "descPt": "Ver estatísticas da base de dados",
+    "descEn": "View database statistics"
   },
   {
-    "cmd": "openrmf command 15",
-    "descPt": "Comando 15 do OpenRMF",
-    "descEn": "OpenRMF command 15"
+    "cmd": "docker exec openrmf-mongo mongo --eval 'show dbs'",
+    "descPt": "Listar bases de dados MongoDB",
+    "descEn": "List MongoDB databases"
   },
   {
-    "cmd": "openrmf command 16",
-    "descPt": "Comando 16 do OpenRMF",
-    "descEn": "OpenRMF command 16"
+    "cmd": "docker exec openrmf-mongo mongo openrmf --eval 'db.getCollectionNames()'",
+    "descPt": "Listar coleções MongoDB",
+    "descEn": "List MongoDB collections"
   },
   {
-    "cmd": "openrmf command 17",
-    "descPt": "Comando 17 do OpenRMF",
-    "descEn": "OpenRMF command 17"
+    "cmd": "docker exec openrmf-mongo mongo openrmf --eval 'db.artifacts.count()'",
+    "descPt": "Contar artefactos",
+    "descEn": "Count artifacts"
   },
   {
-    "cmd": "openrmf command 18",
-    "descPt": "Comando 18 do OpenRMF",
-    "descEn": "OpenRMF command 18"
+    "cmd": "docker exec openrmf-mongo mongo openrmf --eval 'db.artifacts.find().pretty()'",
+    "descPt": "Ver todos os artefactos",
+    "descEn": "View all artifacts"
   },
   {
-    "cmd": "openrmf command 19",
-    "descPt": "Comando 19 do OpenRMF",
-    "descEn": "OpenRMF command 19"
+    "cmd": "docker stats $(docker-compose ps -q)",
+    "descPt": "Monitorizar recursos de todos os containers",
+    "descEn": "Monitor all container resources"
   },
   {
-    "cmd": "openrmf command 20",
-    "descPt": "Comando 20 do OpenRMF",
-    "descEn": "OpenRMF command 20"
+    "cmd": "docker-compose config",
+    "descPt": "Validar ficheiro docker-compose.yml",
+    "descEn": "Validate docker-compose.yml"
   },
   {
-    "cmd": "openrmf command 21",
-    "descPt": "Comando 21 do OpenRMF",
-    "descEn": "OpenRMF command 21"
+    "cmd": "docker volume ls | grep openrmf",
+    "descPt": "Listar volumes Docker do OpenRMF",
+    "descEn": "List OpenRMF Docker volumes"
   },
   {
-    "cmd": "openrmf command 22",
-    "descPt": "Comando 22 do OpenRMF",
-    "descEn": "OpenRMF command 22"
+    "cmd": "docker network ls | grep openrmf",
+    "descPt": "Listar redes Docker do OpenRMF",
+    "descEn": "List OpenRMF Docker networks"
   },
   {
-    "cmd": "openrmf command 23",
-    "descPt": "Comando 23 do OpenRMF",
-    "descEn": "OpenRMF command 23"
+    "cmd": "docker exec openrmf-api cat appsettings.json",
+    "descPt": "Ver configuração da API",
+    "descEn": "View API configuration"
   },
   {
-    "cmd": "openrmf command 24",
-    "descPt": "Comando 24 do OpenRMF",
-    "descEn": "OpenRMF command 24"
+    "cmd": "docker exec openrmf-web cat /etc/nginx/nginx.conf",
+    "descPt": "Ver configuração Nginx",
+    "descEn": "View Nginx configuration"
   },
   {
-    "cmd": "openrmf command 25",
-    "descPt": "Comando 25 do OpenRMF",
-    "descEn": "OpenRMF command 25"
+    "cmd": "docker exec openrmf-web nginx -t",
+    "descPt": "Testar configuração Nginx",
+    "descEn": "Test Nginx configuration"
   },
   {
-    "cmd": "openrmf command 26",
-    "descPt": "Comando 26 do OpenRMF",
-    "descEn": "OpenRMF command 26"
+    "cmd": "curl http://localhost:8080/api/reports/",
+    "descPt": "Gerar relatórios via API",
+    "descEn": "Generate reports via API"
   },
   {
-    "cmd": "openrmf command 27",
-    "descPt": "Comando 27 do OpenRMF",
-    "descEn": "OpenRMF command 27"
+    "cmd": "curl http://localhost:8080/api/systems/",
+    "descPt": "Listar sistemas monitorizados",
+    "descEn": "List monitored systems"
   },
   {
-    "cmd": "openrmf command 28",
-    "descPt": "Comando 28 do OpenRMF",
-    "descEn": "OpenRMF command 28"
+    "cmd": "docker exec openrmf-api dotnet --version",
+    "descPt": "Ver versão do .NET",
+    "descEn": "View .NET version"
   },
   {
-    "cmd": "openrmf command 29",
-    "descPt": "Comando 29 do OpenRMF",
-    "descEn": "OpenRMF command 29"
+    "cmd": "docker exec openrmf-nats nats-server --version",
+    "descPt": "Ver versão do NATS Server",
+    "descEn": "View NATS Server version"
   },
   {
-    "cmd": "openrmf command 30",
-    "descPt": "Comando 30 do OpenRMF",
-    "descEn": "OpenRMF command 30"
+    "cmd": "docker exec openrmf-api ls /app/",
+    "descPt": "Listar ficheiros da aplicação",
+    "descEn": "List application files"
   },
   {
-    "cmd": "openrmf command 31",
-    "descPt": "Comando 31 do OpenRMF",
-    "descEn": "OpenRMF command 31"
+    "cmd": "docker-compose exec api cat /app/openrmf-api.log | tail -50",
+    "descPt": "Ver últimas 50 linhas de log da API",
+    "descEn": "View last 50 API log lines"
   },
   {
-    "cmd": "openrmf command 32",
-    "descPt": "Comando 32 do OpenRMF",
-    "descEn": "OpenRMF command 32"
+    "cmd": "docker inspect openrmf-mongo --format='{{.State.Status}}'",
+    "descPt": "Ver estado do container MongoDB",
+    "descEn": "View MongoDB container status"
   },
   {
-    "cmd": "openrmf command 33",
-    "descPt": "Comando 33 do OpenRMF",
-    "descEn": "OpenRMF command 33"
+    "cmd": "docker exec openrmf-mongo mongo openrmf --eval 'db.systems.find()'",
+    "descPt": "Listar sistemas na BD",
+    "descEn": "List systems in DB"
   },
   {
-    "cmd": "openrmf command 34",
-    "descPt": "Comando 34 do OpenRMF",
-    "descEn": "OpenRMF command 34"
+    "cmd": "docker exec openrmf-mongo mongo openrmf --eval 'db.checklists.count()'",
+    "descPt": "Contar checklists importadas",
+    "descEn": "Count imported checklists"
   },
   {
-    "cmd": "openrmf command 35",
-    "descPt": "Comando 35 do OpenRMF",
-    "descEn": "OpenRMF command 35"
+    "cmd": "docker exec openrmf-api curl -s http://localhost:9090/healthz",
+    "descPt": "Verificar saúde da API",
+    "descEn": "Check API health"
   },
   {
-    "cmd": "openrmf command 36",
-    "descPt": "Comando 36 do OpenRMF",
-    "descEn": "OpenRMF command 36"
+    "cmd": "docker exec openrmf-keycloak /opt/jboss/keycloak/bin/kcadm.sh config credentials",
+    "descPt": "Configurar Keycloak CLI",
+    "descEn": "Configure Keycloak CLI"
   },
   {
-    "cmd": "openrmf command 37",
-    "descPt": "Comando 37 do OpenRMF",
-    "descEn": "OpenRMF command 37"
+    "cmd": "docker exec openrmf-keycloak cat /opt/jboss/keycloak/standalone/configuration/standalone.xml",
+    "descPt": "Ver configuração Keycloak",
+    "descEn": "View Keycloak configuration"
   },
   {
-    "cmd": "openrmf command 38",
-    "descPt": "Comando 38 do OpenRMF",
-    "descEn": "OpenRMF command 38"
+    "cmd": "docker-compose exec mongo mongoexport --db openrmf --collection artifacts --out /tmp/export.json",
+    "descPt": "Exportar artefactos para JSON",
+    "descEn": "Export artifacts to JSON"
   },
   {
-    "cmd": "openrmf command 39",
-    "descPt": "Comando 39 do OpenRMF",
-    "descEn": "OpenRMF command 39"
+    "cmd": "docker-compose exec mongo mongoimport --db openrmf --collection artifacts --file /tmp/import.json",
+    "descPt": "Importar artefactos de JSON",
+    "descEn": "Import artifacts from JSON"
   },
   {
-    "cmd": "openrmf command 40",
-    "descPt": "Comando 40 do OpenRMF",
-    "descEn": "OpenRMF command 40"
+    "cmd": "docker exec openrmf-web du -sh /usr/share/nginx/html/",
+    "descPt": "Ver tamanho dos ficheiros web",
+    "descEn": "View web files size"
   },
   {
-    "cmd": "openrmf command 41",
-    "descPt": "Comando 41 do OpenRMF",
-    "descEn": "OpenRMF command 41"
+    "cmd": "docker exec openrmf-api env | sort",
+    "descPt": "Ver variáveis de ambiente da API",
+    "descEn": "View API environment variables"
   },
   {
-    "cmd": "openrmf command 42",
-    "descPt": "Comando 42 do OpenRMF",
-    "descEn": "OpenRMF command 42"
+    "cmd": "docker exec openrmf-mongo mongo openrmf --eval 'db.repairDatabase()'",
+    "descPt": "Reparar base de dados MongoDB",
+    "descEn": "Repair MongoDB database"
   },
   {
-    "cmd": "openrmf command 43",
-    "descPt": "Comando 43 do OpenRMF",
-    "descEn": "OpenRMF command 43"
+    "cmd": "docker-compose top",
+    "descPt": "Ver processos de todos os containers",
+    "descEn": "View all container processes"
   },
   {
-    "cmd": "openrmf command 44",
-    "descPt": "Comando 44 do OpenRMF",
-    "descEn": "OpenRMF command 44"
+    "cmd": "docker system df",
+    "descPt": "Ver utilização de disco Docker",
+    "descEn": "View Docker disk usage"
   },
   {
-    "cmd": "openrmf command 45",
-    "descPt": "Comando 45 do OpenRMF",
-    "descEn": "OpenRMF command 45"
+    "cmd": "docker exec openrmf-nats cat /etc/nats/nats-server.conf",
+    "descPt": "Ver configuração NATS",
+    "descEn": "View NATS configuration"
   },
   {
-    "cmd": "openrmf command 46",
-    "descPt": "Comando 46 do OpenRMF",
-    "descEn": "OpenRMF command 46"
+    "cmd": "docker exec openrmf-api cat /app/Properties/launchSettings.json",
+    "descPt": "Ver configuração de arranque",
+    "descEn": "View launch settings"
   },
   {
-    "cmd": "openrmf command 47",
-    "descPt": "Comando 47 do OpenRMF",
-    "descEn": "OpenRMF command 47"
+    "cmd": "docker-compose exec api dotnet openrmf-api.dll --version",
+    "descPt": "Ver versão da API OpenRMF",
+    "descEn": "View OpenRMF API version"
   },
   {
-    "cmd": "openrmf command 48",
-    "descPt": "Comando 48 do OpenRMF",
-    "descEn": "OpenRMF command 48"
+    "cmd": "docker-compose exec mongo mongo --eval 'db.serverStatus()'",
+    "descPt": "Ver estado do servidor MongoDB",
+    "descEn": "View MongoDB server status"
   },
   {
-    "cmd": "openrmf command 49",
-    "descPt": "Comando 49 do OpenRMF",
-    "descEn": "OpenRMF command 49"
+    "cmd": "docker exec openrmf-web cat /var/log/nginx/access.log | tail -20",
+    "descPt": "Ver últimos acessos web",
+    "descEn": "View last web accesses"
   },
   {
-    "cmd": "openrmf command 50",
-    "descPt": "Comando 50 do OpenRMF",
-    "descEn": "OpenRMF command 50"
+    "cmd": "docker exec openrmf-api ps aux",
+    "descPt": "Listar processos na API",
+    "descEn": "List API processes"
   }
 ]
