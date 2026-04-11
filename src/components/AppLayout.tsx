@@ -90,11 +90,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
               <SidebarTrigger className="text-muted-foreground hover:text-foreground" />
               <LanguageToggle />
               <button
-                onClick={handleAIUpdate}
-                className="flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary/20 transition-colors"
-                title={t("Atualizar conteúdo com IA", "Update content with AI")}
+                onClick={handleUpdateContent}
+                disabled={updating}
+                className="flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary/20 transition-colors disabled:opacity-50"
+                title={t("Atualizar conteúdos", "Update content")}
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <Sparkles className={`h-3.5 w-3.5 ${updating ? "animate-spin" : ""}`} />
                 {t("Atualizar Conteúdos", "Update Content")}
               </button>
             </div>
