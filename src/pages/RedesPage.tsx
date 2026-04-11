@@ -6,18 +6,6 @@ import { CommandList, Command } from "@/components/CommandList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Wifi, Shield, Server, Globe, Lock } from "lucide-react";
 
-const networkFlashcards: Flashcard[] = [
-  { frontPt: "O que é o modelo OSI?", frontEn: "What is the OSI model?", backPt: "Modelo de referência com 7 camadas que descreve como os dados são transmitidos numa rede: Física, Ligação de Dados, Rede, Transporte, Sessão, Apresentação, Aplicação.", backEn: "Reference model with 7 layers describing how data is transmitted in a network: Physical, Data Link, Network, Transport, Session, Presentation, Application." },
-  { frontPt: "Qual a diferença entre TCP e UDP?", frontEn: "What's the difference between TCP and UDP?", backPt: "TCP é orientado à conexão, garante entrega e ordem. UDP é sem conexão, mais rápido mas sem garantia de entrega.", backEn: "TCP is connection-oriented, guarantees delivery and order. UDP is connectionless, faster but no delivery guarantee." },
-  { frontPt: "O que é uma VLAN?", frontEn: "What is a VLAN?", backPt: "Virtual LAN — segmenta logicamente uma rede física em redes isoladas. Melhora segurança e performance.", backEn: "Virtual LAN — logically segments a physical network into isolated networks. Improves security and performance." },
-  { frontPt: "O que é NAT?", frontEn: "What is NAT?", backPt: "Network Address Translation — traduz endereços IP privados para públicos.", backEn: "Network Address Translation — translates private IP addresses to public." },
-  { frontPt: "O que é uma ACL?", frontEn: "What is an ACL?", backPt: "Access Control List — lista de regras num router ou firewall que permite ou nega tráfego.", backEn: "Access Control List — list of rules on a router or firewall that permits or denies traffic." },
-  { frontPt: "O que é 802.1X?", frontEn: "What is 802.1X?", backPt: "Protocolo de autenticação de acesso à rede baseado em portas.", backEn: "Port-based network access authentication protocol." },
-  { frontPt: "O que é um ataque Man-in-the-Middle?", frontEn: "What is a Man-in-the-Middle attack?", backPt: "Ataque onde o atacante interceta comunicações entre duas partes.", backEn: "Attack where the attacker intercepts communications between two parties." },
-  { frontPt: "O que é ARP Spoofing?", frontEn: "What is ARP Spoofing?", backPt: "Ataque com mensagens ARP falsas para intercetar tráfego.", backEn: "Attack with fake ARP messages to intercept traffic." },
-  { frontPt: "O que é subnetting?", frontEn: "What is subnetting?", backPt: "Divisão de uma rede IP em sub-redes menores usando máscaras de sub-rede.", backEn: "Division of an IP network into smaller subnets using subnet masks." },
-  { frontPt: "O que é um IDS vs IPS?", frontEn: "What is IDS vs IPS?", backPt: "IDS deteta e alerta. IPS deteta e bloqueia automaticamente.", backEn: "IDS detects and alerts. IPS detects and automatically blocks." },
-];
 
 const networkTopics = [
   {
@@ -138,7 +126,7 @@ export default function RedesPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck cards={networkFlashcards} titlePt="Flashcards — Redes" titleEn="Flashcards — Networking" />
+          <FlashcardDeck jsonPath="/flashcard-data/redes.json" titlePt="Flashcards — Redes (1000)" titleEn="Flashcards — Networking (1000)" />
         </TabsContent>
 
         <TabsContent value="recursos" className="space-y-4 mt-6">

@@ -242,23 +242,6 @@ const xdrPlatforms: ToolDef[] = [
   },
 ];
 
-const siemFlashcards: Flashcard[] = [
-  { frontPt: "O que é um SIEM?", frontEn: "What is a SIEM?", backPt: "Sistema que recolhe, normaliza e correlaciona logs de múltiplas fontes para detetar ameaças em tempo real.", backEn: "System that collects, normalizes and correlates logs from multiple sources to detect threats in real-time." },
-  { frontPt: "O que é SPL?", frontEn: "What is SPL?", backPt: "Search Processing Language — linguagem do Splunk para pesquisas e análise de dados.", backEn: "Search Processing Language — Splunk's language for data search and analysis." },
-  { frontPt: "O que é correlação de eventos?", frontEn: "What is event correlation?", backPt: "Análise de múltiplos eventos de diferentes fontes para identificar padrões de incidentes de segurança.", backEn: "Analysis of multiple events from different sources to identify security incident patterns." },
-  { frontPt: "O que são Beats (ELK)?", frontEn: "What are Beats (ELK)?", backPt: "Agentes leves de recolha: Filebeat (logs), Metricbeat (métricas), Packetbeat (rede), Winlogbeat (Windows).", backEn: "Lightweight collection agents: Filebeat (logs), Metricbeat (metrics), Packetbeat (network), Winlogbeat (Windows)." },
-  { frontPt: "O que é um EDR?", frontEn: "What is an EDR?", backPt: "Endpoint Detection and Response — solução que monitoriza endpoints para detetar e responder a ameaças.", backEn: "Endpoint Detection and Response — solution monitoring endpoints to detect and respond to threats." },
-  { frontPt: "O que é XDR?", frontEn: "What is XDR?", backPt: "Extended Detection and Response — evolução do EDR que integra dados de múltiplas fontes (rede, email, cloud, endpoint).", backEn: "Extended Detection and Response — evolution of EDR integrating data from multiple sources (network, email, cloud, endpoint)." },
-  { frontPt: "O que é SOAR?", frontEn: "What is SOAR?", backPt: "Security Orchestration, Automation and Response — plataforma que automatiza a resposta a incidentes.", backEn: "Security Orchestration, Automation and Response — platform that automates incident response." },
-  { frontPt: "O que é o n8n?", frontEn: "What is n8n?", backPt: "Plataforma open-source de automação de workflows, usada em segurança para orquestrar respostas automatizadas.", backEn: "Open-source workflow automation platform, used in security for orchestrating automated responses." },
-  { frontPt: "O que é o TheHive?", frontEn: "What is TheHive?", backPt: "Plataforma open-source de resposta a incidentes com gestão de casos, integração com MISP e Cortex.", backEn: "Open-source incident response platform with case management, MISP and Cortex integration." },
-  { frontPt: "O que é o OSSEC?", frontEn: "What is OSSEC?", backPt: "Sistema HIDS open-source para monitorização de logs, integridade de ficheiros e deteção de rootkits.", backEn: "Open-source HIDS for log monitoring, file integrity and rootkit detection." },
-  { frontPt: "O que é KQL?", frontEn: "What is KQL?", backPt: "Kibana Query Language — linguagem de pesquisa usada no Elastic/Kibana e Microsoft Defender.", backEn: "Kibana Query Language — search language used in Elastic/Kibana and Microsoft Defender." },
-  { frontPt: "O que é XQL?", frontEn: "What is XQL?", backPt: "Linguagem de query do Cortex XDR da Palo Alto Networks para threat hunting.", backEn: "Palo Alto Networks Cortex XDR query language for threat hunting." },
-  { frontPt: "O que é S1QL?", frontEn: "What is S1QL?", backPt: "Linguagem de query do SentinelOne Deep Visibility para pesquisa de eventos de segurança.", backEn: "SentinelOne Deep Visibility query language for security event search." },
-  { frontPt: "O que é AQL?", frontEn: "What is AQL?", backPt: "Ariel Query Language — linguagem de pesquisa do IBM QRadar.", backEn: "Ariel Query Language — IBM QRadar's search language." },
-  { frontPt: "O que é RTR no CrowdStrike?", frontEn: "What is RTR in CrowdStrike?", backPt: "Real Time Response — funcionalidade que permite acesso remoto ao endpoint para resposta a incidentes.", backEn: "Real Time Response — feature allowing remote endpoint access for incident response." },
-];
 
 function ToolCard({ tool, commandsData, t }: { tool: ToolDef; commandsData: Record<string, Command[]>; t: (pt: string, en: string) => string }) {
   return (
@@ -391,7 +374,7 @@ export default function SIEMPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck cards={siemFlashcards} titlePt="Flashcards — EDR/XDR/SIEM/SOAR" titleEn="Flashcards — EDR/XDR/SIEM/SOAR" />
+          <FlashcardDeck jsonPath="/flashcard-data/siem.json" titlePt="Flashcards — EDR/XDR/SIEM/SOAR (1000)" titleEn="Flashcards — EDR/XDR/SIEM/SOAR (1000)" />
         </TabsContent>
       </Tabs>
     </div>

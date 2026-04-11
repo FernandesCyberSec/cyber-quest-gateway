@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { QuizCard, QuizQuestion } from "@/components/QuizCard";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { CommandList, Command } from "@/components/CommandList";
 import { ConfigPdfButton } from "@/components/ConfigPdfButton";
 
@@ -142,6 +143,7 @@ export default function KaliParrotPage() {
           <TabsTrigger value="linux-cli">{t("Comandos Linux", "Linux Commands")}</TabsTrigger>
           <TabsTrigger value="quiz-kali">{t("Quiz Kali", "Kali Quiz")}</TabsTrigger>
           <TabsTrigger value="quiz-parrot">{t("Quiz Parrot", "Parrot Quiz")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
         {distros.map((d) => (
@@ -217,6 +219,10 @@ export default function KaliParrotPage() {
 
         <TabsContent value="quiz-parrot" className="space-y-6 mt-6">
           <QuizCard jsonPath="/quiz-data/kali-parrot.json" titlePt="Quiz Parrot OS (1000 Perguntas)" titleEn="Parrot OS Quiz (1000 Questions)" sessionSize={20} />
+        </TabsContent>
+
+        <TabsContent value="flashcards" className="mt-6">
+          <FlashcardDeck jsonPath="/flashcard-data/kali-parrot.json" titlePt="Flashcards — Kali & Parrot (1000)" titleEn="Flashcards — Kali & Parrot (1000)" />
         </TabsContent>
       </Tabs>
     </div>
