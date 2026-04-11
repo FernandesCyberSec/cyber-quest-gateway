@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "shodan init <API_KEY>",
+    "descPt": "Configurar API key",
+    "descEn": "Configure API key"
+  },
+  {
+    "cmd": "shodan info",
+    "descPt": "Ver informação da conta e créditos",
+    "descEn": "View account info and credits"
+  },
+  {
+    "cmd": "shodan search <query>",
+    "descPt": "Pesquisar dispositivos",
+    "descEn": "Search devices"
+  },
+  {
+    "cmd": "shodan host <IP>",
+    "descPt": "Ver detalhes de um IP",
+    "descEn": "View IP details"
+  },
+  {
+    "cmd": "shodan count <query>",
+    "descPt": "Contar resultados de uma pesquisa",
+    "descEn": "Count search results"
+  },
+  {
+    "cmd": "shodan download <file> <query>",
+    "descPt": "Descarregar resultados de pesquisa",
+    "descEn": "Download search results"
+  },
+  {
+    "cmd": "shodan parse <file>",
+    "descPt": "Analisar ficheiro de resultados",
+    "descEn": "Parse results file"
+  },
+  {
+    "cmd": "shodan scan submit <IPs>",
+    "descPt": "Solicitar scan de IPs",
+    "descEn": "Request IP scan"
+  },
+  {
+    "cmd": "shodan scan list",
+    "descPt": "Listar scans em curso",
+    "descEn": "List ongoing scans"
+  },
+  {
+    "cmd": "shodan domain <domain>",
+    "descPt": "Ver informação DNS de domínio",
+    "descEn": "View domain DNS info"
+  },
+  {
+    "cmd": "shodan myip",
+    "descPt": "Ver o seu IP público",
+    "descEn": "View your public IP"
+  },
+  {
+    "cmd": "shodan stats <query>",
+    "descPt": "Ver estatísticas de uma pesquisa",
+    "descEn": "View search statistics"
+  },
+  {
+    "cmd": "shodan honeyscore <IP>",
+    "descPt": "Verificar se IP é honeypot",
+    "descEn": "Check if IP is honeypot"
+  },
+  {
+    "cmd": "shodan alert create <name> <IP>",
+    "descPt": "Criar alerta para IP",
+    "descEn": "Create alert for IP"
+  },
+  {
+    "cmd": "shodan alert list",
+    "descPt": "Listar alertas configurados",
+    "descEn": "List configured alerts"
+  },
+  {
+    "cmd": "shodan alert delete <id>",
+    "descPt": "Eliminar alerta",
+    "descEn": "Delete alert"
+  },
+  {
+    "cmd": "shodan radar",
+    "descPt": "Ver mapa de resultados em tempo real",
+    "descEn": "View real-time results map"
+  },
+  {
+    "cmd": "shodan version",
+    "descPt": "Ver versão do CLI",
+    "descEn": "View CLI version"
+  },
+  {
+    "cmd": "shodan org",
+    "descPt": "Ver informação da organização",
+    "descEn": "View organization info"
+  },
+  {
+    "cmd": "port:22",
+    "descPt": "Filtro: dispositivos com porta 22 aberta",
+    "descEn": "Filter: devices with port 22 open"
+  },
+  {
+    "cmd": "port:80,443",
+    "descPt": "Filtro: servidores web",
+    "descEn": "Filter: web servers"
+  },
+  {
+    "cmd": "country:PT",
+    "descPt": "Filtro: dispositivos em Portugal",
+    "descEn": "Filter: devices in Portugal"
+  },
+  {
+    "cmd": "city:\"Lisbon\"",
+    "descPt": "Filtro: dispositivos em Lisboa",
+    "descEn": "Filter: devices in Lisbon"
+  },
+  {
+    "cmd": "org:\"Microsoft\"",
+    "descPt": "Filtro: dispositivos da Microsoft",
+    "descEn": "Filter: Microsoft devices"
+  },
+  {
+    "cmd": "os:\"Windows\"",
+    "descPt": "Filtro: sistemas Windows",
+    "descEn": "Filter: Windows systems"
+  },
+  {
+    "cmd": "product:\"Apache\"",
+    "descPt": "Filtro: servidores Apache",
+    "descEn": "Filter: Apache servers"
+  },
+  {
+    "cmd": "vuln:CVE-2021-44228",
+    "descPt": "Filtro: dispositivos vulneráveis a Log4Shell",
+    "descEn": "Filter: devices vulnerable to Log4Shell"
+  },
+  {
+    "cmd": "has_screenshot:true",
+    "descPt": "Filtro: dispositivos com screenshot",
+    "descEn": "Filter: devices with screenshot"
+  },
+  {
+    "cmd": "ssl.cert.subject.CN:\"example.com\"",
+    "descPt": "Filtro: certificados SSL de domínio",
+    "descEn": "Filter: SSL certificates for domain"
+  },
+  {
+    "cmd": "http.title:\"Dashboard\"",
+    "descPt": "Filtro: páginas com título Dashboard",
+    "descEn": "Filter: pages with Dashboard title"
+  },
+  {
+    "cmd": "net:192.168.0.0/16",
+    "descPt": "Filtro: rede específica",
+    "descEn": "Filter: specific network"
+  },
+  {
+    "cmd": "before:01/01/2024",
+    "descPt": "Filtro: resultados antes de data",
+    "descEn": "Filter: results before date"
+  },
+  {
+    "cmd": "after:01/01/2024",
+    "descPt": "Filtro: resultados após data",
+    "descEn": "Filter: results after date"
+  },
+  {
+    "cmd": "http.status:200",
+    "descPt": "Filtro: servidores com status 200",
+    "descEn": "Filter: servers with status 200"
+  },
+  {
+    "cmd": "ssl:true",
+    "descPt": "Filtro: serviços com SSL",
+    "descEn": "Filter: services with SSL"
+  },
+  {
+    "cmd": "isp:\"Vodafone\"",
+    "descPt": "Filtro: ISP específico",
+    "descEn": "Filter: specific ISP"
+  },
+  {
+    "cmd": "asn:AS1234",
+    "descPt": "Filtro: ASN específico",
+    "descEn": "Filter: specific ASN"
+  },
+  {
+    "cmd": "hostname:example.com",
+    "descPt": "Filtro: hostname específico",
+    "descEn": "Filter: specific hostname"
+  },
+  {
+    "cmd": "http.component:\"WordPress\"",
+    "descPt": "Filtro: sites WordPress",
+    "descEn": "Filter: WordPress sites"
+  },
+  {
+    "cmd": "tag:\"ics\"",
+    "descPt": "Filtro: sistemas de controlo industrial",
+    "descEn": "Filter: industrial control systems"
+  },
+  {
+    "cmd": "shodan convert <file> kml",
+    "descPt": "Converter resultados para KML (Google Earth)",
+    "descEn": "Convert results to KML (Google Earth)"
+  },
+  {
+    "cmd": "shodan convert <file> csv",
+    "descPt": "Converter resultados para CSV",
+    "descEn": "Convert results to CSV"
+  },
+  {
+    "cmd": "shodan scan status <id>",
+    "descPt": "Ver estado de um scan",
+    "descEn": "View scan status"
+  },
+  {
+    "cmd": "shodan data list",
+    "descPt": "Listar datasets disponíveis",
+    "descEn": "List available datasets"
+  },
+  {
+    "cmd": "shodan data download <dataset>",
+    "descPt": "Descarregar dataset",
+    "descEn": "Download dataset"
+  },
+  {
+    "cmd": "http.favicon.hash:<hash>",
+    "descPt": "Filtro: favicon hash específico",
+    "descEn": "Filter: specific favicon hash"
+  },
+  {
+    "cmd": "bitcoin.ip_count:>0",
+    "descPt": "Filtro: nós Bitcoin",
+    "descEn": "Filter: Bitcoin nodes"
+  },
+  {
+    "cmd": "webcam",
+    "descPt": "Filtro: webcams expostas",
+    "descEn": "Filter: exposed webcams"
+  },
+  {
+    "cmd": "screenshot.label:\"login\"",
+    "descPt": "Filtro: páginas de login",
+    "descEn": "Filter: login pages"
+  },
+  {
+    "cmd": "shodan alert triggers",
+    "descPt": "Listar triggers de alerta disponíveis",
+    "descEn": "List available alert triggers"
+  }
+]

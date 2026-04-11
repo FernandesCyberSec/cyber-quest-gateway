@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "theHarvester -d <domain> -b google",
+    "descPt": "Pesquisar domínio no Google",
+    "descEn": "Search domain on Google"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b bing",
+    "descPt": "Pesquisar domínio no Bing",
+    "descEn": "Search domain on Bing"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b linkedin",
+    "descPt": "Pesquisar no LinkedIn",
+    "descEn": "Search on LinkedIn"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b all",
+    "descPt": "Pesquisar em todas as fontes",
+    "descEn": "Search all sources"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -l 500",
+    "descPt": "Limitar a 500 resultados",
+    "descEn": "Limit to 500 results"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b shodan",
+    "descPt": "Pesquisar no Shodan",
+    "descEn": "Search on Shodan"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b virustotal",
+    "descPt": "Pesquisar no VirusTotal",
+    "descEn": "Search on VirusTotal"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b crtsh",
+    "descPt": "Pesquisar certificados CT",
+    "descEn": "Search CT certificates"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -f output.html",
+    "descPt": "Exportar resultados para HTML",
+    "descEn": "Export results to HTML"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -f output.xml",
+    "descPt": "Exportar resultados para XML",
+    "descEn": "Export results to XML"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b dnsdumpster",
+    "descPt": "Pesquisar no DNSdumpster",
+    "descEn": "Search on DNSdumpster"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b duckduckgo",
+    "descPt": "Pesquisar no DuckDuckGo",
+    "descEn": "Search on DuckDuckGo"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b yahoo",
+    "descPt": "Pesquisar no Yahoo",
+    "descEn": "Search on Yahoo"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b baidu",
+    "descPt": "Pesquisar no Baidu",
+    "descEn": "Search on Baidu"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b threatcrowd",
+    "descPt": "Pesquisar no ThreatCrowd",
+    "descEn": "Search on ThreatCrowd"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b hunter",
+    "descPt": "Pesquisar no Hunter.io",
+    "descEn": "Search on Hunter.io"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b securityTrails",
+    "descPt": "Pesquisar no SecurityTrails",
+    "descEn": "Search on SecurityTrails"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b sublist3r",
+    "descPt": "Pesquisar subdomínios com Sublist3r",
+    "descEn": "Search subdomains with Sublist3r"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b bufferoverun",
+    "descPt": "Pesquisar no BufferOverRun",
+    "descEn": "Search on BufferOverRun"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b certspotter",
+    "descPt": "Pesquisar no CertSpotter",
+    "descEn": "Search on CertSpotter"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b hackertarget",
+    "descPt": "Pesquisar no HackerTarget",
+    "descEn": "Search on HackerTarget"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b otx",
+    "descPt": "Pesquisar no AlienVault OTX",
+    "descEn": "Search on AlienVault OTX"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b rapiddns",
+    "descPt": "Pesquisar no RapidDNS",
+    "descEn": "Search on RapidDNS"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b threatminer",
+    "descPt": "Pesquisar no ThreatMiner",
+    "descEn": "Search on ThreatMiner"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b urlscan",
+    "descPt": "Pesquisar no URLScan.io",
+    "descEn": "Search on URLScan.io"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b github-code",
+    "descPt": "Pesquisar código no GitHub",
+    "descEn": "Search code on GitHub"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b anubis",
+    "descPt": "Pesquisar no Anubis-DB",
+    "descEn": "Search on Anubis-DB"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -s",
+    "descPt": "Usar motor de pesquisa Shodan para hosts",
+    "descEn": "Use Shodan search engine for hosts"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -v",
+    "descPt": "Verificação DNS de subdomínios",
+    "descEn": "DNS verification of subdomains"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -t",
+    "descPt": "Realizar DNS TLD expansion",
+    "descEn": "Perform DNS TLD expansion"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -n",
+    "descPt": "Realizar DNS brute force",
+    "descEn": "Perform DNS brute force"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -c",
+    "descPt": "Realizar DNS brute force com dicionário",
+    "descEn": "Perform DNS brute force with dictionary"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -p",
+    "descPt": "Scan de portas dos hosts encontrados",
+    "descEn": "Port scan discovered hosts"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b google -g",
+    "descPt": "Usar Google dorks",
+    "descEn": "Use Google dorks"
+  },
+  {
+    "cmd": "theHarvester --help",
+    "descPt": "Ver ajuda e opções",
+    "descEn": "View help and options"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b bing -l 200 -S 0",
+    "descPt": "Bing com offset 0 e limite 200",
+    "descEn": "Bing with offset 0 and limit 200"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b google -l 100 -S 100",
+    "descPt": "Google começando no resultado 100",
+    "descEn": "Google starting at result 100"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b all -f report",
+    "descPt": "Pesquisa completa com relatório",
+    "descEn": "Full search with report"
+  },
+  {
+    "cmd": "pip install theHarvester",
+    "descPt": "Instalar theHarvester via pip",
+    "descEn": "Install theHarvester via pip"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b intelx",
+    "descPt": "Pesquisar no Intelligence X",
+    "descEn": "Search on Intelligence X"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b pentesttools",
+    "descPt": "Pesquisar no PentestTools",
+    "descEn": "Search on PentestTools"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b projectdiscovery",
+    "descPt": "Pesquisar no ProjectDiscovery",
+    "descEn": "Search on ProjectDiscovery"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b zoomeye",
+    "descPt": "Pesquisar no ZoomEye",
+    "descEn": "Search on ZoomEye"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b fullhunt",
+    "descPt": "Pesquisar no FullHunt",
+    "descEn": "Search on FullHunt"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b binaryedge",
+    "descPt": "Pesquisar no BinaryEdge",
+    "descEn": "Search on BinaryEdge"
+  },
+  {
+    "cmd": "cat api-keys.yaml",
+    "descPt": "Ver configuração de API keys",
+    "descEn": "View API keys configuration"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b all -v -n",
+    "descPt": "Pesquisa completa com verificação DNS",
+    "descEn": "Full search with DNS verification"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b google,bing,linkedin",
+    "descPt": "Pesquisar em múltiplas fontes",
+    "descEn": "Search multiple sources"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b tomba",
+    "descPt": "Pesquisar no Tomba.io",
+    "descEn": "Search on Tomba.io"
+  },
+  {
+    "cmd": "theHarvester -d <domain> -b rocketreach",
+    "descPt": "Pesquisar no RocketReach",
+    "descEn": "Search on RocketReach"
+  }
+]
