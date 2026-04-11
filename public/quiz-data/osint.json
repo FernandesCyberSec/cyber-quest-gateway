@@ -2,256 +2,378 @@
   {
     "questionPt": "O que significa OSINT?",
     "questionEn": "What does OSINT stand for?",
-    "optionsPt": [
-      "Open Source Intelligence",
-      "Online Security Intelligence Network",
-      "Operational Security Investigation",
-      "Open System Internet"
+    "options": [
+      { "pt": "Open Source Intelligence", "en": "Open Source Intelligence" },
+      { "pt": "Online Security Intelligence Network", "en": "Online Security Intelligence Network" },
+      { "pt": "Operational Security Investigation", "en": "Operational Security Investigation" },
+      { "pt": "Open System Internet", "en": "Open System Internet" }
     ],
-    "optionsEn": [
-      "Open Source Intelligence",
-      "Online Security Intelligence Network",
-      "Operational Security Investigation",
-      "Open System Internet"
-    ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "explanationPt": "OSINT significa Open Source Intelligence — recolha de informação a partir de fontes abertas e públicas.",
+    "explanationEn": "OSINT stands for Open Source Intelligence — gathering information from open and public sources."
   },
   {
     "questionPt": "Qual ferramenta é um motor de pesquisa para dispositivos IoT?",
     "questionEn": "Which tool is a search engine for IoT devices?",
-    "optionsPt": [
-      "Shodan",
-      "Maltego",
-      "theHarvester",
-      "Recon-ng"
+    "options": [
+      { "pt": "Shodan", "en": "Shodan" },
+      { "pt": "Maltego", "en": "Maltego" },
+      { "pt": "theHarvester", "en": "theHarvester" },
+      { "pt": "Recon-ng", "en": "Recon-ng" }
     ],
-    "optionsEn": [
-      "Shodan",
-      "Maltego",
-      "theHarvester",
-      "Recon-ng"
-    ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "explanationPt": "Shodan é um motor de pesquisa que indexa dispositivos ligados à Internet, incluindo IoT, câmaras, servidores e sistemas SCADA.",
+    "explanationEn": "Shodan is a search engine that indexes Internet-connected devices, including IoT, cameras, servers and SCADA systems."
   },
   {
-    "questionPt": "O que são transforms no Maltego?",
-    "questionEn": "What are transforms in Maltego?",
-    "optionsPt": [
-      "Módulos que consultam fontes de dados",
-      "Tipos de gráficos",
-      "Formatos de exportação",
-      "Plugins de segurança"
+    "questionPt": "Qual ferramenta OSINT é usada para criar grafos visuais de relações entre entidades?",
+    "questionEn": "Which OSINT tool is used to create visual graphs of relationships between entities?",
+    "options": [
+      { "pt": "Maltego", "en": "Maltego" },
+      { "pt": "Shodan", "en": "Shodan" },
+      { "pt": "SpiderFoot", "en": "SpiderFoot" },
+      { "pt": "theHarvester", "en": "theHarvester" }
     ],
-    "optionsEn": [
-      "Modules that query data sources",
-      "Chart types",
-      "Export formats",
-      "Security plugins"
-    ],
-    "correctIndex": 0
-  },
-  {
-    "questionPt": "Que ferramenta OSINT recolhe emails e subdomínios de fontes públicas?",
-    "questionEn": "Which OSINT tool collects emails and subdomains from public sources?",
-    "optionsPt": [
-      "theHarvester",
-      "Wireshark",
-      "Metasploit",
-      "Nmap"
-    ],
-    "optionsEn": [
-      "theHarvester",
-      "Wireshark",
-      "Metasploit",
-      "Nmap"
-    ],
-    "correctIndex": 0
-  },
-  {
-    "questionPt": "O SpiderFoot recolhe dados de quantas fontes?",
-    "questionEn": "SpiderFoot collects data from how many sources?",
-    "optionsPt": [
-      "Mais de 200",
-      "Menos de 50",
-      "Exatamente 100",
-      "Mais de 500"
-    ],
-    "optionsEn": [
-      "More than 200",
-      "Less than 50",
-      "Exactly 100",
-      "More than 500"
-    ],
-    "correctIndex": 0
-  },
-  {
-    "questionPt": "O Recon-ng é semelhante a que outra ferramenta?",
-    "questionEn": "Recon-ng is similar to which other tool?",
-    "optionsPt": [
-      "Metasploit",
-      "Wireshark",
-      "Burp Suite",
-      "Nmap"
-    ],
-    "optionsEn": [
-      "Metasploit",
-      "Wireshark",
-      "Burp Suite",
-      "Nmap"
-    ],
-    "correctIndex": 0
-  },
-  {
-    "questionPt": "Que comando Shodan mostra o seu IP público?",
-    "questionEn": "Which Shodan command shows your public IP?",
-    "optionsPt": [
-      "shodan myip",
-      "shodan info",
-      "shodan host",
-      "shodan scan"
-    ],
-    "optionsEn": [
-      "shodan myip",
-      "shodan info",
-      "shodan host",
-      "shodan scan"
-    ],
-    "correctIndex": 0
-  },
-  {
-    "questionPt": "Que protocolo permite consultar registos de domínios?",
-    "questionEn": "Which protocol queries domain registrations?",
-    "optionsPt": [
-      "WHOIS",
-      "DNS",
-      "SMTP",
-      "FTP"
-    ],
-    "optionsEn": [
-      "WHOIS",
-      "DNS",
-      "SMTP",
-      "FTP"
-    ],
-    "correctIndex": 0
-  },
-  {
-    "questionPt": "Que filtro Shodan pesquisa por país?",
-    "questionEn": "Which Shodan filter searches by country?",
-    "optionsPt": [
-      "country:",
-      "location:",
-      "geo:",
-      "region:"
-    ],
-    "optionsEn": [
-      "country:",
-      "location:",
-      "geo:",
-      "region:"
-    ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "explanationPt": "Maltego especializa-se em análise de ligações e visualização de relações entre pessoas, domínios, IPs e outras entidades.",
+    "explanationEn": "Maltego specializes in link analysis and visualization of relationships between people, domains, IPs and other entities."
   },
   {
     "questionPt": "O que é Google Dorking?",
     "questionEn": "What is Google Dorking?",
-    "optionsPt": [
-      "Uso de operadores avançados do Google para encontrar informação exposta",
-      "Um tipo de malware",
-      "Uma ferramenta de pentesting",
-      "Um protocolo de rede"
+    "options": [
+      { "pt": "Técnica de pesquisa avançada usando operadores especiais do Google", "en": "Advanced search technique using special Google operators" },
+      { "pt": "Um ataque DDoS ao Google", "en": "A DDoS attack on Google" },
+      { "pt": "Uma extensão do navegador Chrome", "en": "A Chrome browser extension" },
+      { "pt": "Um serviço de API do Google", "en": "A Google API service" }
     ],
-    "optionsEn": [
-      "Using advanced Google operators to find exposed information",
-      "A type of malware",
-      "A pentesting tool",
-      "A network protocol"
-    ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "explanationPt": "Google Dorking usa operadores avançados (site:, filetype:, intitle:, etc.) para encontrar informações específicas indexadas pelo Google.",
+    "explanationEn": "Google Dorking uses advanced operators (site:, filetype:, intitle:, etc.) to find specific information indexed by Google."
   },
   {
-    "questionPt": "Em que porta corre a interface web do SpiderFoot por defeito?",
-    "questionEn": "On which port does SpiderFoot's web interface run by default?",
-    "optionsPt": [
-      "5001",
-      "8080",
-      "3000",
-      "443"
+    "questionPt": "Qual ferramenta automatiza a recolha de emails, subdomínios e hosts?",
+    "questionEn": "Which tool automates the collection of emails, subdomains and hosts?",
+    "options": [
+      { "pt": "theHarvester", "en": "theHarvester" },
+      { "pt": "Maltego", "en": "Maltego" },
+      { "pt": "Wireshark", "en": "Wireshark" },
+      { "pt": "Nmap", "en": "Nmap" }
     ],
-    "optionsEn": [
-      "5001",
-      "8080",
-      "3000",
-      "443"
-    ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "explanationPt": "theHarvester é uma ferramenta que automatiza a recolha de emails, nomes, subdomínios, IPs e URLs usando múltiplas fontes públicas.",
+    "explanationEn": "theHarvester automates the collection of emails, names, subdomains, IPs and URLs using multiple public sources."
   },
   {
-    "questionPt": "Que comando inicia o theHarvester com todas as fontes?",
-    "questionEn": "Which command starts theHarvester with all sources?",
-    "optionsPt": [
-      "theHarvester -d <domain> -b all",
-      "theHarvester -d <domain> -b google",
-      "theHarvester -s all",
-      "theHarvester --all"
+    "questionPt": "O que é o Recon-ng?",
+    "questionEn": "What is Recon-ng?",
+    "options": [
+      { "pt": "Framework modular de reconhecimento web", "en": "Modular web reconnaissance framework" },
+      { "pt": "Ferramenta de exploração de vulnerabilidades", "en": "Vulnerability exploitation tool" },
+      { "pt": "Scanner de portas", "en": "Port scanner" },
+      { "pt": "Firewall de aplicações web", "en": "Web application firewall" }
     ],
-    "optionsEn": [
-      "theHarvester -d <domain> -b all",
-      "theHarvester -d <domain> -b google",
-      "theHarvester -s all",
-      "theHarvester --all"
-    ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "explanationPt": "Recon-ng é um framework modular escrito em Python para reconhecimento web, com módulos para diversas fontes OSINT.",
+    "explanationEn": "Recon-ng is a modular Python framework for web reconnaissance, with modules for various OSINT sources."
   },
   {
-    "questionPt": "O que é footprinting passivo?",
-    "questionEn": "What is passive footprinting?",
-    "optionsPt": [
-      "Recolha de informação sem interagir diretamente com o alvo",
-      "Scan ativo de portas",
-      "Exploração de vulnerabilidades",
-      "Brute force de passwords"
+    "questionPt": "Qual é o principal objetivo do SpiderFoot?",
+    "questionEn": "What is the main purpose of SpiderFoot?",
+    "options": [
+      { "pt": "Automatizar a recolha de OSINT sobre alvos", "en": "Automate OSINT collection about targets" },
+      { "pt": "Criar malware", "en": "Create malware" },
+      { "pt": "Gerir firewalls", "en": "Manage firewalls" },
+      { "pt": "Monitorizar tráfego de rede", "en": "Monitor network traffic" }
     ],
-    "optionsEn": [
-      "Gathering information without directly interacting with the target",
-      "Active port scanning",
-      "Vulnerability exploitation",
-      "Password brute forcing"
-    ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "explanationPt": "SpiderFoot automatiza a recolha de OSINT integrando mais de 200 fontes de dados para investigar IPs, domínios, emails e mais.",
+    "explanationEn": "SpiderFoot automates OSINT collection by integrating over 200 data sources to investigate IPs, domains, emails and more."
   },
   {
-    "questionPt": "O Maltego CE é gratuito?",
-    "questionEn": "Is Maltego CE free?",
-    "optionsPt": [
-      "Sim, a Community Edition é gratuita",
-      "Não, todas as versões são pagas",
-      "Apenas para estudantes",
-      "Apenas para uso governamental"
+    "questionPt": "Qual operador Google permite pesquisar apenas num domínio específico?",
+    "questionEn": "Which Google operator allows searching only within a specific domain?",
+    "options": [
+      { "pt": "site:", "en": "site:" },
+      { "pt": "filetype:", "en": "filetype:" },
+      { "pt": "intitle:", "en": "intitle:" },
+      { "pt": "inurl:", "en": "inurl:" }
     ],
-    "optionsEn": [
-      "Yes, the Community Edition is free",
-      "No, all versions are paid",
-      "Only for students",
-      "Only for government use"
-    ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "explanationPt": "O operador site: restringe os resultados de pesquisa a um domínio específico (ex: site:example.com).",
+    "explanationEn": "The site: operator restricts search results to a specific domain (e.g., site:example.com)."
   },
   {
-    "questionPt": "Que comando Recon-ng instala todos os módulos?",
-    "questionEn": "Which Recon-ng command installs all modules?",
-    "optionsPt": [
-      "marketplace install all",
-      "modules install all",
-      "install all",
-      "get all"
+    "questionPt": "O que é WHOIS em OSINT?",
+    "questionEn": "What is WHOIS in OSINT?",
+    "options": [
+      { "pt": "Protocolo para consultar informações de registo de domínios", "en": "Protocol to query domain registration information" },
+      { "pt": "Uma ferramenta de hacking", "en": "A hacking tool" },
+      { "pt": "Um tipo de malware", "en": "A type of malware" },
+      { "pt": "Um protocolo de encriptação", "en": "An encryption protocol" }
     ],
-    "optionsEn": [
-      "marketplace install all",
-      "modules install all",
-      "install all",
-      "get all"
+    "correctIndex": 0,
+    "explanationPt": "WHOIS é um protocolo que permite consultar informações sobre o registo de domínios, incluindo proprietário, datas e servidores DNS.",
+    "explanationEn": "WHOIS is a protocol that allows querying domain registration information, including owner, dates and DNS servers."
+  },
+  {
+    "questionPt": "Qual técnica OSINT envolve análise de metadados de ficheiros?",
+    "questionEn": "Which OSINT technique involves file metadata analysis?",
+    "options": [
+      { "pt": "Análise de metadados (EXIF, FOCA)", "en": "Metadata analysis (EXIF, FOCA)" },
+      { "pt": "Port scanning", "en": "Port scanning" },
+      { "pt": "SQL Injection", "en": "SQL Injection" },
+      { "pt": "Brute force", "en": "Brute force" }
     ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "explanationPt": "A análise de metadados extrai informações ocultas de ficheiros como localização GPS de fotos, autor de documentos, software usado, etc.",
+    "explanationEn": "Metadata analysis extracts hidden information from files like GPS location from photos, document author, software used, etc."
+  },
+  {
+    "questionPt": "O que é o Wayback Machine e como é útil para OSINT?",
+    "questionEn": "What is the Wayback Machine and how is it useful for OSINT?",
+    "options": [
+      { "pt": "Arquivo web que permite ver versões anteriores de websites", "en": "Web archive that allows viewing previous versions of websites" },
+      { "pt": "Motor de pesquisa de darkweb", "en": "Darkweb search engine" },
+      { "pt": "Ferramenta de intercetação de comunicações", "en": "Communication interception tool" },
+      { "pt": "Proxy anónimo", "en": "Anonymous proxy" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "O Wayback Machine (archive.org) armazena cópias históricas de websites, permitindo ver conteúdo que já foi removido ou alterado.",
+    "explanationEn": "The Wayback Machine (archive.org) stores historical copies of websites, allowing you to see content that has been removed or changed."
+  },
+  {
+    "questionPt": "Qual é a principal diferença entre OSINT passivo e ativo?",
+    "questionEn": "What is the main difference between passive and active OSINT?",
+    "options": [
+      { "pt": "Passivo não interage com o alvo; ativo envia pedidos diretamente", "en": "Passive doesn't interact with the target; active sends requests directly" },
+      { "pt": "Passivo é ilegal; ativo é legal", "en": "Passive is illegal; active is legal" },
+      { "pt": "Não há diferença", "en": "There is no difference" },
+      { "pt": "Passivo usa ferramentas; ativo é manual", "en": "Passive uses tools; active is manual" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "OSINT passivo recolhe informação sem contactar o alvo (pesquisas públicas). OSINT ativo envia pedidos ao alvo (scans, queries diretas).",
+    "explanationEn": "Passive OSINT collects information without contacting the target (public searches). Active OSINT sends requests to the target (scans, direct queries)."
+  },
+  {
+    "questionPt": "Que tipo de informação o Shodan pode revelar sobre um servidor?",
+    "questionEn": "What type of information can Shodan reveal about a server?",
+    "options": [
+      { "pt": "Portas abertas, serviços, certificados SSL e versões de software", "en": "Open ports, services, SSL certificates and software versions" },
+      { "pt": "Apenas o endereço IP", "en": "Only the IP address" },
+      { "pt": "Passwords dos utilizadores", "en": "User passwords" },
+      { "pt": "Conteúdo de bases de dados", "en": "Database content" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Shodan indexa informações como portas abertas, banners de serviço, certificados SSL, versões de software e localização geográfica.",
+    "explanationEn": "Shodan indexes information like open ports, service banners, SSL certificates, software versions and geographic location."
+  },
+  {
+    "questionPt": "O que são 'transforms' no Maltego?",
+    "questionEn": "What are 'transforms' in Maltego?",
+    "options": [
+      { "pt": "Módulos que recolhem dados de fontes específicas", "en": "Modules that collect data from specific sources" },
+      { "pt": "Ficheiros de configuração", "en": "Configuration files" },
+      { "pt": "Relatórios de análise", "en": "Analysis reports" },
+      { "pt": "Tipos de grafos visuais", "en": "Types of visual graphs" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Transforms são módulos no Maltego que automatizam a recolha de dados de fontes específicas como DNS, WHOIS, redes sociais, etc.",
+    "explanationEn": "Transforms are modules in Maltego that automate data collection from specific sources like DNS, WHOIS, social media, etc."
+  },
+  {
+    "questionPt": "Qual operador Google pesquisa por tipos de ficheiro específicos?",
+    "questionEn": "Which Google operator searches for specific file types?",
+    "options": [
+      { "pt": "filetype:", "en": "filetype:" },
+      { "pt": "site:", "en": "site:" },
+      { "pt": "cache:", "en": "cache:" },
+      { "pt": "related:", "en": "related:" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "O operador filetype: filtra resultados por tipo de ficheiro (ex: filetype:pdf para encontrar apenas PDFs).",
+    "explanationEn": "The filetype: operator filters results by file type (e.g., filetype:pdf to find only PDFs)."
+  },
+  {
+    "questionPt": "O que é um 'footprint digital'?",
+    "questionEn": "What is a 'digital footprint'?",
+    "options": [
+      { "pt": "Rastro de informações que uma pessoa ou organização deixa online", "en": "Trail of information a person or organization leaves online" },
+      { "pt": "Um tipo de malware", "en": "A type of malware" },
+      { "pt": "Uma técnica de encriptação", "en": "An encryption technique" },
+      { "pt": "Um protocolo de rede", "en": "A network protocol" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "O footprint digital é o conjunto de dados e informações que uma entidade deixa disponível na Internet, voluntária ou involuntariamente.",
+    "explanationEn": "A digital footprint is the set of data and information an entity makes available on the Internet, voluntarily or involuntarily."
+  },
+  {
+    "questionPt": "Qual ferramenta pode ser usada para pesquisar emails associados a um domínio?",
+    "questionEn": "Which tool can be used to search for emails associated with a domain?",
+    "options": [
+      { "pt": "theHarvester", "en": "theHarvester" },
+      { "pt": "Wireshark", "en": "Wireshark" },
+      { "pt": "Metasploit", "en": "Metasploit" },
+      { "pt": "John the Ripper", "en": "John the Ripper" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "theHarvester pesquisa emails, subdomínios e hosts associados a um domínio usando fontes como Google, Bing, LinkedIn, etc.",
+    "explanationEn": "theHarvester searches for emails, subdomains and hosts associated with a domain using sources like Google, Bing, LinkedIn, etc."
+  },
+  {
+    "questionPt": "O que é reconhecimento passivo de DNS?",
+    "questionEn": "What is passive DNS reconnaissance?",
+    "options": [
+      { "pt": "Recolha de registos DNS históricos sem consultar o servidor alvo", "en": "Collection of historical DNS records without querying the target server" },
+      { "pt": "Ataque ao servidor DNS", "en": "Attack on DNS server" },
+      { "pt": "Configuração de servidores DNS", "en": "DNS server configuration" },
+      { "pt": "Monitorização de tráfego DNS em tempo real", "en": "Real-time DNS traffic monitoring" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "O reconhecimento passivo de DNS consulta bases de dados de registos DNS históricos sem enviar queries ao servidor alvo.",
+    "explanationEn": "Passive DNS reconnaissance queries databases of historical DNS records without sending queries to the target server."
+  },
+  {
+    "questionPt": "Qual técnica OSINT usa imagens para obter informações?",
+    "questionEn": "Which OSINT technique uses images to obtain information?",
+    "options": [
+      { "pt": "Pesquisa inversa de imagens e análise EXIF", "en": "Reverse image search and EXIF analysis" },
+      { "pt": "SQL Injection", "en": "SQL Injection" },
+      { "pt": "Cross-Site Scripting", "en": "Cross-Site Scripting" },
+      { "pt": "Buffer Overflow", "en": "Buffer Overflow" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "A pesquisa inversa de imagens (Google Images, TinEye) e a análise de metadados EXIF podem revelar localização, câmara e data.",
+    "explanationEn": "Reverse image search (Google Images, TinEye) and EXIF metadata analysis can reveal location, camera and date."
+  },
+  {
+    "questionPt": "O que é o Have I Been Pwned?",
+    "questionEn": "What is Have I Been Pwned?",
+    "options": [
+      { "pt": "Serviço que verifica se um email apareceu em fugas de dados", "en": "Service that checks if an email appeared in data breaches" },
+      { "pt": "Ferramenta de cracking de passwords", "en": "Password cracking tool" },
+      { "pt": "Motor de pesquisa da dark web", "en": "Dark web search engine" },
+      { "pt": "Scanner de vulnerabilidades", "en": "Vulnerability scanner" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Have I Been Pwned (haveibeenpwned.com) permite verificar se um email ou password apareceu em fugas de dados conhecidas.",
+    "explanationEn": "Have I Been Pwned (haveibeenpwned.com) allows checking if an email or password appeared in known data breaches."
+  },
+  {
+    "questionPt": "Qual é o papel da OSINT no ciclo de inteligência?",
+    "questionEn": "What is the role of OSINT in the intelligence cycle?",
+    "options": [
+      { "pt": "Fase de recolha de informação a partir de fontes abertas", "en": "Information gathering phase from open sources" },
+      { "pt": "Apenas análise de malware", "en": "Only malware analysis" },
+      { "pt": "Fase de resposta a incidentes", "en": "Incident response phase" },
+      { "pt": "Gestão de patches", "en": "Patch management" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "OSINT faz parte da fase de recolha do ciclo de inteligência, fornecendo dados de fontes públicas para análise e tomada de decisão.",
+    "explanationEn": "OSINT is part of the collection phase of the intelligence cycle, providing data from public sources for analysis and decision-making."
+  },
+  {
+    "questionPt": "Que informação pode ser obtida através de certificados SSL/TLS?",
+    "questionEn": "What information can be obtained from SSL/TLS certificates?",
+    "options": [
+      { "pt": "Domínios, subdomínios, organização emissora e datas de validade", "en": "Domains, subdomains, issuing organization and validity dates" },
+      { "pt": "Passwords dos utilizadores", "en": "User passwords" },
+      { "pt": "Código-fonte do website", "en": "Website source code" },
+      { "pt": "Conteúdo de bases de dados", "en": "Database content" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Certificados SSL/TLS revelam domínios, subdomínios (via SAN), organização, autoridade certificadora e período de validade.",
+    "explanationEn": "SSL/TLS certificates reveal domains, subdomains (via SAN), organization, certificate authority and validity period."
+  },
+  {
+    "questionPt": "O que é o Censys?",
+    "questionEn": "What is Censys?",
+    "options": [
+      { "pt": "Motor de pesquisa que indexa hosts e serviços na Internet", "en": "Search engine that indexes hosts and services on the Internet" },
+      { "pt": "Ferramenta de phishing", "en": "Phishing tool" },
+      { "pt": "Sistema operativo de segurança", "en": "Security operating system" },
+      { "pt": "Antivírus", "en": "Antivirus" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Censys é um motor de pesquisa semelhante ao Shodan que indexa hosts, certificados e serviços expostos na Internet.",
+    "explanationEn": "Censys is a search engine similar to Shodan that indexes hosts, certificates and services exposed on the Internet."
+  },
+  {
+    "questionPt": "Qual comando Shodan pesquisa por servidores Apache?",
+    "questionEn": "Which Shodan command searches for Apache servers?",
+    "options": [
+      { "pt": "shodan search apache", "en": "shodan search apache" },
+      { "pt": "shodan find apache", "en": "shodan find apache" },
+      { "pt": "shodan scan apache", "en": "shodan scan apache" },
+      { "pt": "shodan query apache", "en": "shodan query apache" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "O comando 'shodan search apache' pesquisa na base de dados do Shodan por dispositivos com banners que contenham 'apache'.",
+    "explanationEn": "The 'shodan search apache' command searches the Shodan database for devices with banners containing 'apache'."
+  },
+  {
+    "questionPt": "O que é Social Engineering no contexto de OSINT?",
+    "questionEn": "What is Social Engineering in the context of OSINT?",
+    "options": [
+      { "pt": "Uso de informações recolhidas para manipular pessoas", "en": "Using collected information to manipulate people" },
+      { "pt": "Programação de redes sociais", "en": "Social media programming" },
+      { "pt": "Criação de perfis falsos automatizados", "en": "Creating automated fake profiles" },
+      { "pt": "Análise de código-fonte", "en": "Source code analysis" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "A engenharia social usa informações recolhidas via OSINT para criar pretextos convincentes e manipular alvos humanos.",
+    "explanationEn": "Social engineering uses information collected via OSINT to create convincing pretexts and manipulate human targets."
+  },
+  {
+    "questionPt": "Qual ferramenta de OSINT é pré-instalada no Kali Linux?",
+    "questionEn": "Which OSINT tool comes pre-installed in Kali Linux?",
+    "options": [
+      { "pt": "Maltego e theHarvester", "en": "Maltego and theHarvester" },
+      { "pt": "Apenas o Nmap", "en": "Only Nmap" },
+      { "pt": "Nenhuma ferramenta OSINT", "en": "No OSINT tools" },
+      { "pt": "Apenas o Wireshark", "en": "Only Wireshark" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Kali Linux inclui várias ferramentas OSINT pré-instaladas, incluindo Maltego, theHarvester, Recon-ng e outras.",
+    "explanationEn": "Kali Linux includes several pre-installed OSINT tools, including Maltego, theHarvester, Recon-ng and others."
+  },
+  {
+    "questionPt": "O que é o DNS enumeration?",
+    "questionEn": "What is DNS enumeration?",
+    "options": [
+      { "pt": "Processo de descobrir todos os registos DNS de um domínio", "en": "Process of discovering all DNS records for a domain" },
+      { "pt": "Ataque de negação de serviço ao DNS", "en": "Denial of service attack on DNS" },
+      { "pt": "Configuração de servidores DNS", "en": "DNS server configuration" },
+      { "pt": "Encriptação de consultas DNS", "en": "DNS query encryption" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "DNS enumeration descobre registos DNS (A, AAAA, MX, NS, TXT, CNAME) de um domínio para mapear a infraestrutura.",
+    "explanationEn": "DNS enumeration discovers DNS records (A, AAAA, MX, NS, TXT, CNAME) for a domain to map the infrastructure."
+  },
+  {
+    "questionPt": "Qual é a importância da OPSEC em investigações OSINT?",
+    "questionEn": "What is the importance of OPSEC in OSINT investigations?",
+    "options": [
+      { "pt": "Proteger a identidade do investigador durante a recolha", "en": "Protect the investigator's identity during collection" },
+      { "pt": "Acelerar a recolha de dados", "en": "Speed up data collection" },
+      { "pt": "Aumentar o armazenamento de dados", "en": "Increase data storage" },
+      { "pt": "Melhorar a qualidade dos grafos", "en": "Improve graph quality" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "OPSEC (Operational Security) em OSINT garante que o investigador não revela a sua identidade ou intenção ao alvo.",
+    "explanationEn": "OPSEC (Operational Security) in OSINT ensures the investigator doesn't reveal their identity or intent to the target."
+  },
+  {
+    "questionPt": "O que é o Shodan Monitor?",
+    "questionEn": "What is Shodan Monitor?",
+    "options": [
+      { "pt": "Serviço de monitorização contínua de IPs e redes", "en": "Continuous monitoring service for IPs and networks" },
+      { "pt": "Ferramenta de análise de malware", "en": "Malware analysis tool" },
+      { "pt": "Scanner de vulnerabilidades web", "en": "Web vulnerability scanner" },
+      { "pt": "Gestor de passwords", "en": "Password manager" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Shodan Monitor permite configurar alertas para monitorizar mudanças em IPs e redes da sua organização.",
+    "explanationEn": "Shodan Monitor allows configuring alerts to monitor changes in your organization's IPs and networks."
   }
 ]

@@ -1,1252 +1,366 @@
 [
   {
-    "questionPt": "Pergunta GRC 1",
-    "questionEn": "GRC Question 1",
+    "questionPt": "O que significa GRC?",
+    "questionEn": "What does GRC stand for?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Governance, Risk & Compliance", "en": "Governance, Risk & Compliance" },
+      { "pt": "General Risk Control", "en": "General Risk Control" },
+      { "pt": "Global Regulatory Committee", "en": "Global Regulatory Committee" },
+      { "pt": "Government Risk Certification", "en": "Government Risk Certification" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 1",
-    "explanationEn": "Explanation for question 1"
+    "explanationPt": "GRC significa Governance, Risk & Compliance — abordagem integrada para governança organizacional, gestão de riscos e conformidade regulatória.",
+    "explanationEn": "GRC stands for Governance, Risk & Compliance — an integrated approach to organizational governance, risk management and regulatory compliance."
   },
   {
-    "questionPt": "Pergunta GRC 2",
-    "questionEn": "GRC Question 2",
+    "questionPt": "Qual é o objetivo principal da gestão de riscos?",
+    "questionEn": "What is the main objective of risk management?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Identificar, avaliar e mitigar riscos para a organização", "en": "Identify, assess and mitigate risks to the organization" },
+      { "pt": "Eliminar todos os riscos", "en": "Eliminate all risks" },
+      { "pt": "Transferir todos os riscos para seguradoras", "en": "Transfer all risks to insurers" },
+      { "pt": "Ignorar riscos de baixo impacto", "en": "Ignore low-impact risks" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 2",
-    "explanationEn": "Explanation for question 2"
+    "explanationPt": "A gestão de riscos visa identificar, avaliar e aplicar controlos para reduzir riscos a níveis aceitáveis, não eliminá-los totalmente.",
+    "explanationEn": "Risk management aims to identify, assess and apply controls to reduce risks to acceptable levels, not eliminate them entirely."
   },
   {
-    "questionPt": "Pergunta GRC 3",
-    "questionEn": "GRC Question 3",
+    "questionPt": "O que é uma política de segurança da informação?",
+    "questionEn": "What is an information security policy?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Documento que define regras e diretrizes para proteger informação", "en": "Document that defines rules and guidelines to protect information" },
+      { "pt": "Software antivírus", "en": "Antivirus software" },
+      { "pt": "Configuração de firewall", "en": "Firewall configuration" },
+      { "pt": "Lista de vulnerabilidades", "en": "List of vulnerabilities" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 3",
-    "explanationEn": "Explanation for question 3"
+    "explanationPt": "Uma política de segurança é um documento formal que estabelece regras, responsabilidades e procedimentos para proteger ativos de informação.",
+    "explanationEn": "A security policy is a formal document that establishes rules, responsibilities and procedures to protect information assets."
   },
   {
-    "questionPt": "Pergunta GRC 4",
-    "questionEn": "GRC Question 4",
+    "questionPt": "Qual framework é mais usado para gestão de riscos de cibersegurança?",
+    "questionEn": "Which framework is most used for cybersecurity risk management?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "NIST Cybersecurity Framework", "en": "NIST Cybersecurity Framework" },
+      { "pt": "Agile Scrum", "en": "Agile Scrum" },
+      { "pt": "ITIL v4", "en": "ITIL v4" },
+      { "pt": "PRINCE2", "en": "PRINCE2" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 4",
-    "explanationEn": "Explanation for question 4"
+    "explanationPt": "O NIST CSF é um dos frameworks mais adotados para gestão de riscos de cibersegurança, com funções: Govern, Identify, Protect, Detect, Respond, Recover.",
+    "explanationEn": "NIST CSF is one of the most adopted frameworks for cybersecurity risk management, with functions: Govern, Identify, Protect, Detect, Respond, Recover."
   },
   {
-    "questionPt": "Pergunta GRC 5",
-    "questionEn": "GRC Question 5",
+    "questionPt": "O que é compliance regulatório?",
+    "questionEn": "What is regulatory compliance?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Conformidade com leis, regulamentos e normas aplicáveis", "en": "Conformity with applicable laws, regulations and standards" },
+      { "pt": "Instalação de software de segurança", "en": "Installation of security software" },
+      { "pt": "Formação de funcionários", "en": "Employee training" },
+      { "pt": "Auditoria financeira", "en": "Financial audit" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 5",
-    "explanationEn": "Explanation for question 5"
+    "explanationPt": "Compliance regulatório garante que a organização cumpre todas as leis, regulamentos e normas de segurança aplicáveis ao seu setor.",
+    "explanationEn": "Regulatory compliance ensures the organization meets all applicable security laws, regulations and standards for its sector."
   },
   {
-    "questionPt": "Pergunta GRC 6",
-    "questionEn": "GRC Question 6",
+    "questionPt": "O que é uma avaliação de riscos (risk assessment)?",
+    "questionEn": "What is a risk assessment?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Processo de identificar e avaliar ameaças e vulnerabilidades", "en": "Process of identifying and evaluating threats and vulnerabilities" },
+      { "pt": "Instalação de patches de segurança", "en": "Installation of security patches" },
+      { "pt": "Configuração de backups", "en": "Backup configuration" },
+      { "pt": "Teste de penetração", "en": "Penetration test" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 6",
-    "explanationEn": "Explanation for question 6"
+    "explanationPt": "A avaliação de riscos identifica ativos, ameaças e vulnerabilidades, calcula a probabilidade e impacto, e prioriza medidas de mitigação.",
+    "explanationEn": "Risk assessment identifies assets, threats and vulnerabilities, calculates likelihood and impact, and prioritizes mitigation measures."
   },
   {
-    "questionPt": "Pergunta GRC 7",
-    "questionEn": "GRC Question 7",
+    "questionPt": "Qual é a diferença entre risco inerente e risco residual?",
+    "questionEn": "What is the difference between inherent risk and residual risk?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Inerente é antes dos controlos; residual é após aplicar controlos", "en": "Inherent is before controls; residual is after applying controls" },
+      { "pt": "São a mesma coisa", "en": "They are the same thing" },
+      { "pt": "Inerente é menor que residual", "en": "Inherent is lower than residual" },
+      { "pt": "Residual não existe em GRC", "en": "Residual doesn't exist in GRC" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 7",
-    "explanationEn": "Explanation for question 7"
+    "explanationPt": "Risco inerente existe antes de qualquer controlo. Risco residual é o que permanece após a implementação de controlos de mitigação.",
+    "explanationEn": "Inherent risk exists before any controls. Residual risk is what remains after implementing mitigation controls."
   },
   {
-    "questionPt": "Pergunta GRC 8",
-    "questionEn": "GRC Question 8",
+    "questionPt": "O que é a ferramenta Eramba?",
+    "questionEn": "What is the Eramba tool?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Plataforma open-source de GRC para gestão de riscos e compliance", "en": "Open-source GRC platform for risk management and compliance" },
+      { "pt": "Scanner de vulnerabilidades", "en": "Vulnerability scanner" },
+      { "pt": "Ferramenta de SIEM", "en": "SIEM tool" },
+      { "pt": "Firewall de rede", "en": "Network firewall" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 8",
-    "explanationEn": "Explanation for question 8"
+    "explanationPt": "Eramba é uma plataforma open-source de GRC que permite gerir riscos, compliance, políticas, auditorias e controlos de segurança.",
+    "explanationEn": "Eramba is an open-source GRC platform that allows managing risks, compliance, policies, audits and security controls."
   },
   {
-    "questionPt": "Pergunta GRC 9",
-    "questionEn": "GRC Question 9",
+    "questionPt": "O que é um registo de riscos (risk register)?",
+    "questionEn": "What is a risk register?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Documento que lista todos os riscos identificados e seus detalhes", "en": "Document listing all identified risks and their details" },
+      { "pt": "Relatório de incidentes de segurança", "en": "Security incident report" },
+      { "pt": "Lista de utilizadores com acesso privilegiado", "en": "List of users with privileged access" },
+      { "pt": "Inventário de hardware", "en": "Hardware inventory" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 9",
-    "explanationEn": "Explanation for question 9"
+    "explanationPt": "Um registo de riscos documenta todos os riscos identificados, incluindo descrição, probabilidade, impacto, proprietário e plano de mitigação.",
+    "explanationEn": "A risk register documents all identified risks, including description, likelihood, impact, owner and mitigation plan."
   },
   {
-    "questionPt": "Pergunta GRC 10",
-    "questionEn": "GRC Question 10",
+    "questionPt": "Quais são as quatro estratégias de tratamento de risco?",
+    "questionEn": "What are the four risk treatment strategies?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Mitigar, Aceitar, Transferir, Evitar", "en": "Mitigate, Accept, Transfer, Avoid" },
+      { "pt": "Detetar, Responder, Recuperar, Reportar", "en": "Detect, Respond, Recover, Report" },
+      { "pt": "Planear, Executar, Verificar, Agir", "en": "Plan, Do, Check, Act" },
+      { "pt": "Identificar, Proteger, Detetar, Responder", "en": "Identify, Protect, Detect, Respond" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 10",
-    "explanationEn": "Explanation for question 10"
+    "explanationPt": "As quatro estratégias são: Mitigar (reduzir), Aceitar (tolerar), Transferir (seguros/terceiros) e Evitar (eliminar a atividade).",
+    "explanationEn": "The four strategies are: Mitigate (reduce), Accept (tolerate), Transfer (insurance/third parties) and Avoid (eliminate the activity)."
   },
   {
-    "questionPt": "Pergunta GRC 11",
-    "questionEn": "GRC Question 11",
+    "questionPt": "O que é governance em cibersegurança?",
+    "questionEn": "What is governance in cybersecurity?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Estrutura de liderança, processos e responsabilidades para segurança", "en": "Leadership structure, processes and responsibilities for security" },
+      { "pt": "Instalação de firewalls", "en": "Firewall installation" },
+      { "pt": "Monitorização de rede", "en": "Network monitoring" },
+      { "pt": "Desenvolvimento de software seguro", "en": "Secure software development" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 11",
-    "explanationEn": "Explanation for question 11"
+    "explanationPt": "Governance define a estrutura organizacional, papéis, responsabilidades e processos de decisão para a gestão da segurança da informação.",
+    "explanationEn": "Governance defines the organizational structure, roles, responsibilities and decision-making processes for information security management."
   },
   {
-    "questionPt": "Pergunta GRC 12",
-    "questionEn": "GRC Question 12",
+    "questionPt": "O que é um controlo de segurança?",
+    "questionEn": "What is a security control?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Medida implementada para reduzir um risco específico", "en": "Measure implemented to reduce a specific risk" },
+      { "pt": "Ataque a um sistema", "en": "Attack on a system" },
+      { "pt": "Vulnerabilidade conhecida", "en": "Known vulnerability" },
+      { "pt": "Relatório de auditoria", "en": "Audit report" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 12",
-    "explanationEn": "Explanation for question 12"
+    "explanationPt": "Controlos de segurança são medidas técnicas, administrativas ou físicas implementadas para mitigar riscos identificados.",
+    "explanationEn": "Security controls are technical, administrative or physical measures implemented to mitigate identified risks."
   },
   {
-    "questionPt": "Pergunta GRC 13",
-    "questionEn": "GRC Question 13",
+    "questionPt": "O que é o SimpleRisk?",
+    "questionEn": "What is SimpleRisk?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Ferramenta open-source de gestão de riscos", "en": "Open-source risk management tool" },
+      { "pt": "Antivírus empresarial", "en": "Enterprise antivirus" },
+      { "pt": "Ferramenta de backup", "en": "Backup tool" },
+      { "pt": "Scanner de portas", "en": "Port scanner" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 13",
-    "explanationEn": "Explanation for question 13"
+    "explanationPt": "SimpleRisk é uma solução open-source que simplifica a gestão de riscos com avaliação, mitigação e relatórios de conformidade.",
+    "explanationEn": "SimpleRisk is an open-source solution that simplifies risk management with assessment, mitigation and compliance reporting."
   },
   {
-    "questionPt": "Pergunta GRC 14",
-    "questionEn": "GRC Question 14",
+    "questionPt": "O que é uma auditoria de segurança?",
+    "questionEn": "What is a security audit?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Avaliação sistemática dos controlos e políticas de segurança", "en": "Systematic evaluation of security controls and policies" },
+      { "pt": "Instalação de software", "en": "Software installation" },
+      { "pt": "Atualização de antivírus", "en": "Antivirus update" },
+      { "pt": "Configuração de backups", "en": "Backup configuration" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 14",
-    "explanationEn": "Explanation for question 14"
+    "explanationPt": "Uma auditoria de segurança avalia sistematicamente se os controlos e políticas de segurança estão implementados e são eficazes.",
+    "explanationEn": "A security audit systematically evaluates whether security controls and policies are implemented and effective."
   },
   {
-    "questionPt": "Pergunta GRC 15",
-    "questionEn": "GRC Question 15",
+    "questionPt": "O que é o apetite ao risco (risk appetite)?",
+    "questionEn": "What is risk appetite?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Nível de risco que uma organização está disposta a aceitar", "en": "Level of risk an organization is willing to accept" },
+      { "pt": "Total de riscos identificados", "en": "Total identified risks" },
+      { "pt": "Custo de mitigação de riscos", "en": "Risk mitigation cost" },
+      { "pt": "Número de incidentes por ano", "en": "Number of incidents per year" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 15",
-    "explanationEn": "Explanation for question 15"
+    "explanationPt": "O apetite ao risco define o nível máximo de risco que a direção está disposta a aceitar para atingir os objetivos organizacionais.",
+    "explanationEn": "Risk appetite defines the maximum level of risk management is willing to accept to achieve organizational objectives."
   },
   {
-    "questionPt": "Pergunta GRC 16",
-    "questionEn": "GRC Question 16",
+    "questionPt": "Qual norma internacional é referência para sistemas de gestão de segurança da informação?",
+    "questionEn": "Which international standard is the reference for information security management systems?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "ISO 27001", "en": "ISO 27001" },
+      { "pt": "ISO 9001", "en": "ISO 9001" },
+      { "pt": "ISO 14001", "en": "ISO 14001" },
+      { "pt": "ISO 22301", "en": "ISO 22301" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 16",
-    "explanationEn": "Explanation for question 16"
+    "explanationPt": "A ISO 27001 é a norma internacional de referência para implementação de Sistemas de Gestão de Segurança da Informação (SGSI).",
+    "explanationEn": "ISO 27001 is the international reference standard for implementing Information Security Management Systems (ISMS)."
   },
   {
-    "questionPt": "Pergunta GRC 17",
-    "questionEn": "GRC Question 17",
+    "questionPt": "O que é o CISO Assistant?",
+    "questionEn": "What is CISO Assistant?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Ferramenta open-source que ajuda CISOs a gerir compliance e riscos", "en": "Open-source tool that helps CISOs manage compliance and risks" },
+      { "pt": "Assistente virtual de IA", "en": "AI virtual assistant" },
+      { "pt": "Curso de certificação", "en": "Certification course" },
+      { "pt": "Serviço de consultoria", "en": "Consulting service" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 17",
-    "explanationEn": "Explanation for question 17"
+    "explanationPt": "CISO Assistant é uma ferramenta open-source que auxilia CISOs na gestão de frameworks de compliance, riscos e controlos de segurança.",
+    "explanationEn": "CISO Assistant is an open-source tool that helps CISOs manage compliance frameworks, risks and security controls."
   },
   {
-    "questionPt": "Pergunta GRC 18",
-    "questionEn": "GRC Question 18",
+    "questionPt": "O que são controlos preventivos?",
+    "questionEn": "What are preventive controls?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Controlos que impedem a ocorrência de incidentes", "en": "Controls that prevent incidents from occurring" },
+      { "pt": "Controlos que detetam incidentes em curso", "en": "Controls that detect ongoing incidents" },
+      { "pt": "Controlos que corrigem após incidentes", "en": "Controls that correct after incidents" },
+      { "pt": "Controlos que compensam outros controlos", "en": "Controls that compensate for other controls" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 18",
-    "explanationEn": "Explanation for question 18"
+    "explanationPt": "Controlos preventivos atuam antes do incidente para impedir que ocorra (ex: firewalls, formação, políticas de acesso).",
+    "explanationEn": "Preventive controls act before the incident to prevent it from occurring (e.g., firewalls, training, access policies)."
   },
   {
-    "questionPt": "Pergunta GRC 19",
-    "questionEn": "GRC Question 19",
+    "questionPt": "O que é o ciclo PDCA em GRC?",
+    "questionEn": "What is the PDCA cycle in GRC?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Plan-Do-Check-Act — ciclo de melhoria contínua", "en": "Plan-Do-Check-Act — continuous improvement cycle" },
+      { "pt": "Protect-Detect-Contain-Analyze", "en": "Protect-Detect-Contain-Analyze" },
+      { "pt": "Prevent-Discover-Classify-Audit", "en": "Prevent-Discover-Classify-Audit" },
+      { "pt": "Process-Data-Control-Assess", "en": "Process-Data-Control-Assess" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 19",
-    "explanationEn": "Explanation for question 19"
+    "explanationPt": "O ciclo PDCA (Plan-Do-Check-Act) é fundamental em GRC para implementar melhoria contínua nos processos de segurança.",
+    "explanationEn": "The PDCA cycle (Plan-Do-Check-Act) is fundamental in GRC for implementing continuous improvement in security processes."
   },
   {
-    "questionPt": "Pergunta GRC 20",
-    "questionEn": "GRC Question 20",
+    "questionPt": "O que é o DefectDojo?",
+    "questionEn": "What is DefectDojo?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Plataforma open-source de gestão de vulnerabilidades", "en": "Open-source vulnerability management platform" },
+      { "pt": "Ferramenta de desenvolvimento de software", "en": "Software development tool" },
+      { "pt": "Scanner de rede", "en": "Network scanner" },
+      { "pt": "Gestor de passwords", "en": "Password manager" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 20",
-    "explanationEn": "Explanation for question 20"
+    "explanationPt": "DefectDojo é uma plataforma open-source para gestão de vulnerabilidades que agrega resultados de múltiplos scanners de segurança.",
+    "explanationEn": "DefectDojo is an open-source vulnerability management platform that aggregates results from multiple security scanners."
   },
   {
-    "questionPt": "Pergunta GRC 21",
-    "questionEn": "GRC Question 21",
+    "questionPt": "O que é uma matriz de riscos?",
+    "questionEn": "What is a risk matrix?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Gráfico que cruza probabilidade com impacto para priorizar riscos", "en": "Chart that crosses likelihood with impact to prioritize risks" },
+      { "pt": "Lista de todos os funcionários", "en": "List of all employees" },
+      { "pt": "Diagrama de rede", "en": "Network diagram" },
+      { "pt": "Relatório financeiro", "en": "Financial report" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 21",
-    "explanationEn": "Explanation for question 21"
+    "explanationPt": "Uma matriz de riscos (heat map) visualiza riscos cruzando probabilidade (eixo Y) com impacto (eixo X) para facilitar priorização.",
+    "explanationEn": "A risk matrix (heat map) visualizes risks by crossing likelihood (Y axis) with impact (X axis) to facilitate prioritization."
   },
   {
-    "questionPt": "Pergunta GRC 22",
-    "questionEn": "GRC Question 22",
+    "questionPt": "O que são controlos detetivos?",
+    "questionEn": "What are detective controls?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Controlos que identificam incidentes em curso ou já ocorridos", "en": "Controls that identify ongoing or past incidents" },
+      { "pt": "Controlos que previnem incidentes", "en": "Controls that prevent incidents" },
+      { "pt": "Controlos que corrigem falhas", "en": "Controls that correct failures" },
+      { "pt": "Controlos físicos de acesso", "en": "Physical access controls" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 22",
-    "explanationEn": "Explanation for question 22"
+    "explanationPt": "Controlos detetivos identificam incidentes durante ou após a ocorrência (ex: SIEM, IDS, logs de auditoria, monitorização).",
+    "explanationEn": "Detective controls identify incidents during or after occurrence (e.g., SIEM, IDS, audit logs, monitoring)."
   },
   {
-    "questionPt": "Pergunta GRC 23",
-    "questionEn": "GRC Question 23",
+    "questionPt": "Qual é o papel do CISO numa organização?",
+    "questionEn": "What is the role of a CISO in an organization?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Responsável máximo pela estratégia de segurança da informação", "en": "Chief officer responsible for information security strategy" },
+      { "pt": "Programador de software", "en": "Software programmer" },
+      { "pt": "Administrador de base de dados", "en": "Database administrator" },
+      { "pt": "Técnico de suporte", "en": "Support technician" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 23",
-    "explanationEn": "Explanation for question 23"
+    "explanationPt": "O CISO (Chief Information Security Officer) é o responsável máximo pela definição e implementação da estratégia de segurança da informação.",
+    "explanationEn": "The CISO (Chief Information Security Officer) is the top executive responsible for defining and implementing the information security strategy."
   },
   {
-    "questionPt": "Pergunta GRC 24",
-    "questionEn": "GRC Question 24",
+    "questionPt": "O que é o OpenRMF?",
+    "questionEn": "What is OpenRMF?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Ferramenta open-source para gestão de STIG e compliance", "en": "Open-source tool for STIG and compliance management" },
+      { "pt": "Protocolo de rede", "en": "Network protocol" },
+      { "pt": "Sistema operativo", "en": "Operating system" },
+      { "pt": "Ferramenta de backup", "en": "Backup tool" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 24",
-    "explanationEn": "Explanation for question 24"
+    "explanationPt": "OpenRMF é uma ferramenta open-source para gestão de STIGs (Security Technical Implementation Guides) e conformidade de segurança.",
+    "explanationEn": "OpenRMF is an open-source tool for managing STIGs (Security Technical Implementation Guides) and security compliance."
   },
   {
-    "questionPt": "Pergunta GRC 25",
-    "questionEn": "GRC Question 25",
+    "questionPt": "O que é o princípio da segregação de funções?",
+    "questionEn": "What is the principle of segregation of duties?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Separar responsabilidades para evitar fraude e erros", "en": "Separate responsibilities to prevent fraud and errors" },
+      { "pt": "Dar acesso total a todos os funcionários", "en": "Give full access to all employees" },
+      { "pt": "Centralizar todas as funções num departamento", "en": "Centralize all functions in one department" },
+      { "pt": "Automatizar todos os processos", "en": "Automate all processes" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 25",
-    "explanationEn": "Explanation for question 25"
+    "explanationPt": "A segregação de funções garante que nenhuma pessoa controla todas as fases de um processo crítico, reduzindo risco de fraude.",
+    "explanationEn": "Segregation of duties ensures no single person controls all phases of a critical process, reducing fraud risk."
   },
   {
-    "questionPt": "Pergunta GRC 26",
-    "questionEn": "GRC Question 26",
+    "questionPt": "O que é um BIA (Business Impact Analysis)?",
+    "questionEn": "What is a BIA (Business Impact Analysis)?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Análise do impacto de interrupções nos processos de negócio", "en": "Analysis of the impact of disruptions on business processes" },
+      { "pt": "Relatório financeiro anual", "en": "Annual financial report" },
+      { "pt": "Teste de penetração", "en": "Penetration test" },
+      { "pt": "Avaliação de desempenho de funcionários", "en": "Employee performance evaluation" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 26",
-    "explanationEn": "Explanation for question 26"
+    "explanationPt": "O BIA identifica processos críticos e analisa o impacto de interrupções, definindo RTO e RPO para continuidade de negócio.",
+    "explanationEn": "BIA identifies critical processes and analyzes the impact of disruptions, defining RTO and RPO for business continuity."
   },
   {
-    "questionPt": "Pergunta GRC 27",
-    "questionEn": "GRC Question 27",
+    "questionPt": "O que significa KRI em gestão de riscos?",
+    "questionEn": "What does KRI mean in risk management?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Key Risk Indicator — indicador-chave de risco", "en": "Key Risk Indicator" },
+      { "pt": "Knowledge Risk Index", "en": "Knowledge Risk Index" },
+      { "pt": "Kernel Runtime Interface", "en": "Kernel Runtime Interface" },
+      { "pt": "Known Risk Integration", "en": "Known Risk Integration" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 27",
-    "explanationEn": "Explanation for question 27"
+    "explanationPt": "KRI (Key Risk Indicator) são métricas que sinalizam mudanças no nível de risco, permitindo ação proativa antes de incidentes.",
+    "explanationEn": "KRI (Key Risk Indicator) are metrics that signal changes in risk levels, enabling proactive action before incidents."
   },
   {
-    "questionPt": "Pergunta GRC 28",
-    "questionEn": "GRC Question 28",
+    "questionPt": "O que é third-party risk management?",
+    "questionEn": "What is third-party risk management?",
     "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
+      { "pt": "Gestão dos riscos associados a fornecedores e parceiros", "en": "Managing risks associated with vendors and partners" },
+      { "pt": "Gestão de riscos internos apenas", "en": "Internal risk management only" },
+      { "pt": "Análise de concorrentes", "en": "Competitor analysis" },
+      { "pt": "Gestão de projetos", "en": "Project management" }
     ],
     "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 28",
-    "explanationEn": "Explanation for question 28"
-  },
-  {
-    "questionPt": "Pergunta GRC 29",
-    "questionEn": "GRC Question 29",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 29",
-    "explanationEn": "Explanation for question 29"
-  },
-  {
-    "questionPt": "Pergunta GRC 30",
-    "questionEn": "GRC Question 30",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 30",
-    "explanationEn": "Explanation for question 30"
-  },
-  {
-    "questionPt": "Pergunta GRC 31",
-    "questionEn": "GRC Question 31",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 31",
-    "explanationEn": "Explanation for question 31"
-  },
-  {
-    "questionPt": "Pergunta GRC 32",
-    "questionEn": "GRC Question 32",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 32",
-    "explanationEn": "Explanation for question 32"
-  },
-  {
-    "questionPt": "Pergunta GRC 33",
-    "questionEn": "GRC Question 33",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 33",
-    "explanationEn": "Explanation for question 33"
-  },
-  {
-    "questionPt": "Pergunta GRC 34",
-    "questionEn": "GRC Question 34",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 34",
-    "explanationEn": "Explanation for question 34"
-  },
-  {
-    "questionPt": "Pergunta GRC 35",
-    "questionEn": "GRC Question 35",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 35",
-    "explanationEn": "Explanation for question 35"
-  },
-  {
-    "questionPt": "Pergunta GRC 36",
-    "questionEn": "GRC Question 36",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 36",
-    "explanationEn": "Explanation for question 36"
-  },
-  {
-    "questionPt": "Pergunta GRC 37",
-    "questionEn": "GRC Question 37",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 37",
-    "explanationEn": "Explanation for question 37"
-  },
-  {
-    "questionPt": "Pergunta GRC 38",
-    "questionEn": "GRC Question 38",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 38",
-    "explanationEn": "Explanation for question 38"
-  },
-  {
-    "questionPt": "Pergunta GRC 39",
-    "questionEn": "GRC Question 39",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 39",
-    "explanationEn": "Explanation for question 39"
-  },
-  {
-    "questionPt": "Pergunta GRC 40",
-    "questionEn": "GRC Question 40",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 40",
-    "explanationEn": "Explanation for question 40"
-  },
-  {
-    "questionPt": "Pergunta GRC 41",
-    "questionEn": "GRC Question 41",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 41",
-    "explanationEn": "Explanation for question 41"
-  },
-  {
-    "questionPt": "Pergunta GRC 42",
-    "questionEn": "GRC Question 42",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 42",
-    "explanationEn": "Explanation for question 42"
-  },
-  {
-    "questionPt": "Pergunta GRC 43",
-    "questionEn": "GRC Question 43",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 43",
-    "explanationEn": "Explanation for question 43"
-  },
-  {
-    "questionPt": "Pergunta GRC 44",
-    "questionEn": "GRC Question 44",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 44",
-    "explanationEn": "Explanation for question 44"
-  },
-  {
-    "questionPt": "Pergunta GRC 45",
-    "questionEn": "GRC Question 45",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 45",
-    "explanationEn": "Explanation for question 45"
-  },
-  {
-    "questionPt": "Pergunta GRC 46",
-    "questionEn": "GRC Question 46",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 46",
-    "explanationEn": "Explanation for question 46"
-  },
-  {
-    "questionPt": "Pergunta GRC 47",
-    "questionEn": "GRC Question 47",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 47",
-    "explanationEn": "Explanation for question 47"
-  },
-  {
-    "questionPt": "Pergunta GRC 48",
-    "questionEn": "GRC Question 48",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 48",
-    "explanationEn": "Explanation for question 48"
-  },
-  {
-    "questionPt": "Pergunta GRC 49",
-    "questionEn": "GRC Question 49",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 49",
-    "explanationEn": "Explanation for question 49"
-  },
-  {
-    "questionPt": "Pergunta GRC 50",
-    "questionEn": "GRC Question 50",
-    "options": [
-      {
-        "pt": "Opção 1",
-        "en": "Option 1"
-      },
-      {
-        "pt": "Opção 2",
-        "en": "Option 2"
-      },
-      {
-        "pt": "Opção 3",
-        "en": "Option 3"
-      },
-      {
-        "pt": "Opção 4",
-        "en": "Option 4"
-      }
-    ],
-    "correctIndex": 0,
-    "explanationPt": "Explicação da pergunta 50",
-    "explanationEn": "Explanation for question 50"
+    "explanationPt": "Third-party risk management avalia e monitoriza os riscos de segurança associados a fornecedores, parceiros e subcontratados.",
+    "explanationEn": "Third-party risk management evaluates and monitors security risks associated with vendors, partners and subcontractors."
   }
 ]
