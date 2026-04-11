@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard, QuizQuestion } from "@/components/QuizCard";
 import { CommandList, Command } from "@/components/CommandList";
+import { CommandTabs } from "@/components/CommandTabs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const languages = [
@@ -92,19 +93,10 @@ export default function ProgramacaoPage() {
         </TabsContent>
 
         <TabsContent value="commands" className="space-y-6 mt-6">
-          {languages.map((lang) => (
-            commandsData[lang.cmdFile] && (
-              <CommandList
-                key={lang.cmdFile}
-                commands={commandsData[lang.cmdFile]}
-                titlePt={`${lang.name} — 50 Comandos Mais Usados`}
-                titleEn={`${lang.name} — 50 Most Used Commands`}
-                showCount={50}
-                pdfTitlePt={`${lang.name} — 100 Comandos Mais Usados`}
-                pdfTitleEn={`${lang.name} — 100 Most Used Commands`}
-              />
-            )
-          ))}
+          <CommandTabs
+            tools={languages.map(lang => ({ name: lang.name, cmdFile: lang.cmdFile }))}
+            commandsData={commandsData}
+          />
         </TabsContent>
 
         <TabsContent value="quiz" className="space-y-6 mt-6">

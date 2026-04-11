@@ -3,6 +3,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard, QuizQuestion } from "@/components/QuizCard";
 import { FlashcardDeck, Flashcard } from "@/components/FlashcardDeck";
 import { CommandList, Command } from "@/components/CommandList";
+import { CommandTabs } from "@/components/CommandTabs";
 import { ConfigPdfButton } from "@/components/ConfigPdfButton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -172,19 +173,10 @@ export default function FerramentasPage() {
         </TabsContent>
 
         <TabsContent value="commands" className="space-y-6 mt-6">
-          {tools.map((tool) => (
-            commandsData[tool.cmdFile] && (
-              <CommandList
-                key={tool.cmdFile}
-                commands={commandsData[tool.cmdFile]}
-                titlePt={`${tool.name} — 50 Comandos Mais Usados`}
-                titleEn={`${tool.name} — 50 Most Used Commands`}
-                showCount={50}
-                pdfTitlePt={`${tool.name} — 100 Comandos Mais Usados`}
-                pdfTitleEn={`${tool.name} — 100 Most Used Commands`}
-              />
-            )
-          ))}
+          <CommandTabs
+            tools={tools.map(tool => ({ name: tool.name, cmdFile: tool.cmdFile }))}
+            commandsData={commandsData}
+          />
         </TabsContent>
 
         <TabsContent value="quiz" className="space-y-6 mt-6">

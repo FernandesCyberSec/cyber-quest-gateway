@@ -4,13 +4,23 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { Disclaimer } from "@/components/Disclaimer";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useLang } from "@/contexts/LanguageContext";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
 
   const handleRefresh = () => {
     window.location.reload();
+  };
+
+  const handleAIUpdate = () => {
+    toast.info(t(
+      "A atualizar conteúdo com IA... Esta funcionalidade requer backend ativo.",
+      "Updating content with AI... This feature requires an active backend."
+    ));
+    // For now just reload — real AI update requires Lovable Cloud
+    setTimeout(() => window.location.reload(), 1500);
   };
 
   return (
@@ -22,6 +32,14 @@ export function AppLayout({ children }: { children: ReactNode }) {
             <div className="flex items-center gap-3">
               <SidebarTrigger className="text-muted-foreground hover:text-foreground" />
               <LanguageToggle />
+              <button
+                onClick={handleAIUpdate}
+                className="flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary/20 transition-colors"
+                title={t("Atualizar conteúdo com IA", "Update content with AI")}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                {t("Atualizar com IA", "AI Update")}
+              </button>
             </div>
             <div className="flex items-center gap-3">
               <button

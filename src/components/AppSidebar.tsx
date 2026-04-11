@@ -1,4 +1,4 @@
-import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi } from "lucide-react";
+import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import {
@@ -21,6 +21,7 @@ export function AppSidebar() {
     { title: t("Início", "Home"), url: "/", icon: Home },
     { title: t("Legislação", "Legislation"), url: "/legislacao", icon: BookOpen },
     { title: t("EDR/XDR/SIEM/SOAR", "EDR/XDR/SIEM/SOAR"), url: "/siem", icon: Shield },
+    { title: "OSINT", url: "/osint", icon: Search },
     { title: t("Programação", "Programming"), url: "/programacao", icon: Code },
     { title: t("Ferramentas", "Tools"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },

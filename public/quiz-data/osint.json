@@ -1,0 +1,257 @@
+[
+  {
+    "questionPt": "O que significa OSINT?",
+    "questionEn": "What does OSINT stand for?",
+    "optionsPt": [
+      "Open Source Intelligence",
+      "Online Security Intelligence Network",
+      "Operational Security Investigation",
+      "Open System Internet"
+    ],
+    "optionsEn": [
+      "Open Source Intelligence",
+      "Online Security Intelligence Network",
+      "Operational Security Investigation",
+      "Open System Internet"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "Qual ferramenta é um motor de pesquisa para dispositivos IoT?",
+    "questionEn": "Which tool is a search engine for IoT devices?",
+    "optionsPt": [
+      "Shodan",
+      "Maltego",
+      "theHarvester",
+      "Recon-ng"
+    ],
+    "optionsEn": [
+      "Shodan",
+      "Maltego",
+      "theHarvester",
+      "Recon-ng"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "O que são transforms no Maltego?",
+    "questionEn": "What are transforms in Maltego?",
+    "optionsPt": [
+      "Módulos que consultam fontes de dados",
+      "Tipos de gráficos",
+      "Formatos de exportação",
+      "Plugins de segurança"
+    ],
+    "optionsEn": [
+      "Modules that query data sources",
+      "Chart types",
+      "Export formats",
+      "Security plugins"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "Que ferramenta OSINT recolhe emails e subdomínios de fontes públicas?",
+    "questionEn": "Which OSINT tool collects emails and subdomains from public sources?",
+    "optionsPt": [
+      "theHarvester",
+      "Wireshark",
+      "Metasploit",
+      "Nmap"
+    ],
+    "optionsEn": [
+      "theHarvester",
+      "Wireshark",
+      "Metasploit",
+      "Nmap"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "O SpiderFoot recolhe dados de quantas fontes?",
+    "questionEn": "SpiderFoot collects data from how many sources?",
+    "optionsPt": [
+      "Mais de 200",
+      "Menos de 50",
+      "Exatamente 100",
+      "Mais de 500"
+    ],
+    "optionsEn": [
+      "More than 200",
+      "Less than 50",
+      "Exactly 100",
+      "More than 500"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "O Recon-ng é semelhante a que outra ferramenta?",
+    "questionEn": "Recon-ng is similar to which other tool?",
+    "optionsPt": [
+      "Metasploit",
+      "Wireshark",
+      "Burp Suite",
+      "Nmap"
+    ],
+    "optionsEn": [
+      "Metasploit",
+      "Wireshark",
+      "Burp Suite",
+      "Nmap"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "Que comando Shodan mostra o seu IP público?",
+    "questionEn": "Which Shodan command shows your public IP?",
+    "optionsPt": [
+      "shodan myip",
+      "shodan info",
+      "shodan host",
+      "shodan scan"
+    ],
+    "optionsEn": [
+      "shodan myip",
+      "shodan info",
+      "shodan host",
+      "shodan scan"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "Que protocolo permite consultar registos de domínios?",
+    "questionEn": "Which protocol queries domain registrations?",
+    "optionsPt": [
+      "WHOIS",
+      "DNS",
+      "SMTP",
+      "FTP"
+    ],
+    "optionsEn": [
+      "WHOIS",
+      "DNS",
+      "SMTP",
+      "FTP"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "Que filtro Shodan pesquisa por país?",
+    "questionEn": "Which Shodan filter searches by country?",
+    "optionsPt": [
+      "country:",
+      "location:",
+      "geo:",
+      "region:"
+    ],
+    "optionsEn": [
+      "country:",
+      "location:",
+      "geo:",
+      "region:"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "O que é Google Dorking?",
+    "questionEn": "What is Google Dorking?",
+    "optionsPt": [
+      "Uso de operadores avançados do Google para encontrar informação exposta",
+      "Um tipo de malware",
+      "Uma ferramenta de pentesting",
+      "Um protocolo de rede"
+    ],
+    "optionsEn": [
+      "Using advanced Google operators to find exposed information",
+      "A type of malware",
+      "A pentesting tool",
+      "A network protocol"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "Em que porta corre a interface web do SpiderFoot por defeito?",
+    "questionEn": "On which port does SpiderFoot's web interface run by default?",
+    "optionsPt": [
+      "5001",
+      "8080",
+      "3000",
+      "443"
+    ],
+    "optionsEn": [
+      "5001",
+      "8080",
+      "3000",
+      "443"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "Que comando inicia o theHarvester com todas as fontes?",
+    "questionEn": "Which command starts theHarvester with all sources?",
+    "optionsPt": [
+      "theHarvester -d <domain> -b all",
+      "theHarvester -d <domain> -b google",
+      "theHarvester -s all",
+      "theHarvester --all"
+    ],
+    "optionsEn": [
+      "theHarvester -d <domain> -b all",
+      "theHarvester -d <domain> -b google",
+      "theHarvester -s all",
+      "theHarvester --all"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "O que é footprinting passivo?",
+    "questionEn": "What is passive footprinting?",
+    "optionsPt": [
+      "Recolha de informação sem interagir diretamente com o alvo",
+      "Scan ativo de portas",
+      "Exploração de vulnerabilidades",
+      "Brute force de passwords"
+    ],
+    "optionsEn": [
+      "Gathering information without directly interacting with the target",
+      "Active port scanning",
+      "Vulnerability exploitation",
+      "Password brute forcing"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "O Maltego CE é gratuito?",
+    "questionEn": "Is Maltego CE free?",
+    "optionsPt": [
+      "Sim, a Community Edition é gratuita",
+      "Não, todas as versões são pagas",
+      "Apenas para estudantes",
+      "Apenas para uso governamental"
+    ],
+    "optionsEn": [
+      "Yes, the Community Edition is free",
+      "No, all versions are paid",
+      "Only for students",
+      "Only for government use"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "questionPt": "Que comando Recon-ng instala todos os módulos?",
+    "questionEn": "Which Recon-ng command installs all modules?",
+    "optionsPt": [
+      "marketplace install all",
+      "modules install all",
+      "install all",
+      "get all"
+    ],
+    "optionsEn": [
+      "marketplace install all",
+      "modules install all",
+      "install all",
+      "get all"
+    ],
+    "correctIndex": 0
+  }
+]

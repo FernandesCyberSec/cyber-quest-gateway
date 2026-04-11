@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "recon-ng",
+    "descPt": "Iniciar Recon-ng",
+    "descEn": "Start Recon-ng"
+  },
+  {
+    "cmd": "workspaces create <name>",
+    "descPt": "Criar workspace",
+    "descEn": "Create workspace"
+  },
+  {
+    "cmd": "workspaces list",
+    "descPt": "Listar workspaces",
+    "descEn": "List workspaces"
+  },
+  {
+    "cmd": "workspaces select <name>",
+    "descPt": "Selecionar workspace",
+    "descEn": "Select workspace"
+  },
+  {
+    "cmd": "marketplace search",
+    "descPt": "Pesquisar módulos no marketplace",
+    "descEn": "Search modules in marketplace"
+  },
+  {
+    "cmd": "marketplace install all",
+    "descPt": "Instalar todos os módulos",
+    "descEn": "Install all modules"
+  },
+  {
+    "cmd": "marketplace install <module>",
+    "descPt": "Instalar módulo específico",
+    "descEn": "Install specific module"
+  },
+  {
+    "cmd": "modules load <module>",
+    "descPt": "Carregar módulo",
+    "descEn": "Load module"
+  },
+  {
+    "cmd": "modules search",
+    "descPt": "Pesquisar módulos instalados",
+    "descEn": "Search installed modules"
+  },
+  {
+    "cmd": "info",
+    "descPt": "Ver informação do módulo carregado",
+    "descEn": "View loaded module info"
+  },
+  {
+    "cmd": "options set SOURCE <domain>",
+    "descPt": "Definir domínio alvo",
+    "descEn": "Set target domain"
+  },
+  {
+    "cmd": "options list",
+    "descPt": "Listar opções do módulo",
+    "descEn": "List module options"
+  },
+  {
+    "cmd": "run",
+    "descPt": "Executar módulo",
+    "descEn": "Run module"
+  },
+  {
+    "cmd": "keys add shodan_api <KEY>",
+    "descPt": "Adicionar API key Shodan",
+    "descEn": "Add Shodan API key"
+  },
+  {
+    "cmd": "keys add virustotal_api <KEY>",
+    "descPt": "Adicionar API key VirusTotal",
+    "descEn": "Add VirusTotal API key"
+  },
+  {
+    "cmd": "keys add hunter_api <KEY>",
+    "descPt": "Adicionar API key Hunter.io",
+    "descEn": "Add Hunter.io API key"
+  },
+  {
+    "cmd": "keys list",
+    "descPt": "Listar API keys configuradas",
+    "descEn": "List configured API keys"
+  },
+  {
+    "cmd": "keys remove <name>",
+    "descPt": "Remover API key",
+    "descEn": "Remove API key"
+  },
+  {
+    "cmd": "db insert domains",
+    "descPt": "Inserir domínio na base de dados",
+    "descEn": "Insert domain in database"
+  },
+  {
+    "cmd": "db insert hosts",
+    "descPt": "Inserir host na base de dados",
+    "descEn": "Insert host in database"
+  },
+  {
+    "cmd": "show domains",
+    "descPt": "Mostrar domínios recolhidos",
+    "descEn": "Show collected domains"
+  },
+  {
+    "cmd": "show hosts",
+    "descPt": "Mostrar hosts recolhidos",
+    "descEn": "Show collected hosts"
+  },
+  {
+    "cmd": "show contacts",
+    "descPt": "Mostrar contactos recolhidos",
+    "descEn": "Show collected contacts"
+  },
+  {
+    "cmd": "show credentials",
+    "descPt": "Mostrar credenciais encontradas",
+    "descEn": "Show found credentials"
+  },
+  {
+    "cmd": "show ports",
+    "descPt": "Mostrar portas descobertas",
+    "descEn": "Show discovered ports"
+  },
+  {
+    "cmd": "show vulnerabilities",
+    "descPt": "Mostrar vulnerabilidades encontradas",
+    "descEn": "Show found vulnerabilities"
+  },
+  {
+    "cmd": "show companies",
+    "descPt": "Mostrar empresas recolhidas",
+    "descEn": "Show collected companies"
+  },
+  {
+    "cmd": "show netblocks",
+    "descPt": "Mostrar blocos de rede",
+    "descEn": "Show netblocks"
+  },
+  {
+    "cmd": "show locations",
+    "descPt": "Mostrar localizações",
+    "descEn": "Show locations"
+  },
+  {
+    "cmd": "show leaks",
+    "descPt": "Mostrar leaks encontrados",
+    "descEn": "Show found leaks"
+  },
+  {
+    "cmd": "modules load recon/domains-hosts/hackertarget",
+    "descPt": "Carregar módulo HackerTarget",
+    "descEn": "Load HackerTarget module"
+  },
+  {
+    "cmd": "modules load recon/domains-contacts/whois_pocs",
+    "descPt": "Carregar módulo WHOIS contactos",
+    "descEn": "Load WHOIS contacts module"
+  },
+  {
+    "cmd": "modules load recon/hosts-hosts/resolve",
+    "descPt": "Carregar módulo de resolução DNS",
+    "descEn": "Load DNS resolve module"
+  },
+  {
+    "cmd": "modules load recon/domains-hosts/brute_hosts",
+    "descPt": "Carregar módulo de brute force DNS",
+    "descEn": "Load DNS brute force module"
+  },
+  {
+    "cmd": "modules load recon/hosts-ports/shodan_ip",
+    "descPt": "Carregar módulo Shodan IP",
+    "descEn": "Load Shodan IP module"
+  },
+  {
+    "cmd": "modules load reporting/html",
+    "descPt": "Carregar módulo de relatório HTML",
+    "descEn": "Load HTML report module"
+  },
+  {
+    "cmd": "modules load reporting/csv",
+    "descPt": "Carregar módulo de relatório CSV",
+    "descEn": "Load CSV report module"
+  },
+  {
+    "cmd": "modules load reporting/json",
+    "descPt": "Carregar módulo de relatório JSON",
+    "descEn": "Load JSON report module"
+  },
+  {
+    "cmd": "spool start <file>",
+    "descPt": "Iniciar gravação de sessão",
+    "descEn": "Start session recording"
+  },
+  {
+    "cmd": "spool stop",
+    "descPt": "Parar gravação de sessão",
+    "descEn": "Stop session recording"
+  },
+  {
+    "cmd": "back",
+    "descPt": "Voltar ao menu principal",
+    "descEn": "Return to main menu"
+  },
+  {
+    "cmd": "exit",
+    "descPt": "Sair do Recon-ng",
+    "descEn": "Exit Recon-ng"
+  },
+  {
+    "cmd": "help",
+    "descPt": "Ver ajuda",
+    "descEn": "View help"
+  },
+  {
+    "cmd": "pdb",
+    "descPt": "Entrar no depurador Python",
+    "descEn": "Enter Python debugger"
+  },
+  {
+    "cmd": "shell <cmd>",
+    "descPt": "Executar comando do sistema",
+    "descEn": "Execute system command"
+  },
+  {
+    "cmd": "snap <name>",
+    "descPt": "Criar snapshot do workspace",
+    "descEn": "Create workspace snapshot"
+  },
+  {
+    "cmd": "db query SELECT * FROM domains",
+    "descPt": "Query SQL personalizada",
+    "descEn": "Custom SQL query"
+  },
+  {
+    "cmd": "db schema",
+    "descPt": "Ver esquema da base de dados",
+    "descEn": "View database schema"
+  },
+  {
+    "cmd": "workspaces delete <name>",
+    "descPt": "Eliminar workspace",
+    "descEn": "Delete workspace"
+  },
+  {
+    "cmd": "modules load discovery/info_disclosure/interesting_files",
+    "descPt": "Descobrir ficheiros interessantes",
+    "descEn": "Discover interesting files"
+  }
+]

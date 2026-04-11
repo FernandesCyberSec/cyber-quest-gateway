@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "spiderfoot -l 127.0.0.1:5001",
+    "descPt": "Iniciar interface web na porta 5001",
+    "descEn": "Start web interface on port 5001"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -t EMAILADDR",
+    "descPt": "Scan CLI por emails",
+    "descEn": "CLI scan for emails"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -t DOMAIN_NAME",
+    "descPt": "Scan CLI por domínios",
+    "descEn": "CLI scan for domains"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_dns",
+    "descPt": "Usar módulo DNS",
+    "descEn": "Use DNS module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -q",
+    "descPt": "Scan silencioso",
+    "descEn": "Quiet scan"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -o csv",
+    "descPt": "Output em CSV",
+    "descEn": "Output in CSV"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -o json",
+    "descPt": "Output em JSON",
+    "descEn": "Output in JSON"
+  },
+  {
+    "cmd": "docker run -p 5001:5001 spiderfoot",
+    "descPt": "Executar via Docker",
+    "descEn": "Run via Docker"
+  },
+  {
+    "cmd": "pip install spiderfoot",
+    "descPt": "Instalar via pip",
+    "descEn": "Install via pip"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -r",
+    "descPt": "Scan recursivo",
+    "descEn": "Recursive scan"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -u all",
+    "descPt": "Usar todos os módulos",
+    "descEn": "Use all modules"
+  },
+  {
+    "cmd": "spiderfoot -s <IP> -t IP_ADDRESS",
+    "descPt": "Scan por endereço IP",
+    "descEn": "Scan by IP address"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_whois",
+    "descPt": "Usar módulo WHOIS",
+    "descEn": "Use WHOIS module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_shodan",
+    "descPt": "Usar módulo Shodan",
+    "descEn": "Use Shodan module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_virustotal",
+    "descPt": "Usar módulo VirusTotal",
+    "descEn": "Use VirusTotal module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_google",
+    "descPt": "Usar módulo Google",
+    "descEn": "Use Google module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_portscan",
+    "descPt": "Usar módulo de port scan",
+    "descEn": "Use port scan module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_spider",
+    "descPt": "Usar módulo de web spider",
+    "descEn": "Use web spider module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_dnsresolve",
+    "descPt": "Resolver DNS",
+    "descEn": "Resolve DNS"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_subdomain",
+    "descPt": "Descobrir subdomínios",
+    "descEn": "Discover subdomains"
+  },
+  {
+    "cmd": "spiderfoot --modules",
+    "descPt": "Listar todos os módulos disponíveis",
+    "descEn": "List all available modules"
+  },
+  {
+    "cmd": "spiderfoot --types",
+    "descPt": "Listar todos os tipos de dados",
+    "descEn": "List all data types"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_hunter",
+    "descPt": "Usar módulo Hunter.io",
+    "descEn": "Use Hunter.io module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_emailcrawlr",
+    "descPt": "Usar módulo EmailCrawlr",
+    "descEn": "Use EmailCrawlr module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_github",
+    "descPt": "Usar módulo GitHub",
+    "descEn": "Use GitHub module"
+  },
+  {
+    "cmd": "Web UI > New Scan",
+    "descPt": "Criar novo scan na interface web",
+    "descEn": "Create new scan in web UI"
+  },
+  {
+    "cmd": "Web UI > Settings > API Keys",
+    "descPt": "Configurar API keys na interface web",
+    "descEn": "Configure API keys in web UI"
+  },
+  {
+    "cmd": "Web UI > Scans > View Results",
+    "descPt": "Ver resultados na interface web",
+    "descEn": "View results in web UI"
+  },
+  {
+    "cmd": "Web UI > Graph View",
+    "descPt": "Ver grafo de relações",
+    "descEn": "View relationship graph"
+  },
+  {
+    "cmd": "Web UI > Export",
+    "descPt": "Exportar resultados",
+    "descEn": "Export results"
+  },
+  {
+    "cmd": "spiderfoot -s <phone> -t PHONE_NUMBER",
+    "descPt": "Pesquisar por número de telefone",
+    "descEn": "Search by phone number"
+  },
+  {
+    "cmd": "spiderfoot -s <hash> -t HASH",
+    "descPt": "Pesquisar por hash",
+    "descEn": "Search by hash"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_crt",
+    "descPt": "Usar módulo Certificate Transparency",
+    "descEn": "Use Certificate Transparency module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_censys",
+    "descPt": "Usar módulo Censys",
+    "descEn": "Use Censys module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_bgpview",
+    "descPt": "Usar módulo BGPView",
+    "descEn": "Use BGPView module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_haveibeenpwned",
+    "descPt": "Usar módulo Have I Been Pwned",
+    "descEn": "Use Have I Been Pwned module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_builtwith",
+    "descPt": "Usar módulo BuiltWith",
+    "descEn": "Use BuiltWith module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_clearbit",
+    "descPt": "Usar módulo Clearbit",
+    "descEn": "Use Clearbit module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -x",
+    "descPt": "Modo estrito (só dados relevantes)",
+    "descEn": "Strict mode (relevant data only)"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_securitytrails",
+    "descPt": "Usar módulo SecurityTrails",
+    "descEn": "Use SecurityTrails module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_alienvault",
+    "descPt": "Usar módulo AlienVault OTX",
+    "descEn": "Use AlienVault OTX module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_intelx",
+    "descPt": "Usar módulo Intelligence X",
+    "descEn": "Use Intelligence X module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -o tab",
+    "descPt": "Output em formato tabulado",
+    "descEn": "Output in tab format"
+  },
+  {
+    "cmd": "Web UI > Correlations",
+    "descPt": "Ver correlações na interface web",
+    "descEn": "View correlations in web UI"
+  },
+  {
+    "cmd": "spiderfoot -s <target> --max-threads 50",
+    "descPt": "Definir máximo de threads",
+    "descEn": "Set max threads"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_fullcontact",
+    "descPt": "Usar módulo FullContact",
+    "descEn": "Use FullContact module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_ipinfo",
+    "descPt": "Usar módulo IPInfo",
+    "descEn": "Use IPInfo module"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_gravatar",
+    "descPt": "Usar módulo Gravatar",
+    "descEn": "Use Gravatar module"
+  },
+  {
+    "cmd": "spiderfoot --version",
+    "descPt": "Ver versão",
+    "descEn": "View version"
+  },
+  {
+    "cmd": "spiderfoot -s <target> -m sfp_leak",
+    "descPt": "Usar módulo de deteção de leaks",
+    "descEn": "Use leak detection module"
+  }
+]

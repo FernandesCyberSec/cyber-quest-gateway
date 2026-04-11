@@ -1,0 +1,252 @@
+[
+  {
+    "cmd": "maltego",
+    "descPt": "Iniciar Maltego",
+    "descEn": "Start Maltego"
+  },
+  {
+    "cmd": "Transform > Run Transform",
+    "descPt": "Executar um transform",
+    "descEn": "Run a transform"
+  },
+  {
+    "cmd": "New Graph",
+    "descPt": "Criar novo grafo de investigação",
+    "descEn": "Create new investigation graph"
+  },
+  {
+    "cmd": "Transform Hub > Install",
+    "descPt": "Instalar transforms do hub",
+    "descEn": "Install transforms from hub"
+  },
+  {
+    "cmd": "Export > CSV",
+    "descPt": "Exportar resultados para CSV",
+    "descEn": "Export results to CSV"
+  },
+  {
+    "cmd": "Export > PDF Report",
+    "descPt": "Gerar relatório PDF",
+    "descEn": "Generate PDF report"
+  },
+  {
+    "cmd": "Entity > Domain",
+    "descPt": "Adicionar entidade domínio",
+    "descEn": "Add domain entity"
+  },
+  {
+    "cmd": "Entity > Person",
+    "descPt": "Adicionar entidade pessoa",
+    "descEn": "Add person entity"
+  },
+  {
+    "cmd": "Entity > Email",
+    "descPt": "Adicionar entidade email",
+    "descEn": "Add email entity"
+  },
+  {
+    "cmd": "Entity > IP Address",
+    "descPt": "Adicionar entidade IP",
+    "descEn": "Add IP address entity"
+  },
+  {
+    "cmd": "Run All Transforms",
+    "descPt": "Executar todos os transforms numa entidade",
+    "descEn": "Run all transforms on an entity"
+  },
+  {
+    "cmd": "View > Bubble View",
+    "descPt": "Alternar para vista de bolhas",
+    "descEn": "Switch to bubble view"
+  },
+  {
+    "cmd": "View > Entity List",
+    "descPt": "Ver lista de entidades",
+    "descEn": "View entity list"
+  },
+  {
+    "cmd": "Selection > Select All",
+    "descPt": "Selecionar todas as entidades",
+    "descEn": "Select all entities"
+  },
+  {
+    "cmd": "Layout > Organic",
+    "descPt": "Aplicar layout orgânico ao grafo",
+    "descEn": "Apply organic layout to graph"
+  },
+  {
+    "cmd": "Manage > Entities",
+    "descPt": "Gerir tipos de entidades",
+    "descEn": "Manage entity types"
+  },
+  {
+    "cmd": "Import > CSV",
+    "descPt": "Importar dados de ficheiro CSV",
+    "descEn": "Import data from CSV file"
+  },
+  {
+    "cmd": "Machines > Run Machine",
+    "descPt": "Executar machine (workflow automático)",
+    "descEn": "Run machine (automated workflow)"
+  },
+  {
+    "cmd": "Transform > Configure",
+    "descPt": "Configurar parâmetros do transform",
+    "descEn": "Configure transform parameters"
+  },
+  {
+    "cmd": "Entity > Website",
+    "descPt": "Adicionar entidade website",
+    "descEn": "Add website entity"
+  },
+  {
+    "cmd": "Entity > Phone Number",
+    "descPt": "Adicionar entidade telefone",
+    "descEn": "Add phone number entity"
+  },
+  {
+    "cmd": "Entity > Location",
+    "descPt": "Adicionar entidade localização",
+    "descEn": "Add location entity"
+  },
+  {
+    "cmd": "Entity > Company",
+    "descPt": "Adicionar entidade empresa",
+    "descEn": "Add company entity"
+  },
+  {
+    "cmd": "Entity > Social Profile",
+    "descPt": "Adicionar perfil de rede social",
+    "descEn": "Add social profile entity"
+  },
+  {
+    "cmd": "Transform > DNS",
+    "descPt": "Executar transforms DNS",
+    "descEn": "Run DNS transforms"
+  },
+  {
+    "cmd": "Transform > WHOIS",
+    "descPt": "Executar transforms WHOIS",
+    "descEn": "Run WHOIS transforms"
+  },
+  {
+    "cmd": "Transform > Email",
+    "descPt": "Executar transforms de email",
+    "descEn": "Run email transforms"
+  },
+  {
+    "cmd": "Filter > By Type",
+    "descPt": "Filtrar entidades por tipo",
+    "descEn": "Filter entities by type"
+  },
+  {
+    "cmd": "Filter > By Property",
+    "descPt": "Filtrar entidades por propriedade",
+    "descEn": "Filter entities by property"
+  },
+  {
+    "cmd": "Bookmark > Add",
+    "descPt": "Adicionar bookmark a entidade",
+    "descEn": "Add bookmark to entity"
+  },
+  {
+    "cmd": "Notes > Add Note",
+    "descPt": "Adicionar nota a entidade",
+    "descEn": "Add note to entity"
+  },
+  {
+    "cmd": "Link > Properties",
+    "descPt": "Ver propriedades da ligação",
+    "descEn": "View link properties"
+  },
+  {
+    "cmd": "Copy > Entity Value",
+    "descPt": "Copiar valor da entidade",
+    "descEn": "Copy entity value"
+  },
+  {
+    "cmd": "Undo",
+    "descPt": "Desfazer última ação",
+    "descEn": "Undo last action"
+  },
+  {
+    "cmd": "Save Investigation",
+    "descPt": "Guardar investigação",
+    "descEn": "Save investigation"
+  },
+  {
+    "cmd": "Open Investigation",
+    "descPt": "Abrir investigação guardada",
+    "descEn": "Open saved investigation"
+  },
+  {
+    "cmd": "Preferences > Proxy",
+    "descPt": "Configurar proxy",
+    "descEn": "Configure proxy"
+  },
+  {
+    "cmd": "Preferences > API Keys",
+    "descPt": "Configurar chaves API",
+    "descEn": "Configure API keys"
+  },
+  {
+    "cmd": "Screenshot > Full Graph",
+    "descPt": "Captura de ecrã do grafo completo",
+    "descEn": "Full graph screenshot"
+  },
+  {
+    "cmd": "Entity > Hash",
+    "descPt": "Adicionar entidade hash",
+    "descEn": "Add hash entity"
+  },
+  {
+    "cmd": "Entity > AS Number",
+    "descPt": "Adicionar entidade AS Number",
+    "descEn": "Add AS Number entity"
+  },
+  {
+    "cmd": "Entity > Netblock",
+    "descPt": "Adicionar entidade bloco de rede",
+    "descEn": "Add netblock entity"
+  },
+  {
+    "cmd": "Entity > DNS Name",
+    "descPt": "Adicionar entidade DNS",
+    "descEn": "Add DNS name entity"
+  },
+  {
+    "cmd": "Entity > Document",
+    "descPt": "Adicionar entidade documento",
+    "descEn": "Add document entity"
+  },
+  {
+    "cmd": "Transform > VirusTotal",
+    "descPt": "Executar transforms VirusTotal",
+    "descEn": "Run VirusTotal transforms"
+  },
+  {
+    "cmd": "Transform > Shodan",
+    "descPt": "Executar transforms Shodan",
+    "descEn": "Run Shodan transforms"
+  },
+  {
+    "cmd": "Transform > PassiveTotal",
+    "descPt": "Executar transforms PassiveTotal",
+    "descEn": "Run PassiveTotal transforms"
+  },
+  {
+    "cmd": "Transform > HIBP",
+    "descPt": "Executar transforms Have I Been Pwned",
+    "descEn": "Run Have I Been Pwned transforms"
+  },
+  {
+    "cmd": "Transform > Censys",
+    "descPt": "Executar transforms Censys",
+    "descEn": "Run Censys transforms"
+  },
+  {
+    "cmd": "Help > Documentation",
+    "descPt": "Aceder à documentação",
+    "descEn": "Access documentation"
+  }
+]
