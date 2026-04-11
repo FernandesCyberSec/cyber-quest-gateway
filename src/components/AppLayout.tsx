@@ -82,7 +82,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-background">
+      <div className="min-h-screen flex w-full bg-background watermark-shield">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           {/* Premium header */}
