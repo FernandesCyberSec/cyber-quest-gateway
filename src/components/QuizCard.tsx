@@ -141,6 +141,13 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-mono text-sm font-semibold text-primary">{t(titlePt, titleEn)}</h3>
         <div className="flex items-center gap-3">
+          <button
+            onClick={reset}
+            className="rounded-md border border-border px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+            title={t("Baralhar perguntas", "Shuffle questions")}
+          >
+            🔀 {t("Baralhar", "Shuffle")}
+          </button>
           {allQuestions.length > sessionSize && (
             <span className="text-xs text-muted-foreground">
               {t(`${allQuestions.length} perguntas`, `${allQuestions.length} questions`)}
