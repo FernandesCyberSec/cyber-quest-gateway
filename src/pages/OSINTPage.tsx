@@ -119,18 +119,6 @@ const osintTools: OsintTool[] = [
   },
 ];
 
-const osintFlashcards: Flashcard[] = [
-  { frontPt: "O que é OSINT?", frontEn: "What is OSINT?", backPt: "Open Source Intelligence — recolha e análise de informação de fontes públicas e acessíveis.", backEn: "Open Source Intelligence — collection and analysis of information from public and accessible sources." },
-  { frontPt: "O que é o Shodan?", frontEn: "What is Shodan?", backPt: "Motor de pesquisa que indexa dispositivos ligados à Internet (servidores, webcams, IoT, SCADA).", backEn: "Search engine that indexes Internet-connected devices (servers, webcams, IoT, SCADA)." },
-  { frontPt: "O que é footprinting?", frontEn: "What is footprinting?", backPt: "Fase de reconhecimento onde se recolhe informação sobre um alvo antes de um teste de segurança.", backEn: "Reconnaissance phase where information about a target is gathered before a security test." },
-  { frontPt: "O que é Google Dorking?", frontEn: "What is Google Dorking?", backPt: "Técnica que usa operadores avançados do Google para encontrar informação sensível exposta.", backEn: "Technique using advanced Google operators to find exposed sensitive information." },
-  { frontPt: "O que é o Maltego?", frontEn: "What is Maltego?", backPt: "Ferramenta de análise de ligações que cria grafos visuais de relações entre entidades.", backEn: "Link analysis tool that creates visual graphs of relationships between entities." },
-  { frontPt: "O que são transforms no Maltego?", frontEn: "What are transforms in Maltego?", backPt: "Módulos que consultam fontes de dados e devolvem entidades relacionadas para análise.", backEn: "Modules that query data sources and return related entities for analysis." },
-  { frontPt: "O que é theHarvester?", frontEn: "What is theHarvester?", backPt: "Ferramenta que recolhe emails, subdomínios e hosts de fontes públicas como Google, Bing, LinkedIn.", backEn: "Tool that gathers emails, subdomains and hosts from public sources like Google, Bing, LinkedIn." },
-  { frontPt: "O que é SpiderFoot?", frontEn: "What is SpiderFoot?", backPt: "Ferramenta de automação OSINT com mais de 200 módulos e interface web integrada.", backEn: "OSINT automation tool with 200+ modules and built-in web interface." },
-  { frontPt: "O que é Recon-ng?", frontEn: "What is Recon-ng?", backPt: "Framework modular de reconhecimento web, semelhante ao Metasploit, focado em OSINT.", backEn: "Modular web reconnaissance framework, similar to Metasploit, focused on OSINT." },
-  { frontPt: "O que é WHOIS?", frontEn: "What is WHOIS?", backPt: "Protocolo e serviço que permite consultar informação sobre o registo de domínios e IPs.", backEn: "Protocol and service for querying domain and IP registration information." },
-];
 
 export default function OSINTPage() {
   const { t } = useLang();
@@ -216,7 +204,7 @@ export default function OSINTPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck cards={osintFlashcards} titlePt="Flashcards — OSINT" titleEn="Flashcards — OSINT" />
+          <FlashcardDeck jsonPath="/flashcard-data/osint.json" titlePt="Flashcards — OSINT (1000)" titleEn="Flashcards — OSINT (1000)" />
         </TabsContent>
       </Tabs>
     </div>

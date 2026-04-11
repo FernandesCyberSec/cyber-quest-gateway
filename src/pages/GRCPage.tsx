@@ -120,18 +120,6 @@ const grcTools: GrcTool[] = [
   },
 ];
 
-const grcFlashcards: Flashcard[] = [
-  { frontPt: "O que é GRC?", frontEn: "What is GRC?", backPt: "Governance, Risk & Compliance — abordagem integrada para alinhar TI com objetivos de negócio, gerir riscos e cumprir regulamentações.", backEn: "Governance, Risk & Compliance — integrated approach to align IT with business objectives, manage risks and meet regulations." },
-  { frontPt: "O que é gestão de riscos?", frontEn: "What is risk management?", backPt: "Processo de identificar, avaliar e mitigar riscos que podem afetar os ativos e operações de uma organização.", backEn: "Process of identifying, assessing and mitigating risks that can affect an organization's assets and operations." },
-  { frontPt: "O que é compliance?", frontEn: "What is compliance?", backPt: "Conformidade com leis, regulamentos, normas e políticas internas aplicáveis à organização.", backEn: "Conformity with laws, regulations, standards and internal policies applicable to the organization." },
-  { frontPt: "O que é governance em TI?", frontEn: "What is IT governance?", backPt: "Estrutura de decisão que garante que TI suporta e alinha com os objetivos estratégicos da organização.", backEn: "Decision framework ensuring IT supports and aligns with the organization's strategic objectives." },
-  { frontPt: "O que é o Eramba?", frontEn: "What is Eramba?", backPt: "Plataforma open-source de GRC para gestão de riscos, compliance, políticas e auditorias.", backEn: "Open-source GRC platform for risk management, compliance, policies and audits." },
-  { frontPt: "O que é o DefectDojo?", frontEn: "What is DefectDojo?", backPt: "Plataforma open-source de gestão de vulnerabilidades e DevSecOps com integração a scanners.", backEn: "Open-source vulnerability management and DevSecOps platform with scanner integration." },
-  { frontPt: "O que é um STIG?", frontEn: "What is a STIG?", backPt: "Security Technical Implementation Guide — guia de configuração segura publicado pela DISA para sistemas DoD.", backEn: "Security Technical Implementation Guide — secure configuration guide published by DISA for DoD systems." },
-  { frontPt: "O que é CVSS?", frontEn: "What is CVSS?", backPt: "Common Vulnerability Scoring System — sistema padronizado de pontuação de gravidade de vulnerabilidades.", backEn: "Common Vulnerability Scoring System — standardized vulnerability severity scoring system." },
-  { frontPt: "O que é o CISO Assistant?", frontEn: "What is CISO Assistant?", backPt: "Ferramenta open-source para gestão de compliance com suporte a múltiplos frameworks como ISO 27001 e NIS2.", backEn: "Open-source tool for compliance management supporting multiple frameworks like ISO 27001 and NIS2." },
-  { frontPt: "O que é o SimpleRisk?", frontEn: "What is SimpleRisk?", backPt: "Solução open-source de gestão de riscos com suporte a CVSS, DREAD e frameworks de compliance.", backEn: "Open-source risk management solution supporting CVSS, DREAD and compliance frameworks." },
-];
 
 export default function GRCPage() {
   const { t } = useLang();
@@ -217,7 +205,7 @@ export default function GRCPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck cards={grcFlashcards} titlePt="Flashcards — GRC" titleEn="Flashcards — GRC" />
+          <FlashcardDeck jsonPath="/flashcard-data/grc.json" titlePt="Flashcards — GRC (1000)" titleEn="Flashcards — GRC (1000)" />
         </TabsContent>
       </Tabs>
     </div>

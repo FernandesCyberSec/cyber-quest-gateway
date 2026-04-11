@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard, QuizQuestion } from "@/components/QuizCard";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { CommandList, Command } from "@/components/CommandList";
 import { CommandTabs } from "@/components/CommandTabs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -71,6 +72,7 @@ export default function ProgramacaoPage() {
           <TabsTrigger value="overview">{t("Resumo", "Overview")}</TabsTrigger>
           <TabsTrigger value="commands">{t("Comandos", "Commands")}</TabsTrigger>
           <TabsTrigger value="quiz">{t("Quiz", "Quiz")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6 mt-6">
@@ -114,6 +116,10 @@ export default function ProgramacaoPage() {
               </div>
             ))}
           </div>
+        </TabsContent>
+
+        <TabsContent value="flashcards" className="mt-6">
+          <FlashcardDeck jsonPath="/flashcard-data/programacao.json" titlePt="Flashcards — Programação (1000)" titleEn="Flashcards — Programming (1000)" />
         </TabsContent>
       </Tabs>
     </div>
