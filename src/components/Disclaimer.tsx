@@ -9,7 +9,7 @@ export function Disclaimer() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 max-w-xs animate-fade-in">
+    <div className="fixed bottom-4 left-4 z-50 max-w-xs animate-fade-in">
       <div className="relative flex items-start gap-2.5 rounded-xl border border-border/50 glass px-4 py-3 text-xs text-muted-foreground shadow-lg shadow-black/20">
         <Shield className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
         <p className="leading-relaxed pr-4">
