@@ -9,14 +9,16 @@ import { AppLayout } from "@/components/AppLayout";
 import { ErrorBoundary } from "@/shared/components";
 import { Loader2 } from "lucide-react";
 
-/* Lazy-loaded route components for code splitting */
-const HomePage = lazy(() => import("./pages/HomePage"));
+/* Eagerly loaded — critical entry routes */
+import HomePage from "./pages/HomePage";
+import CursosPage from "./pages/CursosPage";
+
+/* Lazy-loaded — secondary routes */
 const LegislacaoPage = lazy(() => import("./pages/LegislacaoPage"));
 const SIEMPage = lazy(() => import("./pages/SIEMPage"));
 const ProgramacaoPage = lazy(() => import("./pages/ProgramacaoPage"));
 const FerramentasPage = lazy(() => import("./pages/FerramentasPage"));
 const KaliParrotPage = lazy(() => import("./pages/KaliParrotPage"));
-const CursosPage = lazy(() => import("./pages/CursosPage"));
 const RedesPage = lazy(() => import("./pages/RedesPage"));
 const OSINTPage = lazy(() => import("./pages/OSINTPage"));
 const GRCPage = lazy(() => import("./pages/GRCPage"));
