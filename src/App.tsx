@@ -8,9 +8,9 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AppLayout } from "@/components/AppLayout";
 import { ErrorBoundary } from "@/shared/components";
 import { Loader2 } from "lucide-react";
+import HomePage from "./pages/HomePage";
 
 /* Lazy-loaded route components for code splitting */
-const HomePage = lazy(() => import("./pages/HomePage"));
 const LegislacaoPage = lazy(() => import("./pages/LegislacaoPage"));
 const SIEMPage = lazy(() => import("./pages/SIEMPage"));
 const ProgramacaoPage = lazy(() => import("./pages/ProgramacaoPage"));

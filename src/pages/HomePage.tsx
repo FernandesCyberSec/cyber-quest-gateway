@@ -79,6 +79,13 @@ export default function HomePage() {
           </Link>
         ))}
       </div>
+
+      <p className="text-center text-xs text-muted-foreground pt-6 mt-8 border-t border-border">
+        {t(
+          "Conteúdo exclusivamente para fins educativos. Em conformidade com os direitos de autor e legislação em vigor.",
+          "Content exclusively for educational purposes. In compliance with copyright and applicable legislation."
+        )}
+      </p>
     </div>
   );
 }
