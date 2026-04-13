@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ErrorBoundary } from "@/shared/components/ErrorBoundary";
 
-function ThrowError() {
+function ThrowError(): React.ReactElement {
   throw new Error("Test error");
 }
 
