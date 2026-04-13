@@ -20,9 +20,6 @@ export default function HomePage() {
     <div className="max-w-6xl mx-auto">
       {/* Hero Section */}
       <div className="relative mb-12 md:mb-16">
-        <div className="absolute -top-20 -left-20 w-72 h-72 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -top-10 right-0 w-56 h-56 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-        
         <div className="relative">
           <div className="flex items-center gap-3 mb-4">
             <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
