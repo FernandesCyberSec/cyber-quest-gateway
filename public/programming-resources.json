@@ -1,0 +1,121 @@
+{
+  "python": {
+    "roadmap": {
+      "pt": ["1. Fundamentos: variáveis, loops, funções, módulos", "2. Bibliotecas de rede: socket, requests, paramiko", "3. Automação: scripting, parsing de logs, regex", "4. Segurança: scapy, pwntools, impacket", "5. Análise de malware: pefile, yara-python, volatility", "6. Web security: burp extensions, flask para C2", "7. ML/AI: sklearn para deteção de anomalias"],
+      "en": ["1. Fundamentals: variables, loops, functions, modules", "2. Network libraries: socket, requests, paramiko", "3. Automation: scripting, log parsing, regex", "4. Security: scapy, pwntools, impacket", "5. Malware analysis: pefile, yara-python, volatility", "6. Web security: burp extensions, flask for C2", "7. ML/AI: sklearn for anomaly detection"]
+    },
+    "examples": [
+      {"titlePt": "Port Scanner básico", "titleEn": "Basic Port Scanner", "code": "import socket\nfor port in range(1, 1025):\n    s = socket.socket()\n    s.settimeout(0.5)\n    if s.connect_ex(('target', port)) == 0:\n        print(f'Port {port} open')\n    s.close()"},
+      {"titlePt": "Hash de ficheiro", "titleEn": "File Hash", "code": "import hashlib\nwith open('file.exe', 'rb') as f:\n    sha256 = hashlib.sha256(f.read()).hexdigest()\nprint(f'SHA-256: {sha256}')"},
+      {"titlePt": "Pedido HTTP com headers", "titleEn": "HTTP Request with headers", "code": "import requests\nr = requests.get('https://api.example.com',\n    headers={'User-Agent': 'SecurityAudit/1.0'},\n    timeout=10)\nprint(r.status_code, r.headers)"}
+    ],
+    "cheatsheet": [
+      {"label": "List comprehension", "code": "[x for x in range(10) if x % 2 == 0]"},
+      {"label": "Try/Except", "code": "try:\n    risky()\nexcept Exception as e:\n    print(e)"},
+      {"label": "File I/O", "code": "with open('f.txt','r') as f:\n    data = f.read()"},
+      {"label": "Regex", "code": "import re\nips = re.findall(r'\\d+\\.\\d+\\.\\d+\\.\\d+', text)"},
+      {"label": "Subprocess", "code": "import subprocess\nresult = subprocess.run(['nmap','-sV','target'], capture_output=True)"}
+    ],
+    "links": [
+      {"title": "Python.org Docs", "url": "https://docs.python.org/3/"},
+      {"title": "Real Python — Security", "url": "https://realpython.com/tutorials/security/"},
+      {"title": "Automate the Boring Stuff", "url": "https://automatetheboringstuff.com/"},
+      {"title": "Black Hat Python (No Starch)", "url": "https://nostarch.com/black-hat-python2E"},
+      {"title": "SANS SEC573 — Python for Pentesters", "url": "https://www.sans.org/cyber-security-courses/automating-information-security-with-python/"}
+    ]
+  },
+  "sql": {
+    "roadmap": {
+      "pt": ["1. Fundamentos: SELECT, WHERE, JOIN, GROUP BY", "2. Subqueries e CTEs", "3. Funções de agregação e window functions", "4. SQL Injection: tipos e prevenção", "5. SIEM queries: Splunk SPL, QRadar AQL, KQL", "6. Análise forense de bases de dados", "7. Stored procedures e triggers de segurança"],
+      "en": ["1. Fundamentals: SELECT, WHERE, JOIN, GROUP BY", "2. Subqueries and CTEs", "3. Aggregate and window functions", "4. SQL Injection: types and prevention", "5. SIEM queries: Splunk SPL, QRadar AQL, KQL", "6. Database forensic analysis", "7. Security stored procedures and triggers"]
+    },
+    "examples": [
+      {"titlePt": "Detetar logins falhados", "titleEn": "Detect failed logins", "code": "SELECT src_ip, COUNT(*) as attempts\nFROM auth_logs\nWHERE status = 'FAILED'\nGROUP BY src_ip\nHAVING COUNT(*) > 10\nORDER BY attempts DESC;"},
+      {"titlePt": "Prepared statement (anti-SQLi)", "titleEn": "Prepared statement (anti-SQLi)", "code": "-- Parameterized query\nPREPARE stmt FROM\n  'SELECT * FROM users WHERE id = ?';\nSET @uid = 42;\nEXECUTE stmt USING @uid;"},
+      {"titlePt": "Auditoria de permissões", "titleEn": "Permission audit", "code": "SELECT grantee, privilege_type,\n       table_schema, table_name\nFROM information_schema.role_table_grants\nWHERE grantee NOT IN ('postgres','root');"}
+    ],
+    "cheatsheet": [
+      {"label": "JOIN", "code": "SELECT * FROM a\nINNER JOIN b ON a.id = b.a_id"},
+      {"label": "CTE", "code": "WITH cte AS (\n  SELECT * FROM logs WHERE severity='HIGH'\n)\nSELECT * FROM cte;"},
+      {"label": "Window", "code": "SELECT *, ROW_NUMBER()\n  OVER(PARTITION BY user_id ORDER BY ts DESC)\nFROM events;"},
+      {"label": "UNION", "code": "SELECT col FROM table1\nUNION ALL\nSELECT col FROM table2;"}
+    ],
+    "links": [
+      {"title": "W3Schools SQL", "url": "https://www.w3schools.com/sql/"},
+      {"title": "SQLZoo Interactive", "url": "https://sqlzoo.net/"},
+      {"title": "PortSwigger — SQL Injection", "url": "https://portswigger.net/web-security/sql-injection"},
+      {"title": "Mode Analytics SQL Tutorial", "url": "https://mode.com/sql-tutorial"}
+    ]
+  },
+  "bash": {
+    "roadmap": {
+      "pt": ["1. Navegação: cd, ls, find, grep, awk, sed", "2. Permissões e gestão de processos", "3. Scripting: variáveis, loops, condições, funções", "4. Pipes, redirecionamento e subshells", "5. Análise de logs: journalctl, syslog, auth.log", "6. Rede: netstat, ss, iptables, tcpdump", "7. Automação de incident response"],
+      "en": ["1. Navigation: cd, ls, find, grep, awk, sed", "2. Permissions and process management", "3. Scripting: variables, loops, conditions, functions", "4. Pipes, redirection and subshells", "5. Log analysis: journalctl, syslog, auth.log", "6. Network: netstat, ss, iptables, tcpdump", "7. Incident response automation"]
+    },
+    "examples": [
+      {"titlePt": "Monitorizar logins SSH", "titleEn": "Monitor SSH logins", "code": "#!/bin/bash\ntail -f /var/log/auth.log | \\\n  grep --line-buffered 'sshd.*Failed' | \\\n  while read line; do\n    echo \"[ALERT] $line\" >> /var/log/ssh_alerts.log\n  done"},
+      {"titlePt": "Backup com timestamp", "titleEn": "Backup with timestamp", "code": "#!/bin/bash\nDATE=$(date +%Y%m%d_%H%M%S)\ntar -czf \"/backup/system_${DATE}.tar.gz\" \\\n  /etc /var/log /home\necho \"Backup completed: ${DATE}\""},
+      {"titlePt": "Verificar portas abertas", "titleEn": "Check open ports", "code": "#!/bin/bash\nfor port in 22 80 443 3306 5432; do\n  (echo >/dev/tcp/localhost/$port) 2>/dev/null \\\n    && echo \"Port $port: OPEN\" \\\n    || echo \"Port $port: CLOSED\"\ndone"}
+    ],
+    "cheatsheet": [
+      {"label": "Variables", "code": "NAME=\"value\"\necho \"Hello $NAME\""},
+      {"label": "If/Else", "code": "if [ -f \"$FILE\" ]; then\n  echo \"exists\"\nelse\n  echo \"not found\"\nfi"},
+      {"label": "Loop", "code": "for i in $(seq 1 10); do\n  echo $i\ndone"},
+      {"label": "Grep + Awk", "code": "cat access.log | grep '404' | \\\n  awk '{print $1}' | sort | uniq -c | sort -rn"},
+      {"label": "Functions", "code": "scan() {\n  nmap -sV \"$1\" -oN \"scan_$1.txt\"\n}\nscan 192.168.1.1"}
+    ],
+    "links": [
+      {"title": "GNU Bash Manual", "url": "https://www.gnu.org/software/bash/manual/bash.html"},
+      {"title": "Bash Guide (mywiki.wooledge)", "url": "https://mywiki.wooledge.org/BashGuide"},
+      {"title": "OverTheWire Bandit", "url": "https://overthewire.org/wargames/bandit/"},
+      {"title": "ExplainShell", "url": "https://explainshell.com/"}
+    ]
+  },
+  "rust": {
+    "roadmap": {
+      "pt": ["1. Ownership, borrowing e lifetimes", "2. Structs, enums, pattern matching", "3. Error handling: Result e Option", "4. Traits e generics", "5. Concorrência segura: threads, async/await", "6. Networking: tokio, hyper, reqwest", "7. Ferramentas de segurança: parsers, fuzzers"],
+      "en": ["1. Ownership, borrowing and lifetimes", "2. Structs, enums, pattern matching", "3. Error handling: Result and Option", "4. Traits and generics", "5. Safe concurrency: threads, async/await", "6. Networking: tokio, hyper, reqwest", "7. Security tools: parsers, fuzzers"]
+    },
+    "examples": [
+      {"titlePt": "TCP Client básico", "titleEn": "Basic TCP Client", "code": "use std::net::TcpStream;\nuse std::io::{Write, Read};\n\nfn main() {\n    let mut stream = TcpStream::connect(\"target:80\").unwrap();\n    stream.write_all(b\"GET / HTTP/1.1\\r\\n\\r\\n\").unwrap();\n    let mut buf = [0u8; 1024];\n    let n = stream.read(&mut buf).unwrap();\n    println!(\"{}\", String::from_utf8_lossy(&buf[..n]));\n}"},
+      {"titlePt": "Hash SHA-256", "titleEn": "SHA-256 Hash", "code": "use sha2::{Sha256, Digest};\n\nfn hash_data(data: &[u8]) -> String {\n    let mut hasher = Sha256::new();\n    hasher.update(data);\n    format!(\"{:x}\", hasher.finalize())\n}"},
+      {"titlePt": "Port Scanner concorrente", "titleEn": "Concurrent Port Scanner", "code": "use std::net::TcpStream;\nuse std::thread;\n\nfn main() {\n    let handles: Vec<_> = (1..=1024).map(|port| {\n        thread::spawn(move || {\n            if TcpStream::connect((\"target\", port)).is_ok() {\n                println!(\"Port {} open\", port);\n            }\n        })\n    }).collect();\n    for h in handles { h.join().unwrap(); }\n}"}
+    ],
+    "cheatsheet": [
+      {"label": "Ownership", "code": "let s1 = String::from(\"hello\");\nlet s2 = s1; // s1 moved"},
+      {"label": "Match", "code": "match value {\n    1 => println!(\"one\"),\n    2..=5 => println!(\"few\"),\n    _ => println!(\"other\"),\n}"},
+      {"label": "Result", "code": "fn read() -> Result<String, io::Error> {\n    let data = fs::read_to_string(\"f.txt\")?;\n    Ok(data)\n}"},
+      {"label": "Struct + impl", "code": "struct Scanner { target: String }\nimpl Scanner {\n    fn new(t: &str) -> Self {\n        Scanner { target: t.into() }\n    }\n}"}
+    ],
+    "links": [
+      {"title": "The Rust Book", "url": "https://doc.rust-lang.org/book/"},
+      {"title": "Rust by Example", "url": "https://doc.rust-lang.org/rust-by-example/"},
+      {"title": "RustSec Advisory DB", "url": "https://rustsec.org/"},
+      {"title": "Black Hat Rust", "url": "https://kerkour.com/black-hat-rust"}
+    ]
+  },
+  "powershell": {
+    "roadmap": {
+      "pt": ["1. Cmdlets básicos: Get-Help, Get-Command, Get-Member", "2. Pipeline e filtragem: Where-Object, Select-Object", "3. Active Directory: Get-ADUser, Get-ADGroup", "4. Gestão de eventos: Get-WinEvent, Get-EventLog", "5. Remoting: Invoke-Command, Enter-PSSession", "6. Segurança: execution policies, constrained language", "7. Threat hunting: procurar IOCs, analisar processos"],
+      "en": ["1. Basic cmdlets: Get-Help, Get-Command, Get-Member", "2. Pipeline and filtering: Where-Object, Select-Object", "3. Active Directory: Get-ADUser, Get-ADGroup", "4. Event management: Get-WinEvent, Get-EventLog", "5. Remoting: Invoke-Command, Enter-PSSession", "6. Security: execution policies, constrained language", "7. Threat hunting: search IOCs, analyze processes"]
+    },
+    "examples": [
+      {"titlePt": "Encontrar logins falhados", "titleEn": "Find failed logins", "code": "Get-WinEvent -FilterHashtable @{\n    LogName='Security'; Id=4625\n} -MaxEvents 100 |\nSelect-Object TimeCreated,\n    @{N='User';E={$_.Properties[5].Value}},\n    @{N='Source';E={$_.Properties[19].Value}}"},
+      {"titlePt": "Listar processos suspeitos", "titleEn": "List suspicious processes", "code": "Get-Process | Where-Object {\n    $_.Path -notlike 'C:\\Windows\\*' -and\n    $_.Path -notlike 'C:\\Program Files*'\n} | Select-Object Name, Path, Id |\nFormat-Table -AutoSize"},
+      {"titlePt": "Auditoria AD — contas inativas", "titleEn": "AD Audit — inactive accounts", "code": "$days = (Get-Date).AddDays(-90)\nGet-ADUser -Filter {\n    LastLogonDate -lt $days -and Enabled -eq $true\n} -Properties LastLogonDate |\nSelect-Object Name, LastLogonDate |\nExport-Csv 'inactive_users.csv' -NoTypeInformation"}
+    ],
+    "cheatsheet": [
+      {"label": "Pipeline", "code": "Get-Service | Where-Object Status -eq 'Running'"},
+      {"label": "ForEach", "code": "1..10 | ForEach-Object {\n    Test-Connection \"192.168.1.$_\" -Count 1 -Quiet\n}"},
+      {"label": "Try/Catch", "code": "try {\n    Get-Content 'missing.txt' -ErrorAction Stop\n} catch {\n    Write-Warning $_.Exception.Message\n}"},
+      {"label": "Hashtable", "code": "$config = @{\n    Server = 'dc01'\n    Port   = 636\n    SSL    = $true\n}"},
+      {"label": "Remote", "code": "Invoke-Command -ComputerName SRV01 -ScriptBlock {\n    Get-Process | Where CPU -gt 50\n}"}
+    ],
+    "links": [
+      {"title": "Microsoft PowerShell Docs", "url": "https://learn.microsoft.com/en-us/powershell/"},
+      {"title": "PowerShell Gallery", "url": "https://www.powershellgallery.com/"},
+      {"title": "SANS SEC505 — Windows PowerShell", "url": "https://www.sans.org/cyber-security-courses/securing-windows-with-powershell/"},
+      {"title": "PowerShell Empire", "url": "https://github.com/BC-SECURITY/Empire"}
+    ]
+  }
+}
