@@ -66,7 +66,7 @@ export default function HomePage() {
                 <div className="rounded-lg bg-muted/50 p-2.5 group-hover:bg-primary/10 transition-colors duration-300">
                   <s.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors duration-300" />
                 </div>
-                <ArrowRight className="h-4 w-4 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
+                <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
               </div>
               
               <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">

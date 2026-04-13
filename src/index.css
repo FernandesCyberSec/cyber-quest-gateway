@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* Fonts loaded async via index.html preload */
 
 @layer base {
   :root {
@@ -22,7 +22,7 @@
     --secondary-foreground: 210 20% 85%;
 
     --muted: 222 25% 11%;
-    --muted-foreground: 215 15% 50%;
+    --muted-foreground: 215 15% 65%;
 
     --accent: 199 89% 48%;
     --accent-foreground: 222 47% 5%;
@@ -73,7 +73,7 @@
     --secondary-foreground: 222 30% 25%;
 
     --muted: 210 15% 93%;
-    --muted-foreground: 215 15% 45%;
+    --muted-foreground: 215 15% 35%;
 
     --accent: 199 89% 42%;
     --accent-foreground: 0 0% 100%;

@@ -66,7 +66,7 @@ export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn }: 
             {index + 1}/{cards.length}
           </span>
           {allCards.length > 20 && (
-            <span className="text-[10px] text-muted-foreground/60">
+            <span className="text-[10px] text-muted-foreground">
               ({allCards.length} {t("total", "total")})
             </span>
           )}
@@ -80,7 +80,7 @@ export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn }: 
         <p className="text-center text-foreground font-medium leading-relaxed">
           {flipped ? t(card.backPt, card.backEn) : t(card.frontPt, card.frontEn)}
         </p>
-        <div className="mt-3 flex items-center gap-1 text-[11px] text-muted-foreground/50 group-hover:text-muted-foreground transition-colors">
+        <div className="mt-3 flex items-center gap-1 text-[11px] text-muted-foreground group-hover:text-foreground transition-colors">
           <FlipVertical className="h-3 w-3" />
           {t("Clica para virar", "Click to flip")}
         </div>
