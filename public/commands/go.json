@@ -1,0 +1,532 @@
+[
+  {
+    "cmd": "go version",
+    "descPt": "Mostrar versão do Go instalada",
+    "descEn": "Show installed Go version"
+  },
+  {
+    "cmd": "go run main.go",
+    "descPt": "Compilar e executar ficheiro Go",
+    "descEn": "Compile and run Go file"
+  },
+  {
+    "cmd": "go build",
+    "descPt": "Compilar pacote atual",
+    "descEn": "Build current package"
+  },
+  {
+    "cmd": "go build -o app .",
+    "descPt": "Compilar com nome de saída",
+    "descEn": "Build with output name"
+  },
+  {
+    "cmd": "go mod init module",
+    "descPt": "Inicializar módulo Go",
+    "descEn": "Initialize Go module"
+  },
+  {
+    "cmd": "go mod tidy",
+    "descPt": "Limpar dependências não usadas",
+    "descEn": "Clean unused dependencies"
+  },
+  {
+    "cmd": "go get package",
+    "descPt": "Descarregar e instalar pacote",
+    "descEn": "Download and install package"
+  },
+  {
+    "cmd": "go test ./...",
+    "descPt": "Executar todos os testes",
+    "descEn": "Run all tests"
+  },
+  {
+    "cmd": "go test -v",
+    "descPt": "Testes com output detalhado",
+    "descEn": "Tests with verbose output"
+  },
+  {
+    "cmd": "go test -cover",
+    "descPt": "Testes com cobertura de código",
+    "descEn": "Tests with code coverage"
+  },
+  {
+    "cmd": "go test -bench .",
+    "descPt": "Executar benchmarks",
+    "descEn": "Run benchmarks"
+  },
+  {
+    "cmd": "go test -race",
+    "descPt": "Testes com detetor de race conditions",
+    "descEn": "Tests with race condition detector"
+  },
+  {
+    "cmd": "go fmt ./...",
+    "descPt": "Formatar todo o código",
+    "descEn": "Format all code"
+  },
+  {
+    "cmd": "go vet ./...",
+    "descPt": "Analisar código por erros",
+    "descEn": "Analyze code for errors"
+  },
+  {
+    "cmd": "go doc fmt.Println",
+    "descPt": "Ver documentação de função",
+    "descEn": "View function documentation"
+  },
+  {
+    "cmd": "go env",
+    "descPt": "Mostrar variáveis de ambiente Go",
+    "descEn": "Show Go environment variables"
+  },
+  {
+    "cmd": "go env GOPATH",
+    "descPt": "Mostrar GOPATH",
+    "descEn": "Show GOPATH"
+  },
+  {
+    "cmd": "go install",
+    "descPt": "Compilar e instalar pacote",
+    "descEn": "Compile and install package"
+  },
+  {
+    "cmd": "go clean",
+    "descPt": "Limpar ficheiros de build",
+    "descEn": "Clean build files"
+  },
+  {
+    "cmd": "go clean -cache",
+    "descPt": "Limpar cache de build",
+    "descEn": "Clean build cache"
+  },
+  {
+    "cmd": "go list ./...",
+    "descPt": "Listar todos os pacotes",
+    "descEn": "List all packages"
+  },
+  {
+    "cmd": "go list -m all",
+    "descPt": "Listar todos os módulos",
+    "descEn": "List all modules"
+  },
+  {
+    "cmd": "go generate",
+    "descPt": "Executar comandos go:generate",
+    "descEn": "Run go:generate commands"
+  },
+  {
+    "cmd": "go work init",
+    "descPt": "Inicializar workspace multi-módulo",
+    "descEn": "Initialize multi-module workspace"
+  },
+  {
+    "cmd": "GOOS=linux go build",
+    "descPt": "Cross-compile para Linux",
+    "descEn": "Cross-compile for Linux"
+  },
+  {
+    "cmd": "GOOS=windows go build",
+    "descPt": "Cross-compile para Windows",
+    "descEn": "Cross-compile for Windows"
+  },
+  {
+    "cmd": "CGO_ENABLED=0 go build",
+    "descPt": "Build estático sem CGO",
+    "descEn": "Static build without CGO"
+  },
+  {
+    "cmd": "go build -ldflags \"-s -w\"",
+    "descPt": "Build otimizado (sem debug)",
+    "descEn": "Optimized build (no debug)"
+  },
+  {
+    "cmd": "go tool pprof",
+    "descPt": "Profiling de performance",
+    "descEn": "Performance profiling"
+  },
+  {
+    "cmd": "go tool trace",
+    "descPt": "Tracing de execução",
+    "descEn": "Execution tracing"
+  },
+  {
+    "cmd": "fmt.Println()",
+    "descPt": "Imprimir com nova linha",
+    "descEn": "Print with newline"
+  },
+  {
+    "cmd": "fmt.Printf()",
+    "descPt": "Imprimir formatado",
+    "descEn": "Formatted print"
+  },
+  {
+    "cmd": "fmt.Sprintf()",
+    "descPt": "String formatada (sem imprimir)",
+    "descEn": "Formatted string (no print)"
+  },
+  {
+    "cmd": "os.Open(file)",
+    "descPt": "Abrir ficheiro para leitura",
+    "descEn": "Open file for reading"
+  },
+  {
+    "cmd": "os.Create(file)",
+    "descPt": "Criar ficheiro novo",
+    "descEn": "Create new file"
+  },
+  {
+    "cmd": "os.ReadFile(file)",
+    "descPt": "Ler ficheiro completo",
+    "descEn": "Read entire file"
+  },
+  {
+    "cmd": "os.WriteFile(file, data, perm)",
+    "descPt": "Escrever dados em ficheiro",
+    "descEn": "Write data to file"
+  },
+  {
+    "cmd": "os.Getenv(key)",
+    "descPt": "Obter variável de ambiente",
+    "descEn": "Get environment variable"
+  },
+  {
+    "cmd": "os.Args",
+    "descPt": "Argumentos da linha de comandos",
+    "descEn": "Command line arguments"
+  },
+  {
+    "cmd": "os.Exit(code)",
+    "descPt": "Terminar programa com código",
+    "descEn": "Exit program with code"
+  },
+  {
+    "cmd": "flag.String()",
+    "descPt": "Definir flag string CLI",
+    "descEn": "Define CLI string flag"
+  },
+  {
+    "cmd": "flag.Parse()",
+    "descPt": "Processar flags da CLI",
+    "descEn": "Parse CLI flags"
+  },
+  {
+    "cmd": "net.Dial(\"tcp\", addr)",
+    "descPt": "Conexão TCP",
+    "descEn": "TCP connection"
+  },
+  {
+    "cmd": "net.Listen(\"tcp\", addr)",
+    "descPt": "Escutar conexões TCP",
+    "descEn": "Listen for TCP connections"
+  },
+  {
+    "cmd": "http.Get(url)",
+    "descPt": "Pedido HTTP GET",
+    "descEn": "HTTP GET request"
+  },
+  {
+    "cmd": "http.Post(url, ct, body)",
+    "descPt": "Pedido HTTP POST",
+    "descEn": "HTTP POST request"
+  },
+  {
+    "cmd": "http.ListenAndServe()",
+    "descPt": "Iniciar servidor HTTP",
+    "descEn": "Start HTTP server"
+  },
+  {
+    "cmd": "json.Marshal(v)",
+    "descPt": "Serializar para JSON",
+    "descEn": "Serialize to JSON"
+  },
+  {
+    "cmd": "json.Unmarshal(data, &v)",
+    "descPt": "Deserializar JSON",
+    "descEn": "Deserialize JSON"
+  },
+  {
+    "cmd": "time.Now()",
+    "descPt": "Obter hora atual",
+    "descEn": "Get current time"
+  },
+  {
+    "cmd": "time.Sleep(d)",
+    "descPt": "Pausar execução",
+    "descEn": "Pause execution"
+  },
+  {
+    "cmd": "time.Since(t)",
+    "descPt": "Tempo decorrido desde t",
+    "descEn": "Time elapsed since t"
+  },
+  {
+    "cmd": "sync.WaitGroup",
+    "descPt": "Aguardar grupo de goroutines",
+    "descEn": "Wait for goroutine group"
+  },
+  {
+    "cmd": "sync.Mutex",
+    "descPt": "Mutex para exclusão mútua",
+    "descEn": "Mutex for mutual exclusion"
+  },
+  {
+    "cmd": "sync.Once",
+    "descPt": "Executar função uma só vez",
+    "descEn": "Execute function only once"
+  },
+  {
+    "cmd": "context.WithTimeout()",
+    "descPt": "Contexto com timeout",
+    "descEn": "Context with timeout"
+  },
+  {
+    "cmd": "context.WithCancel()",
+    "descPt": "Contexto com cancelamento",
+    "descEn": "Context with cancellation"
+  },
+  {
+    "cmd": "errors.New(msg)",
+    "descPt": "Criar novo erro",
+    "descEn": "Create new error"
+  },
+  {
+    "cmd": "errors.Is(err, target)",
+    "descPt": "Verificar tipo de erro",
+    "descEn": "Check error type"
+  },
+  {
+    "cmd": "errors.As(err, &target)",
+    "descPt": "Converter erro para tipo",
+    "descEn": "Convert error to type"
+  },
+  {
+    "cmd": "log.Println()",
+    "descPt": "Log com timestamp",
+    "descEn": "Log with timestamp"
+  },
+  {
+    "cmd": "log.Fatal()",
+    "descPt": "Log e terminar programa",
+    "descEn": "Log and exit program"
+  },
+  {
+    "cmd": "regexp.MustCompile()",
+    "descPt": "Compilar regex",
+    "descEn": "Compile regex"
+  },
+  {
+    "cmd": "strings.Contains(s, sub)",
+    "descPt": "Verificar se contém substring",
+    "descEn": "Check if contains substring"
+  },
+  {
+    "cmd": "strings.Split(s, sep)",
+    "descPt": "Dividir string",
+    "descEn": "Split string"
+  },
+  {
+    "cmd": "strings.Replace()",
+    "descPt": "Substituir substring",
+    "descEn": "Replace substring"
+  },
+  {
+    "cmd": "strings.TrimSpace(s)",
+    "descPt": "Remover espaços",
+    "descEn": "Remove whitespace"
+  },
+  {
+    "cmd": "strconv.Atoi(s)",
+    "descPt": "Converter string para int",
+    "descEn": "Convert string to int"
+  },
+  {
+    "cmd": "strconv.Itoa(i)",
+    "descPt": "Converter int para string",
+    "descEn": "Convert int to string"
+  },
+  {
+    "cmd": "filepath.Join()",
+    "descPt": "Juntar paths de ficheiros",
+    "descEn": "Join file paths"
+  },
+  {
+    "cmd": "filepath.Walk()",
+    "descPt": "Percorrer diretório recursivamente",
+    "descEn": "Walk directory recursively"
+  },
+  {
+    "cmd": "bufio.NewScanner(r)",
+    "descPt": "Ler input linha a linha",
+    "descEn": "Read input line by line"
+  },
+  {
+    "cmd": "bufio.NewReader(r)",
+    "descPt": "Leitor com buffer",
+    "descEn": "Buffered reader"
+  },
+  {
+    "cmd": "io.Copy(dst, src)",
+    "descPt": "Copiar dados entre streams",
+    "descEn": "Copy data between streams"
+  },
+  {
+    "cmd": "io.ReadAll(r)",
+    "descPt": "Ler todos os dados",
+    "descEn": "Read all data"
+  },
+  {
+    "cmd": "bytes.Buffer",
+    "descPt": "Buffer de bytes dinâmico",
+    "descEn": "Dynamic bytes buffer"
+  },
+  {
+    "cmd": "crypto/sha256",
+    "descPt": "Hash SHA-256",
+    "descEn": "SHA-256 hash"
+  },
+  {
+    "cmd": "crypto/aes",
+    "descPt": "Encriptação AES",
+    "descEn": "AES encryption"
+  },
+  {
+    "cmd": "crypto/tls",
+    "descPt": "Conexões TLS",
+    "descEn": "TLS connections"
+  },
+  {
+    "cmd": "crypto/rand",
+    "descPt": "Geração de números aleatórios seguros",
+    "descEn": "Secure random number generation"
+  },
+  {
+    "cmd": "encoding/base64",
+    "descPt": "Codificação Base64",
+    "descEn": "Base64 encoding"
+  },
+  {
+    "cmd": "encoding/hex",
+    "descPt": "Codificação hexadecimal",
+    "descEn": "Hexadecimal encoding"
+  },
+  {
+    "cmd": "math/rand",
+    "descPt": "Geração de números pseudo-aleatórios",
+    "descEn": "Pseudo-random number generation"
+  },
+  {
+    "cmd": "sort.Slice()",
+    "descPt": "Ordenar slice",
+    "descEn": "Sort slice"
+  },
+  {
+    "cmd": "sort.Search()",
+    "descPt": "Pesquisa binária",
+    "descEn": "Binary search"
+  },
+  {
+    "cmd": "make(chan T)",
+    "descPt": "Criar channel",
+    "descEn": "Create channel"
+  },
+  {
+    "cmd": "make(chan T, n)",
+    "descPt": "Criar channel com buffer",
+    "descEn": "Create buffered channel"
+  },
+  {
+    "cmd": "select { case ... }",
+    "descPt": "Multiplexar channels",
+    "descEn": "Multiplex channels"
+  },
+  {
+    "cmd": "go func()",
+    "descPt": "Lançar goroutine",
+    "descEn": "Launch goroutine"
+  },
+  {
+    "cmd": "defer func()",
+    "descPt": "Adiar execução de função",
+    "descEn": "Defer function execution"
+  },
+  {
+    "cmd": "panic(msg)",
+    "descPt": "Causar panic (erro fatal)",
+    "descEn": "Cause panic (fatal error)"
+  },
+  {
+    "cmd": "recover()",
+    "descPt": "Recuperar de panic",
+    "descEn": "Recover from panic"
+  },
+  {
+    "cmd": "interface{}",
+    "descPt": "Interface vazia (qualquer tipo)",
+    "descEn": "Empty interface (any type)"
+  },
+  {
+    "cmd": "type T struct{}",
+    "descPt": "Definir struct",
+    "descEn": "Define struct"
+  },
+  {
+    "cmd": "type T interface{}",
+    "descPt": "Definir interface",
+    "descEn": "Define interface"
+  },
+  {
+    "cmd": "func (t T) Method()",
+    "descPt": "Método de receiver",
+    "descEn": "Receiver method"
+  },
+  {
+    "cmd": "func (t *T) Method()",
+    "descPt": "Método de pointer receiver",
+    "descEn": "Pointer receiver method"
+  },
+  {
+    "cmd": "map[K]V",
+    "descPt": "Tipo mapa (dicionário)",
+    "descEn": "Map type (dictionary)"
+  },
+  {
+    "cmd": "append(slice, elem)",
+    "descPt": "Adicionar a slice",
+    "descEn": "Append to slice"
+  },
+  {
+    "cmd": "copy(dst, src)",
+    "descPt": "Copiar slice",
+    "descEn": "Copy slice"
+  },
+  {
+    "cmd": "len(v)",
+    "descPt": "Comprimento de string/slice/map",
+    "descEn": "Length of string/slice/map"
+  },
+  {
+    "cmd": "cap(v)",
+    "descPt": "Capacidade de slice",
+    "descEn": "Capacity of slice"
+  },
+  {
+    "cmd": "range v",
+    "descPt": "Iterar sobre coleção",
+    "descEn": "Iterate over collection"
+  },
+  {
+    "cmd": "embed.FS",
+    "descPt": "Embeber ficheiros no binário",
+    "descEn": "Embed files in binary"
+  },
+  {
+    "cmd": "testing.T",
+    "descPt": "Tipo para testes unitários",
+    "descEn": "Type for unit tests"
+  },
+  {
+    "cmd": "testing.B",
+    "descPt": "Tipo para benchmarks",
+    "descEn": "Type for benchmarks"
+  }
+]
