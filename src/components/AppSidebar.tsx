@@ -1,9 +1,8 @@
 import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search, ClipboardCheck } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
-import { HelmetIcon } from "@/components/HelmetIcon";
-import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
-import { HelmetIcon } from "@/components/HelmetIcon";
+import { useState } from "react";
+import { toast } from "sonner";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
 import {
   Sidebar,
