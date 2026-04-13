@@ -154,16 +154,25 @@ export default function InstallPage() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {browsers.map((b) => (
-            <div key={b.title} className="rounded-xl border border-border/50 bg-card p-5">
+            <div key={b.title} className="rounded-xl border border-border/50 bg-card p-5 flex flex-col">
               <div className="flex items-center gap-2 mb-3">
                 {b.icon}
                 <h3 className="font-semibold text-foreground text-sm">{b.title}</h3>
               </div>
-              <ol className="text-sm text-muted-foreground space-y-1.5 list-decimal list-inside">
+              <ol className="text-sm text-muted-foreground space-y-1.5 list-decimal list-inside flex-1">
                 {b.steps.map((s, i) => (
                   <li key={i}>{s}</li>
                 ))}
               </ol>
+              {deferredPrompt && (
+                <button
+                  onClick={handleInstall}
+                  className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:brightness-110 transition-all w-full"
+                >
+                  <Download className="h-4 w-4" />
+                  {t("Instalar Automaticamente", "Install Automatically")}
+                </button>
+              )}
             </div>
           ))}
         </div>
