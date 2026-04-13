@@ -89,7 +89,7 @@ export default function HomePage() {
             </div>
             <div className="flex-1 min-w-0">
               <h2 className="font-semibold text-foreground mb-0.5 text-[15px]">
-                {t("Pergunta à IA Kordélio", "Ask AI Kordélio")}
+                {t("Pergunta à IA Kordelio", "Ask AI Kordelio")}
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {t("Assistente de IA especializado em cibersegurança", "AI assistant specialized in cybersecurity")}
