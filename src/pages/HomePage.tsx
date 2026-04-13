@@ -17,7 +17,7 @@ const sections = [
 export default function HomePage() {
   const { t } = useLang();
   return (
-    <div className="max-w-6xl mx-auto animate-fade-in">
+    <div className="max-w-6xl mx-auto">
       {/* Hero Section */}
       <div className="relative mb-12 md:mb-16">
         <div className="absolute -top-20 -left-20 w-72 h-72 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
@@ -56,8 +56,7 @@ export default function HomePage() {
           <Link
             key={s.path}
             to={s.path}
-            className={`group relative overflow-hidden rounded-xl border border-border/60 bg-card p-5 md:p-6 card-hover animate-slide-up`}
-            style={{ animationDelay: `${i * 60}ms` }}
+            className="group relative overflow-hidden rounded-xl border border-border/60 bg-card p-5 md:p-6 card-hover"
           >
             <div className={`absolute inset-0 bg-gradient-to-br ${s.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
             
