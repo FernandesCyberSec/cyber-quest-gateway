@@ -61,10 +61,10 @@ describe("QuizCard", () => {
     expect(screen.getByText("FTP")).toBeInTheDocument();
   });
 
-  it("highlights correct answer on selection", () => {
+  it("shows explanation after selection", () => {
     renderQuiz();
     fireEvent.click(screen.getByText("HTTPS"));
-    expect(screen.getByText("HTTPS uses TLS.").textContent || screen.getByText("HTTPS usa TLS.")).toBeTruthy();
+    expect(screen.getByText("HTTPS usa TLS.")).toBeInTheDocument();
   });
 
   it("shows next button after answering", () => {
