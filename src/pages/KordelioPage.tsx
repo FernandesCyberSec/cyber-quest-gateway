@@ -1,0 +1,255 @@
+import { useState, useRef, useEffect, useCallback } from "react";
+import { useLang } from "@/contexts/LanguageContext";
+import { Send, Download, Trash2, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+
+type Msg = { role: "user" | "assistant"; content: string };
+
+const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/kordelio-chat`;
+
+export default function KordelioPage() {
+  const { t } = useLang();
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  const sendMessage = useCallback(async () => {
+    const text = input.trim();
+    if (!text || isLoading) return;
+
+    const userMsg: Msg = { role: "user", content: text };
+    setMessages((prev) => [...prev, userMsg]);
+    setInput("");
+    setIsLoading(true);
+
+    let assistantSoFar = "";
+
+    try {
+      const resp = await fetch(CHAT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        body: JSON.stringify({ messages: [...messages, userMsg] }),
+      });
+
+      if (!resp.ok) {
+        const err = await resp.json().catch(() => ({}));
+        throw new Error(err.error || `Error ${resp.status}`);
+      }
+
+      if (!resp.body) throw new Error("No stream body");
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let textBuffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        textBuffer += decoder.decode(value, { stream: true });
+
+        let newlineIndex: number;
+        while ((newlineIndex = textBuffer.indexOf("\n")) !== -1) {
+          let line = textBuffer.slice(0, newlineIndex);
+          textBuffer = textBuffer.slice(newlineIndex + 1);
+          if (line.endsWith("\r")) line = line.slice(0, -1);
+          if (line.startsWith(":") || line.trim() === "") continue;
+          if (!line.startsWith("data: ")) continue;
+          const jsonStr = line.slice(6).trim();
+          if (jsonStr === "[DONE]") break;
+          try {
+            const parsed = JSON.parse(jsonStr);
+            const content = parsed.choices?.[0]?.delta?.content as string | undefined;
+            if (content) {
+              assistantSoFar += content;
+              const snapshot = assistantSoFar;
+              setMessages((prev) => {
+                const last = prev[prev.length - 1];
+                if (last?.role === "assistant") {
+                  return prev.map((m, i) => (i === prev.length - 1 ? { ...m, content: snapshot } : m));
+                }
+                return [...prev, { role: "assistant", content: snapshot }];
+              });
+            }
+          } catch {
+            textBuffer = line + "\n" + textBuffer;
+            break;
+          }
+        }
+      }
+    } catch (e: any) {
+      toast.error(e.message || t("Erro ao contactar o Kordelio.", "Error contacting Kordelio."));
+    } finally {
+      setIsLoading(false);
+    }
+  }, [input, isLoading, messages, t]);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  };
+
+  const downloadPdf = useCallback(async () => {
+    if (messages.length === 0) return;
+    // Dynamic import for performance
+    const { jsPDF } = await import("jspdf");
+    const doc = new jsPDF();
+    const pageW = doc.internal.pageSize.getWidth();
+    const margin = 15;
+    const maxW = pageW - margin * 2;
+    let y = 20;
+
+    doc.setFontSize(16);
+    doc.setFont("helvetica", "bold");
+    doc.text("Kordelio — CyberStart Student", margin, y);
+    y += 10;
+    doc.setFontSize(8);
+    doc.setFont("helvetica", "normal");
+    doc.text(new Date().toLocaleString(), margin, y);
+    y += 12;
+
+    messages.forEach((m) => {
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "bold");
+      const label = m.role === "user" ? t("Utilizador", "User") : "Kordelio";
+      doc.text(`${label}:`, margin, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      const lines = doc.splitTextToSize(m.content, maxW);
+      for (const line of lines) {
+        if (y > 280) {
+          doc.addPage();
+          y = 20;
+        }
+        doc.text(line, margin, y);
+        y += 5;
+      }
+      y += 6;
+    });
+
+    doc.save("kordelio-conversa.pdf");
+  }, [messages, t]);
+
+  return (
+    <div className="max-w-3xl mx-auto flex flex-col" style={{ height: "calc(100vh - 10rem)" }}>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-lg">⚔️</div>
+          <div>
+            <h1 className="text-xl font-bold text-foreground">Kordelio</h1>
+            <p className="text-xs text-muted-foreground">
+              {t("Assistente IA de Cibersegurança", "Cybersecurity AI Assistant")}
+            </p>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          {messages.length > 0 && (
+            <>
+              <button
+                onClick={downloadPdf}
+                className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                title={t("Descarregar PDF", "Download PDF")}
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">PDF</span>
+              </button>
+              <button
+                onClick={() => setMessages([])}
+                className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                title={t("Limpar conversa", "Clear conversation")}
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Messages */}
+      <div className="flex-1 overflow-y-auto rounded-lg border border-border bg-card p-4 space-y-4 mb-4">
+        {messages.length === 0 && (
+          <div className="flex flex-col items-center justify-center h-full text-center gap-3 py-12">
+            <div className="text-4xl">🛡️</div>
+            <h2 className="text-lg font-semibold text-foreground">
+              {t("Olá! Sou o Kordelio.", "Hello! I'm Kordelio.")}
+            </h2>
+            <p className="text-sm text-muted-foreground max-w-md">
+              {t(
+                "O teu assistente de cibersegurança. Faz-me perguntas sobre segurança informática, redes, programação, GRC, OSINT e muito mais.",
+                "Your cybersecurity assistant. Ask me questions about information security, networks, programming, GRC, OSINT and more."
+              )}
+            </p>
+            <div className="grid gap-2 mt-4 w-full max-w-sm">
+              {[
+                t("O que é um ataque de phishing?", "What is a phishing attack?"),
+                t("Explica o modelo Zero Trust", "Explain the Zero Trust model"),
+                t("Como funciona o NIST CSF?", "How does the NIST CSF work?"),
+              ].map((q) => (
+                <button
+                  key={q}
+                  onClick={() => { setInput(q); inputRef.current?.focus(); }}
+                  className="text-left rounded-lg border border-border/50 bg-muted/30 px-3 py-2 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {messages.map((m, i) => (
+          <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+            <div
+              className={`max-w-[85%] rounded-xl px-4 py-3 text-sm whitespace-pre-wrap ${
+                m.role === "user"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-foreground"
+              }`}
+            >
+              {m.content}
+            </div>
+          </div>
+        ))}
+        {isLoading && messages[messages.length - 1]?.role === "user" && (
+          <div className="flex justify-start">
+            <div className="bg-muted rounded-xl px-4 py-3">
+              <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+            </div>
+          </div>
+        )}
+        <div ref={endRef} />
+      </div>
+
+      {/* Input */}
+      <div className="flex gap-2">
+        <textarea
+          ref={inputRef}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
+          rows={1}
+          placeholder={t("Escreve a tua pergunta sobre cibersegurança…", "Type your cybersecurity question…")}
+          className="flex-1 resize-none rounded-lg border border-border bg-background px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+        />
+        <button
+          onClick={sendMessage}
+          disabled={!input.trim() || isLoading}
+          className="rounded-lg bg-primary px-4 py-3 text-primary-foreground hover:brightness-110 transition-all disabled:opacity-50"
+        >
+          <Send className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+}

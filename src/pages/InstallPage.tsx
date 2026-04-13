@@ -18,11 +18,7 @@ export default function InstallPage() {
       setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
     window.addEventListener("beforeinstallprompt", handler);
-
-    if (window.matchMedia("(display-mode: standalone)").matches) {
-      setIsInstalled(true);
-    }
-
+    if (window.matchMedia("(display-mode: standalone)").matches) setIsInstalled(true);
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
@@ -39,69 +35,85 @@ export default function InstallPage() {
       title: "Android / Chrome",
       icon: <Chrome className="h-5 w-5 text-accent" />,
       steps: [
-        t("Abre no Chrome", "Open in Chrome"),
-        t("Toca no menu ⋮", "Tap menu ⋮"),
-        t("Seleciona 'Instalar app'", "Select 'Install app'"),
+        t("Abre a app no Google Chrome no teu telemóvel Android", "Open the app in Google Chrome on your Android phone"),
+        t("Toca no menu ⋮ (três pontos verticais) no canto superior direito", "Tap the ⋮ menu (three vertical dots) in the top right corner"),
+        t("Seleciona 'Instalar app' ou 'Adicionar ao ecrã principal'", "Select 'Install app' or 'Add to Home screen'"),
+        t("Confirma tocando em 'Instalar' na janela que aparece", "Confirm by tapping 'Install' in the popup"),
+        t("A app aparece no ecrã principal como uma app nativa", "The app appears on the home screen as a native app"),
       ],
     },
     {
       title: "Android / Firefox",
       icon: <Globe className="h-5 w-5 text-accent" />,
       steps: [
-        t("Abre no Firefox", "Open in Firefox"),
-        t("Toca no menu ⋮", "Tap menu ⋮"),
-        t("Seleciona 'Instalar'", "Select 'Install'"),
+        t("Abre a app no Firefox para Android", "Open the app in Firefox for Android"),
+        t("Toca no menu ⋮ (três pontos) no canto inferior ou superior direito", "Tap the ⋮ menu (three dots) in the bottom or top right corner"),
+        t("Seleciona 'Instalar' no menu que aparece", "Select 'Install' from the menu"),
+        t("Se não vires 'Instalar', seleciona 'Adicionar ao ecrã principal'", "If you don't see 'Install', select 'Add to Home screen'"),
+        t("Confirma a instalação e a app fica disponível no launcher", "Confirm installation and the app becomes available in the launcher"),
       ],
     },
     {
       title: "Android / Brave",
       icon: <Shield className="h-5 w-5 text-accent" />,
       steps: [
-        t("Abre no Brave", "Open in Brave"),
-        t("Toca no menu ⋮", "Tap menu ⋮"),
-        t("Seleciona 'Instalar app'", "Select 'Install app'"),
+        t("Abre a app no Brave Browser para Android", "Open the app in Brave Browser for Android"),
+        t("Toca no menu ⋮ (três pontos) no canto inferior direito", "Tap the ⋮ menu (three dots) in the bottom right corner"),
+        t("Seleciona 'Instalar app' no menu", "Select 'Install app' from the menu"),
+        t("Confirma a instalação na janela de diálogo", "Confirm installation in the dialog window"),
+        t("A app aparece no ecrã principal com ícone próprio", "The app appears on the home screen with its own icon"),
       ],
     },
     {
       title: "iPhone / iPad (Safari)",
       icon: <Smartphone className="h-5 w-5 text-accent" />,
       steps: [
-        t("Abre no Safari", "Open in Safari"),
-        t("Toca em Partilhar ↑", "Tap Share ↑"),
-        t("Seleciona 'Ecrã principal'", "Select 'Add to Home Screen'"),
+        t("Abre a app no Safari (obrigatório no iOS)", "Open the app in Safari (required on iOS)"),
+        t("Toca no botão de partilha ↑ (quadrado com seta) na barra inferior", "Tap the share button ↑ (square with arrow) in the bottom bar"),
+        t("Desliza para baixo e seleciona 'Adicionar ao Ecrã principal'", "Scroll down and select 'Add to Home Screen'"),
+        t("Podes editar o nome da app antes de confirmar", "You can edit the app name before confirming"),
+        t("Toca em 'Adicionar' no canto superior direito", "Tap 'Add' in the top right corner"),
+        t("A app abre em modo ecrã completo sem barras do Safari", "The app opens in full screen mode without Safari bars"),
       ],
     },
     {
       title: t("Desktop — Chrome / Edge", "Desktop — Chrome / Edge"),
       icon: <Monitor className="h-5 w-5 text-accent" />,
       steps: [
-        t("Clica no ícone de instalação na barra de endereço", "Click the install icon in the address bar"),
-        t("Confirma a instalação", "Confirm installation"),
-        t("A app abre como programa nativo", "The app opens as a native program"),
+        t("Abre a app no Google Chrome ou Microsoft Edge no computador", "Open the app in Google Chrome or Microsoft Edge on your computer"),
+        t("Procura o ícone de instalação (⊕) na barra de endereço à direita", "Look for the install icon (⊕) in the address bar on the right"),
+        t("Clica no ícone e seleciona 'Instalar'", "Click the icon and select 'Install'"),
+        t("Em alternativa: Menu ⋮ → 'Instalar CyberStart Student…'", "Alternatively: Menu ⋮ → 'Install CyberStart Student…'"),
+        t("A app abre numa janela dedicada como um programa nativo", "The app opens in a dedicated window like a native program"),
+        t("Podes criar atalho no ambiente de trabalho durante a instalação", "You can create a desktop shortcut during installation"),
       ],
     },
     {
       title: t("Desktop — Firefox", "Desktop — Firefox"),
       icon: <Globe className="h-5 w-5 text-accent" />,
       steps: [
-        t("O Firefox não suporta instalação PWA nativamente", "Firefox doesn't natively support PWA installation"),
-        t("Instala a extensão 'PWA for Firefox' (progressive-web-apps)", "Install the 'PWA for Firefox' extension (progressive-web-apps)"),
-        t("Após instalar a extensão, clica no ícone e seleciona 'Instalar'", "After installing the extension, click the icon and select 'Install'"),
+        t("O Firefox não suporta instalação PWA nativamente no desktop", "Firefox doesn't natively support PWA installation on desktop"),
+        t("Opção 1: Instala a extensão 'Progressive Web Apps for Firefox'", "Option 1: Install the 'Progressive Web Apps for Firefox' extension"),
+        t("Após instalar a extensão, aparece um ícone na barra de ferramentas", "After installing the extension, an icon appears in the toolbar"),
+        t("Clica no ícone da extensão e seleciona 'Instalar site atual como app'", "Click the extension icon and select 'Install current site as app'"),
+        t("Opção 2: Usa o Chrome ou Edge para instalar e depois usa normalmente", "Option 2: Use Chrome or Edge to install and then use normally"),
       ],
     },
     {
       title: t("Desktop — Brave", "Desktop — Brave"),
       icon: <Shield className="h-5 w-5 text-accent" />,
       steps: [
-        t("Clica no ícone de instalação na barra de endereço", "Click the install icon in the address bar"),
-        t("Ou vai a Menu → 'Instalar CyberStart Student…'", "Or go to Menu → 'Install CyberStart Student…'"),
-        t("Confirma a instalação", "Confirm installation"),
+        t("Abre a app no Brave Browser no computador", "Open the app in Brave Browser on your computer"),
+        t("Procura o ícone de instalação (⊕) na barra de endereço", "Look for the install icon (⊕) in the address bar"),
+        t("Clica no ícone e confirma 'Instalar'", "Click the icon and confirm 'Install'"),
+        t("Em alternativa: Menu → 'Mais ferramentas' → 'Instalar CyberStart Student…'", "Alternatively: Menu → 'More tools' → 'Install CyberStart Student…'"),
+        t("A app instala-se como programa independente com janela própria", "The app installs as an independent program with its own window"),
       ],
     },
   ];
 
   return (
-    <div className="max-w-3xl mx-auto animate-fade-in">
+    <div className="max-w-3xl mx-auto">
       <div className="text-center mb-10">
         <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-primary/10 mb-4">
           <Download className="h-8 w-8 text-primary" />

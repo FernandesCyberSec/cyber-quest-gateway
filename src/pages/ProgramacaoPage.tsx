@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
-import { QuizCard, QuizQuestion } from "@/components/QuizCard";
+import { QuizCard } from "@/components/QuizCard";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { CommandList, Command } from "@/components/CommandList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -87,58 +87,15 @@ export default function ProgramacaoPage() {
         </p>
       </div>
 
-      <Tabs defaultValue="overview" className="w-full">
+      <Tabs defaultValue="recursos" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
-          <TabsTrigger value="overview">{t("Resumo", "Overview")}</TabsTrigger>
           <TabsTrigger value="recursos">{t("Recursos", "Resources")}</TabsTrigger>
+          <TabsTrigger value="overview">{t("Comandos", "Commands")}</TabsTrigger>
           <TabsTrigger value="quiz">{t("Quiz", "Quiz")}</TabsTrigger>
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
-        {/* Overview Tab */}
-        <TabsContent value="overview" className="space-y-6 mt-6">
-          {languages.map((l) => (
-            <div key={l.name} className="rounded-lg border border-border bg-card p-5">
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <h3 className={`font-mono font-semibold text-lg ${l.color}`}>{l.name}</h3>
-                <button
-                  onClick={() => toggleCmds(l.cmdFile)}
-                  className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors shrink-0"
-                  aria-label={`${t("Comandos", "Commands")}: ${l.name}`}
-                >
-                  <Terminal className="h-3.5 w-3.5" />
-                  {t("Comandos", "Commands")}
-                  {expandedCmds === l.cmdFile ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-                </button>
-              </div>
-              <p className="text-sm text-muted-foreground mb-4">{t(l.descPt, l.descEn)}</p>
-              <h4 className="font-mono text-xs text-primary font-semibold mb-2 uppercase tracking-wider">
-                {t("Usos em Cibersegurança", "Cybersecurity Uses")}
-              </h4>
-              <ul className="space-y-1">
-                {(t(l.usesPt.join("||"), l.usesEn.join("||"))).split("||").map((use, i) => (
-                  <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                    <span className="text-primary">›</span>{use}
-                  </li>
-                ))}
-              </ul>
-              {expandedCmds === l.cmdFile && commandsData[l.cmdFile] && (
-                <div className="mt-4 pt-4 border-t border-border">
-                  <CommandList
-                    commands={commandsData[l.cmdFile]}
-                    titlePt={`${l.name} — 50 Comandos Mais Usados`}
-                    titleEn={`${l.name} — 50 Most Used Commands`}
-                    showCount={50}
-                    pdfTitlePt={`${l.name} — Todos os Comandos`}
-                    pdfTitleEn={`${l.name} — All Commands`}
-                  />
-                </div>
-              )}
-            </div>
-          ))}
-        </TabsContent>
-
-        {/* Resources Tab */}
+        {/* Resources Tab (now first) */}
         <TabsContent value="recursos" className="space-y-6 mt-6">
           {/* Language selector */}
           <div className="grid gap-2 sm:grid-cols-3 md:grid-cols-5">
@@ -243,6 +200,49 @@ export default function ProgramacaoPage() {
               </div>
             </div>
           )}
+        </TabsContent>
+
+        {/* Commands Tab (was Overview) */}
+        <TabsContent value="overview" className="space-y-6 mt-6">
+          {languages.map((l) => (
+            <div key={l.name} className="rounded-lg border border-border bg-card p-5">
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <h3 className={`font-mono font-semibold text-lg ${l.color}`}>{l.name}</h3>
+                <button
+                  onClick={() => toggleCmds(l.cmdFile)}
+                  className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors shrink-0"
+                  aria-label={`${t("Comandos", "Commands")}: ${l.name}`}
+                >
+                  <Terminal className="h-3.5 w-3.5" />
+                  {t("Comandos", "Commands")}
+                  {expandedCmds === l.cmdFile ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                </button>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">{t(l.descPt, l.descEn)}</p>
+              <h4 className="font-mono text-xs text-primary font-semibold mb-2 uppercase tracking-wider">
+                {t("Usos em Cibersegurança", "Cybersecurity Uses")}
+              </h4>
+              <ul className="space-y-1">
+                {(t(l.usesPt.join("||"), l.usesEn.join("||"))).split("||").map((use, i) => (
+                  <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                    <span className="text-primary">›</span>{use}
+                  </li>
+                ))}
+              </ul>
+              {expandedCmds === l.cmdFile && commandsData[l.cmdFile] && (
+                <div className="mt-4 pt-4 border-t border-border">
+                  <CommandList
+                    commands={commandsData[l.cmdFile]}
+                    titlePt={`${l.name} — 50 Comandos Mais Usados`}
+                    titleEn={`${l.name} — 50 Most Used Commands`}
+                    showCount={50}
+                    pdfTitlePt={`${l.name} — Todos os Comandos`}
+                    pdfTitleEn={`${l.name} — All Commands`}
+                  />
+                </div>
+              )}
+            </div>
+          ))}
         </TabsContent>
 
         {/* Quiz Tab */}

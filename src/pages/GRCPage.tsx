@@ -6,6 +6,7 @@ import { Command } from "@/components/CommandList";
 import { CommandTabs } from "@/components/CommandTabs";
 import { ConfigPdfButton } from "@/components/ConfigPdfButton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ExternalLink } from "lucide-react";
 
 interface GrcTool {
   name: string;
@@ -120,6 +121,39 @@ const grcTools: GrcTool[] = [
   },
 ];
 
+interface DocLink {
+  titlePt: string;
+  titleEn: string;
+  url: string;
+}
+
+const grcDocs: Record<string, DocLink[]> = {
+  "Eramba": [
+    { titlePt: "Documentação Oficial Eramba", titleEn: "Official Eramba Documentation", url: "https://docs.eramba.org/" },
+    { titlePt: "Eramba Community Wiki", titleEn: "Eramba Community Wiki", url: "https://github.com/eramba/docker/wiki" },
+    { titlePt: "Guia de Início Rápido", titleEn: "Quick Start Guide", url: "https://docs.eramba.org/getting-started" },
+  ],
+  "SimpleRisk": [
+    { titlePt: "Documentação SimpleRisk", titleEn: "SimpleRisk Documentation", url: "https://www.simplerisk.com/documentation" },
+    { titlePt: "SimpleRisk Wiki", titleEn: "SimpleRisk Wiki", url: "https://github.com/simplerisk/documentation/wiki" },
+    { titlePt: "API Reference", titleEn: "API Reference", url: "https://www.simplerisk.com/api" },
+  ],
+  "CISO Assistant": [
+    { titlePt: "Documentação CISO Assistant", titleEn: "CISO Assistant Documentation", url: "https://github.com/intuitem/ciso-assistant-community/wiki" },
+    { titlePt: "Guia de Contribuição", titleEn: "Contribution Guide", url: "https://github.com/intuitem/ciso-assistant-community/blob/main/CONTRIBUTING.md" },
+    { titlePt: "Frameworks Suportados", titleEn: "Supported Frameworks", url: "https://github.com/intuitem/ciso-assistant-community#supported-frameworks" },
+  ],
+  "OpenRMF": [
+    { titlePt: "Documentação OpenRMF", titleEn: "OpenRMF Documentation", url: "https://github.com/Cingulara/openrmf-web/wiki" },
+    { titlePt: "Guia de Utilizador", titleEn: "User Guide", url: "https://github.com/Cingulara/openrmf-docs" },
+    { titlePt: "DISA STIGs — Downloads", titleEn: "DISA STIGs — Downloads", url: "https://public.cyber.mil/stigs/" },
+  ],
+  "DefectDojo": [
+    { titlePt: "Documentação Oficial DefectDojo", titleEn: "Official DefectDojo Documentation", url: "https://documentation.defectdojo.com/" },
+    { titlePt: "API v2 Reference", titleEn: "API v2 Reference", url: "https://documentation.defectdojo.com/integrations/api-v2-docs/" },
+    { titlePt: "Integrações e Parsers", titleEn: "Integrations and Parsers", url: "https://documentation.defectdojo.com/integrations/parsers/" },
+  ],
+};
 
 export default function GRCPage() {
   const { t } = useLang();
@@ -137,9 +171,7 @@ export default function GRCPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl md:text-3xl font-mono font-bold text-foreground mb-2">
-          GRC
-        </h1>
+        <h1 className="text-2xl md:text-3xl font-mono font-bold text-foreground mb-2">GRC</h1>
         <p className="text-muted-foreground">
           {t(
             "Governance, Risk & Compliance — ferramentas open-source para gestão de riscos, conformidade e governança de segurança.",
@@ -151,6 +183,7 @@ export default function GRCPage() {
       <Tabs defaultValue="tools" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="tools">{t("Ferramentas", "Tools")}</TabsTrigger>
+          <TabsTrigger value="docs">{t("Documentação", "Documentation")}</TabsTrigger>
           <TabsTrigger value="commands">{t("Comandos", "Commands")}</TabsTrigger>
           <TabsTrigger value="quiz">{t("Quiz", "Quiz")}</TabsTrigger>
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
@@ -189,6 +222,30 @@ export default function GRCPage() {
                   </ul>
                 </div>
               ))}
+            </div>
+          ))}
+        </TabsContent>
+
+        {/* Documentation Tab */}
+        <TabsContent value="docs" className="space-y-6 mt-6">
+          {grcTools.map((tool) => (
+            <div key={tool.name} className="rounded-lg border border-border bg-card p-5">
+              <h3 className="font-mono font-semibold text-primary text-lg mb-3">{tool.name}</h3>
+              <p className="text-sm text-muted-foreground mb-4">{t(tool.descPt, tool.descEn)}</p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {(grcDocs[tool.name] || []).map((doc, i) => (
+                  <a
+                    key={i}
+                    href={doc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-2.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                    {t(doc.titlePt, doc.titleEn)}
+                  </a>
+                ))}
+              </div>
             </div>
           ))}
         </TabsContent>
