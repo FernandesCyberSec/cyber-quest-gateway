@@ -123,7 +123,7 @@ export default function FerramentasPage() {
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
         <h1 className="text-2xl md:text-3xl font-mono font-bold text-foreground mb-2">
-          {t("Ferramentas de Segurança", "Security Tools")}
+          {t("Ferramentas de Cibersegurança", "Cybersecurity Tools")}
         </h1>
         <p className="text-muted-foreground">
           {t("Ferramentas essenciais para o dia a dia em cibersegurança.", "Essential tools for daily cybersecurity work.")}
