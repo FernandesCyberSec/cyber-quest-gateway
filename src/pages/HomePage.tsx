@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const sections = [
@@ -74,6 +74,30 @@ export default function HomePage() {
             </div>
           </Link>
         ))}
+      </div>
+
+      {/* Kordelio AI card - full width aligned with last row */}
+      <div className="mt-3 sm:mt-4">
+        <Link
+          to="/kordelio"
+          className="group relative overflow-hidden rounded-xl border border-border/60 bg-card p-5 md:p-6 card-hover block"
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-sky-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="relative flex items-center gap-4">
+            <div className="rounded-lg bg-muted/50 p-2.5 group-hover:bg-primary/10 transition-colors duration-300">
+              <img src="/icons/kordelio-helmet.png" alt="" className="h-5 w-5" width={20} height={20} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h2 className="font-semibold text-foreground mb-0.5 text-[15px]">
+                {t("Pergunta à IA Kordélio", "Ask AI Kordélio")}
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {t("Assistente de IA especializado em cibersegurança", "AI assistant specialized in cybersecurity")}
+              </p>
+            </div>
+            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300 shrink-0" />
+          </div>
+        </Link>
       </div>
 
       <p className="text-center text-xs text-muted-foreground pt-6 mt-8 border-t border-border">
