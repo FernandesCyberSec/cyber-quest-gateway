@@ -2,6 +2,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard } from "@/components/QuizCard";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ExternalLink } from "lucide-react";
 
 
 export default function LegislacaoPage() {
