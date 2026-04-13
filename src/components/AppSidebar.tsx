@@ -135,7 +135,7 @@ export function AppSidebar() {
                     className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-all duration-200"
                     activeClassName="bg-primary/10 text-primary border-l-2 border-primary"
                   >
-                    <HelmetIcon className="h-4 w-4 shrink-0" />
+                    <img src="/icons/kordelio-helmet.png" alt="Kordelio" className="h-4 w-4 shrink-0" width={16} height={16} />
                     {!collapsed && <span>{t("Pergunta à IA Kordelio", "Ask AI Kordelio")}</span>}
                   </NavLink>
                 </SidebarMenuButton>

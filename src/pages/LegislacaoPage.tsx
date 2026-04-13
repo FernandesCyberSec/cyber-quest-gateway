@@ -3,7 +3,7 @@ import { QuizCard } from "@/components/QuizCard";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ExternalLink } from "lucide-react";
-
+import { LegislationSummaryDialog } from "@/components/LegislationSummaryDialog";
 
 export default function LegislacaoPage() {
   const { t } = useLang();
@@ -28,6 +28,7 @@ export default function LegislacaoPage() {
         <TabsContent value="overview" className="space-y-6 mt-6">
           {[
             {
+              key: "nis2",
               title: "NIS2 — Diretiva (UE) 2022/2555",
               url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
               pts: [
@@ -39,6 +40,7 @@ export default function LegislacaoPage() {
               ],
             },
             {
+              key: "dora",
               title: "DORA — Regulamento (UE) 2022/2554",
               url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
               pts: [
@@ -50,6 +52,7 @@ export default function LegislacaoPage() {
               ],
             },
             {
+              key: "iso27001",
               title: "ISO/IEC 27001:2022",
               url: "https://www.iso.org/standard/27001",
               pts: [
@@ -61,6 +64,7 @@ export default function LegislacaoPage() {
               ],
             },
             {
+              key: "rgpd",
               title: "RGPD — Regulamento (UE) 2016/679",
               url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
               pts: [
@@ -71,6 +75,7 @@ export default function LegislacaoPage() {
               ],
             },
             {
+              key: null,
               title: t("Quadro Nacional de Segurança do Ciberespaço (QNSC)", "National Cyberspace Security Framework (QNSC)"),
               url: "https://dyn.cncs.gov.pt/pt/boaspraticas/",
               pts: [
@@ -80,6 +85,7 @@ export default function LegislacaoPage() {
               ],
             },
             {
+              key: "nist",
               title: "NIST Cybersecurity Framework (CSF) 2.0",
               url: "https://www.nist.gov/cyberframework",
               pts: [
@@ -99,18 +105,23 @@ export default function LegislacaoPage() {
             },
           ].map((leg) => (
             <div key={leg.title} className="rounded-lg border border-border bg-card p-5">
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                 <h3 className="font-mono font-semibold text-primary">{leg.title}</h3>
-                <a
-                  href={leg.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
-                  aria-label={`${t("Ver documento oficial", "View official document")}: ${leg.title}`}
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  {t("Ver documento", "View document")}
-                </a>
+                <div className="flex gap-2 flex-wrap">
+                  <a
+                    href={leg.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
+                    aria-label={`${t("Ver documento oficial", "View official document")}: ${leg.title}`}
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    {t("Ver documento", "View document")}
+                  </a>
+                  {leg.key && (
+                    <LegislationSummaryDialog legislationKey={leg.key} title={leg.title} />
+                  )}
+                </div>
               </div>
               <ul className="space-y-1.5">
                 {leg.pts.map((p, i) => (
