@@ -72,7 +72,7 @@ export default function LegislacaoPage() {
             },
             {
               title: t("Quadro Nacional de Segurança do Ciberespaço (QNSC)", "National Cyberspace Security Framework (QNSC)"),
-              url: "https://www.cncs.gov.pt/pt/quadro-nacional-de-referencia-para-a-ciberseguranca/",
+              url: "https://dyn.cncs.gov.pt/pt/boaspraticas/",
               pts: [
                 { pt: "Framework português alinhado com o NIST CSF", en: "Portuguese framework aligned with NIST CSF" },
                 { pt: "Publicado pelo CNCS", en: "Published by CNCS" },
