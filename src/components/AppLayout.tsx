@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
-import { Disclaimer } from "@/components/Disclaimer";
+
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { SkipLink, ThemeToggle } from "@/shared/components";
 import { useLang } from "@/contexts/LanguageContext";
@@ -109,7 +109,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </footer>
         </div>
       </div>
-      <Disclaimer />
+      
     </SidebarProvider>
   );
 }
