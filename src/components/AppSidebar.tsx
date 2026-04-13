@@ -1,9 +1,10 @@
-import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search, ClipboardCheck, Download, Sparkles } from "lucide-react";
+import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search, ClipboardCheck, Download, Sparkles, LogIn, LogOut, User } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
 import {
   Sidebar,
   SidebarContent,
@@ -53,6 +54,7 @@ export function AppSidebar() {
   const collapsed = state === "collapsed";
   const { t } = useLang();
   const [updating, setUpdating] = useState(false);
+  const { user, signOut } = useAuth();
 
   const items = [
     { title: t("Início", "Home"), url: "/", icon: Home },
@@ -157,6 +159,28 @@ export function AppSidebar() {
                 {!collapsed && <span>{t("Instalar", "Install")}</span>}
               </Link>
             </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            {user ? (
+              <SidebarMenuButton
+                onClick={() => signOut()}
+                tooltip={t("Sair", "Sign Out")}
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all duration-200"
+              >
+                <LogOut className="h-4 w-4 shrink-0" />
+                {!collapsed && <span>{t("Sair", "Sign Out")}</span>}
+              </SidebarMenuButton>
+            ) : (
+              <SidebarMenuButton asChild tooltip={t("Entrar", "Sign In")}>
+                <Link
+                  to="/login"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-primary/10 transition-all duration-200"
+                >
+                  <LogIn className="h-4 w-4 shrink-0" />
+                  {!collapsed && <span>{t("Entrar", "Sign In")}</span>}
+                </Link>
+              </SidebarMenuButton>
+            )}
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
