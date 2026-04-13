@@ -54,6 +54,55 @@
     --surface-glass: 222 40% 8% / 0.6;
     --surface-elevated: 222 35% 10%;
   }
+
+  /* Light theme */
+  .light {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 152 68% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 93%;
+    --secondary-foreground: 222 30% 25%;
+
+    --muted: 210 15% 93%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 199 89% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 85%;
+    --input: 214 20% 85%;
+    --ring: 152 68% 36%;
+
+    --sidebar-background: 210 20% 96%;
+    --sidebar-foreground: 222 30% 30%;
+    --sidebar-primary: 152 68% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 90%;
+    --sidebar-accent-foreground: 222 30% 20%;
+    --sidebar-border: 214 20% 88%;
+    --sidebar-ring: 152 68% 36%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --cyber-glow: 152 68% 36%;
+    --cyber-blue: 199 89% 42%;
+    --cyber-purple: 265 60% 50%;
+
+    --surface-glass: 0 0% 100% / 0.8;
+    --surface-elevated: 210 15% 96%;
+  }
 }
 
 @layer base {
