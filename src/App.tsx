@@ -21,6 +21,10 @@ const RedesPage = lazy(() => import("./pages/RedesPage"));
 const OSINTPage = lazy(() => import("./pages/OSINTPage"));
 const GRCPage = lazy(() => import("./pages/GRCPage"));
 const InstallPage = lazy(() => import("./pages/InstallPage"));
+const LoginPage = lazy(() => import("./pages/LoginPage"));
+const RegisterPage = lazy(() => import("./pages/RegisterPage"));
+const ForgotPasswordPage = lazy(() => import("./pages/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient({
@@ -63,6 +67,10 @@ const App = () => (
                   <Route path="/osint" element={<OSINTPage />} />
                   <Route path="/grc" element={<GRCPage />} />
                   <Route path="/install" element={<InstallPage />} />
+                  <Route path="/login" element={<LoginPage />} />
+                  <Route path="/register" element={<RegisterPage />} />
+                  <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                  <Route path="/reset-password" element={<ResetPasswordPage />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
