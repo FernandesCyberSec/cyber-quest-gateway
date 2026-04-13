@@ -104,8 +104,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
 
-          <footer className="text-right px-4 py-2 text-[10px] text-muted-foreground/40 border-t border-border/30" role="contentinfo">
-            Designed with 💙 by jpg.fernandes@gmail.com
+          <footer className="text-right px-4 py-2 text-[10px] text-muted-foreground border-t border-border/30" role="contentinfo">
+            Designed with <span aria-label="love">💙</span> by jpg.fernandes@gmail.com
           </footer>
         </div>
       </div>

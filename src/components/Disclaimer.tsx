@@ -20,7 +20,7 @@ export function Disclaimer() {
         </p>
         <button
           onClick={() => setVisible(false)}
-          className="absolute top-2 right-2 text-muted-foreground/50 hover:text-foreground transition-colors"
+          className="absolute top-2 right-2 text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Close"
         >
           <X className="h-3 w-3" />

@@ -85,7 +85,7 @@ export function CommandList({ commands, titlePt, titleEn, showCount = 50, pdfTit
       <div className="space-y-1">
         {visible.map((c, i) => (
           <div key={i} className="flex items-start gap-3 text-sm rounded-lg px-3 py-2.5 hover:bg-muted/50 transition-colors">
-            <span className="text-muted-foreground/50 font-mono text-xs min-w-[24px] mt-0.5 tabular-nums">{i + 1}.</span>
+            <span className="text-muted-foreground font-mono text-xs min-w-[24px] mt-0.5 tabular-nums">{i + 1}.</span>
             <code className="text-primary font-mono text-xs whitespace-nowrap">{c.cmd}</code>
             <span className="text-muted-foreground text-xs">— {t(c.descPt, c.descEn)}</span>
           </div>
