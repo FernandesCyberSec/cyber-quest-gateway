@@ -4,7 +4,14 @@ import { QuizCard, QuizQuestion } from "@/components/QuizCard";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { CommandList, Command } from "@/components/CommandList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Terminal, ChevronDown, ChevronUp } from "lucide-react";
+import { Terminal, ChevronDown, ChevronUp, ExternalLink, Map, Code, FileText, Link2 } from "lucide-react";
+
+interface ResourceData {
+  roadmap: { pt: string[]; en: string[] };
+  examples: { titlePt: string; titleEn: string; code: string }[];
+  cheatsheet: { label: string; code: string }[];
+  links: { title: string; url: string }[];
+}
 
 const languages = [
   {
@@ -45,21 +52,29 @@ const languages = [
 ];
 
 export default function ProgramacaoPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [commandsData, setCommandsData] = useState<Record<string, Command[]>>({});
   const [expandedCmds, setExpandedCmds] = useState<string | null>(null);
+  const [resources, setResources] = useState<Record<string, ResourceData> | null>(null);
+  const [selectedLang, setSelectedLang] = useState("python");
 
   useEffect(() => {
-    languages.forEach((lang) => {
-      fetch(`/commands/${lang.cmdFile}.json`)
+    languages.forEach((l) => {
+      fetch(`/commands/${l.cmdFile}.json`)
         .then((r) => r.json())
-        .then((data) => setCommandsData((prev) => ({ ...prev, [lang.cmdFile]: data })));
+        .then((data) => setCommandsData((prev) => ({ ...prev, [l.cmdFile]: data })));
     });
+    fetch("/programming-resources.json")
+      .then((r) => r.json())
+      .then(setResources)
+      .catch(() => {});
   }, []);
 
   const toggleCmds = (cmdFile: string) => {
     setExpandedCmds(expandedCmds === cmdFile ? null : cmdFile);
   };
+
+  const currentRes = resources?.[selectedLang];
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
@@ -75,48 +90,47 @@ export default function ProgramacaoPage() {
       <Tabs defaultValue="overview" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="overview">{t("Resumo", "Overview")}</TabsTrigger>
+          <TabsTrigger value="recursos">{t("Recursos", "Resources")}</TabsTrigger>
           <TabsTrigger value="quiz">{t("Quiz", "Quiz")}</TabsTrigger>
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
+        {/* Overview Tab */}
         <TabsContent value="overview" className="space-y-6 mt-6">
-          {languages.map((lang) => (
-            <div key={lang.name} className="rounded-lg border border-border bg-card p-5">
+          {languages.map((l) => (
+            <div key={l.name} className="rounded-lg border border-border bg-card p-5">
               <div className="flex items-start justify-between gap-3 mb-2">
-                <h3 className={`font-mono font-semibold text-lg ${lang.color}`}>{lang.name}</h3>
+                <h3 className={`font-mono font-semibold text-lg ${l.color}`}>{l.name}</h3>
                 <button
-                  onClick={() => toggleCmds(lang.cmdFile)}
+                  onClick={() => toggleCmds(l.cmdFile)}
                   className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors shrink-0"
-                  aria-label={`${t("Comandos", "Commands")}: ${lang.name}`}
+                  aria-label={`${t("Comandos", "Commands")}: ${l.name}`}
                 >
                   <Terminal className="h-3.5 w-3.5" />
                   {t("Comandos", "Commands")}
-                  {expandedCmds === lang.cmdFile
-                    ? <ChevronUp className="h-3 w-3" />
-                    : <ChevronDown className="h-3 w-3" />
-                  }
+                  {expandedCmds === l.cmdFile ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                 </button>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">{t(lang.descPt, lang.descEn)}</p>
+              <p className="text-sm text-muted-foreground mb-4">{t(l.descPt, l.descEn)}</p>
               <h4 className="font-mono text-xs text-primary font-semibold mb-2 uppercase tracking-wider">
                 {t("Usos em Cibersegurança", "Cybersecurity Uses")}
               </h4>
               <ul className="space-y-1">
-                {(t(lang.usesPt.join("||"), lang.usesEn.join("||"))).split("||").map((use, i) => (
+                {(t(l.usesPt.join("||"), l.usesEn.join("||"))).split("||").map((use, i) => (
                   <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
                     <span className="text-primary">›</span>{use}
                   </li>
                 ))}
               </ul>
-              {expandedCmds === lang.cmdFile && commandsData[lang.cmdFile] && (
+              {expandedCmds === l.cmdFile && commandsData[l.cmdFile] && (
                 <div className="mt-4 pt-4 border-t border-border">
                   <CommandList
-                    commands={commandsData[lang.cmdFile]}
-                    titlePt={`${lang.name} — 50 Comandos Mais Usados`}
-                    titleEn={`${lang.name} — 50 Most Used Commands`}
+                    commands={commandsData[l.cmdFile]}
+                    titlePt={`${l.name} — 50 Comandos Mais Usados`}
+                    titleEn={`${l.name} — 50 Most Used Commands`}
                     showCount={50}
-                    pdfTitlePt={`${lang.name} — Todos os Comandos`}
-                    pdfTitleEn={`${lang.name} — All Commands`}
+                    pdfTitlePt={`${l.name} — Todos os Comandos`}
+                    pdfTitleEn={`${l.name} — All Commands`}
                   />
                 </div>
               )}
@@ -124,6 +138,114 @@ export default function ProgramacaoPage() {
           ))}
         </TabsContent>
 
+        {/* Resources Tab */}
+        <TabsContent value="recursos" className="space-y-6 mt-6">
+          {/* Language selector */}
+          <div className="grid gap-2 sm:grid-cols-3 md:grid-cols-5">
+            {languages.map((l) => (
+              <button
+                key={l.cmdFile}
+                onClick={() => setSelectedLang(l.cmdFile)}
+                className={`rounded-md border px-3 py-2 text-xs font-medium transition-colors ${
+                  selectedLang === l.cmdFile
+                    ? "border-primary/50 bg-primary/10 text-primary"
+                    : "border-border/50 bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground"
+                }`}
+              >
+                {l.name}
+              </button>
+            ))}
+          </div>
+
+          {currentRes && (
+            <div className="space-y-6">
+              {/* Roadmap */}
+              <div className="rounded-lg border border-border bg-card p-5">
+                <div className="flex items-center gap-2 mb-3">
+                  <Map className="h-4 w-4 text-primary" />
+                  <h3 className="font-mono font-semibold text-foreground">
+                    {t("Roadmap de Aprendizagem", "Learning Roadmap")}
+                  </h3>
+                </div>
+                <ol className="space-y-2">
+                  {(lang === "pt" ? currentRes.roadmap.pt : currentRes.roadmap.en).map((step, i) => (
+                    <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                      <span className="text-primary font-mono text-xs mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                      <span>{step.replace(/^\d+\.\s*/, "")}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* Practical Examples */}
+              <div className="rounded-lg border border-border bg-card p-5">
+                <div className="flex items-center gap-2 mb-3">
+                  <Code className="h-4 w-4 text-cyber-blue" />
+                  <h3 className="font-mono font-semibold text-foreground">
+                    {t("Exemplos Práticos", "Practical Examples")}
+                  </h3>
+                </div>
+                <div className="space-y-4">
+                  {currentRes.examples.map((ex, i) => (
+                    <div key={i}>
+                      <h4 className="text-sm font-medium text-foreground mb-1.5">
+                        {t(ex.titlePt, ex.titleEn)}
+                      </h4>
+                      <pre className="rounded-md bg-background border border-border p-3 text-xs font-mono text-primary overflow-x-auto">
+                        <code>{ex.code}</code>
+                      </pre>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Cheat Sheet */}
+              <div className="rounded-lg border border-border bg-card p-5">
+                <div className="flex items-center gap-2 mb-3">
+                  <FileText className="h-4 w-4 text-warning" />
+                  <h3 className="font-mono font-semibold text-foreground">Cheat Sheet</h3>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {currentRes.cheatsheet.map((item, i) => (
+                    <div key={i} className="rounded-md bg-background border border-border p-3">
+                      <span className="text-xs font-semibold text-foreground block mb-1.5">{item.label}</span>
+                      <pre className="text-xs font-mono text-primary whitespace-pre-wrap">
+                        <code>{item.code}</code>
+                      </pre>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Links */}
+              <div className="rounded-lg border border-border bg-card p-5">
+                <div className="flex items-center gap-2 mb-3">
+                  <Link2 className="h-4 w-4 text-cyber-purple" />
+                  <h3 className="font-mono font-semibold text-foreground">
+                    {t("Recursos Úteis", "Useful Resources")}
+                  </h3>
+                </div>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {currentRes.links.map((link, i) => (
+                    <a
+                      key={i}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-2.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
+                      aria-label={link.title}
+                    >
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                      {link.title}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </TabsContent>
+
+        {/* Quiz Tab */}
         <TabsContent value="quiz" className="space-y-6 mt-6">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[
@@ -132,15 +254,16 @@ export default function ProgramacaoPage() {
               { file: "bash", label: "Bash" },
               { file: "rust", label: "Rust" },
               { file: "powershell", label: "PowerShell" },
-            ].map((lang) => (
-              <div key={lang.file} className="p-4 rounded-lg border border-border bg-card">
-                <h3 className="font-mono text-sm font-semibold text-primary mb-2">{lang.label} — 1000 {t("Perguntas", "Questions")}</h3>
-                <QuizCard jsonPath={`/quiz-data/${lang.file}.json`} titlePt={`Quiz ${lang.label}`} titleEn={`${lang.label} Quiz`} sessionSize={20} />
+            ].map((l) => (
+              <div key={l.file} className="p-4 rounded-lg border border-border bg-card">
+                <h3 className="font-mono text-sm font-semibold text-primary mb-2">{l.label} — 1000 {t("Perguntas", "Questions")}</h3>
+                <QuizCard jsonPath={`/quiz-data/${l.file}.json`} titlePt={`Quiz ${l.label}`} titleEn={`${l.label} Quiz`} sessionSize={20} />
               </div>
             ))}
           </div>
         </TabsContent>
 
+        {/* Flashcards Tab */}
         <TabsContent value="flashcards" className="mt-6">
           <FlashcardDeck jsonPath="/flashcard-data/programacao.json" titlePt="Flashcards — Programação (1000)" titleEn="Flashcards — Programming (1000)" />
         </TabsContent>
