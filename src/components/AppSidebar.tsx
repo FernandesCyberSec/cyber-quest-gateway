@@ -54,6 +54,7 @@ export function AppSidebar() {
   const collapsed = state === "collapsed";
   const { t } = useLang();
   const [updating, setUpdating] = useState(false);
+  const { user, signOut } = useAuth();
 
   const items = [
     { title: t("Início", "Home"), url: "/", icon: Home },
