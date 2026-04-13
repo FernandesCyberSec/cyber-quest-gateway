@@ -2,6 +2,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard } from "@/components/QuizCard";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ExternalLink } from "lucide-react";
 
 
 export default function LegislacaoPage() {
@@ -28,6 +29,7 @@ export default function LegislacaoPage() {
           {[
             {
               title: "NIS2 — Diretiva (UE) 2022/2555",
+              url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
               pts: [
                 { pt: "Substitui a NIS1, abrangendo mais setores e entidades", en: "Replaces NIS1, covering more sectors and entities" },
                 { pt: "Distingue entidades essenciais e importantes", en: "Distinguishes essential and important entities" },
@@ -38,6 +40,7 @@ export default function LegislacaoPage() {
             },
             {
               title: "DORA — Regulamento (UE) 2022/2554",
+              url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
               pts: [
                 { pt: "Resiliência operacional digital do setor financeiro", en: "Digital operational resilience of the financial sector" },
                 { pt: "Gestão de riscos TIC e testes de resiliência", en: "ICT risk management and resilience testing" },
@@ -48,6 +51,7 @@ export default function LegislacaoPage() {
             },
             {
               title: "ISO/IEC 27001:2022",
+              url: "https://www.iso.org/standard/27001",
               pts: [
                 { pt: "Norma internacional para SGSI", en: "International standard for ISMS" },
                 { pt: "93 controlos no Anexo A (4 temas)", en: "93 controls in Annex A (4 themes)" },
@@ -58,6 +62,7 @@ export default function LegislacaoPage() {
             },
             {
               title: "RGPD — Regulamento (UE) 2016/679",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
               pts: [
                 { pt: "Proteção de dados pessoais na UE", en: "Personal data protection in the EU" },
                 { pt: "Direitos dos titulares: acesso, retificação, apagamento", en: "Data subject rights: access, rectification, erasure" },
@@ -67,6 +72,7 @@ export default function LegislacaoPage() {
             },
             {
               title: t("Quadro Nacional de Segurança do Ciberespaço (QNSC)", "National Cyberspace Security Framework (QNSC)"),
+              url: "https://www.cncs.gov.pt/pt/quadro-nacional-de-referencia-para-a-ciberseguranca/",
               pts: [
                 { pt: "Framework português alinhado com o NIST CSF", en: "Portuguese framework aligned with NIST CSF" },
                 { pt: "Publicado pelo CNCS", en: "Published by CNCS" },
@@ -75,6 +81,7 @@ export default function LegislacaoPage() {
             },
             {
               title: "NIST Cybersecurity Framework (CSF) 2.0",
+              url: "https://www.nist.gov/cyberframework",
               pts: [
                 { pt: "Framework publicado pelo National Institute of Standards and Technology (EUA)", en: "Framework published by the National Institute of Standards and Technology (USA)" },
                 { pt: "Versão 2.0 lançada em fevereiro de 2024, substituindo a versão 1.1", en: "Version 2.0 released February 2024, replacing version 1.1" },
@@ -92,7 +99,19 @@ export default function LegislacaoPage() {
             },
           ].map((leg) => (
             <div key={leg.title} className="rounded-lg border border-border bg-card p-5">
-              <h3 className="font-mono font-semibold text-primary mb-3">{leg.title}</h3>
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-mono font-semibold text-primary">{leg.title}</h3>
+                <a
+                  href={leg.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
+                  aria-label={`${t("Ver documento oficial", "View official document")}: ${leg.title}`}
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t("Ver documento", "View document")}</span>
+                </a>
+              </div>
               <ul className="space-y-1.5">
                 {leg.pts.map((p, i) => (
                   <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
