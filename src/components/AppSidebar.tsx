@@ -60,7 +60,7 @@ export function AppSidebar() {
     { title: "EDR/XDR/SIEM", url: "/siem", icon: Shield },
     { title: "OSINT", url: "/osint", icon: Search },
     { title: t("Programação", "Programming"), url: "/programacao", icon: Code },
-    { title: t("Ferramentas de Cibersegurança", "Cybersecurity Tools"), url: "/ferramentas", icon: Terminal },
+    { title: t("Ferramentas", "Tools"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },
     { title: t("Redes", "Networks"), url: "/redes", icon: Wifi },
     { title: "GRC", url: "/grc", icon: ClipboardCheck },
