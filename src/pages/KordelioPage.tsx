@@ -1,11 +1,54 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo, lazy, Suspense } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { Send, Download, Trash2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
+const ReactMarkdown = lazy(() => import("react-markdown"));
+
 type Msg = { role: "user" | "assistant"; content: string };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/kordelio-chat`;
+
+const ALL_QUESTIONS_PT = [
+  "O que é um ataque de phishing?",
+  "Explica o modelo Zero Trust",
+  "Como funciona o NIST CSF?",
+  "O que é ransomware e como prevenir?",
+  "Explica a diferença entre IDS e IPS",
+  "O que é engenharia social?",
+  "Como funciona a autenticação multifator?",
+  "O que são CVEs e como são classificados?",
+  "Explica o conceito de defesa em profundidade",
+  "O que é um SIEM e para que serve?",
+  "Como funciona o protocolo TLS/SSL?",
+  "O que é o OWASP Top 10?",
+  "Explica o que é um SOC",
+  "O que é a norma ISO 27001?",
+  "Como funciona um ataque DDoS?",
+];
+
+const ALL_QUESTIONS_EN = [
+  "What is a phishing attack?",
+  "Explain the Zero Trust model",
+  "How does the NIST CSF work?",
+  "What is ransomware and how to prevent it?",
+  "Explain the difference between IDS and IPS",
+  "What is social engineering?",
+  "How does multi-factor authentication work?",
+  "What are CVEs and how are they classified?",
+  "Explain the concept of defense in depth",
+  "What is a SIEM and what is it for?",
+  "How does TLS/SSL work?",
+  "What is the OWASP Top 10?",
+  "Explain what a SOC is",
+  "What is the ISO 27001 standard?",
+  "How does a DDoS attack work?",
+];
+
+function pickRandom3<T>(arr: T[]): T[] {
+  const shuffled = [...arr].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, 3);
+}
 
 export default function KordelioPage() {
   const { t } = useLang();
@@ -14,6 +57,12 @@ export default function KordelioPage() {
   const [isLoading, setIsLoading] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  const suggestedQuestions = useMemo(
+    () => pickRandom3(ALL_QUESTIONS_PT).map((q, i) => t(q, ALL_QUESTIONS_EN[ALL_QUESTIONS_PT.indexOf(q)] || q)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -125,7 +174,8 @@ export default function KordelioPage() {
       y += 6;
       doc.setFont("helvetica", "normal");
       doc.setFontSize(9);
-      const lines = doc.splitTextToSize(m.content, maxW);
+      const cleaned = m.content.replace(/\*\*/g, "").replace(/\*/g, "");
+      const lines = doc.splitTextToSize(cleaned, maxW);
       for (const line of lines) {
         if (y > 280) {
           doc.addPage();
@@ -193,11 +243,7 @@ export default function KordelioPage() {
               )}
             </p>
             <div className="grid gap-2 mt-4 w-full max-w-sm">
-              {[
-                t("O que é um ataque de phishing?", "What is a phishing attack?"),
-                t("Explica o modelo Zero Trust", "Explain the Zero Trust model"),
-                t("Como funciona o NIST CSF?", "How does the NIST CSF work?"),
-              ].map((q) => (
+              {suggestedQuestions.map((q) => (
                 <button
                   key={q}
                   onClick={() => { setInput(q); inputRef.current?.focus(); }}
@@ -210,20 +256,32 @@ export default function KordelioPage() {
           </div>
         )}
         {messages.map((m, i) => (
-          <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+          <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"} gap-2`}>
+            {m.role === "assistant" && (
+              <img src="/icons/kordelio-helmet.png" alt="" className="h-6 w-6 mt-1 shrink-0" width={24} height={24} />
+            )}
             <div
-              className={`max-w-[85%] rounded-xl px-4 py-3 text-sm whitespace-pre-wrap ${
+              className={`max-w-[85%] rounded-xl px-4 py-3 text-sm ${
                 m.role === "user"
-                  ? "bg-primary text-primary-foreground"
+                  ? "bg-primary text-primary-foreground whitespace-pre-wrap"
                   : "bg-muted text-foreground"
               }`}
             >
-              {m.content}
+              {m.role === "assistant" ? (
+                <Suspense fallback={<span className="whitespace-pre-wrap">{m.content}</span>}>
+                  <div className="prose prose-sm prose-invert max-w-none [&_p]:mb-2 [&_ul]:mb-2 [&_ol]:mb-2 [&_li]:mb-0.5 [&_h1]:text-base [&_h2]:text-sm [&_h3]:text-sm [&_h1]:font-bold [&_h2]:font-semibold [&_h3]:font-semibold [&_code]:bg-background/50 [&_code]:px-1 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_pre]:bg-background/50 [&_pre]:p-3 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_a]:text-primary [&_a]:underline">
+                    <ReactMarkdown>{m.content}</ReactMarkdown>
+                  </div>
+                </Suspense>
+              ) : (
+                m.content
+              )}
             </div>
           </div>
         ))}
         {isLoading && messages[messages.length - 1]?.role === "user" && (
-          <div className="flex justify-start">
+          <div className="flex justify-start gap-2">
+            <img src="/icons/kordelio-helmet.png" alt="" className="h-6 w-6 mt-1 shrink-0" width={24} height={24} />
             <div className="bg-muted rounded-xl px-4 py-3">
               <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
             </div>
