@@ -158,8 +158,6 @@
   }
   .glass {
     background: hsl(var(--surface-glass));
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
   }
   .surface-elevated {
     background: hsl(var(--surface-elevated));
@@ -188,22 +186,6 @@
   .watermark-shield {
     position: relative;
   }
-  .watermark-shield::before {
-    content: '';
-    position: fixed;
-    top: 50%;
-    left: 55%;
-    transform: translate(-50%, -50%);
-    width: 500px;
-    height: 500px;
-    background-image: url("/icons/icon-192.png");
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center;
-    opacity: 0.025;
-    pointer-events: none;
-    z-index: 0;
-  }
 }
 
 /* Reduced motion — respect user preferences */
@@ -223,7 +205,3 @@
   border-radius: 4px;
 }
 
-/* Light theme watermark adjustment */
-.light .watermark-shield::before {
-  opacity: 0.05;
-}
