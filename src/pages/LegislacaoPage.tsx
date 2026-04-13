@@ -105,11 +105,11 @@ export default function LegislacaoPage() {
                   href={leg.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
+                  className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
                   aria-label={`${t("Ver documento oficial", "View official document")}: ${leg.title}`}
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">{t("Ver documento", "View document")}</span>
+                  {t("Ver documento", "View document")}
                 </a>
               </div>
               <ul className="space-y-1.5">
