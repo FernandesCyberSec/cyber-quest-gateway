@@ -1,156 +1,686 @@
 {
   "python": {
     "roadmap": {
-      "pt": ["1. Fundamentos: variáveis, loops, funções, módulos", "2. Bibliotecas de rede: socket, requests, paramiko", "3. Automação: scripting, parsing de logs, regex", "4. Segurança: scapy, pwntools, impacket", "5. Análise de malware: pefile, yara-python, volatility", "6. Web security: burp extensions, flask para C2", "7. ML/AI: sklearn para deteção de anomalias"],
-      "en": ["1. Fundamentals: variables, loops, functions, modules", "2. Network libraries: socket, requests, paramiko", "3. Automation: scripting, log parsing, regex", "4. Security: scapy, pwntools, impacket", "5. Malware analysis: pefile, yara-python, volatility", "6. Web security: burp extensions, flask for C2", "7. ML/AI: sklearn for anomaly detection"]
+      "pt": [
+        "1. Fundamentos: variáveis, loops, funções, módulos",
+        "2. Bibliotecas de rede: socket, requests, paramiko",
+        "3. Automação: scripting, parsing de logs, regex",
+        "4. Segurança: scapy, pwntools, impacket",
+        "5. Análise de malware: pefile, yara-python, volatility",
+        "6. Web security: burp extensions, flask para C2",
+        "7. ML/AI: sklearn para deteção de anomalias"
+      ],
+      "en": [
+        "1. Fundamentals: variables, loops, functions, modules",
+        "2. Network libraries: socket, requests, paramiko",
+        "3. Automation: scripting, log parsing, regex",
+        "4. Security: scapy, pwntools, impacket",
+        "5. Malware analysis: pefile, yara-python, volatility",
+        "6. Web security: burp extensions, flask for C2",
+        "7. ML/AI: sklearn for anomaly detection"
+      ]
     },
     "examples": [
-      {"titlePt": "Port Scanner básico", "titleEn": "Basic Port Scanner", "code": "import socket\nfor port in range(1, 1025):\n    s = socket.socket()\n    s.settimeout(0.5)\n    if s.connect_ex(('target', port)) == 0:\n        print(f'Port {port} open')\n    s.close()"},
-      {"titlePt": "Hash de ficheiro", "titleEn": "File Hash", "code": "import hashlib\nwith open('file.exe', 'rb') as f:\n    sha256 = hashlib.sha256(f.read()).hexdigest()\nprint(f'SHA-256: {sha256}')"},
-      {"titlePt": "Pedido HTTP com headers", "titleEn": "HTTP Request with headers", "code": "import requests\nr = requests.get('https://api.example.com',\n    headers={'User-Agent': 'SecurityAudit/1.0'},\n    timeout=10)\nprint(r.status_code, r.headers)"},
-      {"titlePt": "Brute-force SSH com Paramiko", "titleEn": "SSH Brute-force with Paramiko", "code": "import paramiko\nclient = paramiko.SSHClient()\nclient.set_missing_host_key_policy(paramiko.AutoAddPolicy())\ntry:\n    client.connect('target', username='admin', password='pass123')\n    print('Login successful!')\nexcept paramiko.AuthenticationException:\n    print('Authentication failed')"},
-      {"titlePt": "Sniffer de pacotes com Scapy", "titleEn": "Packet Sniffer with Scapy", "code": "from scapy.all import sniff, IP, TCP\ndef callback(pkt):\n    if pkt.haslayer(IP):\n        print(f'{pkt[IP].src} -> {pkt[IP].dst}')\nsniff(filter='tcp', prn=callback, count=10)"},
-      {"titlePt": "Extrair URLs de uma página", "titleEn": "Extract URLs from a page", "code": "import requests\nfrom bs4 import BeautifulSoup\nresp = requests.get('https://example.com')\nsoup = BeautifulSoup(resp.text, 'html.parser')\nfor link in soup.find_all('a', href=True):\n    print(link['href'])"},
-      {"titlePt": "Deteção de anomalias com sklearn", "titleEn": "Anomaly Detection with sklearn", "code": "from sklearn.ensemble import IsolationForest\nimport numpy as np\ndata = np.random.randn(100, 2)\nmodel = IsolationForest(contamination=0.1)\nmodel.fit(data)\npreds = model.predict(data)\nprint(f'Anomalies: {sum(preds == -1)}')"},
-      {"titlePt": "Gerar passwords seguras", "titleEn": "Generate Secure Passwords", "code": "import secrets\nimport string\nalphabet = string.ascii_letters + string.digits + string.punctuation\npassword = ''.join(secrets.choice(alphabet) for _ in range(20))\nprint(f'Password: {password}')"},
-      {"titlePt": "Analisar cabeçalhos DNS", "titleEn": "Analyze DNS Headers", "code": "import dns.resolver\nresult = dns.resolver.resolve('example.com', 'MX')\nfor r in result:\n    print(f'MX: {r.exchange} (priority {r.preference})')"},
-      {"titlePt": "Scanner de diretórios web", "titleEn": "Web Directory Scanner", "code": "import requests\nwordlist = ['admin', 'login', 'api', 'backup', 'config']\nfor word in wordlist:\n    url = f'https://target.com/{word}'\n    r = requests.get(url, timeout=5)\n    if r.status_code != 404:\n        print(f'[{r.status_code}] {url}')"}
+      {
+        "titlePt": "Port Scanner básico",
+        "titleEn": "Basic Port Scanner",
+        "code": "import socket\nfor port in range(1, 1025):\n    s = socket.socket()\n    s.settimeout(0.5)\n    if s.connect_ex(('target', port)) == 0:\n        print(f'Port {port} open')\n    s.close()"
+      },
+      {
+        "titlePt": "Hash de ficheiro",
+        "titleEn": "File Hash",
+        "code": "import hashlib\nwith open('file.exe', 'rb') as f:\n    sha256 = hashlib.sha256(f.read()).hexdigest()\nprint(f'SHA-256: {sha256}')"
+      },
+      {
+        "titlePt": "Pedido HTTP com headers",
+        "titleEn": "HTTP Request with headers",
+        "code": "import requests\nr = requests.get('https://api.example.com',\n    headers={'User-Agent': 'SecurityAudit/1.0'},\n    timeout=10)\nprint(r.status_code, r.headers)"
+      },
+      {
+        "titlePt": "Brute-force SSH com Paramiko",
+        "titleEn": "SSH Brute-force with Paramiko",
+        "code": "import paramiko\nclient = paramiko.SSHClient()\nclient.set_missing_host_key_policy(paramiko.AutoAddPolicy())\ntry:\n    client.connect('target', username='admin', password='pass123')\n    print('Login successful!')\nexcept paramiko.AuthenticationException:\n    print('Authentication failed')"
+      },
+      {
+        "titlePt": "Sniffer de pacotes com Scapy",
+        "titleEn": "Packet Sniffer with Scapy",
+        "code": "from scapy.all import sniff, IP, TCP\ndef callback(pkt):\n    if pkt.haslayer(IP):\n        print(f'{pkt[IP].src} -> {pkt[IP].dst}')\nsniff(filter='tcp', prn=callback, count=10)"
+      },
+      {
+        "titlePt": "Extrair URLs de uma página",
+        "titleEn": "Extract URLs from a page",
+        "code": "import requests\nfrom bs4 import BeautifulSoup\nresp = requests.get('https://example.com')\nsoup = BeautifulSoup(resp.text, 'html.parser')\nfor link in soup.find_all('a', href=True):\n    print(link['href'])"
+      },
+      {
+        "titlePt": "Deteção de anomalias com sklearn",
+        "titleEn": "Anomaly Detection with sklearn",
+        "code": "from sklearn.ensemble import IsolationForest\nimport numpy as np\ndata = np.random.randn(100, 2)\nmodel = IsolationForest(contamination=0.1)\nmodel.fit(data)\npreds = model.predict(data)\nprint(f'Anomalies: {sum(preds == -1)}')"
+      },
+      {
+        "titlePt": "Gerar passwords seguras",
+        "titleEn": "Generate Secure Passwords",
+        "code": "import secrets\nimport string\nalphabet = string.ascii_letters + string.digits + string.punctuation\npassword = ''.join(secrets.choice(alphabet) for _ in range(20))\nprint(f'Password: {password}')"
+      },
+      {
+        "titlePt": "Analisar cabeçalhos DNS",
+        "titleEn": "Analyze DNS Headers",
+        "code": "import dns.resolver\nresult = dns.resolver.resolve('example.com', 'MX')\nfor r in result:\n    print(f'MX: {r.exchange} (priority {r.preference})')"
+      },
+      {
+        "titlePt": "Scanner de diretórios web",
+        "titleEn": "Web Directory Scanner",
+        "code": "import requests\nwordlist = ['admin', 'login', 'api', 'backup', 'config']\nfor word in wordlist:\n    url = f'https://target.com/{word}'\n    r = requests.get(url, timeout=5)\n    if r.status_code != 404:\n        print(f'[{r.status_code}] {url}')"
+      }
     ],
     "cheatsheet": [
-      {"label": "List comprehension", "code": "[x for x in range(10) if x % 2 == 0]"},
-      {"label": "Try/Except", "code": "try:\n    risky()\nexcept Exception as e:\n    print(e)"},
-      {"label": "File I/O", "code": "with open('f.txt','r') as f:\n    data = f.read()"},
-      {"label": "Regex", "code": "import re\nips = re.findall(r'\\d+\\.\\d+\\.\\d+\\.\\d+', text)"},
-      {"label": "Subprocess", "code": "import subprocess\nresult = subprocess.run(['nmap','-sV','target'], capture_output=True)"}
+      {
+        "label": "List comprehension",
+        "code": "[x for x in range(10) if x % 2 == 0]"
+      },
+      {
+        "label": "Try/Except",
+        "code": "try:\n    risky()\nexcept Exception as e:\n    print(e)"
+      },
+      {
+        "label": "File I/O",
+        "code": "with open('f.txt','r') as f:\n    data = f.read()"
+      },
+      {
+        "label": "Regex",
+        "code": "import re\nips = re.findall(r'\\d+\\.\\d+\\.\\d+\\.\\d+', text)"
+      },
+      {
+        "label": "Subprocess",
+        "code": "import subprocess\nresult = subprocess.run(['nmap','-sV','target'], capture_output=True)"
+      }
     ],
     "links": [
-      {"title": "Python.org Docs", "url": "https://docs.python.org/3/"},
-      {"title": "Real Python — Security", "url": "https://realpython.com/tutorials/security/"},
-      {"title": "Automate the Boring Stuff", "url": "https://automatetheboringstuff.com/"},
-      {"title": "Black Hat Python (No Starch)", "url": "https://nostarch.com/black-hat-python2E"},
-      {"title": "SANS SEC573 — Python for Pentesters", "url": "https://www.sans.org/cyber-security-courses/automating-information-security-with-python/"}
+      {
+        "title": "Python.org Docs",
+        "url": "https://docs.python.org/3/"
+      },
+      {
+        "title": "Real Python — Security",
+        "url": "https://realpython.com/tutorials/security/"
+      },
+      {
+        "title": "Automate the Boring Stuff",
+        "url": "https://automatetheboringstuff.com/"
+      },
+      {
+        "title": "Black Hat Python (No Starch)",
+        "url": "https://nostarch.com/black-hat-python2E"
+      },
+      {
+        "title": "SANS SEC573 — Python for Pentesters",
+        "url": "https://www.sans.org/cyber-security-courses/automating-information-security-with-python/"
+      }
     ]
   },
   "sql": {
     "roadmap": {
-      "pt": ["1. Fundamentos: SELECT, WHERE, JOIN, GROUP BY", "2. Subqueries e CTEs", "3. Funções de agregação e window functions", "4. SQL Injection: tipos e prevenção", "5. SIEM queries: Splunk SPL, QRadar AQL, KQL", "6. Análise forense de bases de dados", "7. Stored procedures e triggers de segurança"],
-      "en": ["1. Fundamentals: SELECT, WHERE, JOIN, GROUP BY", "2. Subqueries and CTEs", "3. Aggregate and window functions", "4. SQL Injection: types and prevention", "5. SIEM queries: Splunk SPL, QRadar AQL, KQL", "6. Database forensic analysis", "7. Security stored procedures and triggers"]
+      "pt": [
+        "1. Fundamentos: SELECT, WHERE, JOIN, GROUP BY",
+        "2. Subqueries e CTEs",
+        "3. Funções de agregação e window functions",
+        "4. SQL Injection: tipos e prevenção",
+        "5. SIEM queries: Splunk SPL, QRadar AQL, KQL",
+        "6. Análise forense de bases de dados",
+        "7. Stored procedures e triggers de segurança"
+      ],
+      "en": [
+        "1. Fundamentals: SELECT, WHERE, JOIN, GROUP BY",
+        "2. Subqueries and CTEs",
+        "3. Aggregate and window functions",
+        "4. SQL Injection: types and prevention",
+        "5. SIEM queries: Splunk SPL, QRadar AQL, KQL",
+        "6. Database forensic analysis",
+        "7. Security stored procedures and triggers"
+      ]
     },
     "examples": [
-      {"titlePt": "Detetar logins falhados", "titleEn": "Detect failed logins", "code": "SELECT src_ip, COUNT(*) as attempts\nFROM auth_logs\nWHERE status = 'FAILED'\nGROUP BY src_ip\nHAVING COUNT(*) > 10\nORDER BY attempts DESC;"},
-      {"titlePt": "Prepared statement (anti-SQLi)", "titleEn": "Prepared statement (anti-SQLi)", "code": "-- Parameterized query\nPREPARE stmt FROM\n  'SELECT * FROM users WHERE id = ?';\nSET @uid = 42;\nEXECUTE stmt USING @uid;"},
-      {"titlePt": "Auditoria de permissões", "titleEn": "Permission audit", "code": "SELECT grantee, privilege_type,\n       table_schema, table_name\nFROM information_schema.role_table_grants\nWHERE grantee NOT IN ('postgres','root');"},
-      {"titlePt": "Detetar contas com privilégios excessivos", "titleEn": "Detect accounts with excessive privileges", "code": "SELECT grantee, COUNT(DISTINCT privilege_type) as priv_count\nFROM information_schema.role_table_grants\nGROUP BY grantee\nHAVING COUNT(DISTINCT privilege_type) > 5\nORDER BY priv_count DESC;"},
-      {"titlePt": "Tabelas sem índice primário", "titleEn": "Tables without primary key", "code": "SELECT t.table_name\nFROM information_schema.tables t\nLEFT JOIN information_schema.table_constraints tc\n  ON t.table_name = tc.table_name\n  AND tc.constraint_type = 'PRIMARY KEY'\nWHERE t.table_schema = 'public'\n  AND tc.constraint_name IS NULL;"},
-      {"titlePt": "Análise de sessões ativas", "titleEn": "Active sessions analysis", "code": "SELECT pid, usename, application_name,\n       client_addr, state, query_start,\n       NOW() - query_start AS duration\nFROM pg_stat_activity\nWHERE state != 'idle'\nORDER BY duration DESC;"},
-      {"titlePt": "Trigger de auditoria", "titleEn": "Audit trigger", "code": "CREATE OR REPLACE FUNCTION audit_trigger()\nRETURNS TRIGGER AS $$\nBEGIN\n  INSERT INTO audit_log(table_name, action, old_data, new_data, changed_at)\n  VALUES(TG_TABLE_NAME, TG_OP, row_to_json(OLD), row_to_json(NEW), NOW());\n  RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;"},
-      {"titlePt": "Window function — ranking de eventos", "titleEn": "Window function — event ranking", "code": "SELECT user_id, event_type, ts,\n  ROW_NUMBER() OVER(PARTITION BY user_id ORDER BY ts DESC) as rn,\n  LAG(ts) OVER(PARTITION BY user_id ORDER BY ts) as prev_ts\nFROM security_events\nWHERE event_type = 'login';"},
-      {"titlePt": "Detetar SQL Injection patterns", "titleEn": "Detect SQL Injection patterns", "code": "SELECT request_url, request_body, src_ip, ts\nFROM web_logs\nWHERE request_body ~* '(union.*select|or.*1.*=.*1|drop.*table|;.*--)'  \n  OR request_url ~* '(%27|%22|%3B|%2D%2D)'\nORDER BY ts DESC\nLIMIT 100;"},
-      {"titlePt": "Rotação de logs por data", "titleEn": "Log rotation by date", "code": "DELETE FROM application_logs\nWHERE created_at < NOW() - INTERVAL '90 days';\n\n-- Verificar tamanho da tabela após limpeza\nSELECT pg_size_pretty(pg_total_relation_size('application_logs'));"}
+      {
+        "titlePt": "Detetar logins falhados",
+        "titleEn": "Detect failed logins",
+        "code": "SELECT src_ip, COUNT(*) as attempts\nFROM auth_logs\nWHERE status = 'FAILED'\nGROUP BY src_ip\nHAVING COUNT(*) > 10\nORDER BY attempts DESC;"
+      },
+      {
+        "titlePt": "Prepared statement (anti-SQLi)",
+        "titleEn": "Prepared statement (anti-SQLi)",
+        "code": "-- Parameterized query\nPREPARE stmt FROM\n  'SELECT * FROM users WHERE id = ?';\nSET @uid = 42;\nEXECUTE stmt USING @uid;"
+      },
+      {
+        "titlePt": "Auditoria de permissões",
+        "titleEn": "Permission audit",
+        "code": "SELECT grantee, privilege_type,\n       table_schema, table_name\nFROM information_schema.role_table_grants\nWHERE grantee NOT IN ('postgres','root');"
+      },
+      {
+        "titlePt": "Detetar contas com privilégios excessivos",
+        "titleEn": "Detect accounts with excessive privileges",
+        "code": "SELECT grantee, COUNT(DISTINCT privilege_type) as priv_count\nFROM information_schema.role_table_grants\nGROUP BY grantee\nHAVING COUNT(DISTINCT privilege_type) > 5\nORDER BY priv_count DESC;"
+      },
+      {
+        "titlePt": "Tabelas sem índice primário",
+        "titleEn": "Tables without primary key",
+        "code": "SELECT t.table_name\nFROM information_schema.tables t\nLEFT JOIN information_schema.table_constraints tc\n  ON t.table_name = tc.table_name\n  AND tc.constraint_type = 'PRIMARY KEY'\nWHERE t.table_schema = 'public'\n  AND tc.constraint_name IS NULL;"
+      },
+      {
+        "titlePt": "Análise de sessões ativas",
+        "titleEn": "Active sessions analysis",
+        "code": "SELECT pid, usename, application_name,\n       client_addr, state, query_start,\n       NOW() - query_start AS duration\nFROM pg_stat_activity\nWHERE state != 'idle'\nORDER BY duration DESC;"
+      },
+      {
+        "titlePt": "Trigger de auditoria",
+        "titleEn": "Audit trigger",
+        "code": "CREATE OR REPLACE FUNCTION audit_trigger()\nRETURNS TRIGGER AS $$\nBEGIN\n  INSERT INTO audit_log(table_name, action, old_data, new_data, changed_at)\n  VALUES(TG_TABLE_NAME, TG_OP, row_to_json(OLD), row_to_json(NEW), NOW());\n  RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;"
+      },
+      {
+        "titlePt": "Window function — ranking de eventos",
+        "titleEn": "Window function — event ranking",
+        "code": "SELECT user_id, event_type, ts,\n  ROW_NUMBER() OVER(PARTITION BY user_id ORDER BY ts DESC) as rn,\n  LAG(ts) OVER(PARTITION BY user_id ORDER BY ts) as prev_ts\nFROM security_events\nWHERE event_type = 'login';"
+      },
+      {
+        "titlePt": "Detetar SQL Injection patterns",
+        "titleEn": "Detect SQL Injection patterns",
+        "code": "SELECT request_url, request_body, src_ip, ts\nFROM web_logs\nWHERE request_body ~* '(union.*select|or.*1.*=.*1|drop.*table|;.*--)'  \n  OR request_url ~* '(%27|%22|%3B|%2D%2D)'\nORDER BY ts DESC\nLIMIT 100;"
+      },
+      {
+        "titlePt": "Rotação de logs por data",
+        "titleEn": "Log rotation by date",
+        "code": "DELETE FROM application_logs\nWHERE created_at < NOW() - INTERVAL '90 days';\n\n-- Verificar tamanho da tabela após limpeza\nSELECT pg_size_pretty(pg_total_relation_size('application_logs'));"
+      }
     ],
     "cheatsheet": [
-      {"label": "JOIN", "code": "SELECT * FROM a\nINNER JOIN b ON a.id = b.a_id"},
-      {"label": "CTE", "code": "WITH cte AS (\n  SELECT * FROM logs WHERE severity='HIGH'\n)\nSELECT * FROM cte;"},
-      {"label": "Window", "code": "SELECT *, ROW_NUMBER()\n  OVER(PARTITION BY user_id ORDER BY ts DESC)\nFROM events;"},
-      {"label": "UNION", "code": "SELECT col FROM table1\nUNION ALL\nSELECT col FROM table2;"}
+      {
+        "label": "JOIN",
+        "code": "SELECT * FROM a\nINNER JOIN b ON a.id = b.a_id"
+      },
+      {
+        "label": "CTE",
+        "code": "WITH cte AS (\n  SELECT * FROM logs WHERE severity='HIGH'\n)\nSELECT * FROM cte;"
+      },
+      {
+        "label": "Window",
+        "code": "SELECT *, ROW_NUMBER()\n  OVER(PARTITION BY user_id ORDER BY ts DESC)\nFROM events;"
+      },
+      {
+        "label": "UNION",
+        "code": "SELECT col FROM table1\nUNION ALL\nSELECT col FROM table2;"
+      }
     ],
     "links": [
-      {"title": "W3Schools SQL", "url": "https://www.w3schools.com/sql/"},
-      {"title": "SQLZoo Interactive", "url": "https://sqlzoo.net/"},
-      {"title": "PortSwigger — SQL Injection", "url": "https://portswigger.net/web-security/sql-injection"},
-      {"title": "Mode Analytics SQL Tutorial", "url": "https://mode.com/sql-tutorial"}
+      {
+        "title": "W3Schools SQL",
+        "url": "https://www.w3schools.com/sql/"
+      },
+      {
+        "title": "SQLZoo Interactive",
+        "url": "https://sqlzoo.net/"
+      },
+      {
+        "title": "PortSwigger — SQL Injection",
+        "url": "https://portswigger.net/web-security/sql-injection"
+      },
+      {
+        "title": "Mode Analytics SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial"
+      }
     ]
   },
   "bash": {
     "roadmap": {
-      "pt": ["1. Navegação: cd, ls, find, grep, awk, sed", "2. Permissões e gestão de processos", "3. Scripting: variáveis, loops, condições, funções", "4. Pipes, redirecionamento e subshells", "5. Análise de logs: journalctl, syslog, auth.log", "6. Rede: netstat, ss, iptables, tcpdump", "7. Automação de incident response"],
-      "en": ["1. Navigation: cd, ls, find, grep, awk, sed", "2. Permissions and process management", "3. Scripting: variables, loops, conditions, functions", "4. Pipes, redirection and subshells", "5. Log analysis: journalctl, syslog, auth.log", "6. Network: netstat, ss, iptables, tcpdump", "7. Incident response automation"]
+      "pt": [
+        "1. Navegação: cd, ls, find, grep, awk, sed",
+        "2. Permissões e gestão de processos",
+        "3. Scripting: variáveis, loops, condições, funções",
+        "4. Pipes, redirecionamento e subshells",
+        "5. Análise de logs: journalctl, syslog, auth.log",
+        "6. Rede: netstat, ss, iptables, tcpdump",
+        "7. Automação de incident response"
+      ],
+      "en": [
+        "1. Navigation: cd, ls, find, grep, awk, sed",
+        "2. Permissions and process management",
+        "3. Scripting: variables, loops, conditions, functions",
+        "4. Pipes, redirection and subshells",
+        "5. Log analysis: journalctl, syslog, auth.log",
+        "6. Network: netstat, ss, iptables, tcpdump",
+        "7. Incident response automation"
+      ]
     },
     "examples": [
-      {"titlePt": "Monitorizar logins SSH", "titleEn": "Monitor SSH logins", "code": "#!/bin/bash\ntail -f /var/log/auth.log | \\\n  grep --line-buffered 'sshd.*Failed' | \\\n  while read line; do\n    echo \"[ALERT] $line\" >> /var/log/ssh_alerts.log\n  done"},
-      {"titlePt": "Backup com timestamp", "titleEn": "Backup with timestamp", "code": "#!/bin/bash\nDATE=$(date +%Y%m%d_%H%M%S)\ntar -czf \"/backup/system_${DATE}.tar.gz\" \\\n  /etc /var/log /home\necho \"Backup completed: ${DATE}\""},
-      {"titlePt": "Verificar portas abertas", "titleEn": "Check open ports", "code": "#!/bin/bash\nfor port in 22 80 443 3306 5432; do\n  (echo >/dev/tcp/localhost/$port) 2>/dev/null \\\n    && echo \"Port $port: OPEN\" \\\n    || echo \"Port $port: CLOSED\"\ndone"},
-      {"titlePt": "Extrair IPs únicos de logs", "titleEn": "Extract unique IPs from logs", "code": "#!/bin/bash\ngrep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' /var/log/auth.log | \\\n  sort | uniq -c | sort -rn | head -20"},
-      {"titlePt": "Verificar integridade de ficheiros", "titleEn": "Check file integrity", "code": "#!/bin/bash\nfind /etc -type f -exec sha256sum {} \\; > /tmp/baseline.sha256\n# Verificar mais tarde:\nsha256sum -c /tmp/baseline.sha256 2>/dev/null | grep FAILED"},
-      {"titlePt": "Bloquear IP com iptables", "titleEn": "Block IP with iptables", "code": "#!/bin/bash\nBLOCKLIST=\"192.168.1.100 10.0.0.50\"\nfor ip in $BLOCKLIST; do\n  iptables -A INPUT -s \"$ip\" -j DROP\n  echo \"Blocked: $ip\"\ndone\niptables -L INPUT -n --line-numbers"},
-      {"titlePt": "Monitor de processos suspeitos", "titleEn": "Suspicious process monitor", "code": "#!/bin/bash\nwhile true; do\n  ps aux | awk '$3 > 80.0 {print \"HIGH CPU:\", $11, $3\"%\"}'\n  ps aux | awk '$4 > 50.0 {print \"HIGH MEM:\", $11, $4\"%\"}'\n  sleep 30\ndone"},
-      {"titlePt": "Rotação automática de logs", "titleEn": "Automatic log rotation", "code": "#!/bin/bash\nLOG_DIR=\"/var/log/myapp\"\nMAX_AGE=30\nfind \"$LOG_DIR\" -name '*.log' -mtime +$MAX_AGE -exec gzip {} \\;\nfind \"$LOG_DIR\" -name '*.gz' -mtime +90 -delete\necho \"Log rotation completed: $(date)\""},
-      {"titlePt": "Scanner de rede local", "titleEn": "Local network scanner", "code": "#!/bin/bash\nSUBNET=\"192.168.1\"\nfor i in $(seq 1 254); do\n  ping -c 1 -W 1 \"${SUBNET}.${i}\" &>/dev/null && \\\n    echo \"Host UP: ${SUBNET}.${i}\" &\ndone\nwait"},
-      {"titlePt": "Relatório de segurança do sistema", "titleEn": "System security report", "code": "#!/bin/bash\necho \"=== Security Report ===\"\necho \"Users with UID 0:\" && awk -F: '$3==0{print $1}' /etc/passwd\necho \"\\nWorld-writable files:\" && find / -perm -o+w -type f 2>/dev/null | head -10\necho \"\\nSUID files:\" && find / -perm -4000 -type f 2>/dev/null | head -10"}
+      {
+        "titlePt": "Monitorizar logins SSH",
+        "titleEn": "Monitor SSH logins",
+        "code": "#!/bin/bash\ntail -f /var/log/auth.log | \\\n  grep --line-buffered 'sshd.*Failed' | \\\n  while read line; do\n    echo \"[ALERT] $line\" >> /var/log/ssh_alerts.log\n  done"
+      },
+      {
+        "titlePt": "Backup com timestamp",
+        "titleEn": "Backup with timestamp",
+        "code": "#!/bin/bash\nDATE=$(date +%Y%m%d_%H%M%S)\ntar -czf \"/backup/system_${DATE}.tar.gz\" \\\n  /etc /var/log /home\necho \"Backup completed: ${DATE}\""
+      },
+      {
+        "titlePt": "Verificar portas abertas",
+        "titleEn": "Check open ports",
+        "code": "#!/bin/bash\nfor port in 22 80 443 3306 5432; do\n  (echo >/dev/tcp/localhost/$port) 2>/dev/null \\\n    && echo \"Port $port: OPEN\" \\\n    || echo \"Port $port: CLOSED\"\ndone"
+      },
+      {
+        "titlePt": "Extrair IPs únicos de logs",
+        "titleEn": "Extract unique IPs from logs",
+        "code": "#!/bin/bash\ngrep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' /var/log/auth.log | \\\n  sort | uniq -c | sort -rn | head -20"
+      },
+      {
+        "titlePt": "Verificar integridade de ficheiros",
+        "titleEn": "Check file integrity",
+        "code": "#!/bin/bash\nfind /etc -type f -exec sha256sum {} \\; > /tmp/baseline.sha256\n# Verificar mais tarde:\nsha256sum -c /tmp/baseline.sha256 2>/dev/null | grep FAILED"
+      },
+      {
+        "titlePt": "Bloquear IP com iptables",
+        "titleEn": "Block IP with iptables",
+        "code": "#!/bin/bash\nBLOCKLIST=\"192.168.1.100 10.0.0.50\"\nfor ip in $BLOCKLIST; do\n  iptables -A INPUT -s \"$ip\" -j DROP\n  echo \"Blocked: $ip\"\ndone\niptables -L INPUT -n --line-numbers"
+      },
+      {
+        "titlePt": "Monitor de processos suspeitos",
+        "titleEn": "Suspicious process monitor",
+        "code": "#!/bin/bash\nwhile true; do\n  ps aux | awk '$3 > 80.0 {print \"HIGH CPU:\", $11, $3\"%\"}'\n  ps aux | awk '$4 > 50.0 {print \"HIGH MEM:\", $11, $4\"%\"}'\n  sleep 30\ndone"
+      },
+      {
+        "titlePt": "Rotação automática de logs",
+        "titleEn": "Automatic log rotation",
+        "code": "#!/bin/bash\nLOG_DIR=\"/var/log/myapp\"\nMAX_AGE=30\nfind \"$LOG_DIR\" -name '*.log' -mtime +$MAX_AGE -exec gzip {} \\;\nfind \"$LOG_DIR\" -name '*.gz' -mtime +90 -delete\necho \"Log rotation completed: $(date)\""
+      },
+      {
+        "titlePt": "Scanner de rede local",
+        "titleEn": "Local network scanner",
+        "code": "#!/bin/bash\nSUBNET=\"192.168.1\"\nfor i in $(seq 1 254); do\n  ping -c 1 -W 1 \"${SUBNET}.${i}\" &>/dev/null && \\\n    echo \"Host UP: ${SUBNET}.${i}\" &\ndone\nwait"
+      },
+      {
+        "titlePt": "Relatório de segurança do sistema",
+        "titleEn": "System security report",
+        "code": "#!/bin/bash\necho \"=== Security Report ===\"\necho \"Users with UID 0:\" && awk -F: '$3==0{print $1}' /etc/passwd\necho \"\\nWorld-writable files:\" && find / -perm -o+w -type f 2>/dev/null | head -10\necho \"\\nSUID files:\" && find / -perm -4000 -type f 2>/dev/null | head -10"
+      }
     ],
     "cheatsheet": [
-      {"label": "Variables", "code": "NAME=\"value\"\necho \"Hello $NAME\""},
-      {"label": "If/Else", "code": "if [ -f \"$FILE\" ]; then\n  echo \"exists\"\nelse\n  echo \"not found\"\nfi"},
-      {"label": "Loop", "code": "for i in $(seq 1 10); do\n  echo $i\ndone"},
-      {"label": "Grep + Awk", "code": "cat access.log | grep '404' | \\\n  awk '{print $1}' | sort | uniq -c | sort -rn"},
-      {"label": "Functions", "code": "scan() {\n  nmap -sV \"$1\" -oN \"scan_$1.txt\"\n}\nscan 192.168.1.1"}
+      {
+        "label": "Variables",
+        "code": "NAME=\"value\"\necho \"Hello $NAME\""
+      },
+      {
+        "label": "If/Else",
+        "code": "if [ -f \"$FILE\" ]; then\n  echo \"exists\"\nelse\n  echo \"not found\"\nfi"
+      },
+      {
+        "label": "Loop",
+        "code": "for i in $(seq 1 10); do\n  echo $i\ndone"
+      },
+      {
+        "label": "Grep + Awk",
+        "code": "cat access.log | grep '404' | \\\n  awk '{print $1}' | sort | uniq -c | sort -rn"
+      },
+      {
+        "label": "Functions",
+        "code": "scan() {\n  nmap -sV \"$1\" -oN \"scan_$1.txt\"\n}\nscan 192.168.1.1"
+      }
     ],
     "links": [
-      {"title": "GNU Bash Manual", "url": "https://www.gnu.org/software/bash/manual/bash.html"},
-      {"title": "Bash Guide (mywiki.wooledge)", "url": "https://mywiki.wooledge.org/BashGuide"},
-      {"title": "OverTheWire Bandit", "url": "https://overthewire.org/wargames/bandit/"},
-      {"title": "ExplainShell", "url": "https://explainshell.com/"}
+      {
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "title": "Bash Guide (mywiki.wooledge)",
+        "url": "https://mywiki.wooledge.org/BashGuide"
+      },
+      {
+        "title": "OverTheWire Bandit",
+        "url": "https://overthewire.org/wargames/bandit/"
+      },
+      {
+        "title": "ExplainShell",
+        "url": "https://explainshell.com/"
+      }
     ]
   },
   "rust": {
     "roadmap": {
-      "pt": ["1. Ownership, borrowing e lifetimes", "2. Structs, enums, pattern matching", "3. Error handling: Result e Option", "4. Traits e generics", "5. Concorrência segura: threads, async/await", "6. Networking: tokio, hyper, reqwest", "7. Ferramentas de segurança: parsers, fuzzers"],
-      "en": ["1. Ownership, borrowing and lifetimes", "2. Structs, enums, pattern matching", "3. Error handling: Result and Option", "4. Traits and generics", "5. Safe concurrency: threads, async/await", "6. Networking: tokio, hyper, reqwest", "7. Security tools: parsers, fuzzers"]
+      "pt": [
+        "1. Ownership, borrowing e lifetimes",
+        "2. Structs, enums, pattern matching",
+        "3. Error handling: Result e Option",
+        "4. Traits e generics",
+        "5. Concorrência segura: threads, async/await",
+        "6. Networking: tokio, hyper, reqwest",
+        "7. Ferramentas de segurança: parsers, fuzzers"
+      ],
+      "en": [
+        "1. Ownership, borrowing and lifetimes",
+        "2. Structs, enums, pattern matching",
+        "3. Error handling: Result and Option",
+        "4. Traits and generics",
+        "5. Safe concurrency: threads, async/await",
+        "6. Networking: tokio, hyper, reqwest",
+        "7. Security tools: parsers, fuzzers"
+      ]
     },
     "examples": [
-      {"titlePt": "TCP Client básico", "titleEn": "Basic TCP Client", "code": "use std::net::TcpStream;\nuse std::io::{Write, Read};\n\nfn main() {\n    let mut stream = TcpStream::connect(\"target:80\").unwrap();\n    stream.write_all(b\"GET / HTTP/1.1\\r\\n\\r\\n\").unwrap();\n    let mut buf = [0u8; 1024];\n    let n = stream.read(&mut buf).unwrap();\n    println!(\"{}\", String::from_utf8_lossy(&buf[..n]));\n}"},
-      {"titlePt": "Hash SHA-256", "titleEn": "SHA-256 Hash", "code": "use sha2::{Sha256, Digest};\n\nfn hash_data(data: &[u8]) -> String {\n    let mut hasher = Sha256::new();\n    hasher.update(data);\n    format!(\"{:x}\", hasher.finalize())\n}"},
-      {"titlePt": "Port Scanner concorrente", "titleEn": "Concurrent Port Scanner", "code": "use std::net::TcpStream;\nuse std::thread;\n\nfn main() {\n    let handles: Vec<_> = (1..=1024).map(|port| {\n        thread::spawn(move || {\n            if TcpStream::connect((\"target\", port)).is_ok() {\n                println!(\"Port {} open\", port);\n            }\n        })\n    }).collect();\n    for h in handles { h.join().unwrap(); }\n}"},
-      {"titlePt": "Parser de argumentos CLI", "titleEn": "CLI Argument Parser", "code": "use std::env;\n\nfn main() {\n    let args: Vec<String> = env::args().collect();\n    let target = args.get(1).unwrap_or(&\"localhost\".to_string()).clone();\n    let port: u16 = args.get(2)\n        .and_then(|p| p.parse().ok())\n        .unwrap_or(80);\n    println!(\"Scanning {}:{}\", target, port);\n}"},
-      {"titlePt": "Leitura segura de ficheiros", "titleEn": "Safe File Reading", "code": "use std::fs;\nuse std::io;\n\nfn read_config(path: &str) -> Result<String, io::Error> {\n    let content = fs::read_to_string(path)?;\n    Ok(content)\n}\n\nfn main() {\n    match read_config(\"/etc/config.toml\") {\n        Ok(data) => println!(\"Config: {} bytes\", data.len()),\n        Err(e) => eprintln!(\"Error: {}\", e),\n    }\n}"},
-      {"titlePt": "HTTP Client com reqwest", "titleEn": "HTTP Client with reqwest", "code": "use reqwest;\n\n#[tokio::main]\nasync fn main() -> Result<(), reqwest::Error> {\n    let resp = reqwest::get(\"https://httpbin.org/ip\").await?;\n    let body = resp.text().await?;\n    println!(\"Response: {}\", body);\n    Ok(())\n}"},
-      {"titlePt": "Struct com validação", "titleEn": "Struct with Validation", "code": "struct IpAddress {\n    octets: [u8; 4],\n}\n\nimpl IpAddress {\n    fn new(s: &str) -> Option<Self> {\n        let parts: Vec<u8> = s.split('.')\n            .filter_map(|p| p.parse().ok())\n            .collect();\n        if parts.len() == 4 {\n            Some(IpAddress { octets: [parts[0], parts[1], parts[2], parts[3]] })\n        } else { None }\n    }\n    fn is_private(&self) -> bool {\n        self.octets[0] == 10 || (self.octets[0] == 192 && self.octets[1] == 168)\n    }\n}"},
-      {"titlePt": "Mutex para dados partilhados", "titleEn": "Mutex for Shared Data", "code": "use std::sync::{Arc, Mutex};\nuse std::thread;\n\nfn main() {\n    let results = Arc::new(Mutex::new(Vec::new()));\n    let handles: Vec<_> = (1..=5).map(|i| {\n        let results = Arc::clone(&results);\n        thread::spawn(move || {\n            results.lock().unwrap().push(format!(\"Result {}\", i));\n        })\n    }).collect();\n    for h in handles { h.join().unwrap(); }\n    println!(\"{:?}\", results.lock().unwrap());\n}"},
-      {"titlePt": "Enum para tipos de alerta", "titleEn": "Enum for Alert Types", "code": "enum AlertSeverity {\n    Critical(String),\n    High(String),\n    Medium(String),\n    Low(String),\n}\n\nimpl AlertSeverity {\n    fn priority(&self) -> u8 {\n        match self {\n            AlertSeverity::Critical(_) => 1,\n            AlertSeverity::High(_) => 2,\n            AlertSeverity::Medium(_) => 3,\n            AlertSeverity::Low(_) => 4,\n        }\n    }\n}"},
-      {"titlePt": "Async DNS lookup", "titleEn": "Async DNS Lookup", "code": "use tokio::net;\n\n#[tokio::main]\nasync fn main() {\n    let addrs = net::lookup_host(\"example.com:443\").await.unwrap();\n    for addr in addrs {\n        println!(\"Resolved: {}\", addr);\n    }\n}"}
+      {
+        "titlePt": "TCP Client básico",
+        "titleEn": "Basic TCP Client",
+        "code": "use std::net::TcpStream;\nuse std::io::{Write, Read};\n\nfn main() {\n    let mut stream = TcpStream::connect(\"target:80\").unwrap();\n    stream.write_all(b\"GET / HTTP/1.1\\r\\n\\r\\n\").unwrap();\n    let mut buf = [0u8; 1024];\n    let n = stream.read(&mut buf).unwrap();\n    println!(\"{}\", String::from_utf8_lossy(&buf[..n]));\n}"
+      },
+      {
+        "titlePt": "Hash SHA-256",
+        "titleEn": "SHA-256 Hash",
+        "code": "use sha2::{Sha256, Digest};\n\nfn hash_data(data: &[u8]) -> String {\n    let mut hasher = Sha256::new();\n    hasher.update(data);\n    format!(\"{:x}\", hasher.finalize())\n}"
+      },
+      {
+        "titlePt": "Port Scanner concorrente",
+        "titleEn": "Concurrent Port Scanner",
+        "code": "use std::net::TcpStream;\nuse std::thread;\n\nfn main() {\n    let handles: Vec<_> = (1..=1024).map(|port| {\n        thread::spawn(move || {\n            if TcpStream::connect((\"target\", port)).is_ok() {\n                println!(\"Port {} open\", port);\n            }\n        })\n    }).collect();\n    for h in handles { h.join().unwrap(); }\n}"
+      },
+      {
+        "titlePt": "Parser de argumentos CLI",
+        "titleEn": "CLI Argument Parser",
+        "code": "use std::env;\n\nfn main() {\n    let args: Vec<String> = env::args().collect();\n    let target = args.get(1).unwrap_or(&\"localhost\".to_string()).clone();\n    let port: u16 = args.get(2)\n        .and_then(|p| p.parse().ok())\n        .unwrap_or(80);\n    println!(\"Scanning {}:{}\", target, port);\n}"
+      },
+      {
+        "titlePt": "Leitura segura de ficheiros",
+        "titleEn": "Safe File Reading",
+        "code": "use std::fs;\nuse std::io;\n\nfn read_config(path: &str) -> Result<String, io::Error> {\n    let content = fs::read_to_string(path)?;\n    Ok(content)\n}\n\nfn main() {\n    match read_config(\"/etc/config.toml\") {\n        Ok(data) => println!(\"Config: {} bytes\", data.len()),\n        Err(e) => eprintln!(\"Error: {}\", e),\n    }\n}"
+      },
+      {
+        "titlePt": "HTTP Client com reqwest",
+        "titleEn": "HTTP Client with reqwest",
+        "code": "use reqwest;\n\n#[tokio::main]\nasync fn main() -> Result<(), reqwest::Error> {\n    let resp = reqwest::get(\"https://httpbin.org/ip\").await?;\n    let body = resp.text().await?;\n    println!(\"Response: {}\", body);\n    Ok(())\n}"
+      },
+      {
+        "titlePt": "Struct com validação",
+        "titleEn": "Struct with Validation",
+        "code": "struct IpAddress {\n    octets: [u8; 4],\n}\n\nimpl IpAddress {\n    fn new(s: &str) -> Option<Self> {\n        let parts: Vec<u8> = s.split('.')\n            .filter_map(|p| p.parse().ok())\n            .collect();\n        if parts.len() == 4 {\n            Some(IpAddress { octets: [parts[0], parts[1], parts[2], parts[3]] })\n        } else { None }\n    }\n    fn is_private(&self) -> bool {\n        self.octets[0] == 10 || (self.octets[0] == 192 && self.octets[1] == 168)\n    }\n}"
+      },
+      {
+        "titlePt": "Mutex para dados partilhados",
+        "titleEn": "Mutex for Shared Data",
+        "code": "use std::sync::{Arc, Mutex};\nuse std::thread;\n\nfn main() {\n    let results = Arc::new(Mutex::new(Vec::new()));\n    let handles: Vec<_> = (1..=5).map(|i| {\n        let results = Arc::clone(&results);\n        thread::spawn(move || {\n            results.lock().unwrap().push(format!(\"Result {}\", i));\n        })\n    }).collect();\n    for h in handles { h.join().unwrap(); }\n    println!(\"{:?}\", results.lock().unwrap());\n}"
+      },
+      {
+        "titlePt": "Enum para tipos de alerta",
+        "titleEn": "Enum for Alert Types",
+        "code": "enum AlertSeverity {\n    Critical(String),\n    High(String),\n    Medium(String),\n    Low(String),\n}\n\nimpl AlertSeverity {\n    fn priority(&self) -> u8 {\n        match self {\n            AlertSeverity::Critical(_) => 1,\n            AlertSeverity::High(_) => 2,\n            AlertSeverity::Medium(_) => 3,\n            AlertSeverity::Low(_) => 4,\n        }\n    }\n}"
+      },
+      {
+        "titlePt": "Async DNS lookup",
+        "titleEn": "Async DNS Lookup",
+        "code": "use tokio::net;\n\n#[tokio::main]\nasync fn main() {\n    let addrs = net::lookup_host(\"example.com:443\").await.unwrap();\n    for addr in addrs {\n        println!(\"Resolved: {}\", addr);\n    }\n}"
+      }
     ],
     "cheatsheet": [
-      {"label": "Ownership", "code": "let s1 = String::from(\"hello\");\nlet s2 = s1; // s1 moved"},
-      {"label": "Match", "code": "match value {\n    1 => println!(\"one\"),\n    2..=5 => println!(\"few\"),\n    _ => println!(\"other\"),\n}"},
-      {"label": "Result", "code": "fn read() -> Result<String, io::Error> {\n    let data = fs::read_to_string(\"f.txt\")?;\n    Ok(data)\n}"},
-      {"label": "Struct + impl", "code": "struct Scanner { target: String }\nimpl Scanner {\n    fn new(t: &str) -> Self {\n        Scanner { target: t.into() }\n    }\n}"}
+      {
+        "label": "Ownership",
+        "code": "let s1 = String::from(\"hello\");\nlet s2 = s1; // s1 moved"
+      },
+      {
+        "label": "Match",
+        "code": "match value {\n    1 => println!(\"one\"),\n    2..=5 => println!(\"few\"),\n    _ => println!(\"other\"),\n}"
+      },
+      {
+        "label": "Result",
+        "code": "fn read() -> Result<String, io::Error> {\n    let data = fs::read_to_string(\"f.txt\")?;\n    Ok(data)\n}"
+      },
+      {
+        "label": "Struct + impl",
+        "code": "struct Scanner { target: String }\nimpl Scanner {\n    fn new(t: &str) -> Self {\n        Scanner { target: t.into() }\n    }\n}"
+      }
     ],
     "links": [
-      {"title": "The Rust Book", "url": "https://doc.rust-lang.org/book/"},
-      {"title": "Rust by Example", "url": "https://doc.rust-lang.org/rust-by-example/"},
-      {"title": "RustSec Advisory DB", "url": "https://rustsec.org/"},
-      {"title": "Black Hat Rust", "url": "https://kerkour.com/black-hat-rust"}
+      {
+        "title": "The Rust Book",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "title": "Rust by Example",
+        "url": "https://doc.rust-lang.org/rust-by-example/"
+      },
+      {
+        "title": "RustSec Advisory DB",
+        "url": "https://rustsec.org/"
+      },
+      {
+        "title": "Black Hat Rust",
+        "url": "https://kerkour.com/black-hat-rust"
+      }
     ]
   },
   "powershell": {
     "roadmap": {
-      "pt": ["1. Cmdlets básicos: Get-Help, Get-Command, Get-Member", "2. Pipeline e filtragem: Where-Object, Select-Object", "3. Active Directory: Get-ADUser, Get-ADGroup", "4. Gestão de eventos: Get-WinEvent, Get-EventLog", "5. Remoting: Invoke-Command, Enter-PSSession", "6. Segurança: execution policies, constrained language", "7. Threat hunting: procurar IOCs, analisar processos"],
-      "en": ["1. Basic cmdlets: Get-Help, Get-Command, Get-Member", "2. Pipeline and filtering: Where-Object, Select-Object", "3. Active Directory: Get-ADUser, Get-ADGroup", "4. Event management: Get-WinEvent, Get-EventLog", "5. Remoting: Invoke-Command, Enter-PSSession", "6. Security: execution policies, constrained language", "7. Threat hunting: search IOCs, analyze processes"]
+      "pt": [
+        "1. Cmdlets básicos: Get-Help, Get-Command, Get-Member",
+        "2. Pipeline e filtragem: Where-Object, Select-Object",
+        "3. Active Directory: Get-ADUser, Get-ADGroup",
+        "4. Gestão de eventos: Get-WinEvent, Get-EventLog",
+        "5. Remoting: Invoke-Command, Enter-PSSession",
+        "6. Segurança: execution policies, constrained language",
+        "7. Threat hunting: procurar IOCs, analisar processos"
+      ],
+      "en": [
+        "1. Basic cmdlets: Get-Help, Get-Command, Get-Member",
+        "2. Pipeline and filtering: Where-Object, Select-Object",
+        "3. Active Directory: Get-ADUser, Get-ADGroup",
+        "4. Event management: Get-WinEvent, Get-EventLog",
+        "5. Remoting: Invoke-Command, Enter-PSSession",
+        "6. Security: execution policies, constrained language",
+        "7. Threat hunting: search IOCs, analyze processes"
+      ]
     },
     "examples": [
-      {"titlePt": "Encontrar logins falhados", "titleEn": "Find failed logins", "code": "Get-WinEvent -FilterHashtable @{\n    LogName='Security'; Id=4625\n} -MaxEvents 100 |\nSelect-Object TimeCreated,\n    @{N='User';E={$_.Properties[5].Value}},\n    @{N='Source';E={$_.Properties[19].Value}}"},
-      {"titlePt": "Listar processos suspeitos", "titleEn": "List suspicious processes", "code": "Get-Process | Where-Object {\n    $_.Path -notlike 'C:\\Windows\\*' -and\n    $_.Path -notlike 'C:\\Program Files*'\n} | Select-Object Name, Path, Id |\nFormat-Table -AutoSize"},
-      {"titlePt": "Auditoria AD — contas inativas", "titleEn": "AD Audit — inactive accounts", "code": "$days = (Get-Date).AddDays(-90)\nGet-ADUser -Filter {\n    LastLogonDate -lt $days -and Enabled -eq $true\n} -Properties LastLogonDate |\nSelect-Object Name, LastLogonDate |\nExport-Csv 'inactive_users.csv' -NoTypeInformation"},
-      {"titlePt": "Verificar serviços em execução", "titleEn": "Check running services", "code": "Get-Service | Where-Object Status -eq 'Running' |\nSelect-Object Name, DisplayName, StartType |\nSort-Object DisplayName |\nExport-Csv 'running_services.csv' -NoTypeInformation"},
-      {"titlePt": "Scan de portas local", "titleEn": "Local port scan", "code": "$ports = 22,80,443,3389,5985\nforeach ($port in $ports) {\n    $tcp = New-Object Net.Sockets.TcpClient\n    try {\n        $tcp.Connect('localhost', $port)\n        Write-Host \"Port $port : OPEN\" -ForegroundColor Green\n        $tcp.Close()\n    } catch {\n        Write-Host \"Port $port : CLOSED\" -ForegroundColor Red\n    }\n}"},
-      {"titlePt": "Hash de múltiplos ficheiros", "titleEn": "Hash multiple files", "code": "Get-ChildItem -Path 'C:\\Evidence' -Recurse -File |\nForEach-Object {\n    [PSCustomObject]@{\n        File = $_.FullName\n        SHA256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash\n        Size = $_.Length\n    }\n} | Export-Csv 'file_hashes.csv' -NoTypeInformation"},
-      {"titlePt": "Detetar tarefas agendadas suspeitas", "titleEn": "Detect suspicious scheduled tasks", "code": "Get-ScheduledTask | Where-Object {\n    $_.State -eq 'Ready' -and\n    $_.Author -notlike '*Microsoft*'\n} | Select-Object TaskName, Author, State,\n    @{N='Actions';E={$_.Actions.Execute}} |\nFormat-Table -AutoSize"},
-      {"titlePt": "Exportar Group Policy Objects", "titleEn": "Export Group Policy Objects", "code": "Import-Module GroupPolicy\nGet-GPO -All | ForEach-Object {\n    $name = $_.DisplayName -replace '[\\\\/:*?\"<>|]','_'\n    Get-GPOReport -Guid $_.Id -ReportType Html -Path \"GPO_$name.html\"\n    Write-Host \"Exported: $($_.DisplayName)\"\n}"},
-      {"titlePt": "Monitorizar alterações de ficheiros", "titleEn": "Monitor file changes", "code": "$watcher = New-Object IO.FileSystemWatcher\n$watcher.Path = 'C:\\CriticalFiles'\n$watcher.IncludeSubdirectories = $true\n$watcher.EnableRaisingEvents = $true\nRegister-ObjectEvent $watcher 'Changed' -Action {\n    Write-Host \"[ALERT] Modified: $($Event.SourceEventArgs.FullPath)\"\n}"},
-      {"titlePt": "Relatório de segurança Windows", "titleEn": "Windows security report", "code": "$report = @()\n$report += \"=== Firewall Status ===\"\n$report += (Get-NetFirewallProfile | Select-Object Name, Enabled | Out-String)\n$report += \"=== Antivirus Status ===\"\n$report += (Get-MpComputerStatus | Select-Object AMRunningMode, AntivirusEnabled | Out-String)\n$report += \"=== Last 10 Failed Logins ===\"\n$report += (Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625} -MaxEvents 10 | Out-String)\n$report | Out-File 'security_report.txt'"}
+      {
+        "titlePt": "Encontrar logins falhados",
+        "titleEn": "Find failed logins",
+        "code": "Get-WinEvent -FilterHashtable @{\n    LogName='Security'; Id=4625\n} -MaxEvents 100 |\nSelect-Object TimeCreated,\n    @{N='User';E={$_.Properties[5].Value}},\n    @{N='Source';E={$_.Properties[19].Value}}"
+      },
+      {
+        "titlePt": "Listar processos suspeitos",
+        "titleEn": "List suspicious processes",
+        "code": "Get-Process | Where-Object {\n    $_.Path -notlike 'C:\\Windows\\*' -and\n    $_.Path -notlike 'C:\\Program Files*'\n} | Select-Object Name, Path, Id |\nFormat-Table -AutoSize"
+      },
+      {
+        "titlePt": "Auditoria AD — contas inativas",
+        "titleEn": "AD Audit — inactive accounts",
+        "code": "$days = (Get-Date).AddDays(-90)\nGet-ADUser -Filter {\n    LastLogonDate -lt $days -and Enabled -eq $true\n} -Properties LastLogonDate |\nSelect-Object Name, LastLogonDate |\nExport-Csv 'inactive_users.csv' -NoTypeInformation"
+      },
+      {
+        "titlePt": "Verificar serviços em execução",
+        "titleEn": "Check running services",
+        "code": "Get-Service | Where-Object Status -eq 'Running' |\nSelect-Object Name, DisplayName, StartType |\nSort-Object DisplayName |\nExport-Csv 'running_services.csv' -NoTypeInformation"
+      },
+      {
+        "titlePt": "Scan de portas local",
+        "titleEn": "Local port scan",
+        "code": "$ports = 22,80,443,3389,5985\nforeach ($port in $ports) {\n    $tcp = New-Object Net.Sockets.TcpClient\n    try {\n        $tcp.Connect('localhost', $port)\n        Write-Host \"Port $port : OPEN\" -ForegroundColor Green\n        $tcp.Close()\n    } catch {\n        Write-Host \"Port $port : CLOSED\" -ForegroundColor Red\n    }\n}"
+      },
+      {
+        "titlePt": "Hash de múltiplos ficheiros",
+        "titleEn": "Hash multiple files",
+        "code": "Get-ChildItem -Path 'C:\\Evidence' -Recurse -File |\nForEach-Object {\n    [PSCustomObject]@{\n        File = $_.FullName\n        SHA256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash\n        Size = $_.Length\n    }\n} | Export-Csv 'file_hashes.csv' -NoTypeInformation"
+      },
+      {
+        "titlePt": "Detetar tarefas agendadas suspeitas",
+        "titleEn": "Detect suspicious scheduled tasks",
+        "code": "Get-ScheduledTask | Where-Object {\n    $_.State -eq 'Ready' -and\n    $_.Author -notlike '*Microsoft*'\n} | Select-Object TaskName, Author, State,\n    @{N='Actions';E={$_.Actions.Execute}} |\nFormat-Table -AutoSize"
+      },
+      {
+        "titlePt": "Exportar Group Policy Objects",
+        "titleEn": "Export Group Policy Objects",
+        "code": "Import-Module GroupPolicy\nGet-GPO -All | ForEach-Object {\n    $name = $_.DisplayName -replace '[\\\\/:*?\"<>|]','_'\n    Get-GPOReport -Guid $_.Id -ReportType Html -Path \"GPO_$name.html\"\n    Write-Host \"Exported: $($_.DisplayName)\"\n}"
+      },
+      {
+        "titlePt": "Monitorizar alterações de ficheiros",
+        "titleEn": "Monitor file changes",
+        "code": "$watcher = New-Object IO.FileSystemWatcher\n$watcher.Path = 'C:\\CriticalFiles'\n$watcher.IncludeSubdirectories = $true\n$watcher.EnableRaisingEvents = $true\nRegister-ObjectEvent $watcher 'Changed' -Action {\n    Write-Host \"[ALERT] Modified: $($Event.SourceEventArgs.FullPath)\"\n}"
+      },
+      {
+        "titlePt": "Relatório de segurança Windows",
+        "titleEn": "Windows security report",
+        "code": "$report = @()\n$report += \"=== Firewall Status ===\"\n$report += (Get-NetFirewallProfile | Select-Object Name, Enabled | Out-String)\n$report += \"=== Antivirus Status ===\"\n$report += (Get-MpComputerStatus | Select-Object AMRunningMode, AntivirusEnabled | Out-String)\n$report += \"=== Last 10 Failed Logins ===\"\n$report += (Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625} -MaxEvents 10 | Out-String)\n$report | Out-File 'security_report.txt'"
+      }
     ],
     "cheatsheet": [
-      {"label": "Pipeline", "code": "Get-Service | Where-Object Status -eq 'Running'"},
-      {"label": "ForEach", "code": "1..10 | ForEach-Object {\n    Test-Connection \"192.168.1.$_\" -Count 1 -Quiet\n}"},
-      {"label": "Try/Catch", "code": "try {\n    Get-Content 'missing.txt' -ErrorAction Stop\n} catch {\n    Write-Warning $_.Exception.Message\n}"},
-      {"label": "Hashtable", "code": "$config = @{\n    Server = 'dc01'\n    Port   = 636\n    SSL    = $true\n}"},
-      {"label": "Remote", "code": "Invoke-Command -ComputerName SRV01 -ScriptBlock {\n    Get-Process | Where CPU -gt 50\n}"}
+      {
+        "label": "Pipeline",
+        "code": "Get-Service | Where-Object Status -eq 'Running'"
+      },
+      {
+        "label": "ForEach",
+        "code": "1..10 | ForEach-Object {\n    Test-Connection \"192.168.1.$_\" -Count 1 -Quiet\n}"
+      },
+      {
+        "label": "Try/Catch",
+        "code": "try {\n    Get-Content 'missing.txt' -ErrorAction Stop\n} catch {\n    Write-Warning $_.Exception.Message\n}"
+      },
+      {
+        "label": "Hashtable",
+        "code": "$config = @{\n    Server = 'dc01'\n    Port   = 636\n    SSL    = $true\n}"
+      },
+      {
+        "label": "Remote",
+        "code": "Invoke-Command -ComputerName SRV01 -ScriptBlock {\n    Get-Process | Where CPU -gt 50\n}"
+      }
     ],
     "links": [
-      {"title": "Microsoft PowerShell Docs", "url": "https://learn.microsoft.com/en-us/powershell/"},
-      {"title": "PowerShell Gallery", "url": "https://www.powershellgallery.com/"},
-      {"title": "SANS SEC505 — Windows PowerShell", "url": "https://www.sans.org/cyber-security-courses/securing-windows-with-powershell/"},
-      {"title": "PowerShell Empire", "url": "https://github.com/BC-SECURITY/Empire"}
+      {
+        "title": "Microsoft PowerShell Docs",
+        "url": "https://learn.microsoft.com/en-us/powershell/"
+      },
+      {
+        "title": "PowerShell Gallery",
+        "url": "https://www.powershellgallery.com/"
+      },
+      {
+        "title": "SANS SEC505 — Windows PowerShell",
+        "url": "https://www.sans.org/cyber-security-courses/securing-windows-with-powershell/"
+      },
+      {
+        "title": "PowerShell Empire",
+        "url": "https://github.com/BC-SECURITY/Empire"
+      }
+    ]
+  },
+  "go": {
+    "roadmap": {
+      "pt": [
+        "1. Fundamentos: variáveis, tipos, funções, packages",
+        "2. Structs, interfaces e composição",
+        "3. Concorrência: goroutines, channels, select",
+        "4. Error handling: Result pattern, wrapping",
+        "5. Networking: net, net/http, TLS",
+        "6. Segurança: crypto, hashing, encriptação",
+        "7. Ferramentas: scanners, fuzzers, CLI tools"
+      ],
+      "en": [
+        "1. Fundamentals: variables, types, functions, packages",
+        "2. Structs, interfaces and composition",
+        "3. Concurrency: goroutines, channels, select",
+        "4. Error handling: Result pattern, wrapping",
+        "5. Networking: net, net/http, TLS",
+        "6. Security: crypto, hashing, encryption",
+        "7. Tools: scanners, fuzzers, CLI tools"
+      ]
+    },
+    "examples": [
+      {
+        "titlePt": "Port Scanner concorrente",
+        "titleEn": "Concurrent Port Scanner",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net\"\n\t\"sync\"\n\t\"time\"\n)\n\nfunc scanPort(host string, port int, wg *sync.WaitGroup, results chan<- int) {\n\tdefer wg.Done()\n\taddr := fmt.Sprintf(\"%s:%d\", host, port)\n\tconn, err := net.DialTimeout(\"tcp\", addr, 2*time.Second)\n\tif err == nil {\n\t\tconn.Close()\n\t\tresults <- port\n\t}\n}\n\nfunc main() {\n\thost := \"scanme.nmap.org\"\n\tresults := make(chan int, 100)\n\tvar wg sync.WaitGroup\n\tfor p := 1; p <= 1024; p++ {\n\t\twg.Add(1)\n\t\tgo scanPort(host, p, &wg, results)\n\t}\n\tgo func() { wg.Wait(); close(results) }()\n\tfor port := range results {\n\t\tfmt.Printf(\"Port %d open\n\", port)\n\t}\n}"
+      },
+      {
+        "titlePt": "Hash SHA-256 de ficheiro",
+        "titleEn": "SHA-256 File Hash",
+        "code": "package main\n\nimport (\n\t\"crypto/sha256\"\n\t\"fmt\"\n\t\"io\"\n\t\"os\"\n)\n\nfunc main() {\n\tf, err := os.Open(\"file.exe\")\n\tif err != nil {\n\t\tfmt.Println(\"Error:\", err)\n\t\treturn\n\t}\n\tdefer f.Close()\n\th := sha256.New()\n\tio.Copy(h, f)\n\tfmt.Printf(\"SHA-256: %x\n\", h.Sum(nil))\n}"
+      },
+      {
+        "titlePt": "Servidor HTTP seguro",
+        "titleEn": "Secure HTTP Server",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\nfunc handler(w http.ResponseWriter, r *http.Request) {\n\tw.Header().Set(\"X-Content-Type-Options\", \"nosniff\")\n\tw.Header().Set(\"X-Frame-Options\", \"DENY\")\n\tfmt.Fprintf(w, \"Secure Hello!\")\n}\n\nfunc main() {\n\thttp.HandleFunc(\"/\", handler)\n\thttp.ListenAndServeTLS(\":443\", \"cert.pem\", \"key.pem\", nil)\n}"
+      },
+      {
+        "titlePt": "Cliente HTTP com timeout",
+        "titleEn": "HTTP Client with Timeout",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"time\"\n)\n\nfunc main() {\n\tclient := &http.Client{Timeout: 10 * time.Second}\n\tresp, err := client.Get(\"https://httpbin.org/ip\")\n\tif err != nil {\n\t\tfmt.Println(\"Error:\", err)\n\t\treturn\n\t}\n\tdefer resp.Body.Close()\n\tbody, _ := io.ReadAll(resp.Body)\n\tfmt.Println(string(body))\n}"
+      },
+      {
+        "titlePt": "Gerador de passwords seguras",
+        "titleEn": "Secure Password Generator",
+        "code": "package main\n\nimport (\n\t\"crypto/rand\"\n\t\"fmt\"\n\t\"math/big\"\n)\n\nconst charset = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()\"\n\nfunc genPassword(length int) string {\n\tpass := make([]byte, length)\n\tfor i := range pass {\n\t\tn, _ := rand.Int(rand.Reader, big.NewInt(int64(len(charset))))\n\t\tpass[i] = charset[n.Int64()]\n\t}\n\treturn string(pass)\n}\n\nfunc main() {\n\tfmt.Println(genPassword(24))\n}"
+      },
+      {
+        "titlePt": "DNS Lookup",
+        "titleEn": "DNS Lookup",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net\"\n)\n\nfunc main() {\n\tips, err := net.LookupHost(\"example.com\")\n\tif err != nil {\n\t\tfmt.Println(\"Error:\", err)\n\t\treturn\n\t}\n\tfor _, ip := range ips {\n\t\tfmt.Println(\"IP:\", ip)\n\t}\n\tmxs, _ := net.LookupMX(\"example.com\")\n\tfor _, mx := range mxs {\n\t\tfmt.Printf(\"MX: %s (prio %d)\n\", mx.Host, mx.Pref)\n\t}\n}"
+      },
+      {
+        "titlePt": "Encriptação AES-GCM",
+        "titleEn": "AES-GCM Encryption",
+        "code": "package main\n\nimport (\n\t\"crypto/aes\"\n\t\"crypto/cipher\"\n\t\"crypto/rand\"\n\t\"encoding/hex\"\n\t\"fmt\"\n\t\"io\"\n)\n\nfunc encrypt(key, plaintext []byte) (string, error) {\n\tblock, err := aes.NewCipher(key)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\taesGCM, _ := cipher.NewGCM(block)\n\tnonce := make([]byte, aesGCM.NonceSize())\n\tio.ReadFull(rand.Reader, nonce)\n\tsealed := aesGCM.Seal(nonce, nonce, plaintext, nil)\n\treturn hex.EncodeToString(sealed), nil\n}\n\nfunc main() {\n\tkey := make([]byte, 32)\n\trand.Read(key)\n\tenc, _ := encrypt(key, []byte(\"secret data\"))\n\tfmt.Println(\"Encrypted:\", enc)\n}"
+      },
+      {
+        "titlePt": "Worker Pool com goroutines",
+        "titleEn": "Worker Pool with goroutines",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc worker(id int, jobs <-chan int, results chan<- int, wg *sync.WaitGroup) {\n\tdefer wg.Done()\n\tfor j := range jobs {\n\t\tfmt.Printf(\"Worker %d processing job %d\n\", id, j)\n\t\tresults <- j * 2\n\t}\n}\n\nfunc main() {\n\tjobs := make(chan int, 50)\n\tresults := make(chan int, 50)\n\tvar wg sync.WaitGroup\n\tfor w := 1; w <= 5; w++ {\n\t\twg.Add(1)\n\t\tgo worker(w, jobs, results, &wg)\n\t}\n\tfor j := 1; j <= 20; j++ { jobs <- j }\n\tclose(jobs)\n\tgo func() { wg.Wait(); close(results) }()\n\tfor r := range results { fmt.Println(\"Result:\", r) }\n}"
+      },
+      {
+        "titlePt": "Scanner de diretórios web",
+        "titleEn": "Web Directory Scanner",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"sync\"\n\t\"time\"\n)\n\nfunc main() {\n\tpaths := []string{\"/admin\", \"/login\", \"/api\", \"/backup\", \"/config\", \"/dashboard\"}\n\tclient := &http.Client{Timeout: 5 * time.Second}\n\tvar wg sync.WaitGroup\n\tfor _, p := range paths {\n\t\twg.Add(1)\n\t\tgo func(path string) {\n\t\t\tdefer wg.Done()\n\t\t\turl := \"https://target.com\" + path\n\t\t\tresp, err := client.Get(url)\n\t\t\tif err == nil {\n\t\t\t\tfmt.Printf(\"[%d] %s\n\", resp.StatusCode, url)\n\t\t\t\tresp.Body.Close()\n\t\t\t}\n\t\t}(p)\n\t}\n\twg.Wait()\n}"
+      },
+      {
+        "titlePt": "Leitura segura de ficheiros com validação",
+        "titleEn": "Safe file reading with validation",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc safeRead(path string) ([]byte, error) {\n\tclean := filepath.Clean(path)\n\tif filepath.IsAbs(clean) {\n\t\treturn nil, fmt.Errorf(\"absolute paths not allowed\")\n\t}\n\tinfo, err := os.Stat(clean)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif info.Size() > 10*1024*1024 {\n\t\treturn nil, fmt.Errorf(\"file too large\")\n\t}\n\treturn os.ReadFile(clean)\n}\n\nfunc main() {\n\tdata, err := safeRead(\"config.json\")\n\tif err != nil {\n\t\tfmt.Println(\"Error:\", err)\n\t\treturn\n\t}\n\tfmt.Printf(\"Read %d bytes\n\", len(data))\n}"
+      }
+    ],
+    "cheatsheet": [
+      {
+        "label": "Goroutine",
+        "code": "go func() {\n    fmt.Println(\"async\")\n}()"
+      },
+      {
+        "label": "Channel",
+        "code": "ch := make(chan string)\ngo func() { ch <- \"hello\" }()\nmsg := <-ch"
+      },
+      {
+        "label": "Error handling",
+        "code": "val, err := doSomething()\nif err != nil {\n    return fmt.Errorf(\"wrap: %w\", err)\n}"
+      },
+      {
+        "label": "Struct + method",
+        "code": "type Scanner struct { Target string }\nfunc (s *Scanner) Run() error {\n    // ...\n    return nil\n}"
+      },
+      {
+        "label": "Interface",
+        "code": "type Logger interface {\n    Log(msg string)\n}\ntype ConsoleLogger struct{}\nfunc (c ConsoleLogger) Log(msg string) {\n    fmt.Println(msg)\n}"
+      }
+    ],
+    "links": [
+      {
+        "title": "Go Official Docs",
+        "url": "https://go.dev/doc/"
+      },
+      {
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      },
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/"
+      },
+      {
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "title": "Go Security Best Practices",
+        "url": "https://owasp.org/www-project-go-secure-coding-practices-guide/"
+      }
     ]
   }
 }
