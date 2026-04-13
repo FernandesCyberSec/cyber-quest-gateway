@@ -1,10 +1,8 @@
-import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search, ClipboardCheck, Download, Sparkles, Mail } from "lucide-react";
+import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search, ClipboardCheck } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
-import { Link } from "react-router-dom";
-import { toast } from "sonner";
 import { useState } from "react";
-import { HelmetIcon } from "@/components/HelmetIcon";
+import { toast } from "sonner";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
 import {
   Sidebar,
@@ -148,29 +146,7 @@ export function AppSidebar() {
       <SidebarFooter className="border-t border-sidebar-border p-2 space-y-1">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              onClick={handleUpdateContent}
-              disabled={updating}
-              tooltip={t("Atualizar Conteúdos", "Update Content")}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-primary/10 transition-all duration-200"
-            >
-              <Sparkles className={`h-4 w-4 shrink-0 ${updating ? "animate-spin" : ""}`} />
-              {!collapsed && <span>{t("Atualizar", "Update")}</span>}
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
             <ContactAuthorDialog collapsed={collapsed} />
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip={t("Instalar App", "Install App")}>
-              <Link
-                to="/install"
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-accent hover:bg-accent/10 transition-all duration-200"
-              >
-                <Download className="h-4 w-4 shrink-0" />
-                {!collapsed && <span>{t("Instalar", "Install")}</span>}
-              </Link>
-            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
