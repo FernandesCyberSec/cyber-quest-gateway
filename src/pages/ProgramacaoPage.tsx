@@ -22,6 +22,13 @@ const languages = [
     usesEn: ["Security task automation", "Pentesting scripting", "Malware analysis", "Tool development (Scapy, Requests, Paramiko)", "ML for anomaly detection"],
   },
   {
+    name: "Go", color: "text-cyan-400", cmdFile: "go",
+    descPt: "Linguagem compilada criada pela Google. Ideal para ferramentas de segurança de alto desempenho, networking e concorrência.",
+    descEn: "Compiled language created by Google. Ideal for high-performance security tools, networking and concurrency.",
+    usesPt: ["Ferramentas de segurança de alto desempenho", "Scanners de rede concorrentes", "APIs e microserviços seguros", "Reverse engineering e análise binária", "Container security (Docker, K8s)"],
+    usesEn: ["High-performance security tools", "Concurrent network scanners", "Secure APIs and microservices", "Reverse engineering and binary analysis", "Container security (Docker, K8s)"],
+  },
+  {
     name: "SQL", color: "text-cyber-blue", cmdFile: "sql",
     descPt: "Fundamental para análise de logs em SIEMs, investigação forense e compreensão de vulnerabilidades como SQL Injection.",
     descEn: "Fundamental for SIEM log analysis, forensic investigation and understanding vulnerabilities like SQL Injection.",
@@ -50,7 +57,6 @@ const languages = [
     usesEn: ["Active Directory management", "Windows forensic analysis", "Windows task automation", "Incident response and threat hunting"],
   },
 ];
-
 export default function ProgramacaoPage() {
   const { t, lang } = useLang();
   const [commandsData, setCommandsData] = useState<Record<string, Command[]>>({});
@@ -98,7 +104,7 @@ export default function ProgramacaoPage() {
         {/* Resources Tab (now first) */}
         <TabsContent value="recursos" className="space-y-6 mt-6">
           {/* Language selector */}
-          <div className="grid gap-2 sm:grid-cols-3 md:grid-cols-5">
+          <div className="grid gap-2 sm:grid-cols-3 md:grid-cols-6">
             {languages.map((l) => (
               <button
                 key={l.cmdFile}
@@ -250,6 +256,7 @@ export default function ProgramacaoPage() {
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[
               { file: "python", label: "Python" },
+              { file: "go", label: "Go" },
               { file: "sql", label: "SQL" },
               { file: "bash", label: "Bash" },
               { file: "rust", label: "Rust" },
