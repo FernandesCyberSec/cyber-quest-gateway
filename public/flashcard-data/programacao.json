@@ -5998,5 +5998,521 @@
 "frontEn": "What does it consist of: PowerShell cmdlet to iterate over objects in the pipeline. A?",
 "backPt": "Cmdlet PowerShell para iterar sobre objetos no pipeline. Alias: %.",
 "backEn": "PowerShell cmdlet to iterate over objects in the pipeline. Alias: %."
+},
+{
+"frontPt": "O que é Go (Golang)?",
+"frontEn": "What is Go (Golang)?",
+"backPt": "Linguagem compilada, estaticamente tipada, criada pela Google, focada em simplicidade e concorrência.",
+"backEn": "Compiled, statically typed language created by Google, focused on simplicity and concurrency."
+},
+{
+"frontPt": "O que é uma goroutine?",
+"frontEn": "What is a goroutine?",
+"backPt": "Thread leve gerida pelo runtime Go. Iniciada com a keyword go.",
+"backEn": "Lightweight thread managed by Go runtime. Started with the go keyword."
+},
+{
+"frontPt": "O que é um channel?",
+"frontEn": "What is a channel?",
+"backPt": "Mecanismo de comunicação tipado entre goroutines. Criado com make(chan T).",
+"backEn": "Typed communication mechanism between goroutines. Created with make(chan T)."
+},
+{
+"frontPt": "O que é defer?",
+"frontEn": "What is defer?",
+"backPt": "Keyword que adia a execução de uma função até a função envolvente retornar.",
+"backEn": "Keyword that defers function execution until the enclosing function returns."
+},
+{
+"frontPt": "O que é panic?",
+"frontEn": "What is panic?",
+"backPt": "Função que para a execução normal e começa a unwind da stack.",
+"backEn": "Function that stops normal execution and begins stack unwinding."
+},
+{
+"frontPt": "O que é recover?",
+"frontEn": "What is recover?",
+"backPt": "Função usada em defer para recuperar de um panic.",
+"backEn": "Function used in defer to recover from a panic."
+},
+{
+"frontPt": "O que é uma interface em Go?",
+"frontEn": "What is an interface in Go?",
+"backPt": "Tipo que define um conjunto de assinaturas de métodos. Implementação é implícita.",
+"backEn": "Type defining a set of method signatures. Implementation is implicit."
+},
+{
+"frontPt": "O que é uma slice?",
+"frontEn": "What is a slice?",
+"backPt": "Referência flexível a uma parte de um array. Dinâmica e redimensionável.",
+"backEn": "Flexible reference to part of an array. Dynamic and resizable."
+},
+{
+"frontPt": "O que é um map?",
+"frontEn": "What is a map?",
+"backPt": "Estrutura de dados chave-valor (hash table). Acesso em O(1).",
+"backEn": "Key-value data structure (hash table). O(1) access."
+},
+{
+"frontPt": "O que é um struct?",
+"frontEn": "What is a struct?",
+"backPt": "Tipo composto que agrupa campos nomeados de diferentes tipos.",
+"backEn": "Composite type grouping named fields of different types."
+},
+{
+"frontPt": "O que faz go build?",
+"frontEn": "What does go build do?",
+"backPt": "Compila o pacote Go atual num executável binário.",
+"backEn": "Compiles the current Go package into a binary executable."
+},
+{
+"frontPt": "O que faz go run?",
+"frontEn": "What does go run do?",
+"backPt": "Compila e executa diretamente um ficheiro Go sem criar executável.",
+"backEn": "Compiles and directly runs a Go file without creating an executable."
+},
+{
+"frontPt": "O que faz go test?",
+"frontEn": "What does go test do?",
+"backPt": "Executa os testes do pacote (ficheiros *_test.go).",
+"backEn": "Runs package tests (*_test.go files)."
+},
+{
+"frontPt": "O que faz go mod init?",
+"frontEn": "What does go mod init do?",
+"backPt": "Inicializa um novo módulo Go criando o ficheiro go.mod.",
+"backEn": "Initializes a new Go module creating the go.mod file."
+},
+{
+"frontPt": "O que faz go mod tidy?",
+"frontEn": "What does go mod tidy do?",
+"backPt": "Sincroniza go.mod e go.sum com as importações do código.",
+"backEn": "Syncs go.mod and go.sum with code imports."
+},
+{
+"frontPt": "O que é go.mod?",
+"frontEn": "What is go.mod?",
+"backPt": "Ficheiro que define o módulo, versão Go e dependências do projeto.",
+"backEn": "File defining the module, Go version and project dependencies."
+},
+{
+"frontPt": "O que é go.sum?",
+"frontEn": "What is go.sum?",
+"backPt": "Ficheiro com checksums criptográficos das dependências para verificação.",
+"backEn": "File with cryptographic checksums of dependencies for verification."
+},
+{
+"frontPt": "O que é GOPATH?",
+"frontEn": "What is GOPATH?",
+"backPt": "Diretório raiz do workspace Go. Contém src, bin e pkg.",
+"backEn": "Root directory of Go workspace. Contains src, bin and pkg."
+},
+{
+"frontPt": "O que é GOROOT?",
+"frontEn": "What is GOROOT?",
+"backPt": "Diretório onde o Go está instalado. Contém a stdlib.",
+"backEn": "Directory where Go is installed. Contains the stdlib."
+},
+{
+"frontPt": "O que é := em Go?",
+"frontEn": "What is := in Go?",
+"backPt": "Declaração curta de variável com inferência de tipo. Apenas dentro de funções.",
+"backEn": "Short variable declaration with type inference. Only inside functions."
+},
+{
+"frontPt": "O que é nil?",
+"frontEn": "What is nil?",
+"backPt": "Valor zero para ponteiros, interfaces, slices, maps, channels e funções.",
+"backEn": "Zero value for pointers, interfaces, slices, maps, channels and functions."
+},
+{
+"frontPt": "O que é iota?",
+"frontEn": "What is iota?",
+"backPt": "Gerador de constantes auto-incrementais dentro de blocos const.",
+"backEn": "Auto-incrementing constant generator within const blocks."
+},
+{
+"frontPt": "O que é embedding?",
+"frontEn": "What is embedding?",
+"backPt": "Composição de tipos incluindo um tipo dentro de outro struct (substitui herança).",
+"backEn": "Type composition by including one type inside another struct (replaces inheritance)."
+},
+{
+"frontPt": "O que faz range?",
+"frontEn": "What does range do?",
+"backPt": "Itera sobre slices, maps, strings, channels e arrays.",
+"backEn": "Iterates over slices, maps, strings, channels and arrays."
+},
+{
+"frontPt": "O que é context.Context?",
+"frontEn": "What is context.Context?",
+"backPt": "Interface para transportar deadlines, cancelamento e valores entre goroutines.",
+"backEn": "Interface to carry deadlines, cancellation and values across goroutines."
+},
+{
+"frontPt": "O que é sync.WaitGroup?",
+"frontEn": "What is sync.WaitGroup?",
+"backPt": "Permite esperar que um conjunto de goroutines termine. Usa Add, Done e Wait.",
+"backEn": "Allows waiting for goroutines to finish. Uses Add, Done and Wait."
+},
+{
+"frontPt": "O que é sync.Mutex?",
+"frontEn": "What is sync.Mutex?",
+"backPt": "Exclusão mútua para proteger dados partilhados entre goroutines.",
+"backEn": "Mutual exclusion to protect shared data between goroutines."
+},
+{
+"frontPt": "O que é sync.RWMutex?",
+"frontEn": "What is sync.RWMutex?",
+"backPt": "Mutex que permite múltiplas leituras simultâneas mas escrita exclusiva.",
+"backEn": "Mutex allowing multiple simultaneous reads but exclusive writes."
+},
+{
+"frontPt": "O que é select em Go?",
+"frontEn": "What is select in Go?",
+"backPt": "Permite esperar em múltiplas operações de channel. Similar a switch.",
+"backEn": "Allows waiting on multiple channel operations. Similar to switch."
+},
+{
+"frontPt": "O que é net/http?",
+"frontEn": "What is net/http?",
+"backPt": "Pacote standard para criar clientes e servidores HTTP.",
+"backEn": "Standard package for creating HTTP clients and servers."
+},
+{
+"frontPt": "O que faz json.Marshal?",
+"frontEn": "What does json.Marshal do?",
+"backPt": "Serializa valores Go (structs, maps) para bytes JSON.",
+"backEn": "Serializes Go values (structs, maps) to JSON bytes."
+},
+{
+"frontPt": "O que faz json.Unmarshal?",
+"frontEn": "What does json.Unmarshal do?",
+"backPt": "Deserializa bytes JSON para valores Go.",
+"backEn": "Deserializes JSON bytes to Go values."
+},
+{
+"frontPt": "O que são tags de struct?",
+"frontEn": "What are struct tags?",
+"backPt": "Metadados em campos de struct. Ex: json:\"name\" para controlar serialização.",
+"backEn": "Metadata on struct fields. E.g.: json:\"name\" to control serialization."
+},
+{
+"frontPt": "O que é init()?",
+"frontEn": "What is init()?",
+"backPt": "Função executada automaticamente antes de main. Cada pacote pode ter várias.",
+"backEn": "Function automatically executed before main. Each package can have multiple."
+},
+{
+"frontPt": "O que é blank identifier _?",
+"frontEn": "What is blank identifier _?",
+"backPt": "Descarta valores de retorno. Usado para ignorar valores que não são necessários.",
+"backEn": "Discards return values. Used to ignore unneeded values."
+},
+{
+"frontPt": "O que é go vet?",
+"frontEn": "What is go vet?",
+"backPt": "Ferramenta que analisa código e reporta construções suspeitas.",
+"backEn": "Tool that analyzes code and reports suspicious constructs."
+},
+{
+"frontPt": "O que é go fmt?",
+"frontEn": "What is go fmt?",
+"backPt": "Formata código Go automaticamente segundo o estilo canónico.",
+"backEn": "Automatically formats Go code according to canonical style."
+},
+{
+"frontPt": "O que faz go generate?",
+"frontEn": "What does go generate do?",
+"backPt": "Executa comandos especificados em comentários //go:generate.",
+"backEn": "Runs commands specified in //go:generate comments."
+},
+{
+"frontPt": "O que é cross-compilation em Go?",
+"frontEn": "What is cross-compilation in Go?",
+"backPt": "Compilar para outro OS/arch com GOOS e GOARCH. Ex: GOOS=linux go build.",
+"backEn": "Compile for another OS/arch with GOOS and GOARCH. E.g.: GOOS=linux go build."
+},
+{
+"frontPt": "O que é CGO?",
+"frontEn": "What is CGO?",
+"backPt": "Permite chamar código C a partir de Go. Desativar com CGO_ENABLED=0.",
+"backEn": "Allows calling C code from Go. Disable with CGO_ENABLED=0."
+},
+{
+"frontPt": "O que são generics em Go?",
+"frontEn": "What are generics in Go?",
+"backPt": "Permitem escrever funções e tipos com parâmetros de tipo. Introduzidos em Go 1.18.",
+"backEn": "Allow writing functions and types with type parameters. Introduced in Go 1.18."
+},
+{
+"frontPt": "O que é any em Go?",
+"frontEn": "What is any in Go?",
+"backPt": "Alias para interface{}. Representa qualquer tipo.",
+"backEn": "Alias for interface{}. Represents any type."
+},
+{
+"frontPt": "O que é comparable em Go?",
+"frontEn": "What is comparable in Go?",
+"backPt": "Constraint de tipo para generics que permite usar == e !=.",
+"backEn": "Type constraint for generics that allows using == and !=."
+},
+{
+"frontPt": "O que é crypto/sha256?",
+"frontEn": "What is crypto/sha256?",
+"backPt": "Pacote para calcular hashes SHA-256 (segurança).",
+"backEn": "Package for computing SHA-256 hashes (security)."
+},
+{
+"frontPt": "O que é crypto/aes?",
+"frontEn": "What is crypto/aes?",
+"backPt": "Pacote para encriptação AES (Advanced Encryption Standard).",
+"backEn": "Package for AES (Advanced Encryption Standard) encryption."
+},
+{
+"frontPt": "O que é crypto/tls?",
+"frontEn": "What is crypto/tls?",
+"backPt": "Pacote para conexões TLS (Transport Layer Security).",
+"backEn": "Package for TLS (Transport Layer Security) connections."
+},
+{
+"frontPt": "O que é crypto/rand?",
+"frontEn": "What is crypto/rand?",
+"backPt": "Pacote para gerar números aleatórios criptograficamente seguros.",
+"backEn": "Package for generating cryptographically secure random numbers."
+},
+{
+"frontPt": "O que é net.Dial?",
+"frontEn": "What is net.Dial?",
+"backPt": "Função para estabelecer conexões de rede (TCP, UDP, etc.).",
+"backEn": "Function to establish network connections (TCP, UDP, etc.)."
+},
+{
+"frontPt": "O que é net.Listen?",
+"frontEn": "What is net.Listen?",
+"backPt": "Função para criar um listener de rede (servidor).",
+"backEn": "Function to create a network listener (server)."
+},
+{
+"frontPt": "O que é http.Handler?",
+"frontEn": "What is http.Handler?",
+"backPt": "Interface com método ServeHTTP para processar pedidos HTTP.",
+"backEn": "Interface with ServeHTTP method for processing HTTP requests."
+},
+{
+"frontPt": "O que é http.HandlerFunc?",
+"frontEn": "What is http.HandlerFunc?",
+"backPt": "Tipo adaptador que permite usar funções normais como handlers HTTP.",
+"backEn": "Adapter type allowing normal functions to be used as HTTP handlers."
+},
+{
+"frontPt": "O que é bufio.Scanner?",
+"frontEn": "What is bufio.Scanner?",
+"backPt": "Leitor eficiente que lê input linha a linha ou por tokens.",
+"backEn": "Efficient reader that reads input line by line or by tokens."
+},
+{
+"frontPt": "O que é os.Exec?",
+"frontEn": "What is os.Exec?",
+"backPt": "Pacote exec permite executar comandos externos do sistema.",
+"backEn": "Exec package allows executing external system commands."
+},
+{
+"frontPt": "O que é flag em Go?",
+"frontEn": "What is flag in Go?",
+"backPt": "Pacote para processar argumentos de linha de comandos.",
+"backEn": "Package for processing command line arguments."
+},
+{
+"frontPt": "O que é log em Go?",
+"frontEn": "What is log in Go?",
+"backPt": "Pacote standard para logging com timestamps.",
+"backEn": "Standard package for logging with timestamps."
+},
+{
+"frontPt": "O que é testing.T?",
+"frontEn": "What is testing.T?",
+"backPt": "Tipo usado em funções de teste para reportar falhas e logs.",
+"backEn": "Type used in test functions to report failures and logs."
+},
+{
+"frontPt": "O que é testing.B?",
+"frontEn": "What is testing.B?",
+"backPt": "Tipo usado em funções de benchmark para medir performance.",
+"backEn": "Type used in benchmark functions to measure performance."
+},
+{
+"frontPt": "O que é embed.FS?",
+"frontEn": "What is embed.FS?",
+"backPt": "Permite embeber ficheiros diretamente no binário compilado.",
+"backEn": "Allows embedding files directly in the compiled binary."
+},
+{
+"frontPt": "O que é reflect em Go?",
+"frontEn": "What is reflect in Go?",
+"backPt": "Pacote para inspecionar tipos e valores em runtime (reflexão).",
+"backEn": "Package for inspecting types and values at runtime (reflection)."
+},
+{
+"frontPt": "O que é unsafe em Go?",
+"frontEn": "What is unsafe in Go?",
+"backPt": "Pacote que permite operações de baixo nível sem verificações de tipo.",
+"backEn": "Package allowing low-level operations without type checks."
+},
+{
+"frontPt": "O que é time.Ticker?",
+"frontEn": "What is time.Ticker?",
+"backPt": "Envia ticks em intervalos regulares num channel. Útil para polling.",
+"backEn": "Sends ticks at regular intervals on a channel. Useful for polling."
+},
+{
+"frontPt": "Diferença entre array e slice em Go?",
+"frontEn": "Difference between array and slice in Go?",
+"backPt": "Array tem tamanho fixo [N]T. Slice é dinâmico []T e referencia um array.",
+"backEn": "Array has fixed size [N]T. Slice is dynamic []T and references an array."
+},
+{
+"frontPt": "Diferença entre make e new em Go?",
+"frontEn": "Difference between make and new in Go?",
+"backPt": "make inicializa slices/maps/channels. new aloca memória e retorna ponteiro.",
+"backEn": "make initializes slices/maps/channels. new allocates memory and returns pointer."
+},
+{
+"frontPt": "Diferença entre goroutine e thread?",
+"frontEn": "Difference between goroutine and thread?",
+"backPt": "Goroutines são mais leves (~2KB stack), geridas pelo runtime Go, não pelo OS.",
+"backEn": "Goroutines are lighter (~2KB stack), managed by Go runtime, not OS."
+},
+{
+"frontPt": "O que é garbage collection em Go?",
+"frontEn": "What is garbage collection in Go?",
+"backPt": "Go tem GC automático concurrent e tri-color mark-and-sweep.",
+"backEn": "Go has automatic concurrent tri-color mark-and-sweep GC."
+},
+{
+"frontPt": "O que é type assertion em Go?",
+"frontEn": "What is type assertion in Go?",
+"backPt": "Extrai o valor concreto de uma interface. Ex: val, ok := i.(string).",
+"backEn": "Extracts concrete value from interface. E.g.: val, ok := i.(string)."
+},
+{
+"frontPt": "O que é type switch em Go?",
+"frontEn": "What is type switch in Go?",
+"backPt": "Switch que compara tipos de uma interface. switch v := i.(type) {}.",
+"backEn": "Switch comparing types of an interface. switch v := i.(type) {}."
+},
+{
+"frontPt": "O que é method set em Go?",
+"frontEn": "What is method set in Go?",
+"backPt": "Conjunto de métodos associados a um tipo. Determina que interfaces satisfaz.",
+"backEn": "Set of methods associated with a type. Determines which interfaces it satisfies."
+},
+{
+"frontPt": "O que é stringer interface em Go?",
+"frontEn": "What is the stringer interface in Go?",
+"backPt": "Interface com método String() string. Usada por fmt.Println.",
+"backEn": "Interface with String() string method. Used by fmt.Println."
+},
+{
+"frontPt": "O que é error wrapping em Go?",
+"frontEn": "What is error wrapping in Go?",
+"backPt": "Envolve erros com contexto usando fmt.Errorf(\"%w\", err). Permite errors.Is/As.",
+"backEn": "Wraps errors with context using fmt.Errorf(\"%w\", err). Enables errors.Is/As."
+},
+{
+"frontPt": "O que é go:build tag?",
+"frontEn": "What is go:build tag?",
+"backPt": "Diretiva de compilação condicional. Ex: //go:build linux && amd64.",
+"backEn": "Conditional compilation directive. E.g.: //go:build linux && amd64."
+},
+{
+"frontPt": "O que é rate limiting em Go?",
+"frontEn": "What is rate limiting in Go?",
+"backPt": "Controlar frequência de operações usando time.Ticker ou token bucket.",
+"backEn": "Control operation frequency using time.Ticker or token bucket."
+},
+{
+"frontPt": "O que é middleware em Go HTTP?",
+"frontEn": "What is middleware in Go HTTP?",
+"backPt": "Função que envolve handlers para adicionar funcionalidade (auth, logging).",
+"backEn": "Function wrapping handlers to add functionality (auth, logging)."
+},
+{
+"frontPt": "O que é chi em Go?",
+"frontEn": "What is chi in Go?",
+"backPt": "Router HTTP leve e idiomático compatível com net/http.",
+"backEn": "Lightweight and idiomatic HTTP router compatible with net/http."
+},
+{
+"frontPt": "O que é gin em Go?",
+"frontEn": "What is gin in Go?",
+"backPt": "Framework web HTTP de alta performance para APIs RESTful.",
+"backEn": "High-performance HTTP web framework for RESTful APIs."
+},
+{
+"frontPt": "O que é gRPC em Go?",
+"frontEn": "What is gRPC in Go?",
+"backPt": "Framework RPC de alta performance usando Protocol Buffers.",
+"backEn": "High-performance RPC framework using Protocol Buffers."
+},
+{
+"frontPt": "O que é pprof em Go?",
+"frontEn": "What is pprof in Go?",
+"backPt": "Ferramenta de profiling para CPU, memória e goroutines.",
+"backEn": "Profiling tool for CPU, memory and goroutines."
+},
+{
+"frontPt": "O que é race detector em Go?",
+"frontEn": "What is race detector in Go?",
+"backPt": "Ferramenta integrada que deteta race conditions. Ativada com -race.",
+"backEn": "Built-in tool detecting race conditions. Activated with -race."
+},
+{
+"frontPt": "O que é go install?",
+"frontEn": "What is go install?",
+"backPt": "Compila e instala o binário em $GOPATH/bin.",
+"backEn": "Compiles and installs the binary to $GOPATH/bin."
+},
+{
+"frontPt": "O que é go clean?",
+"frontEn": "What is go clean?",
+"backPt": "Remove ficheiros de build e cache do diretório atual.",
+"backEn": "Removes build files and cache from current directory."
+},
+{
+"frontPt": "O que é go doc?",
+"frontEn": "What is go doc?",
+"backPt": "Mostra documentação de pacotes, funções e tipos.",
+"backEn": "Shows documentation for packages, functions and types."
+},
+{
+"frontPt": "Como fazer hashing em Go?",
+"frontEn": "How to do hashing in Go?",
+"backPt": "Usar crypto/sha256: h := sha256.Sum256(data).",
+"backEn": "Use crypto/sha256: h := sha256.Sum256(data)."
+},
+{
+"frontPt": "Como gerar bytes aleatórios seguros em Go?",
+"frontEn": "How to generate secure random bytes in Go?",
+"backPt": "Usar crypto/rand: rand.Read(buf).",
+"backEn": "Use crypto/rand: rand.Read(buf)."
+},
+{
+"frontPt": "Como criar servidor HTTPS em Go?",
+"frontEn": "How to create HTTPS server in Go?",
+"backPt": "http.ListenAndServeTLS(\":443\", \"cert.pem\", \"key.pem\", handler).",
+"backEn": "http.ListenAndServeTLS(\":443\", \"cert.pem\", \"key.pem\", handler)."
+},
+{
+"frontPt": "Como validar certificados TLS em Go?",
+"frontEn": "How to validate TLS certificates in Go?",
+"backPt": "Usar crypto/tls.Config com RootCAs e verificação.",
+"backEn": "Use crypto/tls.Config with RootCAs and verification."
+},
+{
+"frontPt": "O que é sql injection prevention em Go?",
+"frontEn": "What is SQL injection prevention in Go?",
+"backPt": "Usar prepared statements com db.Query(\"SELECT * WHERE id=?\", id).",
+"backEn": "Use prepared statements with db.Query(\"SELECT * WHERE id=?\", id)."
 }
 ]
