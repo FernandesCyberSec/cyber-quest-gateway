@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.gpteng.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self';" />
     
     <title>CyberStart Student — Cibersegurança</title>
     <meta name="description" content="Cybersecurity platform for students. Legislation, SIEM, tools, quizzes, and free courses, and more.">
@@ -16,24 +17,22 @@
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     
     <meta property="og:type" content="website" />
-    
-    
+    <meta property="og:title" content="CyberStart Student — Cibersegurança">
+    <meta property="og:description" content="Cybersecurity platform for students. Legislation, SIEM, tools, quizzes, and free courses, and more.">
     <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/eS6GPnEOV8h7ihxK4zYTfz2Jvd73/social-images/social-1775910818085-Cyberstart_Student_logo_design.webp">
 
     <meta name="twitter:card" content="summary_large_image" />
-    
-    
+    <meta name="twitter:title" content="CyberStart Student — Cibersegurança">
+    <meta name="twitter:description" content="Cybersecurity platform for students. Legislation, SIEM, tools, quizzes, and free courses, and more.">
     <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/eS6GPnEOV8h7ihxK4zYTfz2Jvd73/social-images/social-1775910818085-Cyberstart_Student_logo_design.webp">
 
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
+    
     <style>
       body { background: #0a0f1a; }
+      .light body { background: #f8fafc; }
     </style>
-    <meta property="og:title" content="CyberStart Student — Cibersegurança">
-  <meta name="twitter:title" content="CyberStart Student — Cibersegurança">
-  <meta property="og:description" content="Cybersecurity platform for students. Legislation, SIEM, tools, quizzes, and free courses, and more.">
-  <meta name="twitter:description" content="Cybersecurity platform for students. Legislation, SIEM, tools, quizzes, and free courses, and more.">
-  <link rel="icon" type="image/png" href="/icons/icon-192.png">
-</head>
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
