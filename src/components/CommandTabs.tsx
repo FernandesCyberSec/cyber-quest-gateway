@@ -28,10 +28,10 @@ export function CommandTabs({ tools, commandsData }: CommandTabsProps) {
           <button
             key={tool.cmdFile}
             onClick={() => setSelectedTool(selectedTool === tool.cmdFile ? null : tool.cmdFile)}
-            className={`flex items-center justify-between rounded-xl border p-3.5 text-left text-sm font-medium transition-all duration-200 ${
+            className={`flex items-center justify-between rounded-md border p-3.5 text-left text-sm font-medium transition-colors ${
               selectedTool === tool.cmdFile
-                ? "border-primary/40 bg-primary/10 text-primary shadow-sm"
-                : "border-border/50 bg-card text-foreground hover:border-primary/30 hover:bg-muted/50"
+                ? "border-cyber-blue/50 bg-cyber-blue/30 text-cyber-blue shadow-sm"
+                : "bg-cyber-blue/20 border-cyber-blue/30 text-cyber-blue hover:bg-cyber-blue/30"
             }`}
           >
             <span>{tool.name}</span>

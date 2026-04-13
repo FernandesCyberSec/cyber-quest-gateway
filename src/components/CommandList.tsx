@@ -76,7 +76,7 @@ export function CommandList({ commands, titlePt, titleEn, showCount = 50, pdfTit
         <h3 className="font-semibold text-foreground text-base">{t(titlePt, titleEn)}</h3>
         <button
           onClick={downloadPdf}
-          className="flex items-center gap-1.5 rounded-lg bg-primary/10 border border-primary/20 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20 transition-all"
+          className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
         >
           <Download className="h-3.5 w-3.5" />
           {t("Download PDF", "Download PDF")}
