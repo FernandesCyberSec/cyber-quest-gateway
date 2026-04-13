@@ -160,6 +160,28 @@ export function AppSidebar() {
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
+          <SidebarMenuItem>
+            {user ? (
+              <SidebarMenuButton
+                onClick={() => signOut()}
+                tooltip={t("Sair", "Sign Out")}
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all duration-200"
+              >
+                <LogOut className="h-4 w-4 shrink-0" />
+                {!collapsed && <span>{t("Sair", "Sign Out")}</span>}
+              </SidebarMenuButton>
+            ) : (
+              <SidebarMenuButton asChild tooltip={t("Entrar", "Sign In")}>
+                <Link
+                  to="/login"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-primary/10 transition-all duration-200"
+                >
+                  <LogIn className="h-4 w-4 shrink-0" />
+                  {!collapsed && <span>{t("Entrar", "Sign In")}</span>}
+                </Link>
+              </SidebarMenuButton>
+            )}
+          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
