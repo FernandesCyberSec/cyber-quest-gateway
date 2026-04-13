@@ -21,6 +21,7 @@ const RedesPage = lazy(() => import("./pages/RedesPage"));
 const OSINTPage = lazy(() => import("./pages/OSINTPage"));
 const GRCPage = lazy(() => import("./pages/GRCPage"));
 const InstallPage = lazy(() => import("./pages/InstallPage"));
+const KordelioPage = lazy(() => import("./pages/KordelioPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient({
@@ -63,6 +64,7 @@ const App = () => (
                   <Route path="/osint" element={<OSINTPage />} />
                   <Route path="/grc" element={<GRCPage />} />
                   <Route path="/install" element={<InstallPage />} />
+                  <Route path="/kordelio" element={<KordelioPage />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

@@ -1,4 +1,4 @@
-import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search, ClipboardCheck, Download, Sparkles } from "lucide-react";
+import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search, ClipboardCheck, Download, Sparkles, Mail, Swords } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
@@ -9,7 +9,6 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -65,6 +64,7 @@ export function AppSidebar() {
     { title: t("Redes", "Networks"), url: "/redes", icon: Wifi },
     { title: "GRC", url: "/grc", icon: ClipboardCheck },
     { title: t("Cursos", "Courses"), url: "/cursos", icon: GraduationCap },
+    { title: t("Pergunta à IA", "Ask the AI"), url: "/kordelio", icon: Swords },
   ];
 
   const handleUpdateContent = async () => {
@@ -94,9 +94,7 @@ export function AppSidebar() {
         <div className="p-4 border-b border-sidebar-border">
           {!collapsed ? (
             <div className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Shield className="h-4 w-4 text-primary" />
-              </div>
+              <img src="/icons/icon-192.png" alt="CyberStart" className="h-7 w-7 rounded-lg" loading="lazy" />
               <div>
                 <div className="text-sm font-bold text-gradient-cyber leading-tight">CyberStart</div>
                 <div className="text-[10px] text-muted-foreground font-medium tracking-wider uppercase">Student</div>
@@ -104,9 +102,7 @@ export function AppSidebar() {
             </div>
           ) : (
             <div className="flex justify-center">
-              <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Shield className="h-4 w-4 text-primary" />
-              </div>
+              <img src="/icons/icon-192.png" alt="CyberStart" className="h-7 w-7 rounded-lg" loading="lazy" />
             </div>
           )}
         </div>
@@ -145,6 +141,17 @@ export function AppSidebar() {
             >
               <Sparkles className={`h-4 w-4 shrink-0 ${updating ? "animate-spin" : ""}`} />
               {!collapsed && <span>{t("Atualizar", "Update")}</span>}
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip={t("Falar com o Autor", "Contact the Author")}>
+              <a
+                href="mailto:jpg.fernandes@gmail.com?subject=CyberStart Student — Contacto"
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-all duration-200"
+              >
+                <Mail className="h-4 w-4 shrink-0" />
+                {!collapsed && <span>{t("Falar com o Autor", "Contact Author")}</span>}
+              </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
