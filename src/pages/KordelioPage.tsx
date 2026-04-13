@@ -2,7 +2,6 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { Send, Download, Trash2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { HelmetIcon } from "@/components/HelmetIcon";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -146,8 +145,8 @@ export default function KordelioPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
-            <HelmetIcon className="h-6 w-6 text-primary" />
+          <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center overflow-hidden">
+            <img src="/icons/kordelio-helmet.png" alt="Kordelio" className="h-8 w-8" width={32} height={32} />
           </div>
           <div>
             <h1 className="text-xl font-bold text-foreground">Kordelio</h1>
@@ -183,7 +182,7 @@ export default function KordelioPage() {
       <div className="flex-1 overflow-y-auto rounded-lg border border-border bg-card p-4 space-y-4 mb-4">
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center gap-3 py-12">
-            <HelmetIcon className="h-12 w-12 text-primary" />
+            <img src="/icons/kordelio-helmet.png" alt="Kordelio" className="h-16 w-16" width={64} height={64} />
             <h2 className="text-lg font-semibold text-foreground">
               {t("Olá! Sou o Kordelio.", "Hello! I'm Kordelio.")}
             </h2>
