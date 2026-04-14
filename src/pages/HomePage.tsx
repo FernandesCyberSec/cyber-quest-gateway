@@ -30,7 +30,7 @@ export default function HomePage() {
             </div>
           </div>
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4" style={{ contentVisibility: 'auto' }}>
             <span className="text-gradient-cyber">Cyber</span>
             <span className="text-foreground">Start</span>
             <span className="block text-2xl sm:text-3xl md:text-4xl font-semibold text-muted-foreground mt-1">
