@@ -49,7 +49,7 @@ export default function HomePage() {
 
       {/* Section Grid */}
       <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        {sections.map((s, i) => (
+        {sections.map((s) => (
           <Link
             key={s.path}
             to={s.path}
@@ -74,28 +74,29 @@ export default function HomePage() {
             </div>
           </Link>
         ))}
-      </div>
 
-      {/* Kordelio AI card - full width aligned with last row */}
-      <div className="mt-3 sm:mt-4">
+        {/* Kordelio AI card — same grid column size as GRC */}
         <Link
           to="/kordelio"
-          className="group relative overflow-hidden rounded-xl border border-border/60 bg-card p-5 md:p-6 card-hover block"
+          className="group relative overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5 p-5 md:p-6 card-hover glow-green"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-sky-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          <div className="relative flex items-center gap-4">
-            <div className="rounded-lg bg-muted/50 p-2.5 group-hover:bg-primary/10 transition-colors duration-300">
-              <img src="/icons/kordelio-helmet.png" alt="" className="h-5 w-5" width={20} height={20} />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -translate-y-8 translate-x-8 group-hover:scale-150 transition-transform duration-700" />
+
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-primary/10 p-2.5 group-hover:bg-primary/20 transition-colors duration-300 ring-1 ring-primary/20">
+                <img src="/icons/kordelio-helmet.png" alt="" className="h-5 w-5" width={20} height={20} />
+              </div>
+              <ArrowRight className="h-4 w-4 text-primary/60 group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
             </div>
-            <div className="flex-1 min-w-0">
-              <h2 className="font-semibold text-foreground mb-0.5 text-[15px]">
-                {t("Pergunta à IA Kordelio", "Ask AI Kordelio")}
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t("Assistente de IA especializado em cibersegurança", "AI assistant specialized in cybersecurity")}
-              </p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300 shrink-0" />
+
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">
+              {t("Pergunta à IA Kordelio", "Ask AI Kordelio")}
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("Assistente de IA especializado em cibersegurança", "AI assistant specialized in cybersecurity")}
+            </p>
           </div>
         </Link>
       </div>
