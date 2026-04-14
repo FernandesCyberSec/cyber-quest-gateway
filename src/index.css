@@ -123,7 +123,11 @@
   }
 
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+  }
+
+  img, video {
+    content-visibility: auto;
   }
 
   /* Custom scrollbar */
