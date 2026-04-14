@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, MessageCircle } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const sections = [
@@ -75,7 +75,10 @@ export default function HomePage() {
           </Link>
         ))}
 
-        {/* Kordelio AI card — same grid column size as GRC */}
+        {/* Spacer to push Kordelio to middle column on lg */}
+        <div className="hidden lg:block" aria-hidden="true" />
+
+        {/* Kordelio AI card — aligned with middle column (EDR, Kali, GRC) */}
         <Link
           to="/kordelio"
           className="group relative overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5 p-5 md:p-6 card-hover glow-green"
@@ -86,7 +89,7 @@ export default function HomePage() {
           <div className="relative">
             <div className="flex items-start justify-between mb-4">
               <div className="rounded-lg bg-primary/10 p-2.5 group-hover:bg-primary/20 transition-colors duration-300 ring-1 ring-primary/20">
-                <img src="/icons/kordelio-helmet.png" alt="" className="h-5 w-5" width={20} height={20} />
+                <img src="/icons/kordelio-helmet.png" alt="" className="h-5 w-5" width={20} height={20} loading="lazy" />
               </div>
               <ArrowRight className="h-4 w-4 text-primary/60 group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
             </div>
