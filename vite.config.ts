@@ -21,11 +21,17 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     sourcemap: false,
+    cssMinify: true,
     rollupOptions: {
       output: {
         chunkFileNames: "assets/[name]-[hash].js",
         entryFileNames: "assets/[name]-[hash].js",
         assetFileNames: "assets/[name]-[hash].[ext]",
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'vendor-router': ['react-router-dom'],
+          'vendor-query': ['@tanstack/react-query'],
+        },
       },
     },
   },
