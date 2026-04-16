@@ -2,9 +2,10 @@ import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard } from "@/components/QuizCard";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
-import { CommandList, Command } from "@/components/CommandList";
+import { Command } from "@/components/CommandList";
 import { CommandTabs } from "@/components/CommandTabs";
 import { ConfigPdfButton } from "@/components/ConfigPdfButton";
+import { InvestigationFramework } from "@/components/osint/InvestigationFramework";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface OsintTool {
@@ -149,11 +150,16 @@ export default function OSINTPage() {
 
       <Tabs defaultValue="tools" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
+          <TabsTrigger value="investigation">{t("Investigação", "Investigation")}</TabsTrigger>
           <TabsTrigger value="tools">{t("Ferramentas", "Tools")}</TabsTrigger>
           <TabsTrigger value="commands">{t("Comandos", "Commands")}</TabsTrigger>
           <TabsTrigger value="quiz">{t("Quiz", "Quiz")}</TabsTrigger>
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="investigation" className="space-y-6 mt-6">
+          <InvestigationFramework />
+        </TabsContent>
 
         <TabsContent value="tools" className="space-y-6 mt-6">
           {osintTools.map((tool) => (
