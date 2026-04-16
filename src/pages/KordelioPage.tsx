@@ -142,7 +142,14 @@ export default function KordelioPage() {
     } finally {
       setIsLoading(false);
     }
-  }, [input, isLoading, messages, t]);
+  }, [input, isLoading, messages, t, adminPassword]);
+
+  const handleAdminAuth = () => {
+    setAdminPassword(passwordInput);
+    setShowPasswordPrompt(false);
+    setPasswordInput("");
+    toast.success(t("Modo administrador ativado.", "Admin mode activated."));
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
