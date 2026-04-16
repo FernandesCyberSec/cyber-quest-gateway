@@ -55,6 +55,7 @@ export default function KordelioPage() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isAuthenticatingAdmin, setIsAuthenticatingAdmin] = useState(false);
   const [adminPassword, setAdminPassword] = useState<string | null>(null);
   const [showPasswordPrompt, setShowPasswordPrompt] = useState(false);
   const [passwordInput, setPasswordInput] = useState("");
@@ -95,6 +96,11 @@ export default function KordelioPage() {
       if (!resp.ok) {
         const err = await resp.json().catch(() => ({}));
         throw new Error(err.error || `Error ${resp.status}`);
+      }
+
+      if (adminPassword && resp.headers.get("X-Kordelio-Admin") !== "true") {
+        setAdminPassword(null);
+        throw new Error(t("Password de autorização inválida.", "Invalid authorization password."));
       }
 
       if (!resp.body) throw new Error("No stream body");
@@ -144,11 +150,41 @@ export default function KordelioPage() {
     }
   }, [input, isLoading, messages, t, adminPassword]);
 
-  const handleAdminAuth = () => {
-    setAdminPassword(passwordInput);
-    setShowPasswordPrompt(false);
-    setPasswordInput("");
-    toast.success(t("Modo administrador ativado.", "Admin mode activated."));
+  const handleAdminAuth = async () => {
+    if (!passwordInput || isAuthenticatingAdmin) return;
+
+    setIsAuthenticatingAdmin(true);
+
+    try {
+      const candidate = passwordInput;
+      const resp = await fetch(CHAT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        body: JSON.stringify({
+          action: "validate_admin_password",
+          adminPassword: candidate,
+        }),
+      });
+
+      const data = await resp.json().catch(() => ({}));
+
+      if (!resp.ok || !data.isAdmin) {
+        throw new Error(t("Password de autorização incorreta.", "Incorrect authorization password."));
+      }
+
+      setAdminPassword(candidate);
+      setShowPasswordPrompt(false);
+      setPasswordInput("");
+      toast.success(t("Modo administrador ativado.", "Admin mode activated."));
+    } catch (e: any) {
+      setAdminPassword(null);
+      toast.error(e.message || t("Falha ao validar a password.", "Failed to validate password."));
+    } finally {
+      setIsAuthenticatingAdmin(false);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -223,12 +259,12 @@ export default function KordelioPage() {
                   type="password"
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleAdminAuth()}
-                  placeholder="Password"
-                  className="rounded-lg border border-border bg-background px-2 py-1 text-xs w-32 focus:outline-none focus:ring-1 focus:ring-primary/50"
+                  onKeyDown={(e) => e.key === "Enter" && void handleAdminAuth()}
+                  placeholder="Er@ um@ v3z O 3spacO"
+                  className="rounded-lg border border-border bg-background px-2 py-1 text-xs w-40 sm:w-52 focus:outline-none focus:ring-1 focus:ring-primary/50"
                 />
-                <button onClick={handleAdminAuth} className="rounded-lg border border-border px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
-                  <Shield className="h-3.5 w-3.5" />
+                <button onClick={() => void handleAdminAuth()} disabled={isAuthenticatingAdmin} className="rounded-lg border border-border px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors disabled:opacity-50">
+                  {isAuthenticatingAdmin ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Shield className="h-3.5 w-3.5" />}
                 </button>
                 <button onClick={() => { setShowPasswordPrompt(false); setPasswordInput(""); }} className="rounded-lg border border-border px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">✕</button>
               </div>
