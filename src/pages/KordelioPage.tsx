@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useMemo, lazy, Suspense } from "react";
 import { useLang } from "@/contexts/LanguageContext";
-import { Send, Download, Trash2, Loader2 } from "lucide-react";
+import { Send, Download, Trash2, Loader2, Shield, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 const ReactMarkdown = lazy(() => import("react-markdown"));
@@ -216,6 +216,33 @@ export default function KordelioPage() {
           </div>
         </div>
         <div className="flex gap-2">
+          {!adminPassword ? (
+            showPasswordPrompt ? (
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="password"
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleAdminAuth()}
+                  placeholder="Password"
+                  className="rounded-lg border border-border bg-background px-2 py-1 text-xs w-32 focus:outline-none focus:ring-1 focus:ring-primary/50"
+                />
+                <button onClick={handleAdminAuth} className="rounded-lg border border-border px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+                  <Shield className="h-3.5 w-3.5" />
+                </button>
+                <button onClick={() => { setShowPasswordPrompt(false); setPasswordInput(""); }} className="rounded-lg border border-border px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">✕</button>
+              </div>
+            ) : (
+              <button onClick={() => setShowPasswordPrompt(true)} className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" title="Admin">
+                <Shield className="h-3.5 w-3.5" />
+              </button>
+            )
+          ) : (
+            <button onClick={() => { setAdminPassword(null); toast.info(t("Modo administrador desativado.", "Admin mode deactivated.")); }} className="flex items-center gap-1.5 rounded-lg border border-primary/50 bg-primary/10 px-3 py-1.5 text-xs text-primary hover:bg-primary/20 transition-colors" title="Admin ON">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Admin</span>
+            </button>
+          )}
           {messages.length > 0 && (
             <>
               <button
