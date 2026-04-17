@@ -262,7 +262,7 @@ export default function GRCPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck jsonPath="/flashcard-data/grc.json" titlePt="Flashcards — GRC (1000)" titleEn="Flashcards — GRC (1000)" />
+          <FlashcardDeck jsonPath="/flashcard-data/grc.json" titlePt="Flashcards — GRC" titleEn="Flashcards — GRC" />
         </TabsContent>
       </Tabs>
     </div>

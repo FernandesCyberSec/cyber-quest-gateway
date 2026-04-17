@@ -126,7 +126,7 @@ export default function RedesPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck jsonPath="/flashcard-data/redes.json" titlePt="Flashcards — Redes (1000)" titleEn="Flashcards — Networking (1000)" />
+          <FlashcardDeck jsonPath="/flashcard-data/redes.json" titlePt="Flashcards — Redes" titleEn="Flashcards — Networking" />
         </TabsContent>
 
         <TabsContent value="recursos" className="space-y-4 mt-6">

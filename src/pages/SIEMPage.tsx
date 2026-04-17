@@ -373,8 +373,16 @@ export default function SIEMPage() {
           </div>
         </TabsContent>
 
-        <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck jsonPath="/flashcard-data/siem.json" titlePt="Flashcards — EDR/XDR/SIEM/SOAR (1000)" titleEn="Flashcards — EDR/XDR/SIEM/SOAR (1000)" />
+        <TabsContent value="flashcards" className="mt-6 space-y-6">
+          <div className="grid gap-4 md:grid-cols-2">
+            <FlashcardDeck jsonPath="/flashcard-data/edr.json" titlePt="Flashcards — EDR" titleEn="Flashcards — EDR" />
+            <FlashcardDeck jsonPath="/flashcard-data/xdr.json" titlePt="Flashcards — XDR" titleEn="Flashcards — XDR" />
+            <FlashcardDeck jsonPath="/flashcard-data/soar.json" titlePt="Flashcards — SOAR" titleEn="Flashcards — SOAR" />
+          </div>
+          <div>
+            <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Deck Global", "Global Deck")}</h3>
+            <FlashcardDeck jsonPath="/flashcard-data/siem.json" titlePt="Flashcards — EDR/XDR/SIEM/SOAR" titleEn="Flashcards — EDR/XDR/SIEM/SOAR" />
+          </div>
         </TabsContent>
       </Tabs>
     </div>

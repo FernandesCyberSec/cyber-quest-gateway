@@ -5,6 +5,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ExternalLink } from "lucide-react";
 import { LegislationSummaryDialog } from "@/components/LegislationSummaryDialog";
 
+const LEG_FLASHCARDS = [
+  { file: "nis2", labelPt: "NIS2", labelEn: "NIS2" },
+  { file: "dora", labelPt: "DORA", labelEn: "DORA" },
+  { file: "iso27001", labelPt: "ISO 27001", labelEn: "ISO 27001" },
+  { file: "rgpd", labelPt: "RGPD", labelEn: "GDPR" },
+  { file: "nist", labelPt: "NIST CSF", labelEn: "NIST CSF" },
+];
+
 export default function LegislacaoPage() {
   const { t } = useLang();
   return (
@@ -139,6 +147,8 @@ export default function LegislacaoPage() {
           <QuizCard jsonPath="/quiz-data/nis2.json" titlePt="Quiz NIS2" titleEn="NIS2 Quiz" sessionSize={20} />
           <QuizCard jsonPath="/quiz-data/dora.json" titlePt="Quiz DORA" titleEn="DORA Quiz" sessionSize={20} />
           <QuizCard jsonPath="/quiz-data/iso27001.json" titlePt="Quiz ISO 27001" titleEn="ISO 27001 Quiz" sessionSize={20} />
+          <QuizCard jsonPath="/quiz-data/rgpd.json" titlePt="Quiz RGPD" titleEn="GDPR Quiz" sessionSize={20} />
+          <QuizCard jsonPath="/quiz-data/nist.json" titlePt="Quiz NIST CSF" titleEn="NIST CSF Quiz" sessionSize={20} />
           <div className="mt-6 p-4 rounded-lg border border-border bg-card">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo", "Full Quiz")}</h3>
             <p className="text-xs text-muted-foreground mb-3">{t("Perguntas aleatórias de toda a legislação.", "Random questions from all legislation.")}</p>
@@ -146,8 +156,21 @@ export default function LegislacaoPage() {
           </div>
         </TabsContent>
 
-        <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck jsonPath="/flashcard-data/legislacao.json" titlePt="Flashcards — Legislação (1000)" titleEn="Flashcards — Legislation (1000)" />
+        <TabsContent value="flashcards" className="mt-6 space-y-6">
+          <div className="grid gap-4 md:grid-cols-2">
+            {LEG_FLASHCARDS.map((f) => (
+              <FlashcardDeck
+                key={f.file}
+                jsonPath={`/flashcard-data/${f.file}.json`}
+                titlePt={`Flashcards — ${f.labelPt}`}
+                titleEn={`Flashcards — ${f.labelEn}`}
+              />
+            ))}
+          </div>
+          <div>
+            <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Deck Global", "Global Deck")}</h3>
+            <FlashcardDeck jsonPath="/flashcard-data/legislacao.json" titlePt="Flashcards — Legislação" titleEn="Flashcards — Legislation" />
+          </div>
         </TabsContent>
       </Tabs>
     </div>

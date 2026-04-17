@@ -196,7 +196,7 @@ export default function FerramentasPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck jsonPath="/flashcard-data/ferramentas.json" titlePt="Flashcards — Ferramentas de Segurança (1000)" titleEn="Flashcards — Security Tools (1000)" />
+          <FlashcardDeck jsonPath="/flashcard-data/ferramentas.json" titlePt="Flashcards — Ferramentas de Segurança" titleEn="Flashcards — Security Tools" />
         </TabsContent>
       </Tabs>
     </div>

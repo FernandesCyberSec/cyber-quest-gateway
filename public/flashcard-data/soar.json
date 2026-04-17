@@ -1,0 +1,22 @@
+[
+  {"frontPt":"O que é SOAR?","frontEn":"What is SOAR?","backPt":"Security Orchestration, Automation and Response — automatiza workflows de segurança.","backEn":"Security Orchestration, Automation and Response — automates security workflows."},
+  {"frontPt":"3 pilares SOAR","frontEn":"3 SOAR pillars","backPt":"Orquestração (integrações), Automação (playbooks), Resposta a incidentes.","backEn":"Orchestration (integrations), Automation (playbooks), Incident response."},
+  {"frontPt":"Plataformas SOAR","frontEn":"SOAR platforms","backPt":"Splunk SOAR, Palo Alto XSOAR, IBM Resilient, Tines, Shuffle, n8n.","backEn":"Splunk SOAR, Palo Alto XSOAR, IBM Resilient, Tines, Shuffle, n8n."},
+  {"frontPt":"Playbook","frontEn":"Playbook","backPt":"Sequência automática de ações (ex: enriquecer alerta, isolar host, notificar SOC).","backEn":"Automatic action sequence (e.g. enrich alert, isolate host, notify SOC)."},
+  {"frontPt":"Case management","frontEn":"Case management","backPt":"Gestão de incidentes com SLAs, auditoria e colaboração de analistas.","backEn":"Incident management with SLAs, audit and analyst collaboration."},
+  {"frontPt":"Integrações típicas","frontEn":"Typical integrations","backPt":"SIEM, EDR, firewall, IAM, ticketing, threat intel, email gateway.","backEn":"SIEM, EDR, firewall, IAM, ticketing, threat intel, email gateway."},
+  {"frontPt":"Phishing playbook","frontEn":"Phishing playbook","backPt":"Recolher cabeçalhos, detonar URLs em sandbox, bloquear remetente, notificar utilizador.","backEn":"Collect headers, detonate URLs in sandbox, block sender, notify user."},
+  {"frontPt":"Benefícios","frontEn":"Benefits","backPt":"Reduz MTTR, fadiga de alertas e erro humano; padroniza resposta.","backEn":"Reduces MTTR, alert fatigue and human error; standardises response."},
+  {"frontPt":"SOAR vs SIEM","frontEn":"SOAR vs SIEM","backPt":"SIEM deteta; SOAR responde e orquestra ações.","backEn":"SIEM detects; SOAR responds and orchestrates actions."},
+  {"frontPt":"Human-in-the-loop","frontEn":"Human-in-the-loop","backPt":"Decisões críticas requerem aprovação humana antes da automação prosseguir.","backEn":"Critical decisions need human approval before automation proceeds."},
+  {"frontPt":"Threat intel enrichment","frontEn":"Threat intel enrichment","backPt":"SOAR consulta VirusTotal, MISP, AbuseIPDB para contextualizar IOCs.","backEn":"SOAR queries VirusTotal, MISP, AbuseIPDB to contextualise IOCs."},
+  {"frontPt":"Métricas","frontEn":"Metrics","backPt":"Tempo médio de resposta, alertas automatizados %, redução de MTTR.","backEn":"Mean response time, % automated alerts, MTTR reduction."},
+  {"frontPt":"Open-source SOAR","frontEn":"Open-source SOAR","backPt":"Shuffle, TheHive+Cortex, n8n para workflows.","backEn":"Shuffle, TheHive+Cortex, n8n for workflows."},
+  {"frontPt":"TheHive","frontEn":"TheHive","backPt":"Plataforma open-source de case management e resposta a incidentes.","backEn":"Open-source incident response and case management platform."},
+  {"frontPt":"Cortex (TheHive)","frontEn":"Cortex (TheHive)","backPt":"Engine de análise de observáveis e enriquecimento (analyzers/responders).","backEn":"Observable analysis and enrichment engine (analyzers/responders)."},
+  {"frontPt":"Webhooks","frontEn":"Webhooks","backPt":"Triggers HTTP que iniciam playbooks em eventos externos.","backEn":"HTTP triggers that start playbooks on external events."},
+  {"frontPt":"RBAC em SOAR","frontEn":"RBAC in SOAR","backPt":"Controlo de acesso por papel — analistas L1/L2/L3 com permissões diferentes.","backEn":"Role-based access — L1/L2/L3 analysts with different permissions."},
+  {"frontPt":"Playbook design","frontEn":"Playbook design","backPt":"Começar simples (notificação, enrich), depois evoluir para contenção automática.","backEn":"Start simple (notify, enrich), evolve to automated containment."},
+  {"frontPt":"Integração com NIS2/DORA","frontEn":"NIS2/DORA integration","backPt":"SOAR ajuda cumprir prazos rigorosos de notificação de incidentes.","backEn":"SOAR helps meet strict incident notification deadlines."},
+  {"frontPt":"Limitações","frontEn":"Limitations","backPt":"Requer maturidade SOC, manutenção de playbooks e qualidade de alertas a montante.","backEn":"Requires SOC maturity, playbook maintenance, upstream alert quality."}
+]

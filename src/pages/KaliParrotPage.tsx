@@ -222,7 +222,7 @@ export default function KaliParrotPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck jsonPath="/flashcard-data/kali-parrot.json" titlePt="Flashcards — Kali & Parrot (1000)" titleEn="Flashcards — Kali & Parrot (1000)" />
+          <FlashcardDeck jsonPath="/flashcard-data/kali-parrot.json" titlePt="Flashcards — Kali & Parrot" titleEn="Flashcards — Kali & Parrot" />
         </TabsContent>
       </Tabs>
     </div>

@@ -272,7 +272,7 @@ export default function ProgramacaoPage() {
 
         {/* Flashcards Tab */}
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck jsonPath="/flashcard-data/programacao.json" titlePt="Flashcards — Programação (1000)" titleEn="Flashcards — Programming (1000)" />
+          <FlashcardDeck jsonPath="/flashcard-data/programacao.json" titlePt="Flashcards — Programação" titleEn="Flashcards — Programming" />
         </TabsContent>
       </Tabs>
 
