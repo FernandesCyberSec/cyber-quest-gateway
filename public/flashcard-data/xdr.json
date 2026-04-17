@@ -1,0 +1,22 @@
+[
+  {"frontPt":"O que é XDR?","frontEn":"What is XDR?","backPt":"Extended Detection and Response — correlaciona dados de endpoint, rede, cloud, email, identidade.","backEn":"Extended Detection and Response — correlates data from endpoint, network, cloud, email, identity."},
+  {"frontPt":"XDR vs EDR","frontEn":"XDR vs EDR","backPt":"EDR cobre endpoints; XDR estende a múltiplos vetores numa única plataforma.","backEn":"EDR covers endpoints; XDR extends across multiple vectors in one platform."},
+  {"frontPt":"XDR vs SIEM","frontEn":"XDR vs SIEM","backPt":"SIEM = ingestão e correlação genérica; XDR = deteção/resposta integrada otimizada.","backEn":"SIEM = generic ingest/correlation; XDR = integrated optimised detection/response."},
+  {"frontPt":"Native vs Open XDR","frontEn":"Native vs Open XDR","backPt":"Native: vendor único; Open: integra ferramentas de terceiros.","backEn":"Native: single vendor; Open: integrates third-party tools."},
+  {"frontPt":"Plataformas XDR","frontEn":"XDR platforms","backPt":"Microsoft Defender XDR, Palo Alto Cortex XDR, CrowdStrike Falcon, SentinelOne Singularity, Trend Vision One.","backEn":"Microsoft Defender XDR, Palo Alto Cortex XDR, CrowdStrike Falcon, SentinelOne Singularity, Trend Vision One."},
+  {"frontPt":"Correlação","frontEn":"Correlation","backPt":"XDR agrupa alertas relacionados em incidentes contextualizados.","backEn":"XDR groups related alerts into contextual incidents."},
+  {"frontPt":"Automated response","frontEn":"Automated response","backPt":"Playbooks automáticos para conter ameaças sem intervenção humana.","backEn":"Automated playbooks contain threats without human intervention."},
+  {"frontPt":"Identity threat detection","frontEn":"Identity threat detection","backPt":"XDR moderno integra ITDR (deteção de comprometimento de identidade).","backEn":"Modern XDR integrates ITDR (identity compromise detection)."},
+  {"frontPt":"Cloud workload protection","frontEn":"Cloud workload protection","backPt":"Visibilidade em VMs, containers, serverless multi-cloud.","backEn":"Visibility into VMs, containers, serverless across clouds."},
+  {"frontPt":"Email threat detection","frontEn":"Email threat detection","backPt":"Análise de phishing, BEC e anexos maliciosos.","backEn":"Analysis of phishing, BEC and malicious attachments."},
+  {"frontPt":"Network analysis (NDR)","frontEn":"Network analysis (NDR)","backPt":"XDR pode incluir NDR para tráfego lateral e comportamento de rede.","backEn":"XDR may include NDR for lateral traffic and network behaviour."},
+  {"frontPt":"Threat intel integration","frontEn":"Threat intel integration","backPt":"Enriquecimento de alertas com IOCs externos e MITRE ATT&CK.","backEn":"Alerts enriched with external IOCs and MITRE ATT&CK."},
+  {"frontPt":"MTTD/MTTR","frontEn":"MTTD/MTTR","backPt":"XDR reduz Mean Time To Detect/Respond por correlação automática.","backEn":"XDR reduces Mean Time To Detect/Respond via automatic correlation."},
+  {"frontPt":"Single pane of glass","frontEn":"Single pane of glass","backPt":"Console unificada para investigação cross-domain.","backEn":"Unified console for cross-domain investigation."},
+  {"frontPt":"Data lake","frontEn":"Data lake","backPt":"XDR usa data lakes para retenção longa e queries hunting.","backEn":"XDR uses data lakes for long retention and hunt queries."},
+  {"frontPt":"AI/ML em XDR","frontEn":"AI/ML in XDR","backPt":"Modelos detetam anomalias e priorizam incidentes por risco.","backEn":"Models detect anomalies and prioritise incidents by risk."},
+  {"frontPt":"Casos de uso","frontEn":"Use cases","backPt":"Ransomware multi-stage, supply chain, insider threat, account takeover.","backEn":"Multi-stage ransomware, supply chain, insider threat, account takeover."},
+  {"frontPt":"Limitações","frontEn":"Limitations","backPt":"Vendor lock-in (native XDR), custo, necessidade de integração.","backEn":"Vendor lock-in (native XDR), cost, integration effort."},
+  {"frontPt":"XDR vs MXDR","frontEn":"XDR vs MXDR","backPt":"MXDR = Managed XDR — operado por fornecedor MSSP/MDR.","backEn":"MXDR = Managed XDR — operated by MSSP/MDR provider."},
+  {"frontPt":"Compliance","frontEn":"Compliance","backPt":"XDR ajuda em controlos NIS2, DORA, ISO 27001 (deteção, resposta, registo).","backEn":"XDR helps with NIS2, DORA, ISO 27001 controls (detection, response, logging)."}
+]

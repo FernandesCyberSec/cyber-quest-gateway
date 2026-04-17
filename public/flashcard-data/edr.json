@@ -1,0 +1,22 @@
+[
+  {"frontPt":"O que é EDR?","frontEn":"What is EDR?","backPt":"Endpoint Detection and Response — deteção e resposta em endpoints com telemetria contínua.","backEn":"Endpoint Detection and Response — endpoint detection/response with continuous telemetry."},
+  {"frontPt":"Diferença EDR vs antivírus","frontEn":"EDR vs antivirus","backPt":"EDR foca em deteção comportamental, investigação e resposta; AV foca em assinaturas.","backEn":"EDR focuses on behavioural detection, investigation and response; AV on signatures."},
+  {"frontPt":"Telemetria típica EDR","frontEn":"Typical EDR telemetry","backPt":"Processos, registry, conexões, ficheiros, scripts, DLLs, comportamento de utilizador.","backEn":"Processes, registry, connections, files, scripts, DLLs, user behaviour."},
+  {"frontPt":"MITRE ATT&CK no EDR","frontEn":"MITRE ATT&CK in EDR","backPt":"EDRs mapeiam deteções a técnicas/táticas ATT&CK.","backEn":"EDRs map detections to ATT&CK tactics/techniques."},
+  {"frontPt":"Isolation","frontEn":"Isolation","backPt":"Capacidade de isolar host comprometido da rede mantendo controlo do agente.","backEn":"Ability to isolate compromised host from network while keeping agent control."},
+  {"frontPt":"EDR populares","frontEn":"Popular EDRs","backPt":"CrowdStrike Falcon, SentinelOne, Microsoft Defender for Endpoint, Cortex XDR.","backEn":"CrowdStrike Falcon, SentinelOne, Microsoft Defender for Endpoint, Cortex XDR."},
+  {"frontPt":"Live Response","frontEn":"Live Response","backPt":"Shell remota para investigação forense em tempo real.","backEn":"Remote shell for real-time forensic investigation."},
+  {"frontPt":"IOCs vs IOAs","frontEn":"IOCs vs IOAs","backPt":"IOC = artefacto pós-incidente; IOA = comportamento indicativo de ataque em curso.","backEn":"IOC = post-incident artefact; IOA = behaviour indicating in-progress attack."},
+  {"frontPt":"Threat Hunting","frontEn":"Threat Hunting","backPt":"Pesquisa proativa por ameaças nos dados EDR usando hipóteses.","backEn":"Proactive search for threats in EDR data using hypotheses."},
+  {"frontPt":"Ransomware rollback","frontEn":"Ransomware rollback","backPt":"Algumas EDR (ex: SentinelOne) revertem cifragem usando snapshots locais.","backEn":"Some EDRs (e.g. SentinelOne) revert encryption using local snapshots."},
+  {"frontPt":"AMSI","frontEn":"AMSI","backPt":"Antimalware Scan Interface — Windows API integrada por EDRs para inspecionar scripts.","backEn":"Antimalware Scan Interface — Windows API integrated by EDRs to inspect scripts."},
+  {"frontPt":"Kernel-level vs user-mode","frontEn":"Kernel-level vs user-mode","backPt":"Drivers kernel dão melhor visibilidade mas exigem cuidado (ex: incidente CrowdStrike 2024).","backEn":"Kernel drivers give better visibility but require care (e.g. CrowdStrike 2024 incident)."},
+  {"frontPt":"Containment","frontEn":"Containment","backPt":"Bloqueio de processo, kill, quarentena, isolamento de host.","backEn":"Process block, kill, quarantine, host isolation."},
+  {"frontPt":"Behavioural detection","frontEn":"Behavioural detection","backPt":"Deteção baseada em padrões e ML em vez de hashes.","backEn":"Detection based on patterns and ML instead of hashes."},
+  {"frontPt":"Agent overhead","frontEn":"Agent overhead","backPt":"EDR moderno tem footprint baixo mas exige tuning para evitar falsos positivos.","backEn":"Modern EDR has low footprint but needs tuning to avoid false positives."},
+  {"frontPt":"Integração SIEM","frontEn":"SIEM integration","backPt":"EDR exporta alertas via API/Syslog para correlação no SIEM.","backEn":"EDR exports alerts via API/Syslog for SIEM correlation."},
+  {"frontPt":"EPP","frontEn":"EPP","backPt":"Endpoint Protection Platform — prevenção (AV NextGen) frequentemente integrada com EDR.","backEn":"Endpoint Protection Platform — prevention (NGAV) often integrated with EDR."},
+  {"frontPt":"Memory protection","frontEn":"Memory protection","backPt":"Deteção de injection, hollowing, in-memory attacks (fileless).","backEn":"Detects injection, hollowing, in-memory (fileless) attacks."},
+  {"frontPt":"Forensics timeline","frontEn":"Forensics timeline","backPt":"EDR reconstrói cadeia de eventos para análise pós-incidente.","backEn":"EDR reconstructs event chain for post-incident analysis."},
+  {"frontPt":"Limitações EDR","frontEn":"EDR limitations","backPt":"Visibilidade limitada a endpoints; complementar com NDR/SIEM/XDR.","backEn":"Visibility limited to endpoints; complement with NDR/SIEM/XDR."}
+]
