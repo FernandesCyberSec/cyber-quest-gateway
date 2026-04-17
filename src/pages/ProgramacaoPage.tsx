@@ -263,7 +263,7 @@ export default function ProgramacaoPage() {
               { file: "powershell", label: "PowerShell" },
             ].map((l) => (
               <div key={l.file} className="p-4 rounded-lg border border-border bg-card">
-                <h3 className="font-mono text-sm font-semibold text-primary mb-2">{l.label} — 1000 {t("Perguntas", "Questions")}</h3>
+                <h3 className="font-mono text-sm font-semibold text-primary mb-2">{l.label}</h3>
                 <QuizCard jsonPath={`/quiz-data/${l.file}.json`} titlePt={`Quiz ${l.label}`} titleEn={`${l.label} Quiz`} sessionSize={20} />
               </div>
             ))}
