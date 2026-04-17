@@ -210,7 +210,7 @@ export default function OSINTPage() {
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">
-          <FlashcardDeck jsonPath="/flashcard-data/osint.json" titlePt="Flashcards — OSINT (1000)" titleEn="Flashcards — OSINT (1000)" />
+          <FlashcardDeck jsonPath="/flashcard-data/osint.json" titlePt="Flashcards — OSINT" titleEn="Flashcards — OSINT" />
         </TabsContent>
       </Tabs>
     </div>
