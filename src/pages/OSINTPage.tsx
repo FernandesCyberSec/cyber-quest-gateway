@@ -206,7 +206,7 @@ export default function OSINTPage() {
         </TabsContent>
 
         <TabsContent value="quiz" className="space-y-6 mt-6">
-          <QuizCard jsonPath="/quiz-data/osint.json" titlePt="Quiz OSINT (1000 Perguntas)" titleEn="OSINT Quiz (1000 Questions)" sessionSize={20} />
+          <QuizCard jsonPath="/quiz-data/osint.json" titlePt="Quiz OSINT" titleEn="OSINT Quiz" sessionSize={20} />
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">

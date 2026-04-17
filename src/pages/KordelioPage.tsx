@@ -260,7 +260,7 @@ export default function KordelioPage() {
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && void handleAdminAuth()}
-                  placeholder="Er@ um@ v3z O 3spacO"
+                  placeholder={t("Password de autorização", "Authorization password")}
                   className="rounded-lg border border-border bg-background px-2 py-1 text-xs w-40 sm:w-52 focus:outline-none focus:ring-1 focus:ring-primary/50"
                 />
                 <button onClick={() => void handleAdminAuth()} disabled={isAuthenticatingAdmin} className="rounded-lg border border-border px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors disabled:opacity-50">
