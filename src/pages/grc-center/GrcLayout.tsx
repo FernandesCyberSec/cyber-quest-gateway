@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, memo, useEffect, useMemo, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   ChevronDown, ShieldCheck, ClipboardCheck, FileBarChart, Grid3x3,
@@ -52,7 +52,7 @@ const GROUPS: Group[] = [
   },
 ];
 
-function GroupItem({
+const GroupItem = memo(function GroupItem({
   group, isOpen, onToggle,
 }: { group: Group; isOpen: boolean; onToggle: () => void }) {
   const { lang } = useLang();
@@ -94,22 +94,33 @@ function GroupItem({
       )}
     </div>
   );
-}
+});
 
 export function GrcShell({ children }: { children?: ReactNode }) {
   const { t } = useLang();
   const { pathname } = useLocation();
 
   // Determine which group contains the active route — recomputed on navigation
-  const activeId =
-    GROUPS.find((g) => g.subs.some((s) => pathname.startsWith(s.to)))?.id ?? "frameworks";
+  const activeId = useMemo(
+    () => GROUPS.find((g) => g.subs.some((s) => pathname.startsWith(s.to)))?.id ?? "frameworks",
+    [pathname],
+  );
 
   // Single-open accordion — auto-opens the active group when route changes
   const [openId, setOpenId] = useState<string | null>(activeId);
   useEffect(() => {
     setOpenId(activeId);
   }, [activeId]);
-  const toggle = (id: string) => setOpenId((prev) => (prev === id ? null : id));
+
+  // Stable per-group toggle handler so memoized GroupItem doesn't re-render
+  // every time `openId` changes elsewhere.
+  const toggles = useMemo(
+    () =>
+      Object.fromEntries(
+        GROUPS.map((g) => [g.id, () => setOpenId((prev) => (prev === g.id ? null : g.id))]),
+      ) as Record<string, () => void>,
+    [],
+  );
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
@@ -124,7 +135,7 @@ export function GrcShell({ children }: { children?: ReactNode }) {
         </div>
         <nav className="space-y-1">
           {GROUPS.map((g) => (
-            <GroupItem key={g.id} group={g} isOpen={openId === g.id} onToggle={() => toggle(g.id)} />
+            <GroupItem key={g.id} group={g} isOpen={openId === g.id} onToggle={toggles[g.id]} />
           ))}
         </nav>
       </aside>

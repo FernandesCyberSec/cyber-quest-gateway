@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 /**
  * 5x5 risk heat map (probability × impact). Pure SVG/CSS — no recharts needed.
  * Colors: low=green, med=yellow, high=orange, crit=red.
@@ -14,7 +16,7 @@ function color(score: number): string {
   return "hsl(var(--accent))";
 }
 
-export default function RiskHeatmap({ compact = false }: { compact?: boolean }) {
+function RiskHeatmap({ compact = false }: { compact?: boolean }) {
   const cell = compact ? 14 : 28;
   const gap = compact ? 1 : 2;
   return (
@@ -39,3 +41,5 @@ export default function RiskHeatmap({ compact = false }: { compact?: boolean }) 
     </div>
   );
 }
+
+export default memo(RiskHeatmap);

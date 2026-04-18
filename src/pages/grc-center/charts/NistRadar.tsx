@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from "recharts";
 
 const DATA = [
@@ -9,7 +10,7 @@ const DATA = [
   { fn: "Recover", v: 2.7 },
 ];
 
-export default function NistRadar({ compact = false }: { compact?: boolean }) {
+function NistRadar({ compact = false }: { compact?: boolean }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <RadarChart data={DATA} outerRadius={compact ? 32 : 90}>
@@ -22,3 +23,5 @@ export default function NistRadar({ compact = false }: { compact?: boolean }) {
     </ResponsiveContainer>
   );
 }
+
+export default memo(NistRadar);
