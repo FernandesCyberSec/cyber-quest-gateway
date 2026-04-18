@@ -155,7 +155,7 @@ export default function OsintMetadataPage() {
               {gps && (
                 <a
                   href={`https://www.openstreetmap.org/?mlat=${gps.lat}&mlon=${gps.lon}#map=15/${gps.lat}/${gps.lon}`}
-                  target="_blank" rel="noreferrer"
+                  target="_blank" rel="noopener noreferrer"
                   className="mt-4 inline-flex items-center gap-2 text-sm text-primary hover:underline"
                 >
                   <MapPin className="h-4 w-4" /> {t("Abrir no OpenStreetMap", "Open on OpenStreetMap")}
