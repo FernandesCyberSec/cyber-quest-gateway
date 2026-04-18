@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button";
 import { useLang } from "@/contexts/LanguageContext";
 import { OsintSubPage, Pill, downloadCsv } from "../components/OsintSubPage";
 
+// Dataset 100% fictício e pseudonimizado (RGPD art. 4(5)). Nomes, handles e métricas
+// foram gerados sinteticamente e não correspondem a qualquer pessoa real.
 const PROFILES = [
-  { handle: "@j_silva",      platform: "LinkedIn",  followers: 1240, posts: 87,  exposed: "email, employer" },
-  { handle: "jsilva-dev",    platform: "GitHub",    followers: 312,  posts: 64,  exposed: "23 repos, real name" },
-  { handle: "@jpsilva",      platform: "Twitter/X", followers: 4810, posts: 2103, exposed: "city, work hours" },
-  { handle: "joao.silva.42", platform: "Instagram", followers: 980,  posts: 412, exposed: "GPS, family photos" },
-  { handle: "u/jsilva",      platform: "Reddit",    followers: 0,    posts: 188, exposed: "interests, schedule" },
+  { handle: "@persona-alpha",  platform: "LinkedIn",  followers: 1240, posts: 87,   exposed: "role, employer (synthetic)" },
+  { handle: "persona-bravo",   platform: "GitHub",    followers: 312,  posts: 64,   exposed: "23 repos (synthetic)" },
+  { handle: "@persona-charlie",platform: "Twitter/X", followers: 4810, posts: 2103, exposed: "city, work hours (synthetic)" },
+  { handle: "persona.delta",   platform: "Instagram", followers: 980,  posts: 412,  exposed: "geo-tag, photos (synthetic)" },
+  { handle: "u/persona-echo",  platform: "Reddit",    followers: 0,    posts: 188,  exposed: "interests, schedule (synthetic)" },
 ];
 
 const SUMMARY = [
