@@ -7,11 +7,15 @@ export function GlobalFooter() {
     <footer
       role="contentinfo"
       className="border-t border-border/50 bg-card/40 px-4 md:px-8 py-5 text-[11px] leading-relaxed text-muted-foreground"
+      style={{ minHeight: 92 }}
     >
       <div className="max-w-6xl mx-auto flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono">
-            © {year} JPG Fernandes · {t("Analista de Cibersegurança", "Cybersecurity Analyst")}
+            © {year} jpg.fernandes@gmail.com — {t(
+              "Estudante e futuro profissional de Cibersegurança",
+              "Cybersecurity Student & Future Professional",
+            )}
           </span>
           <span className="font-mono">
             {t("Código sob licença MIT.", "Code under MIT License.")}
