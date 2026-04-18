@@ -6,6 +6,7 @@ import { CountUp } from "../portfolio/components/CountUp";
 import { LiveHeader } from "../portfolio/components/LiveHeader";
 import { LegalNotice } from "../portfolio/components/LegalNotice";
 import { GrcShell } from "./GrcLayout";
+import { AnalyzeNowDialog } from "@/components/AnalyzeNowDialog";
 import { useLang } from "@/contexts/LanguageContext";
 
 // Lazy charts
@@ -109,14 +110,17 @@ export default function GrcCenterIndex() {
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
-      <PageHeader
-        eyebrow="GRC Center"
-        title={t("Governance · Risk · Compliance", "Governance · Risk · Compliance")}
-        description={t(
-          "Avaliação de maturidade ISO 27001, NIST CSF 2.0, RGPD, gestão de riscos e continuidade de negócio.",
-          "ISO 27001, NIST CSF 2.0 maturity assessment, GDPR, risk management and business continuity.",
-        )}
-      />
+      <div className="flex items-start justify-between gap-3 mb-2">
+        <PageHeader
+          eyebrow="GRC Center"
+          title={t("Governance · Risk · Compliance", "Governance · Risk · Compliance")}
+          description={t(
+            "Avaliação de maturidade ISO 27001, NIST CSF 2.0, RGPD, gestão de riscos e continuidade de negócio.",
+            "ISO 27001, NIST CSF 2.0 maturity assessment, GDPR, risk management and business continuity.",
+          )}
+        />
+        <div className="shrink-0 pt-1"><AnalyzeNowDialog accent="accent" /></div>
+      </div>
 
       <div className="mb-6 grid grid-cols-2 md:grid-cols-4 gap-3" style={{ minHeight: 92 }}>
         {STATS.map((s) => (

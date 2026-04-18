@@ -17,6 +17,8 @@ const ProgramacaoPage = lazy(() => import("./pages/ProgramacaoPage"));
 const FerramentasPage = lazy(() => import("./pages/FerramentasPage"));
 const KaliParrotPage = lazy(() => import("./pages/KaliParrotPage"));
 const CursosPage = lazy(() => import("./pages/CursosPage"));
+const CertificacoesPage = lazy(() => import("./pages/CertificacoesPage"));
+const FerramentasGratuitasPage = lazy(() => import("./pages/FerramentasGratuitasPage"));
 const RedesPage = lazy(() => import("./pages/RedesPage"));
 const OSINTPage = lazy(() => import("./pages/OSINTPage"));
 const GRCPage = lazy(() => import("./pages/GRCPage"));
@@ -94,6 +96,8 @@ const App = () => (
                   <Route path="/kali-parrot" element={<KaliParrotPage />} />
                   <Route path="/redes" element={<RedesPage />} />
                   <Route path="/cursos" element={<CursosPage />} />
+                  <Route path="/certificacoes" element={<CertificacoesPage />} />
+                  <Route path="/ferramentas-gratuitas" element={<FerramentasGratuitasPage />} />
                   <Route path="/osint" element={<OSINTPage />} />
                   <Route path="/grc" element={<GRCPage />} />
                   <Route path="/install" element={<InstallPage />} />
