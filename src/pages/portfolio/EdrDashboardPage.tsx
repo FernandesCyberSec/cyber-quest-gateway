@@ -8,9 +8,7 @@ import { CountUp } from "./components/CountUp";
 import { useLang } from "@/contexts/LanguageContext";
 
 const SiemChart = lazy(() => import("./components/charts/SiemLineChart"));
-const SeverityBars = lazy(() =>
-  import("./components/charts/SeverityBars").then((m) => ({ default: m.SeverityBars }))
-);
+const SeverityBars = lazy(() => import("./components/charts/SeverityBars"));
 
 const KPIS = [
   { labelPt: "Alertas (24h)",  labelEn: "Alerts (24h)",  value: 1247, color: "text-primary",      icon: AlertTriangle },
