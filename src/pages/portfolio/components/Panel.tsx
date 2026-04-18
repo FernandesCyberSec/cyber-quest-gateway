@@ -1,5 +1,6 @@
 import { forwardRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { ToolExplainer } from "@/shared/components/ToolExplainer";
 
 /**
  * Dashboard-style panel with subtle "scan/glow" effect to feel like an active system.
