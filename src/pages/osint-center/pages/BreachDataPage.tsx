@@ -28,8 +28,8 @@ export default function BreachDataPage() {
       eyebrow="OSINT · PEOPLE"
       title={t("Breach Data", "Breach Data")}
       description={t(
-        "Verificação de credenciais expostas em data breaches públicos (HaveIBeenPwned, DeHashed, Intelligence X). Sem armazenamento local de passwords.",
-        "Credential exposure check against public data breaches (HaveIBeenPwned, DeHashed, Intelligence X). No local password storage.",
+        "Demonstração educativa sobre verificação de credenciais expostas em data breaches públicos (HaveIBeenPwned, DeHashed, Intelligence X). Todos os emails apresentados são fictícios e usam o domínio reservado RFC-2606 — nenhum dado pessoal real é tratado.",
+        "Educational demo on credential exposure checks against public data breaches (HaveIBeenPwned, DeHashed, Intelligence X). All emails shown are fictional and use the RFC-2606 reserved domain — no real personal data is processed.",
       )}
     >
       <Panel title={t("Breaches relevantes", "Relevant breaches")} subtitle={`${BREACHES.length}`} icon={<ShieldAlert className="h-4 w-4" />}>
