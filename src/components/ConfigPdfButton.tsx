@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { Download } from "lucide-react";
 
