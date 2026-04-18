@@ -55,7 +55,36 @@ export default function EdrWorkflowPage() {
     low: INCIDENTS.filter(i => i.severity === "low").length,
   }), []);
 
-  const current = INCIDENTS.find(i => i.id === selected)!;
+  // Detect = all; Triage = signal>=50; Respond = high+critical
+  const visibleIncidents = useMemo(() => {
+    if (stage === "triage") return INCIDENTS.filter(i => i.signal >= 50);
+    if (stage === "respond") return INCIDENTS.filter(i => i.severity === "high" || i.severity === "critical");
+    return INCIDENTS;
+  }, [stage]);
+
+  const current = visibleIncidents.find(i => i.id === selected) ?? visibleIncidents[0] ?? INCIDENTS[0];
+
+  const stageActions: Record<Stage, string[]> = {
+    detect: [
+      t("Validar sinal contra baseline (Sigma/Yara)", "Validate signal against baseline (Sigma/Yara)"),
+      t("Enriquecer com Threat Intel (MISP, VirusTotal)", "Enrich with Threat Intel (MISP, VirusTotal)"),
+      t("Correlacionar com eventos adjacentes no SIEM", "Correlate with adjacent events in SIEM"),
+      t("Classificar fase MITRE ATT&CK e gravidade", "Classify MITRE ATT&CK phase and severity"),
+    ],
+    triage: [
+      t("Confirmar true-positive vs false-positive", "Confirm true-positive vs false-positive"),
+      t("Recolher triage package: memória, prefetch, eventos", "Collect triage package: memory, prefetch, events"),
+      t("Avaliar impacto: utilizador, dados, lateralização", "Assess impact: user, data, lateral movement"),
+      t("Atribuir severidade final e abrir ticket SOAR", "Assign final severity and open SOAR ticket"),
+    ],
+    respond: [
+      t("Isolar host na rede (network containment)", "Isolate host (network containment)"),
+      t("Bloquear hash/IOC no firewall e proxy", "Block hash/IOC at firewall and proxy"),
+      t("Forçar reset de credenciais comprometidas", "Force reset of compromised credentials"),
+      t("Eradicar artefatos e validar com re-scan", "Eradicate artifacts and validate with re-scan"),
+      t("Documentar post-mortem e lessons learned", "Document post-mortem and lessons learned"),
+    ],
+  };
 
   return (
     <PortfolioShell>
