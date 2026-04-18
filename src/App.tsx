@@ -73,7 +73,15 @@ const DorksPage = lazy(() => import("./pages/osint-center/pages/DorksPage"));
 const MetadataPage = lazy(() => import("./pages/osint-center/pages/MetadataPage"));
 const EmailHarvestingPage = lazy(() => import("./pages/osint-center/pages/EmailHarvestingPage"));
 const IocPage = lazy(() => import("./pages/osint-center/pages/IocPage"));
-const OsintComingSoonPage = lazy(() => import("./pages/osint-center/pages/OsintComingSoonPage"));
+const SslCertsPage = lazy(() => import("./pages/osint-center/pages/SslCertsPage"));
+const AsnBgpPage = lazy(() => import("./pages/osint-center/pages/AsnBgpPage"));
+const SocialNetworksPage = lazy(() => import("./pages/osint-center/pages/SocialNetworksPage"));
+const BreachDataPage = lazy(() => import("./pages/osint-center/pages/BreachDataPage"));
+const MispFeedsPage = lazy(() => import("./pages/osint-center/pages/MispFeedsPage"));
+const MitreAttackPage = lazy(() => import("./pages/osint-center/pages/MitreAttackPage"));
+const OsintReportPage = lazy(() => import("./pages/osint-center/pages/OsintReportPage"));
+const ExposureMapPage = lazy(() => import("./pages/osint-center/pages/ExposureMapPage"));
+const ExecutiveSummaryPage = lazy(() => import("./pages/osint-center/pages/ExecutiveSummaryPage"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -161,19 +169,19 @@ const App = () => (
                   <Route path="/osint-center/dns" element={<DnsWhoisPage />} />
                   <Route path="/osint-center/subdomains" element={<SubdomainsPage />} />
                   <Route path="/osint-center/shodan" element={<ShodanPage />} />
-                  <Route path="/osint-center/ssl" element={<OsintComingSoonPage titlePt="Certificados SSL" titleEn="SSL Certificates" />} />
-                  <Route path="/osint-center/asn" element={<OsintComingSoonPage titlePt="ASN & BGP" titleEn="ASN & BGP" />} />
-                  <Route path="/osint-center/social" element={<OsintComingSoonPage titlePt="Redes Sociais" titleEn="Social Networks" />} />
+                  <Route path="/osint-center/ssl" element={<SslCertsPage />} />
+                  <Route path="/osint-center/asn" element={<AsnBgpPage />} />
+                  <Route path="/osint-center/social" element={<SocialNetworksPage />} />
                   <Route path="/osint-center/email" element={<EmailHarvestingPage />} />
-                  <Route path="/osint-center/breach" element={<OsintComingSoonPage titlePt="Breach Data" titleEn="Breach Data" />} />
+                  <Route path="/osint-center/breach" element={<BreachDataPage />} />
                   <Route path="/osint-center/dorks" element={<DorksPage />} />
                   <Route path="/osint-center/metadata" element={<MetadataPage />} />
                   <Route path="/osint-center/ioc" element={<IocPage />} />
-                  <Route path="/osint-center/misp" element={<OsintComingSoonPage titlePt="MISP Feeds" titleEn="MISP Feeds" />} />
-                  <Route path="/osint-center/mitre" element={<OsintComingSoonPage titlePt="MITRE ATT&CK" titleEn="MITRE ATT&CK" />} />
-                  <Route path="/osint-center/report" element={<OsintComingSoonPage titlePt="Relatório OSINT" titleEn="OSINT Report" />} />
-                  <Route path="/osint-center/exposure" element={<OsintComingSoonPage titlePt="Mapa de Exposição" titleEn="Exposure Map" />} />
-                  <Route path="/osint-center/exec" element={<OsintComingSoonPage titlePt="Executive Summary" titleEn="Executive Summary" />} />
+                  <Route path="/osint-center/misp" element={<MispFeedsPage />} />
+                  <Route path="/osint-center/mitre" element={<MitreAttackPage />} />
+                  <Route path="/osint-center/report" element={<OsintReportPage />} />
+                  <Route path="/osint-center/exposure" element={<ExposureMapPage />} />
+                  <Route path="/osint-center/exec" element={<ExecutiveSummaryPage />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
