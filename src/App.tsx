@@ -34,15 +34,10 @@ const EdrThreatsPage = lazy(() => import("./pages/portfolio/EdrThreatsPage"));
 const NetworkCliPage = lazy(() => import("./pages/portfolio/NetworkCliPage"));
 const VlansSubnetsPage = lazy(() => import("./pages/portfolio/VlansSubnetsPage"));
 const PortHardeningPage = lazy(() => import("./pages/portfolio/PortHardeningPage"));
-const OsintDomainsPage = lazy(() => import("./pages/portfolio/OsintDomainsPage"));
-const OsintMetadataPage = lazy(() => import("./pages/portfolio/OsintMetadataPage"));
 const ArsenalPentestPage = lazy(() => import("./pages/portfolio/ArsenalPentestPage"));
 const ArsenalLogsPage = lazy(() => import("./pages/portfolio/ArsenalLogsPage"));
 const CveLabPage = lazy(() => import("./pages/portfolio/CveLabPage"));
-const ThreatIntelPage = lazy(() => import("./pages/portfolio/ThreatIntelPage"));
-const Iso27001Page = lazy(() => import("./pages/portfolio/grc/Iso27001Page"));
-const NistPage = lazy(() => import("./pages/portfolio/grc/NistPage"));
-const RiskRegisterPage = lazy(() => import("./pages/portfolio/grc/RiskRegisterPage"));
+const RedirectNotice = lazy(() => import("./shared/components/RedirectNotice"));
 
 /* SecOps advanced */
 const SiemDashboardPage = lazy(() => import("./pages/portfolio/SiemDashboardPage"));
@@ -139,15 +134,15 @@ const App = () => (
                   <Route path="/portfolio/network/cli" element={<NetworkCliPage />} />
                   <Route path="/portfolio/network/vlans" element={<VlansSubnetsPage />} />
                   <Route path="/portfolio/network/portsec" element={<PortHardeningPage />} />
-                  <Route path="/portfolio/osint/domains" element={<OsintDomainsPage />} />
-                  <Route path="/portfolio/osint/metadata" element={<OsintMetadataPage />} />
+                  <Route path="/portfolio/osint/domains" element={<RedirectNotice to="/osint-center/dns" centerPt="OSINT Center" centerEn="OSINT Center" />} />
+                  <Route path="/portfolio/osint/metadata" element={<RedirectNotice to="/osint-center/metadata" centerPt="OSINT Center" centerEn="OSINT Center" />} />
                   <Route path="/portfolio/arsenal/pentest" element={<ArsenalPentestPage />} />
                   <Route path="/portfolio/arsenal/logs" element={<ArsenalLogsPage />} />
                   <Route path="/portfolio/arsenal/cve-lab" element={<CveLabPage />} />
-                  <Route path="/portfolio/recon/threat-intel" element={<ThreatIntelPage />} />
-                  <Route path="/portfolio/grc/iso27001" element={<Iso27001Page />} />
-                  <Route path="/portfolio/grc/nist" element={<NistPage />} />
-                  <Route path="/portfolio/grc/risk-register" element={<RiskRegisterPage />} />
+                  <Route path="/portfolio/recon/threat-intel" element={<RedirectNotice to="/osint-center/ioc" centerPt="OSINT Center" centerEn="OSINT Center" />} />
+                  <Route path="/portfolio/grc/iso27001" element={<RedirectNotice to="/grc-center/iso27001" centerPt="GRC Center" centerEn="GRC Center" />} />
+                  <Route path="/portfolio/grc/nist" element={<RedirectNotice to="/grc-center/nist" centerPt="GRC Center" centerEn="GRC Center" />} />
+                  <Route path="/portfolio/grc/risk-register" element={<RedirectNotice to="/grc-center/risk-register" centerPt="GRC Center" centerEn="GRC Center" />} />
                   <Route path="/portfolio/siem/dashboard" element={<SiemDashboardPage />} />
                   <Route path="/portfolio/vulnmgmt" element={<VulnMgmtPage />} />
                   <Route path="/portfolio/ir/timeline" element={<IncidentTimelinePage />} />
