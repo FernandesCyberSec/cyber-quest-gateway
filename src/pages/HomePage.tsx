@@ -63,7 +63,7 @@ export default function HomePage() {
               <span className="text-[10px] uppercase tracking-[0.18em] text-primary font-mono">
                 {t("Projetos", "Projects")}
               </span>
-              <span className="inline-flex items-center gap-1 text-[10px] text-emerald-400 font-mono">
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
                 <Activity className="h-2.5 w-2.5" /> LIVE
               </span>
             </div>
