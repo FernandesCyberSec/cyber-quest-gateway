@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { forwardRef, ReactNode } from "react";
 import { OsintShell } from "../OsintLayout";
 import { LiveHeader } from "@/pages/portfolio/components/LiveHeader";
 import { PageHeader } from "@/pages/portfolio/components/Panel";
@@ -41,18 +41,21 @@ export function severityClass(level: string): string {
   return "text-muted-foreground border-border bg-secondary/40";
 }
 
-/** Tiny pill badge — re-used across OSINT subpages. */
-export function Pill({ text, level }: { text: string; level?: string }) {
-  return (
-    <span
-      className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
-        level ? severityClass(level) : "text-muted-foreground border-border bg-secondary/40"
-      }`}
-    >
-      {text}
-    </span>
-  );
-}
+/** Tiny pill badge — re-used across OSINT subpages. forwardRef so it can be a Tooltip/Popover trigger child. */
+export const Pill = forwardRef<HTMLSpanElement, { text: string; level?: string; className?: string }>(
+  function Pill({ text, level, className }, ref) {
+    return (
+      <span
+        ref={ref}
+        className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
+          level ? severityClass(level) : "text-muted-foreground border-border bg-secondary/40"
+        } ${className ?? ""}`}
+      >
+        {text}
+      </span>
+    );
+  },
+);
 
 /** Export rows to CSV (client-side, zero deps). */
 export function downloadCsv(filename: string, rows: Array<Record<string, string | number>>) {

@@ -61,6 +61,8 @@ const AwarenessCenterPage = lazy(() => import("./pages/grc-center/AwarenessCente
 const CheckerCenterPage = lazy(() => import("./pages/grc-center/CheckerCenterPage"));
 const ExecutiveDashboardPage = lazy(() => import("./pages/grc-center/ExecutiveDashboardPage"));
 const FrameworkComparatorPage = lazy(() => import("./pages/grc-center/FrameworkComparatorPage"));
+const AuditTrailPage = lazy(() => import("./pages/grc-center/AuditTrailPage"));
+const GenerateReportPage = lazy(() => import("./pages/grc-center/GenerateReportPage"));
 
 /* OSINT Center */
 const OsintCenterIndex = lazy(() => import("./pages/osint-center/OsintCenterIndex"));
@@ -152,8 +154,8 @@ const App = () => (
                   <Route path="/grc-center/awareness" element={<AwarenessCenterPage />} />
                   <Route path="/grc-center/checker" element={<CheckerCenterPage />} />
                   <Route path="/grc-center/executive" element={<ExecutiveDashboardPage />} />
-                  <Route path="/grc-center/audit" element={<ExecutiveDashboardPage />} />
-                  <Route path="/grc-center/report" element={<ExecutiveDashboardPage />} />
+                  <Route path="/grc-center/audit" element={<AuditTrailPage />} />
+                  <Route path="/grc-center/report" element={<GenerateReportPage />} />
                   <Route path="/grc-center/comparator" element={<FrameworkComparatorPage />} />
                   <Route path="/osint-center" element={<OsintCenterIndex />} />
                   <Route path="/osint-center/dns" element={<DnsWhoisPage />} />
