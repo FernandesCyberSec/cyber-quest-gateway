@@ -1,10 +1,10 @@
-import { ReactNode, useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { ReactNode, useCallback, useMemo, useState, memo } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Activity, ShieldAlert, Network, Cable, Lock,
   Search, FileSearch, Wrench, ScrollText, ChevronDown,
   Radar, Bug, ClipboardCheck, FileBarChart, ShieldCheck,
-  Database, Clock,
+  Database, Clock, Crosshair, Swords, Skull, FileCode2,
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -19,7 +19,7 @@ const GROUPS: Group[] = [
       { to: "/portfolio/edr/workflow",     labelPt: "Workflow de Resposta", labelEn: "Response Workflow", icon: Activity },
       { to: "/portfolio/edr/threats",      labelPt: "Deteção de Ameaças", labelEn: "Threat Detection",   icon: ShieldAlert },
       { to: "/portfolio/siem/dashboard",   labelPt: "SIEM Dashboard",     labelEn: "SIEM Dashboard",     icon: Database },
-      { to: "/portfolio/ir/timeline",      labelPt: "IR Timeline",        labelEn: "IR Timeline",        icon: Clock },
+      { to: "/portfolio/ir/timeline",      labelPt: "Timeline de IR",     labelEn: "IR Timeline",        icon: Clock },
     ],
   },
   {
@@ -31,7 +31,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: "recon", labelPt: "Reconnaissance", labelEn: "Reconnaissance", icon: Search,
+    id: "recon", labelPt: "Reconhecimento", labelEn: "Reconnaissance", icon: Search,
     subs: [
       { to: "/portfolio/osint/domains",       labelPt: "Ferramentas OSINT",     labelEn: "OSINT Tools",          icon: Search },
       { to: "/portfolio/osint/metadata",      labelPt: "Análise de Metadados",  labelEn: "Metadata Analysis",    icon: FileSearch },
@@ -39,12 +39,13 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: "offsec", labelPt: "Offensive Security", labelEn: "Offensive Security", icon: Wrench,
+    // PT cyber community commonly says "OffSec" / "Pentest" / "Red Team"
+    id: "offsec", labelPt: "OffSec & Pentest", labelEn: "Offensive Security", icon: Swords,
     subs: [
-      { to: "/portfolio/arsenal/pentest",  labelPt: "Arsenal de Ferramentas", labelEn: "Tool Arsenal",   icon: Wrench },
-      { to: "/portfolio/arsenal/cve-lab",  labelPt: "CVE Lab",                labelEn: "CVE Lab",        icon: Bug },
-      { to: "/portfolio/vulnmgmt",         labelPt: "Vulnerability Mgmt",     labelEn: "Vulnerability Mgmt", icon: Bug },
-      { to: "/portfolio/arsenal/logs",     labelPt: "Análise de Logs",        labelEn: "Log Analysis",   icon: ScrollText },
+      { to: "/portfolio/arsenal/pentest",  labelPt: "Arsenal de Pentest",     labelEn: "Pentest Arsenal",      icon: Crosshair },
+      { to: "/portfolio/arsenal/cve-lab",  labelPt: "Laboratório de CVEs",    labelEn: "CVE Lab",              icon: Skull },
+      { to: "/portfolio/vulnmgmt",         labelPt: "Gestão de Vulnerabilidades", labelEn: "Vulnerability Mgmt", icon: Bug },
+      { to: "/portfolio/arsenal/logs",     labelPt: "Análise de Logs",        labelEn: "Log Analysis",         icon: ScrollText },
     ],
   },
   {
@@ -57,7 +58,7 @@ const GROUPS: Group[] = [
   },
 ];
 
-function GroupItem({
+const GroupItem = memo(function GroupItem({
   group, isOpen, onToggle,
 }: { group: Group; isOpen: boolean; onToggle: () => void }) {
   const { lang } = useLang();
@@ -99,25 +100,29 @@ function GroupItem({
       )}
     </div>
   );
-}
+});
 
 export function PortfolioShell({ children }: { children?: ReactNode }) {
   const { t } = useLang();
-  const path = typeof window !== "undefined" ? window.location.pathname : "";
+  const { pathname } = useLocation();
 
-  // Pick the active group based on current path; defaults to monitoring
-  const activeId =
-    GROUPS.find((g) =>
-      (g.id === "monitoring" && (path.includes("/portfolio/edr") || path.includes("/portfolio/siem") || path.includes("/portfolio/ir"))) ||
-      (g.id === "infra" && path.includes("/portfolio/network")) ||
-      (g.id === "recon" && (path.includes("/portfolio/osint") || path.includes("/portfolio/recon"))) ||
-      (g.id === "offsec" && (path.includes("/portfolio/arsenal") || path.includes("/portfolio/vulnmgmt"))) ||
-      (g.id === "grc" && path.includes("/portfolio/grc")),
-    )?.id ?? "monitoring";
+  const activeId = useMemo(() => {
+    return (
+      GROUPS.find((g) =>
+        (g.id === "monitoring" && (pathname.includes("/portfolio/edr") || pathname.includes("/portfolio/siem") || pathname.includes("/portfolio/ir"))) ||
+        (g.id === "infra" && pathname.includes("/portfolio/network")) ||
+        (g.id === "recon" && (pathname.includes("/portfolio/osint") || pathname.includes("/portfolio/recon"))) ||
+        (g.id === "offsec" && (pathname.includes("/portfolio/arsenal") || pathname.includes("/portfolio/vulnmgmt"))) ||
+        (g.id === "grc" && pathname.includes("/portfolio/grc")),
+      )?.id ?? "monitoring"
+    );
+  }, [pathname]);
 
-  // Single-open accordion — only one group at a time
   const [openId, setOpenId] = useState<string | null>(activeId);
-  const toggle = (id: string) => setOpenId((prev) => (prev === id ? null : id));
+  const toggle = useCallback(
+    (id: string) => setOpenId((prev) => (prev === id ? null : id)),
+    [],
+  );
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
