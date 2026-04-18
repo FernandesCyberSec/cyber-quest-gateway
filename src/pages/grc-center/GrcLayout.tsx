@@ -52,23 +52,24 @@ const GROUPS: Group[] = [
   },
 ];
 
-function GroupItem({ group, defaultOpen }: { group: Group; defaultOpen: boolean }) {
+function GroupItem({
+  group, isOpen, onToggle,
+}: { group: Group; isOpen: boolean; onToggle: () => void }) {
   const { lang } = useLang();
-  const [open, setOpen] = useState(defaultOpen);
   const Icon = group.icon;
   return (
     <div className="select-none">
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={onToggle}
         className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-sm text-foreground/80 hover:text-foreground hover:bg-secondary/50 transition-colors"
-        aria-expanded={open}
+        aria-expanded={isOpen}
       >
         <Icon className="h-4 w-4 text-violet-400" aria-hidden="true" />
         <span className="flex-1 text-left">{lang === "pt" ? group.labelPt : group.labelEn}</span>
-        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
-      {open && (
+      {isOpen && (
         <div className="ml-3 mt-1 mb-1 border-l border-border/60 pl-2 space-y-0.5">
           {group.subs.map((s) => {
             const SI = s.icon;
@@ -98,6 +99,15 @@ function GroupItem({ group, defaultOpen }: { group: Group; defaultOpen: boolean 
 export function GrcShell({ children }: { children?: ReactNode }) {
   const { t } = useLang();
   const path = typeof window !== "undefined" ? window.location.pathname : "";
+
+  // Determine which group contains the active route
+  const activeId =
+    GROUPS.find((g) => g.subs.some((s) => path.startsWith(s.to)))?.id ?? "frameworks";
+
+  // Single-open accordion — only one group at a time
+  const [openId, setOpenId] = useState<string | null>(activeId);
+  const toggle = (id: string) => setOpenId((prev) => (prev === id ? null : id));
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
       <aside
@@ -110,10 +120,9 @@ export function GrcShell({ children }: { children?: ReactNode }) {
           <h2 className="text-sm font-semibold text-foreground">Governance · Risk · Compliance</h2>
         </div>
         <nav className="space-y-1">
-          {GROUPS.map((g) => {
-            const active = path.includes(`/grc-center/${g.subs[0].to.split("/").pop()}`);
-            return <GroupItem key={g.id} group={g} defaultOpen={active || g.id === "frameworks"} />;
-          })}
+          {GROUPS.map((g) => (
+            <GroupItem key={g.id} group={g} isOpen={openId === g.id} onToggle={() => toggle(g.id)} />
+          ))}
         </nav>
       </aside>
       <section className="min-w-0">{children ?? <Outlet />}</section>
