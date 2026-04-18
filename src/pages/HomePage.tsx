@@ -10,7 +10,7 @@ const sections = [
   { icon: Laptop, path: "/kali-parrot", titlePt: "Kali & Parrot", titleEn: "Kali & Parrot", descPt: "Instalação, ferramentas e uso diário", descEn: "Installation, tools and daily use", gradient: "from-emerald-500/20 to-green-500/10" },
   { icon: Wifi, path: "/redes", titlePt: "Segurança de Redes", titleEn: "Network Security", descPt: "Redes, protocolos e segurança", descEn: "Networks, protocols and security", gradient: "from-cyan-500/20 to-sky-500/10" },
   { icon: Search, path: "/osint", titlePt: "OSINT", titleEn: "OSINT", descPt: "Maltego, Shodan, theHarvester e mais", descEn: "Maltego, Shodan, theHarvester and more", gradient: "from-amber-500/20 to-yellow-500/10" },
-  { icon: ClipboardCheck, path: "/grc", titlePt: "GRC", titleEn: "GRC", descPt: "Governance, Risk & Compliance", descEn: "Governance, Risk & Compliance", gradient: "from-violet-500/20 to-indigo-500/10" },
+  { icon: ClipboardCheck, path: "/grc-center", titlePt: "GRC Center", titleEn: "GRC Center", descPt: "ISO 27001, NIST, RGPD, Risk Register", descEn: "ISO 27001, NIST, GDPR, Risk Register", gradient: "from-violet-500/20 to-indigo-500/10" },
   { icon: GraduationCap, path: "/cursos", titlePt: "Cursos Gratuitos", titleEn: "Free Courses", descPt: "CISCO, Google, Microsoft, CNCS", descEn: "CISCO, Google, Microsoft, CNCS", gradient: "from-emerald-500/20 to-teal-500/10" },
 ];
 
@@ -18,8 +18,8 @@ export default function HomePage() {
   const { t } = useLang();
   return (
     <div className="max-w-6xl mx-auto">
-      {/* Hero Section */}
-      <div className="relative mb-12 md:mb-16">
+      {/* Hero — fixed min-height to lock LCP */}
+      <div className="relative mb-12 md:mb-16" style={{ minHeight: 200 }}>
         <div className="relative">
           <div className="flex items-center gap-3 mb-4">
             <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
@@ -29,19 +29,19 @@ export default function HomePage() {
               </span>
             </div>
           </div>
-          
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4" style={{ contentVisibility: 'auto' }}>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
             <span className="text-gradient-cyber">Cyber</span>
             <span className="text-foreground">Start</span>
             <span className="block text-2xl sm:text-3xl md:text-4xl font-semibold text-muted-foreground mt-1">
               Student
             </span>
           </h1>
-          
+
           <p className="text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
             {t(
               "A tua plataforma de cibersegurança. Comandos, quizzes, flashcards e recursos gratuitos num só lugar.",
-              "Your cybersecurity platform. Commands, quizzes, flashcards and free resources in one place."
+              "Your cybersecurity platform. Commands, quizzes, flashcards and free resources in one place.",
             )}
           </p>
         </div>
@@ -50,16 +50,17 @@ export default function HomePage() {
       {/* SecOps Center — Featured Action Card */}
       <Link
         to="/portfolio"
-        className="group relative block mb-6 overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card p-5 md:p-6 card-hover"
+        className="group relative block mb-4 overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card p-5 md:p-6 card-hover"
+        style={{ minHeight: 100 }}
         aria-label={t("Abrir SecOps Center", "Open SecOps Center")}
       >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/15 to-transparent" />
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-primary/15 to-transparent" />
         <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-primary/15 p-3 ring-1 ring-primary/30">
+          <div className="rounded-lg bg-primary/15 p-3 ring-1 ring-primary/30 shrink-0">
             <ShieldCheck className="h-6 w-6 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
               <span className="text-[10px] uppercase tracking-[0.18em] text-primary font-mono">
                 {t("Projetos", "Projects")}
               </span>
@@ -70,8 +71,8 @@ export default function HomePage() {
             <h2 className="text-lg md:text-xl font-bold text-foreground">SecOps Center</h2>
             <p className="text-sm text-muted-foreground">
               {t(
-                "Dashboard de projetos: EDR/XDR, redes, OSINT e arsenal ofensivo.",
-                "Project dashboard: EDR/XDR, networking, OSINT and offensive arsenal.",
+                "Dashboard SOC: EDR/XDR, SIEM, IR Timeline, OSINT, GRC, threat intel.",
+                "SOC dashboard: EDR/XDR, SIEM, IR Timeline, OSINT, GRC, threat intel.",
               )}
             </p>
           </div>
@@ -79,19 +80,81 @@ export default function HomePage() {
         </div>
       </Link>
 
-      {/* Kordelio AI — Featured Action Card (matches SecOps Center style) */}
+      {/* GRC Center — Featured Action Card */}
+      <Link
+        to="/grc-center"
+        className="group relative block mb-6 overflow-hidden rounded-xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 via-card to-card p-5 md:p-6 card-hover"
+        style={{ minHeight: 100 }}
+        aria-label={t("Abrir GRC Center", "Open GRC Center")}
+      >
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-violet-500/15 to-transparent" />
+        <div className="relative flex items-center gap-4">
+          <div className="rounded-lg bg-violet-500/15 p-3 ring-1 ring-violet-500/30 shrink-0">
+            <ClipboardCheck className="h-6 w-6 text-violet-400" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-violet-400 font-mono">
+                {t("Compliance", "Compliance")}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
+                <Activity className="h-2.5 w-2.5" /> LIVE
+              </span>
+            </div>
+            <h2 className="text-lg md:text-xl font-bold text-foreground">GRC Center</h2>
+            <p className="text-sm text-muted-foreground">
+              {t(
+                "ISO 27001, NIST CSF 2.0, RGPD, Risk Register, BIA e Security Awareness.",
+                "ISO 27001, NIST CSF 2.0, GDPR, Risk Register, BIA and Security Awareness.",
+              )}
+            </p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-violet-400 group-hover:translate-x-1 transition-transform" />
+        </div>
+      </Link>
+
+      {/* Section Grid */}
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {sections.map((s) => (
+          <Link
+            key={s.path}
+            to={s.path}
+            className="group relative overflow-hidden rounded-xl border border-border/60 bg-card p-5 md:p-6 card-hover"
+            style={{ minHeight: 168 }}
+          >
+            <div className={`absolute inset-0 bg-gradient-to-br ${s.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+            <div className="relative">
+              <div className="flex items-start justify-between mb-4">
+                <div className="rounded-lg bg-muted/50 p-2.5 group-hover:bg-primary/10 transition-colors duration-200">
+                  <s.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors duration-200" />
+                </div>
+                <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-200" />
+              </div>
+              <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">
+                {t(s.titlePt, s.titleEn)}
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {t(s.descPt, s.descEn)}
+              </p>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {/* Kordelio — placed BELOW OSINT, GRC and Cursos as requested */}
       <Link
         to="/kordelio"
-        className="group relative block mb-6 overflow-hidden rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 via-card to-card p-5 md:p-6 card-hover"
+        className="group relative block mt-6 overflow-hidden rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 via-card to-card p-5 md:p-6 card-hover"
+        style={{ minHeight: 100 }}
         aria-label={t("Abrir IA Kordelio", "Open AI Kordelio")}
       >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-accent/15 to-transparent" />
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-accent/15 to-transparent" />
         <div className="relative flex items-center gap-4">
           <div className="rounded-lg bg-accent/15 p-3 ring-1 ring-accent/30 shrink-0">
             <img src="/icons/kordelio-helmet.png" alt="" width={24} height={24} className="h-6 w-6" loading="lazy" decoding="async" />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
               <span className="text-[10px] uppercase tracking-[0.18em] text-accent font-mono">
                 {t("Assistente IA", "AI Assistant")}
               </span>
@@ -111,38 +174,10 @@ export default function HomePage() {
         </div>
       </Link>
 
-      {/* Section Grid */}
-      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        {sections.map((s) => (
-          <Link
-            key={s.path}
-            to={s.path}
-            className="group relative overflow-hidden rounded-xl border border-border/60 bg-card p-5 md:p-6 card-hover"
-            style={{ minHeight: 168 }}
-          >
-            <div className={`absolute inset-0 bg-gradient-to-br ${s.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-            <div className="relative">
-              <div className="flex items-start justify-between mb-4">
-                <div className="rounded-lg bg-muted/50 p-2.5 group-hover:bg-primary/10 transition-colors duration-300">
-                  <s.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors duration-300" />
-                </div>
-                <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
-              </div>
-              <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">
-                {t(s.titlePt, s.titleEn)}
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t(s.descPt, s.descEn)}
-              </p>
-            </div>
-          </Link>
-        ))}
-      </div>
-
       <p className="text-center text-xs text-muted-foreground pt-6 mt-8 border-t border-border">
         {t(
           "Conteúdo exclusivamente para fins educativos. Em conformidade com os direitos de autor e legislação em vigor.",
-          "Content exclusively for educational purposes. In compliance with copyright and applicable legislation."
+          "Content exclusively for educational purposes. In compliance with copyright and applicable legislation.",
         )}
       </p>
     </div>

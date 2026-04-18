@@ -4,6 +4,7 @@ import {
   Activity, ShieldAlert, Network, Cable, Lock,
   Search, FileSearch, Wrench, ScrollText, ChevronDown,
   Radar, Bug, ClipboardCheck, FileBarChart, ShieldCheck,
+  Database, Clock,
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -12,43 +13,46 @@ type Group = { id: string; labelPt: string; labelEn: string; icon: typeof Activi
 
 const GROUPS: Group[] = [
   {
-    id: "edr", labelPt: "Monitorização", labelEn: "Monitoring", icon: ShieldAlert,
+    id: "monitoring", labelPt: "Monitorização", labelEn: "Monitoring", icon: ShieldAlert,
     subs: [
-      { to: "/portfolio/edr/workflow", labelPt: "EDR/XDR Dashboard", labelEn: "EDR/XDR Dashboard", icon: Activity },
-      { to: "/portfolio/edr/workflow", labelPt: "Workflow de Resposta", labelEn: "Response Workflow", icon: Activity },
-      { to: "/portfolio/edr/threats", labelPt: "Deteção de Ameaças", labelEn: "Threat Detection", icon: ShieldAlert },
+      { to: "/portfolio/edr/workflow",     labelPt: "EDR/XDR Dashboard",  labelEn: "EDR/XDR Dashboard",  icon: Activity },
+      { to: "/portfolio/edr/workflow",     labelPt: "Workflow de Resposta", labelEn: "Response Workflow", icon: Activity },
+      { to: "/portfolio/edr/threats",      labelPt: "Deteção de Ameaças", labelEn: "Threat Detection",   icon: ShieldAlert },
+      { to: "/portfolio/siem/dashboard",   labelPt: "SIEM Dashboard",     labelEn: "SIEM Dashboard",     icon: Database },
+      { to: "/portfolio/ir/timeline",      labelPt: "IR Timeline",        labelEn: "IR Timeline",        icon: Clock },
     ],
   },
   {
-    id: "network", labelPt: "Infraestrutura", labelEn: "Infrastructure", icon: Network,
+    id: "infra", labelPt: "Infraestrutura", labelEn: "Infrastructure", icon: Network,
     subs: [
-      { to: "/portfolio/network/cli", labelPt: "Segurança de Redes", labelEn: "Network Security", icon: Cable },
-      { to: "/portfolio/network/vlans", labelPt: "VLANs & Subnets", labelEn: "VLANs & Subnets", icon: Network },
-      { to: "/portfolio/network/portsec", labelPt: "Hardening", labelEn: "Hardening", icon: Lock },
+      { to: "/portfolio/network/cli",      labelPt: "Segurança de Redes", labelEn: "Network Security", icon: Cable },
+      { to: "/portfolio/network/vlans",    labelPt: "VLANs & Subnets",    labelEn: "VLANs & Subnets",  icon: Network },
+      { to: "/portfolio/network/portsec",  labelPt: "Hardening",          labelEn: "Hardening",        icon: Lock },
     ],
   },
   {
     id: "recon", labelPt: "Reconnaissance", labelEn: "Reconnaissance", icon: Search,
     subs: [
-      { to: "/portfolio/osint/domains", labelPt: "Ferramentas OSINT", labelEn: "OSINT Tools", icon: Search },
-      { to: "/portfolio/osint/metadata", labelPt: "Análise de Metadados", labelEn: "Metadata Analysis", icon: FileSearch },
-      { to: "/portfolio/recon/threat-intel", labelPt: "Threat Intelligence", labelEn: "Threat Intelligence", icon: Radar },
+      { to: "/portfolio/osint/domains",       labelPt: "Ferramentas OSINT",     labelEn: "OSINT Tools",          icon: Search },
+      { to: "/portfolio/osint/metadata",      labelPt: "Análise de Metadados",  labelEn: "Metadata Analysis",    icon: FileSearch },
+      { to: "/portfolio/recon/threat-intel",  labelPt: "Threat Intelligence",   labelEn: "Threat Intelligence",  icon: Radar },
     ],
   },
   {
-    id: "arsenal", labelPt: "Offensive Security", labelEn: "Offensive Security", icon: Wrench,
+    id: "offsec", labelPt: "Offensive Security", labelEn: "Offensive Security", icon: Wrench,
     subs: [
-      { to: "/portfolio/arsenal/pentest", labelPt: "Arsenal de Ferramentas", labelEn: "Tool Arsenal", icon: Wrench },
-      { to: "/portfolio/arsenal/cve-lab", labelPt: "CVE Lab", labelEn: "CVE Lab", icon: Bug },
-      { to: "/portfolio/arsenal/logs", labelPt: "Análise de Logs", labelEn: "Log Analysis", icon: ScrollText },
+      { to: "/portfolio/arsenal/pentest",  labelPt: "Arsenal de Ferramentas", labelEn: "Tool Arsenal",   icon: Wrench },
+      { to: "/portfolio/arsenal/cve-lab",  labelPt: "CVE Lab",                labelEn: "CVE Lab",        icon: Bug },
+      { to: "/portfolio/vulnmgmt",         labelPt: "Vulnerability Mgmt",     labelEn: "Vulnerability Mgmt", icon: Bug },
+      { to: "/portfolio/arsenal/logs",     labelPt: "Análise de Logs",        labelEn: "Log Analysis",   icon: ScrollText },
     ],
   },
   {
     id: "grc", labelPt: "GRC", labelEn: "GRC", icon: ClipboardCheck,
     subs: [
-      { to: "/portfolio/grc/iso27001", labelPt: "ISO 27001", labelEn: "ISO 27001", icon: ShieldCheck },
-      { to: "/portfolio/grc/nist", labelPt: "NIST Framework", labelEn: "NIST Framework", icon: ClipboardCheck },
-      { to: "/portfolio/grc/risk-register", labelPt: "Risk Register", labelEn: "Risk Register", icon: FileBarChart },
+      { to: "/portfolio/grc/iso27001",     labelPt: "ISO 27001",     labelEn: "ISO 27001",       icon: ShieldCheck },
+      { to: "/portfolio/grc/nist",         labelPt: "NIST Framework", labelEn: "NIST Framework", icon: ClipboardCheck },
+      { to: "/portfolio/grc/risk-register", labelPt: "Risk Register", labelEn: "Risk Register",  icon: FileBarChart },
     ],
   },
 ];
@@ -114,12 +118,12 @@ export function PortfolioShell({ children }: { children?: ReactNode }) {
           {GROUPS.map((g) => {
             const active =
               path.includes(`/portfolio/${g.id}`) ||
-              (g.id === "edr" && path.includes("/portfolio/edr")) ||
-              (g.id === "network" && path.includes("/portfolio/network")) ||
+              (g.id === "monitoring" && (path.includes("/portfolio/edr") || path.includes("/portfolio/siem") || path.includes("/portfolio/ir"))) ||
+              (g.id === "infra" && path.includes("/portfolio/network")) ||
               (g.id === "recon" && (path.includes("/portfolio/osint") || path.includes("/portfolio/recon"))) ||
-              (g.id === "arsenal" && path.includes("/portfolio/arsenal")) ||
+              (g.id === "offsec" && (path.includes("/portfolio/arsenal") || path.includes("/portfolio/vulnmgmt"))) ||
               (g.id === "grc" && path.includes("/portfolio/grc"));
-            return <GroupItem key={g.id} group={g} defaultOpen={active || g.id === "edr"} />;
+            return <GroupItem key={g.id} group={g} defaultOpen={active || g.id === "monitoring"} />;
           })}
         </nav>
       </aside>
