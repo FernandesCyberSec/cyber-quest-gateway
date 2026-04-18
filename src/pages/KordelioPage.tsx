@@ -242,7 +242,7 @@ export default function KordelioPage() {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center overflow-hidden">
-            <img src="/icons/kordelio-helmet.png" alt="Kordelio" className="h-8 w-8" width={32} height={32} />
+            <img src="/icons/kordelio-helmet.webp" alt="Kordelio" className="h-8 w-8" width={32} height={32} />
           </div>
           <div>
             <h1 className="text-xl font-bold text-foreground">Kordelio</h1>
@@ -305,7 +305,7 @@ export default function KordelioPage() {
       <div className="flex-1 overflow-y-auto rounded-lg border border-border bg-card p-4 space-y-4 mb-4">
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center gap-3 py-12">
-            <img src="/icons/kordelio-helmet.png" alt="Kordelio" className="h-16 w-16" width={64} height={64} />
+            <img src="/icons/kordelio-helmet.webp" alt="Kordelio" className="h-16 w-16" width={64} height={64} />
             <h2 className="text-lg font-semibold text-foreground">
               {t("Olá! Sou o Kordelio.", "Hello! I'm Kordelio.")}
             </h2>
@@ -331,7 +331,7 @@ export default function KordelioPage() {
         {messages.map((m, i) => (
           <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"} gap-2`}>
             {m.role === "assistant" && (
-              <img src="/icons/kordelio-helmet.png" alt="" className="h-6 w-6 mt-1 shrink-0" width={24} height={24} />
+              <img src="/icons/kordelio-helmet.webp" alt="" className="h-6 w-6 mt-1 shrink-0" width={24} height={24} />
             )}
             <div
               className={`max-w-[85%] rounded-xl px-4 py-3 text-sm ${
@@ -354,7 +354,7 @@ export default function KordelioPage() {
         ))}
         {isLoading && messages[messages.length - 1]?.role === "user" && (
           <div className="flex justify-start gap-2">
-            <img src="/icons/kordelio-helmet.png" alt="" className="h-6 w-6 mt-1 shrink-0" width={24} height={24} />
+            <img src="/icons/kordelio-helmet.webp" alt="" className="h-6 w-6 mt-1 shrink-0" width={24} height={24} />
             <div className="bg-muted rounded-xl px-4 py-3">
               <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
             </div>
