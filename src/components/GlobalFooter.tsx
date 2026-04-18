@@ -11,9 +11,9 @@ export function GlobalFooter() {
     <footer
       role="contentinfo"
       className="border-t border-border/50 bg-card/40 px-4 md:px-8 py-5 text-[11px] leading-relaxed text-muted-foreground text-center"
-      style={{ minHeight: 92 }}
+      style={{ minHeight: 72 }}
     >
-      <div className="max-w-3xl mx-auto space-y-1.5">
+      <div className="max-w-5xl mx-auto space-y-1.5">
         <p>
           {t("Código sob licença ", "Code under ")}
           <a
@@ -26,7 +26,7 @@ export function GlobalFooter() {
           </a>
           {t(".", " License.")}
         </p>
-        <p>
+        <p className="whitespace-nowrap overflow-x-auto">
           {t(
             "Todos os projetos aqui apresentados foram realizados em ambientes controlados (self-hosted labs) em total conformidade com as leis de crimes informáticos e ",
             "All projects shown here were conducted in controlled environments (self-hosted labs) in full compliance with cybercrime laws and ",

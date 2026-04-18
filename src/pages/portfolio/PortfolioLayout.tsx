@@ -15,7 +15,7 @@ const GROUPS: Group[] = [
   {
     id: "monitoring", labelPt: "Monitorização", labelEn: "Monitoring", icon: ShieldAlert,
     subs: [
-      { to: "/portfolio/edr/workflow",     labelPt: "EDR/XDR Dashboard",  labelEn: "EDR/XDR Dashboard",  icon: Activity },
+      { to: "/portfolio/edr/dashboard",    labelPt: "EDR/XDR Dashboard",  labelEn: "EDR/XDR Dashboard",  icon: Activity },
       { to: "/portfolio/edr/workflow",     labelPt: "Workflow de Resposta", labelEn: "Response Workflow", icon: Activity },
       { to: "/portfolio/edr/threats",      labelPt: "Deteção de Ameaças", labelEn: "Threat Detection",   icon: ShieldAlert },
       { to: "/portfolio/siem/dashboard",   labelPt: "SIEM Dashboard",     labelEn: "SIEM Dashboard",     icon: Database },
