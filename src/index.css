@@ -6,53 +6,54 @@
 
 @layer base {
   :root {
-    --background: 222 47% 5%;
-    --foreground: 210 20% 95%;
+    /* SOC/SIEM Dark — #08080a bg / #0c0c0e cards / #1f1f23 borders / #3b82f6 accent */
+    --background: 240 9% 3.5%;
+    --foreground: 210 20% 96%;
 
-    --card: 222 40% 8%;
-    --card-foreground: 210 20% 95%;
+    --card: 240 8% 5%;
+    --card-foreground: 210 20% 96%;
 
-    --popover: 222 40% 8%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 240 8% 5%;
+    --popover-foreground: 210 20% 96%;
 
-    --primary: 152 68% 46%;
-    --primary-foreground: 222 47% 5%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 240 9% 3.5%;
 
-    --secondary: 222 30% 13%;
-    --secondary-foreground: 210 20% 85%;
+    --secondary: 240 6% 10%;
+    --secondary-foreground: 210 20% 88%;
 
-    --muted: 222 25% 11%;
-    --muted-foreground: 215 15% 65%;
+    --muted: 240 6% 9%;
+    --muted-foreground: 215 12% 62%;
 
-    --accent: 199 89% 48%;
-    --accent-foreground: 222 47% 5%;
+    --accent: 152 68% 46%;
+    --accent-foreground: 240 9% 3.5%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 222 20% 14%;
-    --input: 222 20% 14%;
-    --ring: 152 68% 46%;
+    --border: 240 7% 13%;
+    --input: 240 7% 13%;
+    --ring: 217 91% 60%;
 
-    --radius: 0.75rem;
+    --radius: 0.625rem;
 
-    --sidebar-background: 222 47% 4%;
-    --sidebar-foreground: 210 20% 75%;
-    --sidebar-primary: 152 68% 46%;
-    --sidebar-primary-foreground: 222 47% 5%;
-    --sidebar-accent: 222 30% 10%;
-    --sidebar-accent-foreground: 210 20% 90%;
-    --sidebar-border: 222 20% 10%;
-    --sidebar-ring: 152 68% 46%;
+    --sidebar-background: 240 10% 3%;
+    --sidebar-foreground: 210 15% 72%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 240 9% 3.5%;
+    --sidebar-accent: 240 7% 8%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 240 7% 10%;
+    --sidebar-ring: 217 91% 60%;
 
     --warning: 38 92% 50%;
-    --warning-foreground: 222 47% 5%;
+    --warning-foreground: 240 9% 3.5%;
     --cyber-glow: 152 68% 46%;
-    --cyber-blue: 199 89% 48%;
+    --cyber-blue: 217 91% 60%;
     --cyber-purple: 265 60% 58%;
 
-    --surface-glass: 222 40% 8% / 0.6;
-    --surface-elevated: 222 35% 10%;
+    --surface-glass: 240 8% 5% / 0.7;
+    --surface-elevated: 240 7% 7%;
   }
 
   /* Light theme */
