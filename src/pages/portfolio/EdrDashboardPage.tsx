@@ -6,6 +6,7 @@ import { LiveHeader } from "./components/LiveHeader";
 import { LegalNotice } from "./components/LegalNotice";
 import { CountUp } from "./components/CountUp";
 import { useLang } from "@/contexts/LanguageContext";
+import { LazyOnVisible } from "@/shared/components/LazyOnVisible";
 
 const SiemChart = lazy(() => import("./components/charts/SiemLineChart"));
 const SeverityBars = lazy(() => import("./components/charts/SeverityBars"));
@@ -67,17 +68,21 @@ export default function EdrDashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         <Panel title={t("Eventos últimas 24h", "Events last 24h")} icon={<Activity className="h-4 w-4" />}>
           <div style={{ minHeight: 220, height: 220 }}>
-            <Suspense fallback={<div className="h-full w-full animate-pulse rounded-md bg-muted/30" />}>
-              <SiemChart />
-            </Suspense>
+            <LazyOnVisible minHeight={220}>
+              <Suspense fallback={<div className="h-full w-full animate-pulse rounded-md bg-muted/30" />}>
+                <SiemChart />
+              </Suspense>
+            </LazyOnVisible>
           </div>
         </Panel>
 
         <Panel title={t("Severidade dos Alertas", "Alert Severity")} icon={<AlertTriangle className="h-4 w-4" />}>
           <div style={{ minHeight: 220, height: 220 }}>
-            <Suspense fallback={<div className="h-full w-full animate-pulse rounded-md bg-muted/30" />}>
-              <SeverityBars />
-            </Suspense>
+            <LazyOnVisible minHeight={220}>
+              <Suspense fallback={<div className="h-full w-full animate-pulse rounded-md bg-muted/30" />}>
+                <SeverityBars />
+              </Suspense>
+            </LazyOnVisible>
           </div>
         </Panel>
       </div>

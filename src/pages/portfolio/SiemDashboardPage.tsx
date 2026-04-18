@@ -7,6 +7,7 @@ import { LegalNotice } from "./components/LegalNotice";
 import { RemediationDialog } from "@/components/RemediationDialog";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/contexts/LanguageContext";
+import { LazyOnVisible } from "@/shared/components/LazyOnVisible";
 
 // Lazy-load chart to keep initial bundle small
 const SiemChart = lazy(() => import("./components/charts/SiemLineChart"));
@@ -68,9 +69,11 @@ export default function SiemDashboardPage() {
         {/* Chart */}
         <Panel title={t("Eventos últimas 24h", "Events last 24h")} icon={<Activity className="h-4 w-4" />}>
           <div style={{ minHeight: 220, height: 220 }}>
-            <Suspense fallback={<div className="h-full w-full animate-pulse rounded-md bg-muted/30" />}>
-              <SiemChart />
-            </Suspense>
+            <LazyOnVisible minHeight={220}>
+              <Suspense fallback={<div className="h-full w-full animate-pulse rounded-md bg-muted/30" />}>
+                <SiemChart />
+              </Suspense>
+            </LazyOnVisible>
           </div>
         </Panel>
 
