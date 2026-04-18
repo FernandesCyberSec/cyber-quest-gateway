@@ -35,6 +35,7 @@ export const ToolExplainer = memo(function ToolExplainer({
 }: Props) {
   const { t, lang } = useLang();
   const [open, setOpen] = useState(false);
+  const onOpenChange = useCallback((v: boolean) => setOpen(v), []);
 
   const data = explanation ?? TOOL_EXPLANATIONS[toolKey];
   if (!data) {
@@ -45,7 +46,6 @@ export const ToolExplainer = memo(function ToolExplainer({
     return null;
   }
 
-  const onOpenChange = useCallback((v: boolean) => setOpen(v), []);
   const what = lang === "pt" ? data.whatPt : data.whatEn;
   const whatBullets = lang === "pt" ? data.whatBulletsPt : data.whatBulletsEn;
   const prevents = lang === "pt" ? data.preventsPt : data.preventsEn;
