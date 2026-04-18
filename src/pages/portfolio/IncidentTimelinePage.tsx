@@ -79,7 +79,7 @@ export default function IncidentTimelinePage() {
             references={["Falcon Real Time Response"]}
           />
           <RemediationDialog
-            trigger={<Button size="sm" variant="outline" className="font-mono text-[11px]">Suricata → {t("Bloquear IP", "Block IP")}</Body /></Button>}
+            trigger={<Button size="sm" variant="outline" className="font-mono text-[11px]">Suricata → {t("Bloquear IP", "Block IP")}</Button>}
             toolName="Suricata"
             actionPt="Adicionar regra para bloquear IP malicioso"
             actionEn="Add rule to block malicious IP"
