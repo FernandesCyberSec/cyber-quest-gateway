@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const sections = [
@@ -46,6 +46,38 @@ export default function HomePage() {
           </p>
         </div>
       </div>
+
+      {/* SecOps Center — Featured Action Card */}
+      <Link
+        to="/portfolio"
+        className="group relative block mb-6 overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card p-5 md:p-6 card-hover"
+        aria-label={t("Abrir SecOps Center", "Open SecOps Center")}
+      >
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/15 to-transparent" />
+        <div className="relative flex items-center gap-4">
+          <div className="rounded-lg bg-primary/15 p-3 ring-1 ring-primary/30">
+            <ShieldCheck className="h-6 w-6 text-primary" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="text-[10px] uppercase tracking-[0.18em] text-primary font-mono">
+                {t("Projetos", "Projects")}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
+                <Activity className="h-2.5 w-2.5" /> LIVE
+              </span>
+            </div>
+            <h2 className="text-lg md:text-xl font-bold text-foreground">SecOps Center</h2>
+            <p className="text-sm text-muted-foreground">
+              {t(
+                "Dashboard de projetos: EDR/XDR, redes, OSINT e arsenal ofensivo.",
+                "Project dashboard: EDR/XDR, networking, OSINT and offensive arsenal.",
+              )}
+            </p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" />
+        </div>
+      </Link>
 
       {/* Section Grid */}
       <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">

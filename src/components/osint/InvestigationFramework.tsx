@@ -145,7 +145,7 @@ export function InvestigationFramework() {
                 key={reference.label}
                 href={reference.href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="block rounded-lg border border-border/70 px-3 py-3 transition-colors hover:bg-muted/50"
               >
                 <p className="font-mono text-sm font-semibold text-primary">{reference.label}</p>
