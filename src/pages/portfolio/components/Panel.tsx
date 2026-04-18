@@ -54,12 +54,16 @@ export const Panel = forwardRef<HTMLDivElement, PanelProps>(function Panel(
   );
 });
 
-export function PageHeader({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
+type PageHeaderProps = { eyebrow: string; title: string; description: string };
+export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function PageHeader(
+  { eyebrow, title, description },
+  ref,
+) {
   return (
-    <header className="mb-6">
+    <header ref={ref} className="mb-6">
       <div className="text-[10px] uppercase tracking-[0.2em] text-primary mb-2">{eyebrow}</div>
       <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{title}</h1>
       <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{description}</p>
     </header>
   );
-}
+});
