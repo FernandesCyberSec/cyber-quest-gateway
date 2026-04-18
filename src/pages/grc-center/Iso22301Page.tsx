@@ -26,7 +26,7 @@ export default function Iso22301Page() {
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
-      <PageHeader
+      <PageHeader toolKey="iso22301"
         eyebrow="GRC · Business Continuity"
         title="ISO 22301:2019"
         description={t(

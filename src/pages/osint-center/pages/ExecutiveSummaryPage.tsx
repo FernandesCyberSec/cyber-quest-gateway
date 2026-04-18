@@ -25,7 +25,7 @@ export default function ExecutiveSummaryPage() {
   const offset = c - (score / 100) * c;
 
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="executive-summary"
       eyebrow="OSINT · EXECUTIVE"
       title={t("Sumário Executivo", "Executive Summary")}
       description={t(

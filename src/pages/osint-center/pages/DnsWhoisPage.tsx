@@ -24,7 +24,7 @@ const WHOIS = [
 export default function DnsWhoisPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="dns-whois"
       eyebrow="OSINT · RECON"
       title={t("DNS & WHOIS", "DNS & WHOIS")}
       description={t(

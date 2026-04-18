@@ -34,7 +34,7 @@ export default function Iso27001CenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="ISO 27001 Assessment" />
-      <PageHeader
+      <PageHeader toolKey="iso27001"
         eyebrow="ISO 27001:2022"
         title={t("ISO 27001 — Avaliação de Maturidade", "ISO 27001 — Maturity Assessment")}
         description={t("Mapeamento dos 14 domínios Anexo A com gap analysis.", "Mapping of all 14 Annex A domains with gap analysis.")}

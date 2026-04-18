@@ -16,7 +16,7 @@ export default function ExecutiveDashboardPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="Executive Dashboard" />
-      <PageHeader eyebrow="Executive" title={t("Executive Dashboard", "Executive Dashboard")} description={t("Visão sumária para gestão: score, tendências e top riscos.", "Management summary view: score, trends and top risks.")} />
+      <PageHeader toolKey="executive-dashboard" eyebrow="Executive" title={t("Executive Dashboard", "Executive Dashboard")} description={t("Visão sumária para gestão: score, tendências e top riscos.", "Management summary view: score, trends and top risks.")} />
       <div className="grid gap-4 md:grid-cols-3">
         <Panel title={t("Score geral", "Overall score")} icon={<Activity className="h-4 w-4" />} accent="accent">
           <div className="flex flex-col items-center" style={{ minHeight: 180 }}>

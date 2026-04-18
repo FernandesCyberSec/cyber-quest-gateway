@@ -18,7 +18,7 @@ const DORKS = [
 export default function DorksPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="dorks"
       eyebrow="OSINT · INFRA"
       title={t("Google Dorking", "Google Dorking")}
       description={t(

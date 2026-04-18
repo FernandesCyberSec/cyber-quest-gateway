@@ -86,7 +86,7 @@ export default function RiskMatrixPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
-      <PageHeader
+      <PageHeader toolKey="risk-matrix"
         eyebrow="GRC · Risk Management"
         title={t("Matriz de Risco 5×5", "5×5 Risk Matrix")}
         description={t(

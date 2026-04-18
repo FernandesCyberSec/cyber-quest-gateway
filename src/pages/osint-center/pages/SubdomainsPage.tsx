@@ -26,7 +26,7 @@ export default function SubdomainsPage() {
   );
 
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="subdomains"
       eyebrow="OSINT · RECON"
       title={t("Mapeamento de Subdomínios", "Subdomain Mapping")}
       description={t(

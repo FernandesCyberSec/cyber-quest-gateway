@@ -114,7 +114,7 @@ export default function OsintMetadataPage() {
 
   return (
     <PortfolioShell>
-      <PageHeader
+      <PageHeader toolKey="osint-metadata-portfolio"
         eyebrow="OSINT"
         title={t("Análise de Metadados", "Metadata Analysis")}
         description={t(

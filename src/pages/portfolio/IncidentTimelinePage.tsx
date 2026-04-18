@@ -28,7 +28,7 @@ export default function IncidentTimelinePage() {
   return (
     <PortfolioShell>
       <LiveHeader centerName="Incident Response Timeline" />
-      <PageHeader
+      <PageHeader toolKey="ir-timeline"
         eyebrow="IR"
         title={t("Cronologia de Resposta a Incidente", "Incident Response Timeline")}
         description={t(

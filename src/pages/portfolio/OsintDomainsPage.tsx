@@ -39,7 +39,7 @@ export default function OsintDomainsPage() {
 
   return (
     <PortfolioShell>
-      <PageHeader
+      <PageHeader toolKey="osint-domains-portfolio"
         eyebrow="OSINT"
         title={t("Investigação de Domínios", "Domain Investigation")}
         description={t(

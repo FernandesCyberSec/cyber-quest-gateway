@@ -245,7 +245,7 @@ export default function NetworkCliPage() {
 
   return (
     <PortfolioShell>
-      <PageHeader
+      <PageHeader toolKey="network-cli"
         eyebrow={t("Redes — CLI", "Network — CLI")}
         title={t("Configuração de Router/Switch", "Router/Switch Configuration")}
         description={t(

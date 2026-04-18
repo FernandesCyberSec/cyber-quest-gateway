@@ -22,7 +22,7 @@ export default function GdprCenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="RGPD / GDPR" />
-      <PageHeader eyebrow="RGPD UE 2016/679" title={t("RGPD — Conformidade", "GDPR — Compliance")} description={t("Princípios, RAT (Registo de Atividades de Tratamento) e plano CNPD.", "Principles, RoPA and CNPD action plan.")} />
+      <PageHeader toolKey="gdpr" eyebrow="RGPD UE 2016/679" title={t("RGPD — Conformidade", "GDPR — Compliance")} description={t("Princípios, RAT (Registo de Atividades de Tratamento) e plano CNPD.", "Principles, RoPA and CNPD action plan.")} />
       <div className="grid gap-4 md:grid-cols-2">
         <Panel title={t("Princípios RGPD", "GDPR principles")} icon={<Scale className="h-4 w-4" />} accent="accent">
           <ul className="space-y-1 font-mono text-[12px]" style={{ minHeight: 220 }}>

@@ -22,7 +22,7 @@ export default function BiaCenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="Business Impact Analysis" />
-      <PageHeader eyebrow="ISO 22301" title={t("Business Impact Analysis", "Business Impact Analysis")} description={t("Análise de impacto e tempos de recuperação por processo.", "Impact analysis and recovery times per process.")} />
+      <PageHeader toolKey="bia" eyebrow="ISO 22301" title={t("Business Impact Analysis", "Business Impact Analysis")} description={t("Análise de impacto e tempos de recuperação por processo.", "Impact analysis and recovery times per process.")} />
       <div className="grid gap-4 md:grid-cols-2">
         <Panel title={t("RTO vs RPO", "RTO vs RPO")} icon={<Building2 className="h-4 w-4" />} accent="accent">
           <div style={{ height: 240 }}>

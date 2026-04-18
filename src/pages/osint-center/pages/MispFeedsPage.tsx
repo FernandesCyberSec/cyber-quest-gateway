@@ -23,7 +23,7 @@ const EVENTS = [
 export default function MispFeedsPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="misp-feeds"
       eyebrow="OSINT · TI"
       title={t("MISP Feeds", "MISP Feeds")}
       description={t(

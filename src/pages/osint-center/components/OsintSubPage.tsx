@@ -12,17 +12,19 @@ export function OsintSubPage({
   eyebrow,
   title,
   description,
+  toolKey,
   children,
 }: {
   eyebrow: string;
   title: string;
   description: string;
+  toolKey?: string;
   children: ReactNode;
 }) {
   return (
     <OsintShell>
       <LiveHeader centerName="OSINT Operations Center" />
-      <PageHeader eyebrow={eyebrow} title={title} description={description} />
+      <PageHeader eyebrow={eyebrow} title={title} description={description} toolKey={toolKey} />
       <div className="space-y-4">{children}</div>
       <LegalNotice variant="secops" />
     </OsintShell>

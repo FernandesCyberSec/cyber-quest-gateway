@@ -17,7 +17,7 @@ const EMAILS = [
 export default function EmailHarvestingPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="email-harvesting"
       eyebrow="OSINT · PEOPLE"
       title={t("Email Harvesting", "Email Harvesting")}
       description={t(

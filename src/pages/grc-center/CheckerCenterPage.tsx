@@ -23,7 +23,7 @@ export default function CheckerCenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="Compliance Checker" />
-      <PageHeader eyebrow="Multi-framework" title={t("Compliance Checker", "Compliance Checker")} description={t("Checklist combinado ISO 27001 + NIST CSF + RGPD com gap analysis automático.", "Combined ISO 27001 + NIST CSF + GDPR checklist with automatic gap analysis.")} />
+      <PageHeader toolKey="checker" eyebrow="Multi-framework" title={t("Compliance Checker", "Compliance Checker")} description={t("Checklist combinado ISO 27001 + NIST CSF + RGPD com gap analysis automático.", "Combined ISO 27001 + NIST CSF + GDPR checklist with automatic gap analysis.")} />
       <div className="grid gap-4">
         <Panel title={t("Maturidade geral", "Overall maturity")} icon={<BookOpen className="h-4 w-4" />} accent="accent">
           <div className="font-mono text-[12px] mb-2 flex items-center justify-between">

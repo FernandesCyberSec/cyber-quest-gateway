@@ -88,7 +88,7 @@ export default function EdrWorkflowPage() {
 
   return (
     <PortfolioShell>
-      <PageHeader
+      <PageHeader toolKey="edr-workflow"
         eyebrow="EDR / XDR"
         title={t("Workflow de Resposta a Incidentes", "Incident Response Workflow")}
         description={t(

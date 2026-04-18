@@ -55,7 +55,7 @@ export default function AnomalyDetectionPage() {
   return (
     <PortfolioShell>
       <LiveHeader centerName="Anomaly Detection" />
-      <PageHeader
+      <PageHeader toolKey="siem-dashboard"
         eyebrow="SECOPS · UEBA"
         title={t("Detecção de Anomalias", "Anomaly Detection")}
         description={t(

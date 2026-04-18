@@ -18,7 +18,7 @@ const MITRE = ["T1566 Phishing", "T1190 Exploit Public-Facing App", "T1078 Valid
 export default function IocPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="ioc"
       eyebrow="OSINT · TI"
       title={t("Análise de IOC", "IOC Analysis")}
       description={t(

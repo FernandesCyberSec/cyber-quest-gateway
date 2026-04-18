@@ -38,7 +38,7 @@ export default function VulnMgmtPage() {
   return (
     <PortfolioShell>
       <LiveHeader centerName="Vulnerability Management" />
-      <PageHeader
+      <PageHeader toolKey="vuln-mgmt"
         eyebrow="VulnMgmt"
         title={t("Gestão de Vulnerabilidades", "Vulnerability Management")}
         description={t(

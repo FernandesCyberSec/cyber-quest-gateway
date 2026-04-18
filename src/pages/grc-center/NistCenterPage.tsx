@@ -24,7 +24,7 @@ export default function NistCenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="NIST CSF 2.0" />
-      <PageHeader eyebrow="NIST CSF 2.0" title={t("NIST CSF 2.0 — Maturidade", "NIST CSF 2.0 — Maturity")} description={t("Avaliação por função (Govern → Recover) e gap analysis.", "Per-function assessment (Govern → Recover) and gap analysis.")} />
+      <PageHeader toolKey="nist-csf" eyebrow="NIST CSF 2.0" title={t("NIST CSF 2.0 — Maturidade", "NIST CSF 2.0 — Maturity")} description={t("Avaliação por função (Govern → Recover) e gap analysis.", "Per-function assessment (Govern → Recover) and gap analysis.")} />
       <div className="grid gap-4 md:grid-cols-2">
         <Panel title={t("Radar de maturidade", "Maturity radar")} accent="accent">
           <div style={{ height: 260 }}>
