@@ -9,7 +9,7 @@ const sections = [
   { icon: Terminal, path: "/ferramentas", titlePt: "Ferramentas", titleEn: "Tools", descPt: "Nmap, Wireshark, Burp Suite e mais", descEn: "Nmap, Wireshark, Burp Suite and more", gradient: "from-amber-500/20 to-orange-500/10" },
   { icon: Laptop, path: "/kali-parrot", titlePt: "Kali & Parrot", titleEn: "Kali & Parrot", descPt: "Instalação, ferramentas e uso diário", descEn: "Installation, tools and daily use", gradient: "from-emerald-500/20 to-green-500/10" },
   { icon: Wifi, path: "/redes", titlePt: "Segurança de Redes", titleEn: "Network Security", descPt: "Redes, protocolos e segurança", descEn: "Networks, protocols and security", gradient: "from-cyan-500/20 to-sky-500/10" },
-  { icon: Search, path: "/osint", titlePt: "OSINT", titleEn: "OSINT", descPt: "Maltego, Shodan, theHarvester e mais", descEn: "Maltego, Shodan, theHarvester and more", gradient: "from-amber-500/20 to-yellow-500/10" },
+  { icon: Search, path: "/osint", titlePt: "OSINT ferramentas", titleEn: "OSINT tools", descPt: "Maltego, Shodan, theHarvester e mais", descEn: "Maltego, Shodan, theHarvester and more", gradient: "from-amber-500/20 to-yellow-500/10" },
   { icon: ClipboardCheck, path: "/grc", titlePt: "GRC ferramentas", titleEn: "GRC tools", descPt: "ISO 27001, NIST, RGPD, Risk Register", descEn: "ISO 27001, NIST, GDPR, Risk Register", gradient: "from-violet-500/20 to-indigo-500/10" },
   { icon: GraduationCap, path: "/cursos", titlePt: "Cursos Gratuitos", titleEn: "Free Courses", descPt: "CISCO, Google, Microsoft, CNCS", descEn: "CISCO, Google, Microsoft, CNCS", gradient: "from-emerald-500/20 to-teal-500/10" },
 ];
@@ -83,7 +83,7 @@ export default function HomePage() {
       {/* GRC Center — Featured Action Card */}
       <Link
         to="/grc-center"
-        className="group relative block mb-6 overflow-hidden rounded-xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 via-card to-card p-5 md:p-6 card-hover"
+        className="group relative block mb-4 overflow-hidden rounded-xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 via-card to-card p-5 md:p-6 card-hover"
         style={{ minHeight: 100 }}
         aria-label={t("Abrir GRC Center", "Open GRC Center")}
       >
@@ -110,6 +110,39 @@ export default function HomePage() {
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-violet-400 group-hover:translate-x-1 transition-transform" />
+        </div>
+      </Link>
+
+      {/* OSINT Center — Featured Action Card */}
+      <Link
+        to="/osint-center"
+        className="group relative block mb-6 overflow-hidden rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card p-5 md:p-6 card-hover"
+        style={{ minHeight: 100 }}
+        aria-label={t("Abrir OSINT Center", "Open OSINT Center")}
+      >
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-amber-500/15 to-transparent" />
+        <div className="relative flex items-center gap-4">
+          <div className="rounded-lg bg-amber-500/15 p-3 ring-1 ring-amber-500/30 shrink-0">
+            <Search className="h-6 w-6 text-amber-400" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-amber-400 font-mono">
+                {t("Reconhecimento", "Reconnaissance")}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
+                <Activity className="h-2.5 w-2.5" /> LIVE
+              </span>
+            </div>
+            <h2 className="text-lg md:text-xl font-bold text-foreground">OSINT Center</h2>
+            <p className="text-sm text-muted-foreground">
+              {t(
+                "Domínios, metadados, dorks, threat intel — apenas fontes públicas, ambiente de laboratório.",
+                "Domains, metadata, dorks, threat intel — public sources only, lab environment.",
+              )}
+            </p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-amber-400 group-hover:translate-x-1 transition-transform" />
         </div>
       </Link>
 
