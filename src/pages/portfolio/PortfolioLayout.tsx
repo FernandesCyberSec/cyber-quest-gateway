@@ -118,12 +118,12 @@ export function PortfolioShell({ children }: { children?: ReactNode }) {
           {GROUPS.map((g) => {
             const active =
               path.includes(`/portfolio/${g.id}`) ||
-              (g.id === "edr" && path.includes("/portfolio/edr")) ||
-              (g.id === "network" && path.includes("/portfolio/network")) ||
+              (g.id === "monitoring" && (path.includes("/portfolio/edr") || path.includes("/portfolio/siem") || path.includes("/portfolio/ir"))) ||
+              (g.id === "infra" && path.includes("/portfolio/network")) ||
               (g.id === "recon" && (path.includes("/portfolio/osint") || path.includes("/portfolio/recon"))) ||
-              (g.id === "arsenal" && path.includes("/portfolio/arsenal")) ||
+              (g.id === "offsec" && (path.includes("/portfolio/arsenal") || path.includes("/portfolio/vulnmgmt"))) ||
               (g.id === "grc" && path.includes("/portfolio/grc"));
-            return <GroupItem key={g.id} group={g} defaultOpen={active || g.id === "edr"} />;
+            return <GroupItem key={g.id} group={g} defaultOpen={active || g.id === "monitoring"} />;
           })}
         </nav>
       </aside>
