@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, memo, Suspense } from "react";
 import { ShieldCheck, ClipboardCheck, FileBarChart, Scale, Building2, Users, BookOpen, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageHeader, Panel } from "../portfolio/components/Panel";
@@ -7,6 +7,7 @@ import { LiveHeader } from "../portfolio/components/LiveHeader";
 import { LegalNotice } from "../portfolio/components/LegalNotice";
 import { GrcShell } from "./GrcLayout";
 import { AnalyzeNowDialog } from "@/components/AnalyzeNowDialog";
+import { LazyOnVisible } from "@/shared/components";
 import { useLang } from "@/contexts/LanguageContext";
 
 // Lazy charts
@@ -77,33 +78,35 @@ const STATS = [
   { labelPt: "Auditorias",    labelEn: "Audits",     value: 6 },
 ];
 
-function MiniChart({ kind }: { kind: Card["chart"] }) {
+const MiniChart = memo(function MiniChart({ kind }: { kind: Card["chart"] }) {
   const fallback = <div className="h-full w-full animate-pulse rounded-md bg-muted/30" />;
   return (
-    <div style={{ height: 100 }}>
-      <Suspense fallback={fallback}>
-        {kind === "iso" && <IsoDonut compact />}
-        {kind === "nist" && <NistRadar compact />}
-        {kind === "risk" && <RiskHeatmap compact />}
-        {kind === "awareness" && <AwarenessLine compact />}
-        {kind === "bia" && <BiaBars compact />}
-        {kind === "gdpr" && (
-          <div className="h-full flex items-center justify-center font-mono text-[11px] text-muted-foreground">
-            ✅ 18 · ⚠️ 3 · ❌ 2
-          </div>
-        )}
-        {kind === "checker" && (
-          <div className="h-full flex flex-col items-center justify-center gap-1.5 px-3">
-            <div className="w-full h-2 rounded-full bg-secondary overflow-hidden">
-              <div className="h-full bg-violet-500" style={{ width: "67%" }} />
+    <LazyOnVisible minHeight={100} fallback={fallback}>
+      <div style={{ height: 100 }}>
+        <Suspense fallback={fallback}>
+          {kind === "iso" && <IsoDonut compact />}
+          {kind === "nist" && <NistRadar compact />}
+          {kind === "risk" && <RiskHeatmap compact />}
+          {kind === "awareness" && <AwarenessLine compact />}
+          {kind === "bia" && <BiaBars compact />}
+          {kind === "gdpr" && (
+            <div className="h-full flex items-center justify-center font-mono text-[11px] text-muted-foreground">
+              ✅ 18 · ⚠️ 3 · ❌ 2
             </div>
-            <div className="font-mono text-[11px] text-muted-foreground">ISO 27001 · 67%</div>
-          </div>
-        )}
-      </Suspense>
-    </div>
+          )}
+          {kind === "checker" && (
+            <div className="h-full flex flex-col items-center justify-center gap-1.5 px-3">
+              <div className="w-full h-2 rounded-full bg-secondary overflow-hidden">
+                <div className="h-full bg-violet-500" style={{ width: "67%" }} />
+              </div>
+              <div className="font-mono text-[11px] text-muted-foreground">ISO 27001 · 67%</div>
+            </div>
+          )}
+        </Suspense>
+      </div>
+    </LazyOnVisible>
   );
-}
+});
 
 export default function GrcCenterIndex() {
   const { t, lang } = useLang();
