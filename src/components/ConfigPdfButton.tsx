@@ -60,8 +60,6 @@ ${configHtml}
 </body></html>`;
 }
 
-import { forwardRef } from "react";
-
 export const ConfigPdfButton = forwardRef<HTMLButtonElement, { data: ConfigPdfData }>(
   function ConfigPdfButton({ data }, ref) {
     const { t, lang } = useLang();
