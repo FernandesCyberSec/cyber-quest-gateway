@@ -48,6 +48,7 @@ const RiskRegisterPage = lazy(() => import("./pages/portfolio/grc/RiskRegisterPa
 const SiemDashboardPage = lazy(() => import("./pages/portfolio/SiemDashboardPage"));
 const VulnMgmtPage = lazy(() => import("./pages/portfolio/VulnMgmtPage"));
 const IncidentTimelinePage = lazy(() => import("./pages/portfolio/IncidentTimelinePage"));
+const AnomalyDetectionPage = lazy(() => import("./pages/portfolio/AnomalyDetectionPage"));
 
 /* GRC Center */
 const GrcCenterIndex = lazy(() => import("./pages/grc-center/GrcCenterIndex"));
@@ -59,12 +60,17 @@ const BiaCenterPage = lazy(() => import("./pages/grc-center/BiaCenterPage"));
 const AwarenessCenterPage = lazy(() => import("./pages/grc-center/AwarenessCenterPage"));
 const CheckerCenterPage = lazy(() => import("./pages/grc-center/CheckerCenterPage"));
 const ExecutiveDashboardPage = lazy(() => import("./pages/grc-center/ExecutiveDashboardPage"));
+const FrameworkComparatorPage = lazy(() => import("./pages/grc-center/FrameworkComparatorPage"));
 
 /* OSINT Center */
 const OsintCenterIndex = lazy(() => import("./pages/osint-center/OsintCenterIndex"));
 const DnsWhoisPage = lazy(() => import("./pages/osint-center/pages/DnsWhoisPage"));
 const SubdomainsPage = lazy(() => import("./pages/osint-center/pages/SubdomainsPage"));
 const ShodanPage = lazy(() => import("./pages/osint-center/pages/ShodanPage"));
+const DorksPage = lazy(() => import("./pages/osint-center/pages/DorksPage"));
+const MetadataPage = lazy(() => import("./pages/osint-center/pages/MetadataPage"));
+const EmailHarvestingPage = lazy(() => import("./pages/osint-center/pages/EmailHarvestingPage"));
+const IocPage = lazy(() => import("./pages/osint-center/pages/IocPage"));
 const OsintComingSoonPage = lazy(() => import("./pages/osint-center/pages/OsintComingSoonPage"));
 
 const queryClient = new QueryClient({
