@@ -1,4 +1,4 @@
-import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search, ClipboardCheck, Briefcase } from "lucide-react";
+import { BookOpen, Shield, Terminal, Code, Laptop, GraduationCap, Home, Wifi, Search, ClipboardCheck, ShieldCheck } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { useState } from "react";
@@ -65,7 +65,7 @@ export function AppSidebar() {
     { title: t("Redes", "Networks"), url: "/redes", icon: Wifi },
     { title: "GRC", url: "/grc", icon: ClipboardCheck },
     { title: t("Cursos", "Courses"), url: "/cursos", icon: GraduationCap },
-    { title: t("Portfólio (SecOps)", "Portfolio (SecOps)"), url: "/portfolio", icon: Briefcase },
+    { title: "SecOps", url: "/portfolio", icon: ShieldCheck },
   ];
 
   const handleUpdateContent = async () => {
