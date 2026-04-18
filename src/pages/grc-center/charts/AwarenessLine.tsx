@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, Tooltip, CartesianGrid } from "recharts";
 
 const DATA = [
@@ -9,7 +10,7 @@ const DATA = [
   { m: "Abr", rate: 12 },
 ];
 
-export default function AwarenessLine({ compact = false }: { compact?: boolean }) {
+function AwarenessLine({ compact = false }: { compact?: boolean }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <LineChart data={DATA} margin={{ top: 4, right: 4, bottom: 0, left: compact ? -28 : -20 }}>
@@ -22,3 +23,5 @@ export default function AwarenessLine({ compact = false }: { compact?: boolean }
     </ResponsiveContainer>
   );
 }
+
+export default memo(AwarenessLine);

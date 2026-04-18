@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Legend } from "recharts";
 
 const DATA = [
@@ -7,7 +8,7 @@ const DATA = [
   { p: "Email",   rto: 8, rpo: 4 },
 ];
 
-export default function BiaBars({ compact = false }: { compact?: boolean }) {
+function BiaBars({ compact = false }: { compact?: boolean }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={DATA} margin={{ top: 4, right: 4, bottom: 0, left: compact ? -28 : -20 }}>
@@ -21,3 +22,5 @@ export default function BiaBars({ compact = false }: { compact?: boolean }) {
     </ResponsiveContainer>
   );
 }
+
+export default memo(BiaBars);

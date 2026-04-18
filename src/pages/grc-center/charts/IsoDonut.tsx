@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from "recharts";
 
 const DATA = [
@@ -7,7 +8,7 @@ const DATA = [
   { name: "N/A", value: 9, color: "hsl(var(--muted-foreground))" },
 ];
 
-export default function IsoDonut({ compact = false }: { compact?: boolean }) {
+function IsoDonut({ compact = false }: { compact?: boolean }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <PieChart>
@@ -28,3 +29,5 @@ export default function IsoDonut({ compact = false }: { compact?: boolean }) {
     </ResponsiveContainer>
   );
 }
+
+export default memo(IsoDonut);
