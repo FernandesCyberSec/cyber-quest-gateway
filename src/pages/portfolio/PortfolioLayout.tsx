@@ -2,9 +2,7 @@ import { ReactNode, useCallback, useMemo, useState, memo } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Activity, ShieldAlert, Network, Cable, Lock,
-  Search, FileSearch, Wrench, ScrollText, ChevronDown,
-  Radar, Bug, ClipboardCheck, FileBarChart, ShieldCheck,
-  Database, Clock, Crosshair, Swords, Skull, FileCode2,
+  ChevronDown, Bug, Database, Clock, Crosshair, Swords, Skull, ScrollText,
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -13,7 +11,7 @@ type Group = { id: string; labelPt: string; labelEn: string; icon: typeof Activi
 
 const GROUPS: Group[] = [
   {
-    id: "monitoring", labelPt: "Monitorização", labelEn: "Monitoring", icon: ShieldAlert,
+    id: "monitoring", labelPt: "Monitorização & SOC", labelEn: "Monitoring & SOC", icon: ShieldAlert,
     subs: [
       { to: "/portfolio/edr/dashboard",    labelPt: "EDR/XDR Dashboard",  labelEn: "EDR/XDR Dashboard",  icon: Activity },
       { to: "/portfolio/edr/workflow",     labelPt: "Workflow de Resposta", labelEn: "Response Workflow", icon: Activity },
@@ -23,7 +21,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: "infra", labelPt: "Infraestrutura", labelEn: "Infrastructure", icon: Network,
+    id: "infra", labelPt: "Infraestrutura & Redes", labelEn: "Infrastructure & Networks", icon: Network,
     subs: [
       { to: "/portfolio/network/cli",      labelPt: "Segurança de Redes", labelEn: "Network Security", icon: Cable },
       { to: "/portfolio/network/vlans",    labelPt: "VLANs & Subnets",    labelEn: "VLANs & Subnets",  icon: Network },
@@ -31,29 +29,12 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: "recon", labelPt: "Reconhecimento", labelEn: "Reconnaissance", icon: Search,
-    subs: [
-      { to: "/portfolio/osint/domains",       labelPt: "Ferramentas OSINT",     labelEn: "OSINT Tools",          icon: Search },
-      { to: "/portfolio/osint/metadata",      labelPt: "Análise de Metadados",  labelEn: "Metadata Analysis",    icon: FileSearch },
-      { to: "/portfolio/recon/threat-intel",  labelPt: "Threat Intelligence",   labelEn: "Threat Intelligence",  icon: Radar },
-    ],
-  },
-  {
-    // PT cyber community commonly says "OffSec" / "Pentest" / "Red Team"
     id: "offsec", labelPt: "OffSec & Pentest", labelEn: "Offensive Security", icon: Swords,
     subs: [
       { to: "/portfolio/arsenal/pentest",  labelPt: "Arsenal de Pentest",     labelEn: "Pentest Arsenal",      icon: Crosshair },
       { to: "/portfolio/arsenal/cve-lab",  labelPt: "Laboratório de CVEs",    labelEn: "CVE Lab",              icon: Skull },
       { to: "/portfolio/vulnmgmt",         labelPt: "Gestão de Vulnerabilidades", labelEn: "Vulnerability Mgmt", icon: Bug },
       { to: "/portfolio/arsenal/logs",     labelPt: "Análise de Logs",        labelEn: "Log Analysis",         icon: ScrollText },
-    ],
-  },
-  {
-    id: "grc", labelPt: "GRC", labelEn: "GRC", icon: ClipboardCheck,
-    subs: [
-      { to: "/portfolio/grc/iso27001",     labelPt: "ISO 27001",     labelEn: "ISO 27001",       icon: ShieldCheck },
-      { to: "/portfolio/grc/nist",         labelPt: "NIST Framework", labelEn: "NIST Framework", icon: ClipboardCheck },
-      { to: "/portfolio/grc/risk-register", labelPt: "Risk Register", labelEn: "Risk Register",  icon: FileBarChart },
     ],
   },
 ];
@@ -103,7 +84,7 @@ const GroupItem = memo(function GroupItem({
 });
 
 export function PortfolioShell({ children }: { children?: ReactNode }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { pathname } = useLocation();
 
   const activeId = useMemo(() => {
@@ -111,9 +92,7 @@ export function PortfolioShell({ children }: { children?: ReactNode }) {
       GROUPS.find((g) =>
         (g.id === "monitoring" && (pathname.includes("/portfolio/edr") || pathname.includes("/portfolio/siem") || pathname.includes("/portfolio/ir"))) ||
         (g.id === "infra" && pathname.includes("/portfolio/network")) ||
-        (g.id === "recon" && (pathname.includes("/portfolio/osint") || pathname.includes("/portfolio/recon"))) ||
-        (g.id === "offsec" && (pathname.includes("/portfolio/arsenal") || pathname.includes("/portfolio/vulnmgmt"))) ||
-        (g.id === "grc" && pathname.includes("/portfolio/grc")),
+        (g.id === "offsec" && (pathname.includes("/portfolio/arsenal") || pathname.includes("/portfolio/vulnmgmt"))),
       )?.id ?? "monitoring"
     );
   }, [pathname]);
@@ -132,7 +111,7 @@ export function PortfolioShell({ children }: { children?: ReactNode }) {
         aria-label={t("Navegação do portfólio", "Portfolio navigation")}
       >
         <div className="px-2 pb-3 mb-2 border-b border-border/50">
-          <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Portfolio</div>
+          <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">SecOps</div>
           <h2 className="text-sm font-semibold text-foreground">Security Operations</h2>
         </div>
         <nav className="space-y-1">
@@ -140,6 +119,27 @@ export function PortfolioShell({ children }: { children?: ReactNode }) {
             <GroupItem key={g.id} group={g} isOpen={openId === g.id} onToggle={() => toggle(g.id)} />
           ))}
         </nav>
+
+        {/* Cross-references to dedicated centers */}
+        <div className="mt-4 pt-3 border-t border-border/50 space-y-1">
+          <div className="px-2 pb-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            {lang === "pt" ? "Centros dedicados" : "Dedicated centers"}
+          </div>
+          <NavLink
+            to="/grc-center"
+            className="flex items-center gap-2 rounded-md px-3 py-1.5 text-[13px] text-violet-300/90 hover:text-violet-200 hover:bg-violet-500/10 transition"
+          >
+            <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>GRC Center</span>
+          </NavLink>
+          <NavLink
+            to="/osint-center"
+            className="flex items-center gap-2 rounded-md px-3 py-1.5 text-[13px] text-amber-300/90 hover:text-amber-200 hover:bg-amber-500/10 transition"
+          >
+            <Crosshair className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>OSINT Center</span>
+          </NavLink>
+        </div>
       </aside>
       <section className="min-w-0">{children ?? <Outlet />}</section>
     </div>
