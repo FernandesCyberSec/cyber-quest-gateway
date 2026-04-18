@@ -1,8 +1,10 @@
-import { Activity, Network, Search, Wrench, ArrowRight, ShieldCheck, ClipboardCheck, Radar } from "lucide-react";
+import { Activity, Network, Search, Wrench, ArrowRight, ShieldCheck, ClipboardCheck, Radar, Database, Bug, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageHeader, Panel } from "./components/Panel";
 import { PortfolioShell } from "./PortfolioLayout";
 import { CountUp } from "./components/CountUp";
+import { LiveHeader } from "./components/LiveHeader";
+import { LegalNotice } from "./components/LegalNotice";
 import { useLang } from "@/contexts/LanguageContext";
 
 type Card = {
@@ -18,98 +20,56 @@ const CARDS: Card[] = [
   {
     to: "/portfolio/edr/workflow", icon: Activity, scope: "Host",
     tools: ["CrowdStrike", "Wazuh", "Sigma"],
-    pt: {
-      title: "Monitorização EDR/XDR",
-      desc: "Pipeline Detect → Triage → Respond com severidade e MITRE ATT&CK.",
-      outcome: "Relatório de incidente gerado e contenção aplicada.",
-      metrics: "127 alertas processados · 3 incidentes contidos · MTTD 4 min",
-    },
-    en: {
-      title: "EDR/XDR Monitoring",
-      desc: "Detect → Triage → Respond pipeline with severity and MITRE ATT&CK.",
-      outcome: "Incident report generated and containment applied.",
-      metrics: "127 alerts processed · 3 incidents contained · MTTD 4 min",
-    },
+    pt: { title: "Monitorização EDR/XDR", desc: "Pipeline Detect → Triage → Respond com severidade e MITRE ATT&CK.", outcome: "Relatório de incidente gerado e contenção aplicada.", metrics: "127 alertas · 3 incidentes contidos · MTTD 4 min" },
+    en: { title: "EDR/XDR Monitoring",  desc: "Detect → Triage → Respond pipeline with severity and MITRE ATT&CK.",   outcome: "Incident report generated and containment applied.",   metrics: "127 alerts · 3 incidents contained · MTTD 4 min" },
   },
   {
     to: "/portfolio/network/cli", icon: Network, scope: "Network",
     tools: ["Cisco IOS", "VLAN", "Port-Security"],
-    pt: {
-      title: "Segurança de Redes",
-      desc: "Simulador Cisco IOS, VLANs, subnets e port-security em laboratório.",
-      outcome: "Hardening L2 validado em laboratório.",
-      metrics: "12 VLANs configuradas · port-security em 48 portas · 0 violações",
-    },
-    en: {
-      title: "Network Security",
-      desc: "Cisco IOS simulator, VLANs, subnets and port-security in lab.",
-      outcome: "L2 hardening validated in lab.",
-      metrics: "12 VLANs configured · port-security on 48 ports · 0 violations",
-    },
+    pt: { title: "Segurança de Redes", desc: "Simulador Cisco IOS, VLANs, subnets e port-security em laboratório.", outcome: "Hardening L2 validado em laboratório.", metrics: "12 VLANs · port-security 48 portas · 0 violações" },
+    en: { title: "Network Security",   desc: "Cisco IOS simulator, VLANs, subnets and port-security in lab.",      outcome: "L2 hardening validated in lab.",       metrics: "12 VLANs · port-security 48 ports · 0 violations" },
   },
   {
     to: "/portfolio/osint/domains", icon: Search, scope: "OSINT",
     tools: ["DNS-over-HTTPS", "RDAP", "EXIF"],
-    pt: {
-      title: "Ferramentas OSINT",
-      desc: "DNS/RDAP reais e parser EXIF local para análise de metadados.",
-      outcome: "Footprint de domínios e fugas de metadados identificadas.",
-      metrics: "43 domínios analisados · 7 fugas de metadados encontradas",
-    },
-    en: {
-      title: "OSINT Tools",
-      desc: "Real DNS/RDAP and local EXIF metadata parser.",
-      outcome: "Domain footprint and metadata leaks identified.",
-      metrics: "43 domains analyzed · 7 metadata leaks found",
-    },
+    pt: { title: "Ferramentas OSINT", desc: "DNS/RDAP reais e parser EXIF local para análise de metadados.", outcome: "Footprint de domínios e fugas de metadados identificadas.", metrics: "43 domínios · 7 fugas de metadados encontradas" },
+    en: { title: "OSINT Tools",       desc: "Real DNS/RDAP and local EXIF metadata parser.",                 outcome: "Domain footprint and metadata leaks identified.",         metrics: "43 domains · 7 metadata leaks found" },
   },
   {
     to: "/portfolio/arsenal/pentest", icon: Wrench, scope: "Host",
     tools: ["Nmap", "Suricata", "Metasploit"],
-    pt: {
-      title: "Arsenal de Ferramentas",
-      desc: "Comandos PTES de pentest e visualizador de logs SIEM-style.",
-      outcome: "Vulnerabilidades documentadas e mitigadas.",
-      metrics: "15 CVEs testados · 8 vulnerabilidades documentadas",
-    },
-    en: {
-      title: "Tool Arsenal",
-      desc: "PTES pentest commands and SIEM-style log viewer.",
-      outcome: "Vulnerabilities documented and mitigated.",
-      metrics: "15 CVEs tested · 8 vulnerabilities documented",
-    },
+    pt: { title: "Arsenal de Ferramentas", desc: "Comandos PTES de pentest e visualizador de logs SIEM-style.", outcome: "Vulnerabilidades documentadas e mitigadas.", metrics: "15 CVEs testados · 8 vulnerabilidades documentadas" },
+    en: { title: "Tool Arsenal",           desc: "PTES pentest commands and SIEM-style log viewer.",            outcome: "Vulnerabilities documented and mitigated.",  metrics: "15 CVEs tested · 8 vulnerabilities documented" },
   },
   {
     to: "/portfolio/grc/iso27001", icon: ClipboardCheck, scope: "Organization",
     tools: ["ISO 27001", "NIST CSF", "RGPD"],
-    pt: {
-      title: "GRC & Compliance",
-      desc: "Avaliação de maturidade ISO 27001 com gap analysis e plano de tratamento.",
-      outcome: "Risk register com 23 controlos avaliados.",
-      metrics: "23 controlos · 4 gaps críticos · maturidade nível 3",
-    },
-    en: {
-      title: "GRC & Compliance",
-      desc: "ISO 27001 maturity assessment with gap analysis and treatment plan.",
-      outcome: "Risk register with 23 controls assessed.",
-      metrics: "23 controls · 4 critical gaps · maturity level 3",
-    },
+    pt: { title: "GRC & Compliance", desc: "Avaliação de maturidade ISO 27001 com gap analysis e plano de tratamento.", outcome: "Risk register com 23 controlos avaliados.", metrics: "23 controlos · 4 gaps críticos · maturidade nível 3" },
+    en: { title: "GRC & Compliance", desc: "ISO 27001 maturity assessment with gap analysis and treatment plan.",       outcome: "Risk register with 23 controls assessed.",  metrics: "23 controls · 4 critical gaps · maturity level 3" },
   },
   {
     to: "/portfolio/recon/threat-intel", icon: Radar, scope: "Network",
     tools: ["MISP", "VirusTotal", "Shodan"],
-    pt: {
-      title: "Threat Intelligence",
-      desc: "Recolha e correlação de IOCs com feeds de threat intel públicos e privados.",
-      outcome: "15 IOCs identificados e partilhados via MISP.",
-      metrics: "15 IOCs · 3 campanhas ativas · TTPs MITRE ATT&CK",
-    },
-    en: {
-      title: "Threat Intelligence",
-      desc: "IOC collection and correlation with public and private threat intel feeds.",
-      outcome: "15 IOCs identified and shared via MISP.",
-      metrics: "15 IOCs · 3 active campaigns · MITRE ATT&CK TTPs",
-    },
+    pt: { title: "Threat Intelligence", desc: "Recolha e correlação de IOCs com feeds de threat intel públicos e privados.", outcome: "15 IOCs identificados e partilhados via MISP.", metrics: "15 IOCs · 3 campanhas ativas · TTPs MITRE ATT&CK" },
+    en: { title: "Threat Intelligence", desc: "IOC collection and correlation with public and private threat intel feeds.", outcome: "15 IOCs identified and shared via MISP.",       metrics: "15 IOCs · 3 active campaigns · MITRE ATT&CK TTPs" },
+  },
+  {
+    to: "/portfolio/siem/dashboard", icon: Database, scope: "Network",
+    tools: ["Elastic SIEM", "Wazuh", "Splunk"],
+    pt: { title: "SIEM Dashboard", desc: "Centralização de eventos via Elastic, Wazuh e Splunk com correlação em tempo real.", outcome: "Detection rules e dashboards operacionais.", metrics: "847 eventos/min · 3 críticos · 12 médios" },
+    en: { title: "SIEM Dashboard", desc: "Event centralization via Elastic, Wazuh and Splunk with real-time correlation.",   outcome: "Operational detection rules and dashboards.", metrics: "847 events/min · 3 critical · 12 medium" },
+  },
+  {
+    to: "/portfolio/vulnmgmt", icon: Bug, scope: "Host",
+    tools: ["OpenVAS", "Nessus", "Nikto"],
+    pt: { title: "Gestão de Vulnerabilidades", desc: "Pipeline de scanning autenticado, triage por CVSS e plano de patching.", outcome: "Vulnerabilidades críticas mitigadas em 72h.", metrics: "127 hosts · 23 CVEs · 4 críticos" },
+    en: { title: "Vulnerability Management",   desc: "Authenticated scanning, CVSS triage and patching plan.",                outcome: "Critical vulnerabilities mitigated in 72h.",  metrics: "127 hosts · 23 CVEs · 4 critical" },
+  },
+  {
+    to: "/portfolio/ir/timeline", icon: Clock, scope: "Host",
+    tools: ["Suricata", "CrowdStrike", "Velociraptor"],
+    pt: { title: "Incident Response Timeline", desc: "Cronologia minuto-a-minuto de um incidente em laboratório isolado.", outcome: "MTTD 2 min · MTTR 90 min · post-mortem documentado.", metrics: "1 host isolado · 6 etapas · severidade High" },
+    en: { title: "Incident Response Timeline", desc: "Minute-by-minute timeline of a lab incident.",                       outcome: "MTTD 2 min · MTTR 90 min · post-mortem documented.",  metrics: "1 host isolated · 6 steps · severity High" },
   },
 ];
 
@@ -123,16 +83,17 @@ const SCOPE_COLOR: Record<Card["scope"], string> = {
 
 type Stat = { labelPt: string; labelEn: string; value: number; suffix?: string; decimals?: number };
 const STATS: Stat[] = [
-  { labelPt: "Projetos Ativos", labelEn: "Active Projects", value: 6 },
-  { labelPt: "Ferramentas", labelEn: "Tools", value: 18 },
-  { labelPt: "CVEs Testados", labelEn: "CVEs Tested", value: 15 },
-  { labelPt: "Uptime", labelEn: "Uptime", value: 99.9, suffix: "%", decimals: 1 },
+  { labelPt: "Projetos Ativos", labelEn: "Active Projects", value: 9 },
+  { labelPt: "Ferramentas",     labelEn: "Tools",           value: 24 },
+  { labelPt: "CVEs Testados",   labelEn: "CVEs Tested",     value: 23 },
+  { labelPt: "Uptime",          labelEn: "Uptime",          value: 99.9, suffix: "%", decimals: 1 },
 ];
 
 export default function PortfolioIndex() {
   const { lang, t } = useLang();
   return (
     <PortfolioShell>
+      <LiveHeader centerName="SecOps Center" />
       <PageHeader
         eyebrow="SecOps Center"
         title={t("Security Operations Dashboard", "Security Operations Dashboard")}
@@ -142,17 +103,10 @@ export default function PortfolioIndex() {
         )}
       />
 
-      {/* Global stats — fixed height to reserve space (no CLS) */}
-      <div
-        className="mb-6 grid grid-cols-2 md:grid-cols-4 gap-3"
-        style={{ minHeight: 92 }}
-      >
+      {/* Global stats — fixed height to reserve space (CLS-safe) */}
+      <div className="mb-6 grid grid-cols-2 md:grid-cols-4 gap-3" style={{ minHeight: 92 }}>
         {STATS.map((s) => (
-          <div
-            key={s.labelEn}
-            className="rounded-xl border border-border/60 bg-card/60 backdrop-blur px-4 py-3 flex flex-col justify-center"
-            style={{ minHeight: 88 }}
-          >
+          <div key={s.labelEn} className="rounded-xl border border-border/60 bg-card/60 backdrop-blur px-4 py-3 flex flex-col justify-center" style={{ minHeight: 88 }}>
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">
               {lang === "pt" ? s.labelPt : s.labelEn}
             </div>
@@ -163,7 +117,7 @@ export default function PortfolioIndex() {
         ))}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {CARDS.map((c) => {
           const I = c.icon;
           const text = lang === "pt" ? c.pt : c.en;
@@ -177,7 +131,6 @@ export default function PortfolioIndex() {
               <Panel title={text.title} icon={<I className="h-4 w-4" />} className="h-full">
                 <p className="text-sm text-muted-foreground">{text.desc}</p>
 
-                {/* Metrics row — fixed height to prevent reflow */}
                 <div
                   className="mt-3 rounded-md border border-border/40 bg-secondary/30 px-2.5 py-1.5 text-[11px] font-mono text-foreground/80"
                   style={{ minHeight: 28 }}
@@ -225,6 +178,8 @@ export default function PortfolioIndex() {
           );
         })}
       </div>
+
+      <LegalNotice variant="secops" />
     </PortfolioShell>
   );
 }
