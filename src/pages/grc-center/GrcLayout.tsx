@@ -1,5 +1,5 @@
-import { ReactNode, useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { ReactNode, useEffect, useState } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   ChevronDown, ShieldCheck, ClipboardCheck, FileBarChart, Grid3x3,
   Workflow, Scale, Building2, Recycle, BookOpen, FileText, Activity,
@@ -98,14 +98,17 @@ function GroupItem({
 
 export function GrcShell({ children }: { children?: ReactNode }) {
   const { t } = useLang();
-  const path = typeof window !== "undefined" ? window.location.pathname : "";
+  const { pathname } = useLocation();
 
-  // Determine which group contains the active route
+  // Determine which group contains the active route — recomputed on navigation
   const activeId =
-    GROUPS.find((g) => g.subs.some((s) => path.startsWith(s.to)))?.id ?? "frameworks";
+    GROUPS.find((g) => g.subs.some((s) => pathname.startsWith(s.to)))?.id ?? "frameworks";
 
-  // Single-open accordion — only one group at a time
+  // Single-open accordion — auto-opens the active group when route changes
   const [openId, setOpenId] = useState<string | null>(activeId);
+  useEffect(() => {
+    setOpenId(activeId);
+  }, [activeId]);
   const toggle = (id: string) => setOpenId((prev) => (prev === id ? null : id));
 
   return (
