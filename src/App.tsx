@@ -48,6 +48,7 @@ const RiskRegisterPage = lazy(() => import("./pages/portfolio/grc/RiskRegisterPa
 const SiemDashboardPage = lazy(() => import("./pages/portfolio/SiemDashboardPage"));
 const VulnMgmtPage = lazy(() => import("./pages/portfolio/VulnMgmtPage"));
 const IncidentTimelinePage = lazy(() => import("./pages/portfolio/IncidentTimelinePage"));
+const AnomalyDetectionPage = lazy(() => import("./pages/portfolio/AnomalyDetectionPage"));
 
 /* GRC Center */
 const GrcCenterIndex = lazy(() => import("./pages/grc-center/GrcCenterIndex"));
@@ -59,12 +60,17 @@ const BiaCenterPage = lazy(() => import("./pages/grc-center/BiaCenterPage"));
 const AwarenessCenterPage = lazy(() => import("./pages/grc-center/AwarenessCenterPage"));
 const CheckerCenterPage = lazy(() => import("./pages/grc-center/CheckerCenterPage"));
 const ExecutiveDashboardPage = lazy(() => import("./pages/grc-center/ExecutiveDashboardPage"));
+const FrameworkComparatorPage = lazy(() => import("./pages/grc-center/FrameworkComparatorPage"));
 
 /* OSINT Center */
 const OsintCenterIndex = lazy(() => import("./pages/osint-center/OsintCenterIndex"));
 const DnsWhoisPage = lazy(() => import("./pages/osint-center/pages/DnsWhoisPage"));
 const SubdomainsPage = lazy(() => import("./pages/osint-center/pages/SubdomainsPage"));
 const ShodanPage = lazy(() => import("./pages/osint-center/pages/ShodanPage"));
+const DorksPage = lazy(() => import("./pages/osint-center/pages/DorksPage"));
+const MetadataPage = lazy(() => import("./pages/osint-center/pages/MetadataPage"));
+const EmailHarvestingPage = lazy(() => import("./pages/osint-center/pages/EmailHarvestingPage"));
+const IocPage = lazy(() => import("./pages/osint-center/pages/IocPage"));
 const OsintComingSoonPage = lazy(() => import("./pages/osint-center/pages/OsintComingSoonPage"));
 
 const queryClient = new QueryClient({
@@ -129,6 +135,7 @@ const App = () => (
                   <Route path="/portfolio/siem/dashboard" element={<SiemDashboardPage />} />
                   <Route path="/portfolio/vulnmgmt" element={<VulnMgmtPage />} />
                   <Route path="/portfolio/ir/timeline" element={<IncidentTimelinePage />} />
+                  <Route path="/portfolio/anomaly" element={<AnomalyDetectionPage />} />
                   <Route path="/grc-center" element={<GrcCenterIndex />} />
                   <Route path="/grc-center/iso27001" element={<Iso27001CenterPage />} />
                   <Route path="/grc-center/nist" element={<NistCenterPage />} />
@@ -147,6 +154,7 @@ const App = () => (
                   <Route path="/grc-center/executive" element={<ExecutiveDashboardPage />} />
                   <Route path="/grc-center/audit" element={<ExecutiveDashboardPage />} />
                   <Route path="/grc-center/report" element={<ExecutiveDashboardPage />} />
+                  <Route path="/grc-center/comparator" element={<FrameworkComparatorPage />} />
                   <Route path="/osint-center" element={<OsintCenterIndex />} />
                   <Route path="/osint-center/dns" element={<DnsWhoisPage />} />
                   <Route path="/osint-center/subdomains" element={<SubdomainsPage />} />
@@ -154,11 +162,11 @@ const App = () => (
                   <Route path="/osint-center/ssl" element={<OsintComingSoonPage titlePt="Certificados SSL" titleEn="SSL Certificates" />} />
                   <Route path="/osint-center/asn" element={<OsintComingSoonPage titlePt="ASN & BGP" titleEn="ASN & BGP" />} />
                   <Route path="/osint-center/social" element={<OsintComingSoonPage titlePt="Redes Sociais" titleEn="Social Networks" />} />
-                  <Route path="/osint-center/email" element={<OsintComingSoonPage titlePt="Email Harvesting" titleEn="Email Harvesting" />} />
+                  <Route path="/osint-center/email" element={<EmailHarvestingPage />} />
                   <Route path="/osint-center/breach" element={<OsintComingSoonPage titlePt="Breach Data" titleEn="Breach Data" />} />
-                  <Route path="/osint-center/dorks" element={<OsintComingSoonPage titlePt="Google Dorks" titleEn="Google Dorks" />} />
-                  <Route path="/osint-center/metadata" element={<OsintComingSoonPage titlePt="Metadados" titleEn="Metadata" />} />
-                  <Route path="/osint-center/ioc" element={<OsintComingSoonPage titlePt="IOC Analysis" titleEn="IOC Analysis" />} />
+                  <Route path="/osint-center/dorks" element={<DorksPage />} />
+                  <Route path="/osint-center/metadata" element={<MetadataPage />} />
+                  <Route path="/osint-center/ioc" element={<IocPage />} />
                   <Route path="/osint-center/misp" element={<OsintComingSoonPage titlePt="MISP Feeds" titleEn="MISP Feeds" />} />
                   <Route path="/osint-center/mitre" element={<OsintComingSoonPage titlePt="MITRE ATT&CK" titleEn="MITRE ATT&CK" />} />
                   <Route path="/osint-center/report" element={<OsintComingSoonPage titlePt="Relatório OSINT" titleEn="OSINT Report" />} />
