@@ -1,16 +1,19 @@
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 
-/** "◉ LIVE  [Center Name]  [datetime] | Ambiente: Laboratório" — fixed-height, CLS-safe. */
-export function LiveHeader({ centerName }: { centerName: string }) {
-  const { t } = useLang();
+/** Isolated clock — only this component re-renders every second. */
+const Clock = memo(function Clock() {
   const [now, setNow] = useState<string>(() => formatNow());
-
   useEffect(() => {
     const id = window.setInterval(() => setNow(formatNow()), 1000);
     return () => window.clearInterval(id);
   }, []);
+  return <span>{now}</span>;
+});
 
+/** "◉ LIVE  [Center Name]  [datetime] | Ambiente: Laboratório" — fixed-height, CLS-safe. */
+function LiveHeaderImpl({ centerName }: { centerName: string }) {
+  const { t } = useLang();
   return (
     <div
       className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-border/60 bg-card/40 px-3 py-2 font-mono text-[11px]"
@@ -25,7 +28,7 @@ export function LiveHeader({ centerName }: { centerName: string }) {
         <span className="text-foreground font-semibold">{centerName}</span>
       </div>
       <div className="text-muted-foreground tabular-nums">
-        <span>{now}</span>
+        <Clock />
         <span className="mx-2">|</span>
         <span>
           {t("Ambiente", "Environment")}: <span className="text-primary">{t("Laboratório", "Lab")}</span>
@@ -34,6 +37,8 @@ export function LiveHeader({ centerName }: { centerName: string }) {
     </div>
   );
 }
+
+export const LiveHeader = memo(LiveHeaderImpl);
 
 function formatNow(): string {
   const d = new Date();
