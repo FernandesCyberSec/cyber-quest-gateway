@@ -3,6 +3,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import {
   Activity, ShieldAlert, Network, Cable, Lock,
   Search, FileSearch, Wrench, ScrollText, ChevronDown,
+  Radar, Bug, ClipboardCheck, FileBarChart, ShieldCheck,
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -11,32 +12,43 @@ type Group = { id: string; labelPt: string; labelEn: string; icon: typeof Activi
 
 const GROUPS: Group[] = [
   {
-    id: "edr", labelPt: "Monitorização (EDR/XDR)", labelEn: "Monitoring (EDR/XDR)", icon: ShieldAlert,
+    id: "edr", labelPt: "Monitorização", labelEn: "Monitoring", icon: ShieldAlert,
     subs: [
+      { to: "/portfolio/edr/workflow", labelPt: "EDR/XDR Dashboard", labelEn: "EDR/XDR Dashboard", icon: Activity },
       { to: "/portfolio/edr/workflow", labelPt: "Workflow de Resposta", labelEn: "Response Workflow", icon: Activity },
       { to: "/portfolio/edr/threats", labelPt: "Deteção de Ameaças", labelEn: "Threat Detection", icon: ShieldAlert },
     ],
   },
   {
-    id: "net", labelPt: "Segurança de Redes", labelEn: "Network Security", icon: Network,
+    id: "network", labelPt: "Infraestrutura", labelEn: "Infrastructure", icon: Network,
     subs: [
-      { to: "/portfolio/network/cli", labelPt: "Configuração de Router/Switch", labelEn: "Router/Switch Config", icon: Cable },
+      { to: "/portfolio/network/cli", labelPt: "Segurança de Redes", labelEn: "Network Security", icon: Cable },
       { to: "/portfolio/network/vlans", labelPt: "VLANs & Subnets", labelEn: "VLANs & Subnets", icon: Network },
-      { to: "/portfolio/network/portsec", labelPt: "Hardening de Portas", labelEn: "Port Hardening", icon: Lock },
+      { to: "/portfolio/network/portsec", labelPt: "Hardening", labelEn: "Hardening", icon: Lock },
     ],
   },
   {
-    id: "osint", labelPt: "Ferramentas OSINT", labelEn: "OSINT Tools", icon: Search,
+    id: "recon", labelPt: "Reconnaissance", labelEn: "Reconnaissance", icon: Search,
     subs: [
-      { to: "/portfolio/osint/domains", labelPt: "Investigação de Domínios", labelEn: "Domain Investigation", icon: Search },
+      { to: "/portfolio/osint/domains", labelPt: "Ferramentas OSINT", labelEn: "OSINT Tools", icon: Search },
       { to: "/portfolio/osint/metadata", labelPt: "Análise de Metadados", labelEn: "Metadata Analysis", icon: FileSearch },
+      { to: "/portfolio/recon/threat-intel", labelPt: "Threat Intelligence", labelEn: "Threat Intelligence", icon: Radar },
     ],
   },
   {
-    id: "arsenal", labelPt: "Arsenal de Ferramentas", labelEn: "Tool Arsenal", icon: Wrench,
+    id: "arsenal", labelPt: "Offensive Security", labelEn: "Offensive Security", icon: Wrench,
     subs: [
-      { to: "/portfolio/arsenal/pentest", labelPt: "Penetration Testing", labelEn: "Penetration Testing", icon: Wrench },
+      { to: "/portfolio/arsenal/pentest", labelPt: "Arsenal de Ferramentas", labelEn: "Tool Arsenal", icon: Wrench },
+      { to: "/portfolio/arsenal/cve-lab", labelPt: "CVE Lab", labelEn: "CVE Lab", icon: Bug },
       { to: "/portfolio/arsenal/logs", labelPt: "Análise de Logs", labelEn: "Log Analysis", icon: ScrollText },
+    ],
+  },
+  {
+    id: "grc", labelPt: "GRC", labelEn: "GRC", icon: ClipboardCheck,
+    subs: [
+      { to: "/portfolio/grc/iso27001", labelPt: "ISO 27001", labelEn: "ISO 27001", icon: ShieldCheck },
+      { to: "/portfolio/grc/nist", labelPt: "NIST Framework", labelEn: "NIST Framework", icon: ClipboardCheck },
+      { to: "/portfolio/grc/risk-register", labelPt: "Risk Register", labelEn: "Risk Register", icon: FileBarChart },
     ],
   },
 ];
@@ -49,7 +61,7 @@ function GroupItem({ group, defaultOpen }: { group: Group; defaultOpen: boolean 
     <div className="select-none">
       <button
         type="button"
-        onClick={() => setOpen(o => !o)}
+        onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-sm text-foreground/80 hover:text-foreground hover:bg-secondary/50 transition"
         aria-expanded={open}
       >
@@ -63,7 +75,7 @@ function GroupItem({ group, defaultOpen }: { group: Group; defaultOpen: boolean 
             const SI = s.icon;
             return (
               <NavLink
-                key={s.to}
+                key={`${s.to}-${s.labelEn}`}
                 to={s.to}
                 className={({ isActive }) =>
                   `flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] transition ${
@@ -90,7 +102,8 @@ export function PortfolioShell({ children }: { children?: ReactNode }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
       <aside
-        className="rounded-xl border border-border/60 bg-card/40 backdrop-blur p-3 h-fit lg:sticky lg:top-20"
+        className="rounded-xl border border-border/60 bg-card/40 backdrop-blur p-3 lg:sticky lg:top-20 lg:self-start"
+        style={{ minHeight: 480 }}
         aria-label={t("Navegação do portfólio", "Portfolio navigation")}
       >
         <div className="px-2 pb-3 mb-2 border-b border-border/50">
@@ -98,9 +111,16 @@ export function PortfolioShell({ children }: { children?: ReactNode }) {
           <h2 className="text-sm font-semibold text-foreground">Security Operations</h2>
         </div>
         <nav className="space-y-1">
-          {GROUPS.map(g => (
-            <GroupItem key={g.id} group={g} defaultOpen={path.includes(`/portfolio/${g.id}`) || g.id === "edr"} />
-          ))}
+          {GROUPS.map((g) => {
+            const active =
+              path.includes(`/portfolio/${g.id}`) ||
+              (g.id === "edr" && path.includes("/portfolio/edr")) ||
+              (g.id === "network" && path.includes("/portfolio/network")) ||
+              (g.id === "recon" && (path.includes("/portfolio/osint") || path.includes("/portfolio/recon"))) ||
+              (g.id === "arsenal" && path.includes("/portfolio/arsenal")) ||
+              (g.id === "grc" && path.includes("/portfolio/grc"));
+            return <GroupItem key={g.id} group={g} defaultOpen={active || g.id === "edr"} />;
+          })}
         </nav>
       </aside>
       <section className="min-w-0">{children ?? <Outlet />}</section>

@@ -35,6 +35,11 @@ const OsintDomainsPage = lazy(() => import("./pages/portfolio/OsintDomainsPage")
 const OsintMetadataPage = lazy(() => import("./pages/portfolio/OsintMetadataPage"));
 const ArsenalPentestPage = lazy(() => import("./pages/portfolio/ArsenalPentestPage"));
 const ArsenalLogsPage = lazy(() => import("./pages/portfolio/ArsenalLogsPage"));
+const CveLabPage = lazy(() => import("./pages/portfolio/CveLabPage"));
+const ThreatIntelPage = lazy(() => import("./pages/portfolio/ThreatIntelPage"));
+const Iso27001Page = lazy(() => import("./pages/portfolio/grc/Iso27001Page"));
+const NistPage = lazy(() => import("./pages/portfolio/grc/NistPage"));
+const RiskRegisterPage = lazy(() => import("./pages/portfolio/grc/RiskRegisterPage"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -87,6 +92,11 @@ const App = () => (
                   <Route path="/portfolio/osint/metadata" element={<OsintMetadataPage />} />
                   <Route path="/portfolio/arsenal/pentest" element={<ArsenalPentestPage />} />
                   <Route path="/portfolio/arsenal/logs" element={<ArsenalLogsPage />} />
+                  <Route path="/portfolio/arsenal/cve-lab" element={<CveLabPage />} />
+                  <Route path="/portfolio/recon/threat-intel" element={<ThreatIntelPage />} />
+                  <Route path="/portfolio/grc/iso27001" element={<Iso27001Page />} />
+                  <Route path="/portfolio/grc/nist" element={<NistPage />} />
+                  <Route path="/portfolio/grc/risk-register" element={<RiskRegisterPage />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
