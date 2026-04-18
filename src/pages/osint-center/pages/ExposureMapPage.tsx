@@ -5,11 +5,11 @@ import { useLang } from "@/contexts/LanguageContext";
 import { OsintSubPage, Pill, downloadCsv } from "../components/OsintSubPage";
 
 const ASSETS = [
-  { asset: "exemplo.com",          category: "Domain",     score: 92, level: "ok"   },
-  { asset: "mail.exemplo.com",     category: "MX",         score: 78, level: "ok"   },
-  { asset: "dev.exemplo.com",      category: "Subdomain",  score: 31, level: "crit" },
-  { asset: "staging.exemplo.com",  category: "Subdomain",  score: 38, level: "crit" },
-  { asset: "vpn.exemplo.com",      category: "Service",    score: 64, level: "warn" },
+  { asset: "example.com",          category: "Domain",     score: 92, level: "ok"   },
+  { asset: "mail.example.com",     category: "MX",         score: 78, level: "ok"   },
+  { asset: "dev.example.com",      category: "Subdomain",  score: 31, level: "crit" },
+  { asset: "staging.example.com",  category: "Subdomain",  score: 38, level: "crit" },
+  { asset: "vpn.example.com",      category: "Service",    score: 64, level: "warn" },
   { asset: "192.168.1.5 (camera)", category: "IoT",        score: 12, level: "crit" },
   { asset: "192.168.1.10 (NAS)",   category: "Storage",    score: 44, level: "warn" },
   { asset: "@j_silva",             category: "Identity",   score: 56, level: "warn" },

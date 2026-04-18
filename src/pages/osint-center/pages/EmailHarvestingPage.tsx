@@ -4,13 +4,14 @@ import { Button } from "@/components/ui/button";
 import { useLang } from "@/contexts/LanguageContext";
 import { OsintSubPage, Pill, downloadCsv } from "../components/OsintSubPage";
 
+// Emails fictícios em domínio reservado RFC-2606 (`example.com`). Não correspondem a contas reais (RGPD art. 4(5)).
 const EMAILS = [
-  { email: "j.silva@exemplo.com",  source: "LinkedIn", breach: "yes" },
-  { email: "m.santos@exemplo.com", source: "Website",  breach: "no" },
-  { email: "admin@exemplo.com",    source: "WHOIS",    breach: "yes" },
-  { email: "info@exemplo.com",     source: "Website",  breach: "no" },
-  { email: "rh@exemplo.com",       source: "Hunter.io", breach: "no" },
-  { email: "ceo@exemplo.com",      source: "Crunchbase", breach: "yes" },
+  { email: "persona-alpha@example.com", source: "LinkedIn",   breach: "yes" },
+  { email: "persona-bravo@example.com", source: "Website",    breach: "no" },
+  { email: "admin@example.com",         source: "WHOIS",      breach: "yes" },
+  { email: "info@example.com",          source: "Website",    breach: "no" },
+  { email: "hr@example.com",            source: "Hunter.io",  breach: "no" },
+  { email: "ceo@example.com",           source: "Crunchbase", breach: "yes" },
 ];
 
 export default function EmailHarvestingPage() {
@@ -20,8 +21,8 @@ export default function EmailHarvestingPage() {
       eyebrow="OSINT · PEOPLE"
       title={t("Email Harvesting", "Email Harvesting")}
       description={t(
-        "Recolha de emails corporativos a partir de fontes públicas (theHarvester, Hunter.io, WHOIS). Cruzamento com bases de breach.",
-        "Collection of corporate emails from public sources (theHarvester, Hunter.io, WHOIS). Cross-checked with breach databases.",
+        "Demonstração educativa sobre recolha de emails corporativos a partir de fontes públicas (theHarvester, Hunter.io, WHOIS) e cruzamento com bases de breach. Todos os emails apresentados são fictícios (domínio reservado RFC-2606) — não são tratados dados pessoais reais.",
+        "Educational demo on harvesting corporate emails from public sources (theHarvester, Hunter.io, WHOIS) and cross-checking with breach databases. All emails shown are fictional (RFC-2606 reserved domain) — no real personal data is processed.",
       )}
     >
       <Panel title={t("Emails encontrados", "Found emails")} subtitle={`${EMAILS.length}`} icon={<Mail className="h-4 w-4" />}>

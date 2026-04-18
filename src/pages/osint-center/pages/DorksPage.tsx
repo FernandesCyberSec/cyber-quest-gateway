@@ -5,13 +5,13 @@ import { useLang } from "@/contexts/LanguageContext";
 import { OsintSubPage, Pill, downloadCsv } from "../components/OsintSubPage";
 
 const DORKS = [
-  { q: 'site:exemplo.com filetype:pdf',          desc: "Public documents",        risk: "info" },
+  { q: 'site:example.com filetype:pdf',          desc: "Public documents",        risk: "info" },
   { q: 'intitle:"index of" "backup"',            desc: "Exposed backups",         risk: "crit" },
-  { q: 'inurl:admin login site:exemplo.com',     desc: "Admin panels",            risk: "crit" },
+  { q: 'inurl:admin login site:example.com',     desc: "Admin panels",            risk: "crit" },
   { q: '"password" filetype:txt site:exemplo',   desc: "Plaintext passwords",     risk: "crit" },
-  { q: 'site:exemplo.com ext:sql',               desc: "SQL dumps",               risk: "crit" },
-  { q: 'site:exemplo.com inurl:wp-content',      desc: "WordPress assets",        risk: "warn" },
-  { q: 'site:github.com "exemplo.com" password', desc: "Leaked creds on GitHub",  risk: "crit" },
+  { q: 'site:example.com ext:sql',               desc: "SQL dumps",               risk: "crit" },
+  { q: 'site:example.com inurl:wp-content',      desc: "WordPress assets",        risk: "warn" },
+  { q: 'site:github.com "example.com" password', desc: "Leaked creds on GitHub",  risk: "crit" },
   { q: 'filetype:env "DB_PASSWORD"',             desc: "Exposed .env files",      risk: "crit" },
 ];
 

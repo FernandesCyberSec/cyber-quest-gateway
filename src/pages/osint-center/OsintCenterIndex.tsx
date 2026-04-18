@@ -17,10 +17,10 @@ const METRICS = [
 
 /* ------- Static datasets (zero fetch, zero CLS) ------- */
 const SUBDOMAINS = [
-  { name: "mail.exemplo.com",     type: "A", ip: "192.168.1.1", status: "active" },
-  { name: "vpn.exemplo.com",      type: "A", ip: "192.168.1.2", status: "active" },
-  { name: "dev.exemplo.com",      type: "A", ip: "192.168.1.3", status: "exposed" },
-  { name: "staging.exemplo.com",  type: "A", ip: "192.168.1.4", status: "exposed" },
+  { name: "mail.example.com",     type: "A", ip: "192.168.1.1", status: "active" },
+  { name: "vpn.example.com",      type: "A", ip: "192.168.1.2", status: "active" },
+  { name: "dev.example.com",      type: "A", ip: "192.168.1.3", status: "exposed" },
+  { name: "staging.example.com",  type: "A", ip: "192.168.1.4", status: "exposed" },
 ];
 
 const METADATA = [
@@ -31,11 +31,11 @@ const METADATA = [
 ];
 
 const DORKS = [
-  { q: 'site:exemplo.com filetype:pdf',          desc: "Documentos públicos", risk: "info" },
+  { q: 'site:example.com filetype:pdf',          desc: "Documentos públicos", risk: "info" },
   { q: 'intitle:"index of" "backup"',            desc: "Backups expostos",     risk: "crit" },
-  { q: 'inurl:admin login site:exemplo.com',     desc: "Painéis admin",        risk: "crit" },
+  { q: 'inurl:admin login site:example.com',     desc: "Painéis admin",        risk: "crit" },
   { q: '"password" filetype:txt site:exemplo',   desc: "Passwords",            risk: "crit" },
-  { q: 'site:exemplo.com ext:sql',               desc: "Dumps SQL",            risk: "crit" },
+  { q: 'site:example.com ext:sql',               desc: "Dumps SQL",            risk: "crit" },
 ];
 
 const SOCIAL = [
@@ -49,10 +49,10 @@ const SOCIAL = [
 ];
 
 const EMAILS = [
-  { email: "j.silva@exemplo.com",  source: "LinkedIn", breach: true },
-  { email: "m.santos@exemplo.com", source: "Website",  breach: false },
-  { email: "admin@exemplo.com",    source: "WHOIS",    breach: true },
-  { email: "info@exemplo.com",     source: "Website",  breach: false },
+  { email: "j.silva@example.com",  source: "LinkedIn", breach: true },
+  { email: "m.santos@example.com", source: "Website",  breach: false },
+  { email: "admin@example.com",    source: "WHOIS",    breach: true },
+  { email: "info@example.com",     source: "Website",  breach: false },
 ];
 
 const SHODAN = [
@@ -143,12 +143,12 @@ export default function OsintCenterIndex() {
               toolName="dnsrecon"
               actionPt="Enumerar subdomínios via DNS-over-HTTPS"
               actionEn="Enumerate subdomains via DNS-over-HTTPS"
-              command="dnsrecon -d exemplo.com -t std,brt -D wordlist.txt"
+              command="dnsrecon -d example.com -t std,brt -D wordlist.txt"
               simulatedOutput={[
-                "[+] Performing General Enumeration of Domain: exemplo.com",
-                "[+] mail.exemplo.com  A  192.168.1.1",
-                "[+] vpn.exemplo.com   A  192.168.1.2",
-                "[+] dev.exemplo.com   A  192.168.1.3   [exposed]",
+                "[+] Performing General Enumeration of Domain: example.com",
+                "[+] mail.example.com  A  192.168.1.1",
+                "[+] vpn.example.com   A  192.168.1.2",
+                "[+] dev.example.com   A  192.168.1.3   [exposed]",
                 "[ok] 128 subdomains enumerated in 4.2s",
               ]}
               references={["RFC 1035", "OWASP Recon"]}
@@ -160,9 +160,9 @@ export default function OsintCenterIndex() {
               actionEn="Protect exposed subdomains (dev/staging)"
               command="# 1) Restrict by IP/VPN  2) Disable AXFR  3) Add WAF"
               simulatedOutput={[
-                "[ok] AXFR disabled on ns1.exemplo.com",
-                "[ok] dev.exemplo.com → behind WireGuard VPN",
-                "[ok] staging.exemplo.com → Cloudflare WAF rules applied",
+                "[ok] AXFR disabled on ns1.example.com",
+                "[ok] dev.example.com → behind WireGuard VPN",
+                "[ok] staging.example.com → Cloudflare WAF rules applied",
               ]}
               references={["NIST SP 800-81", "ISO 27001 A.13.1"]}
             />
@@ -350,7 +350,7 @@ export default function OsintCenterIndex() {
               toolName="OSINT Report"
               actionPt="Compilar relatório OSINT formatado"
               actionEn="Compile formatted OSINT report"
-              command="osint-report --target exemplo.com --format pdf"
+              command="osint-report --target example.com --format pdf"
               simulatedOutput={[
                 "[ok] section 1/7 — executive summary compiled",
                 "[ok] section 2/7 — methodology (passive only)",

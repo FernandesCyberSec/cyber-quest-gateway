@@ -13,11 +13,12 @@ const BREACHES = [
   { name: "Twitter scrape", year: 2022, records: "5.4M",   types: "email, phone, handle",      level: "warn" },
 ];
 
+// Emails fictícios em domínio reservado RFC-2606 (`example.com`). Pseudonimizados — não correspondem a contas reais (RGPD art. 4(5)).
 const ACCOUNTS = [
-  { email: "j.silva@exemplo.com",  pwned: 4, sources: "LinkedIn, Adobe, Collection #1, Twitter" },
-  { email: "m.santos@exemplo.com", pwned: 1, sources: "Dropbox" },
-  { email: "admin@exemplo.com",    pwned: 6, sources: "MyFitnessPal, LinkedIn, Adobe, Collection #1, Dropbox, Twitter" },
-  { email: "info@exemplo.com",     pwned: 0, sources: "—" },
+  { email: "persona-alpha@example.com", pwned: 4, sources: "LinkedIn, Adobe, Collection #1, Twitter" },
+  { email: "persona-bravo@example.com", pwned: 1, sources: "Dropbox" },
+  { email: "admin@example.com",         pwned: 6, sources: "MyFitnessPal, LinkedIn, Adobe, Collection #1, Dropbox, Twitter" },
+  { email: "info@example.com",          pwned: 0, sources: "—" },
 ];
 
 export default function BreachDataPage() {
@@ -27,8 +28,8 @@ export default function BreachDataPage() {
       eyebrow="OSINT · PEOPLE"
       title={t("Breach Data", "Breach Data")}
       description={t(
-        "Verificação de credenciais expostas em data breaches públicos (HaveIBeenPwned, DeHashed, Intelligence X). Sem armazenamento local de passwords.",
-        "Credential exposure check against public data breaches (HaveIBeenPwned, DeHashed, Intelligence X). No local password storage.",
+        "Demonstração educativa sobre verificação de credenciais expostas em data breaches públicos (HaveIBeenPwned, DeHashed, Intelligence X). Todos os emails apresentados são fictícios e usam o domínio reservado RFC-2606 — nenhum dado pessoal real é tratado.",
+        "Educational demo on credential exposure checks against public data breaches (HaveIBeenPwned, DeHashed, Intelligence X). All emails shown are fictional and use the RFC-2606 reserved domain — no real personal data is processed.",
       )}
     >
       <Panel title={t("Breaches relevantes", "Relevant breaches")} subtitle={`${BREACHES.length}`} icon={<ShieldAlert className="h-4 w-4" />}>

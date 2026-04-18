@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button";
 import { useLang } from "@/contexts/LanguageContext";
 import { OsintSubPage, Pill, downloadCsv } from "../components/OsintSubPage";
 
+// Dataset 100% fictício e pseudonimizado (RGPD art. 4(5)). Nomes, handles e métricas
+// foram gerados sinteticamente e não correspondem a qualquer pessoa real.
 const PROFILES = [
-  { handle: "@j_silva",      platform: "LinkedIn",  followers: 1240, posts: 87,  exposed: "email, employer" },
-  { handle: "jsilva-dev",    platform: "GitHub",    followers: 312,  posts: 64,  exposed: "23 repos, real name" },
-  { handle: "@jpsilva",      platform: "Twitter/X", followers: 4810, posts: 2103, exposed: "city, work hours" },
-  { handle: "joao.silva.42", platform: "Instagram", followers: 980,  posts: 412, exposed: "GPS, family photos" },
-  { handle: "u/jsilva",      platform: "Reddit",    followers: 0,    posts: 188, exposed: "interests, schedule" },
+  { handle: "@persona-alpha",  platform: "LinkedIn",  followers: 1240, posts: 87,   exposed: "role, employer (synthetic)" },
+  { handle: "persona-bravo",   platform: "GitHub",    followers: 312,  posts: 64,   exposed: "23 repos (synthetic)" },
+  { handle: "@persona-charlie",platform: "Twitter/X", followers: 4810, posts: 2103, exposed: "city, work hours (synthetic)" },
+  { handle: "persona.delta",   platform: "Instagram", followers: 980,  posts: 412,  exposed: "geo-tag, photos (synthetic)" },
+  { handle: "u/persona-echo",  platform: "Reddit",    followers: 0,    posts: 188,  exposed: "interests, schedule (synthetic)" },
 ];
 
 const SUMMARY = [
@@ -31,11 +33,11 @@ export default function SocialNetworksPage() {
       eyebrow="OSINT · PEOPLE"
       title={t("Redes Sociais", "Social Networks")}
       description={t(
-        "Footprinting de pessoas e organizações em plataformas sociais (Sherlock, Maigret, WhatsMyName). Apenas dados públicos, sem login.",
-        "People and organization footprinting across social platforms (Sherlock, Maigret, WhatsMyName). Public data only, no login.",
+        "Footprinting de pessoas e organizações em plataformas sociais (Sherlock, Maigret, WhatsMyName). Conteúdo educativo com perfis 100% fictícios e pseudonimizados — não recolhe nem trata dados pessoais reais (RGPD art. 4(5)).",
+        "People and organization footprinting across social platforms (Sherlock, Maigret, WhatsMyName). Educational content with 100% synthetic, pseudonymized profiles — no real personal data is collected or processed (GDPR art. 4(5)).",
       )}
     >
-      <Panel title={t("Perfis identificados", "Identified profiles")} subtitle={`${PROFILES.length}`} icon={<Users className="h-4 w-4" />}>
+      <Panel title={t("Perfis identificados (sintéticos)", "Identified profiles (synthetic)")} subtitle={`${PROFILES.length}`} icon={<Users className="h-4 w-4" />}>
         <div className="flex justify-end mb-2">
           <Button size="sm" variant="outline" onClick={() => downloadCsv("profiles.csv", PROFILES)}>
             <Download className="h-3.5 w-3.5 mr-1.5" /> CSV

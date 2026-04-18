@@ -24,7 +24,7 @@ const SECTIONS: { key: Section; pt: string; en: string }[] = [
 export default function OsintReportPage() {
   const { t, lang } = useLang();
   const { toast } = useToast();
-  const [target, setTarget] = useState("exemplo.com");
+  const [target, setTarget] = useState("example.com");
   const [analyst, setAnalyst] = useState("OSINT Analyst");
   const [selected, setSelected] = useState<Record<Section, boolean>>({
     summary: true, infra: true, people: true, exposures: true, iocs: true, mitre: true, recommendations: true,
@@ -101,11 +101,11 @@ export default function OsintReportPage() {
           titleEn: "2. Discovered Infrastructure",
           lines: [
             "DNS A/AAAA: 14 records · MX: 6 · NS: 4 · TXT (SPF/DKIM/DMARC): present",
-            t("Subdomínios sensíveis expostos: dev.exemplo.com, staging.exemplo.com (sem auth).",
-              "Sensitive subdomains exposed: dev.exemplo.com, staging.exemplo.com (no auth)."),
+            t("Subdomínios sensíveis expostos: dev.example.com, staging.example.com (sem auth).",
+              "Sensitive subdomains exposed: dev.example.com, staging.example.com (no auth)."),
             "ASN: AS3243 (MEO) · 4 prefixes BGP · RPKI valid",
-            t("Certificados: 6 ativos; 1 auto-assinado (dev); 1 expirado (legacy.exemplo.com).",
-              "Certificates: 6 active; 1 self-signed (dev); 1 expired (legacy.exemplo.com)."),
+            t("Certificados: 6 ativos; 1 auto-assinado (dev); 1 expirado (legacy.example.com).",
+              "Certificates: 6 active; 1 self-signed (dev); 1 expired (legacy.example.com)."),
           ],
         },
         people: {
@@ -115,8 +115,8 @@ export default function OsintReportPage() {
             "23 emails colhidos · 8 únicos · 5 perfis sociais identificados",
             t("Funcionários expostos no LinkedIn: 12 (cargos técnicos identificáveis).",
               "Employees exposed on LinkedIn: 12 (technical roles identifiable)."),
-            t("Padrão de email confirmado: {primeiro}.{último}@exemplo.com",
-              "Confirmed email pattern: {first}.{last}@exemplo.com"),
+            t("Padrão de email confirmado: {primeiro}.{último}@example.com",
+              "Confirmed email pattern: {first}.{last}@example.com"),
           ],
         },
         exposures: {
@@ -158,8 +158,8 @@ export default function OsintReportPage() {
           lines: [
             t("• Restringir dev/staging por VPN (WireGuard) e adicionar WAF.",
               "• Restrict dev/staging via VPN (WireGuard) and add WAF."),
-            t("• Substituir certificado auto-assinado e renovar legacy.exemplo.com.",
-              "• Replace self-signed certificate and renew legacy.exemplo.com."),
+            t("• Substituir certificado auto-assinado e renovar legacy.example.com.",
+              "• Replace self-signed certificate and renew legacy.example.com."),
             t("• Forçar reset de password e MFA para contas em breaches.",
               "• Force password reset and MFA for accounts in breaches."),
             t("• Hardening de IoT (desativar Telnet, autenticação em câmaras, fechar SMB).",

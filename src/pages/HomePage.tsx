@@ -40,8 +40,8 @@ export default function HomePage() {
 
           <p className="text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
             {t(
-              "A tua plataforma de cibersegurança. Comandos, quizzes, flashcards e recursos gratuitos num só lugar.",
-              "Your cybersecurity platform. Commands, quizzes, flashcards and free resources in one place.",
+              "A tua plataforma de cibersegurança.",
+              "Your cybersecurity platform.",
             )}
           </p>
         </div>
