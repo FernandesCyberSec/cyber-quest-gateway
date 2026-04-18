@@ -41,6 +41,22 @@ const Iso27001Page = lazy(() => import("./pages/portfolio/grc/Iso27001Page"));
 const NistPage = lazy(() => import("./pages/portfolio/grc/NistPage"));
 const RiskRegisterPage = lazy(() => import("./pages/portfolio/grc/RiskRegisterPage"));
 
+/* SecOps advanced */
+const SiemDashboardPage = lazy(() => import("./pages/portfolio/SiemDashboardPage"));
+const VulnMgmtPage = lazy(() => import("./pages/portfolio/VulnMgmtPage"));
+const IncidentTimelinePage = lazy(() => import("./pages/portfolio/IncidentTimelinePage"));
+
+/* GRC Center */
+const GrcCenterIndex = lazy(() => import("./pages/grc-center/GrcCenterIndex"));
+const Iso27001CenterPage = lazy(() => import("./pages/grc-center/Iso27001CenterPage"));
+const NistCenterPage = lazy(() => import("./pages/grc-center/NistCenterPage"));
+const RiskRegisterCenterPage = lazy(() => import("./pages/grc-center/RiskRegisterCenterPage"));
+const GdprCenterPage = lazy(() => import("./pages/grc-center/GdprCenterPage"));
+const BiaCenterPage = lazy(() => import("./pages/grc-center/BiaCenterPage"));
+const AwarenessCenterPage = lazy(() => import("./pages/grc-center/AwarenessCenterPage"));
+const CheckerCenterPage = lazy(() => import("./pages/grc-center/CheckerCenterPage"));
+const ExecutiveDashboardPage = lazy(() => import("./pages/grc-center/ExecutiveDashboardPage"));
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -97,6 +113,27 @@ const App = () => (
                   <Route path="/portfolio/grc/iso27001" element={<Iso27001Page />} />
                   <Route path="/portfolio/grc/nist" element={<NistPage />} />
                   <Route path="/portfolio/grc/risk-register" element={<RiskRegisterPage />} />
+                  <Route path="/portfolio/siem/dashboard" element={<SiemDashboardPage />} />
+                  <Route path="/portfolio/vulnmgmt" element={<VulnMgmtPage />} />
+                  <Route path="/portfolio/ir/timeline" element={<IncidentTimelinePage />} />
+                  <Route path="/grc-center" element={<GrcCenterIndex />} />
+                  <Route path="/grc-center/iso27001" element={<Iso27001CenterPage />} />
+                  <Route path="/grc-center/nist" element={<NistCenterPage />} />
+                  <Route path="/grc-center/risk-register" element={<RiskRegisterCenterPage />} />
+                  <Route path="/grc-center/risk-matrix" element={<RiskRegisterCenterPage />} />
+                  <Route path="/grc-center/treatment" element={<RiskRegisterCenterPage />} />
+                  <Route path="/grc-center/gdpr" element={<GdprCenterPage />} />
+                  <Route path="/grc-center/nis2" element={<GdprCenterPage />} />
+                  <Route path="/grc-center/cybercrime" element={<GdprCenterPage />} />
+                  <Route path="/grc-center/bia" element={<BiaCenterPage />} />
+                  <Route path="/grc-center/drp" element={<BiaCenterPage />} />
+                  <Route path="/grc-center/iso22301" element={<BiaCenterPage />} />
+                  <Route path="/grc-center/cis" element={<CheckerCenterPage />} />
+                  <Route path="/grc-center/awareness" element={<AwarenessCenterPage />} />
+                  <Route path="/grc-center/checker" element={<CheckerCenterPage />} />
+                  <Route path="/grc-center/executive" element={<ExecutiveDashboardPage />} />
+                  <Route path="/grc-center/audit" element={<ExecutiveDashboardPage />} />
+                  <Route path="/grc-center/report" element={<ExecutiveDashboardPage />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
