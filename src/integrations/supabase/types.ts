@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_events: {
+        Row: {
+          action: string
+          actor: string
+          created_at: string
+          id: string
+          ip: string | null
+          metadata: Json
+          outcome: Database["public"]["Enums"]["audit_outcome"]
+          target: string
+          user_id: string
+        }
+        Insert: {
+          action: string
+          actor: string
+          created_at?: string
+          id?: string
+          ip?: string | null
+          metadata?: Json
+          outcome?: Database["public"]["Enums"]["audit_outcome"]
+          target: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          actor?: string
+          created_at?: string
+          id?: string
+          ip?: string | null
+          metadata?: Json
+          outcome?: Database["public"]["Enums"]["audit_outcome"]
+          target?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -77,6 +113,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
+      audit_outcome: "success" | "warning" | "failure"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -205,6 +242,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "moderator", "user"],
+      audit_outcome: ["success", "warning", "failure"],
     },
   },
 } as const
