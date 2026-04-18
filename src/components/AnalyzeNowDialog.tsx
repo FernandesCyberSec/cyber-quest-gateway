@@ -118,7 +118,7 @@ export function AnalyzeNowDialog({ accent = "primary" }: { accent?: "primary" | 
         <Tabs defaultValue="device" className="w-full">
           <TabsList className="grid w-full grid-cols-3" style={{ minHeight: 36 }}>
             <TabsTrigger value="device" className="text-xs gap-1.5">
-              <Monitor className="h-3.5 w-3.5" />{t("Dispositivo", "Device")}
+              <Monitor className="h-3.5 w-3.5" />{t("Este dispositivo", "Device")}
             </TabsTrigger>
             <TabsTrigger value="ip" className="text-xs gap-1.5">
               <Server className="h-3.5 w-3.5" />IP
