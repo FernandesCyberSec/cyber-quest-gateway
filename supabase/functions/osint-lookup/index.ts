@@ -91,6 +91,7 @@ Deno.serve(async (req) => {
     ]);
     return json({ kind: "domain", target, dns: { a, aaaa, mx, ns, txt }, rdap });
   } catch (e) {
-    return json({ error: "lookup_failed", detail: String(e) }, 500);
+    console.error("OSINT lookup error:", e);
+    return json({ error: "lookup_failed" }, 500);
   }
 });

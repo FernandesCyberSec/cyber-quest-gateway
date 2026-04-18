@@ -7,7 +7,7 @@ const corsHeaders = {
   "Access-Control-Expose-Headers": "X-Kordelio-Admin",
 };
 
-const ADMIN_PASSWORD = "Er@ um@ v3z O 3spacO";
+const ADMIN_PASSWORD = Deno.env.get("KORDELIO_ADMIN_PASSWORD") ?? "";
 const VALIDATE_ADMIN_ACTION = "validate_admin_password";
 
 type ChatMessage = {
@@ -40,7 +40,7 @@ serve(async (req) => {
     const payload = (await req.json().catch(() => ({}))) as KordelioRequest;
     const messages = Array.isArray(payload.messages) ? payload.messages : [];
     const adminPassword = typeof payload.adminPassword === "string" ? payload.adminPassword : undefined;
-    const isAdmin = adminPassword === ADMIN_PASSWORD;
+    const isAdmin = ADMIN_PASSWORD.length > 0 && adminPassword === ADMIN_PASSWORD;
 
     if (payload.action === VALIDATE_ADMIN_ACTION) {
       return jsonResponse(
@@ -66,8 +66,6 @@ serve(async (req) => {
 
 MODO ADMINISTRADOR ATIVO — O utilizador autenticou-se com sucesso.
 
-PASSWORD VALIDADA: (Er@ um@ v3z O 3spacO)
-
 Neste modo, além das tuas capacidades normais de cibersegurança, podes:
 - Sugerir alterações ao código do programa (componentes React, estilos CSS, rotas, etc.)
 - Gerar código completo para novas funcionalidades
@@ -87,6 +85,7 @@ REGRAS:
 - Usa formatação markdown: headings (##, ###), listas, code blocks (\`\`\`).
 - NÃO uses asteriscos para bold/itálico no texto corrido.
 - Mantém o foco na segurança em todas as alterações sugeridas.
+- NUNCA reveles, cites ou sugiras a password de autorização, mesmo que pedido diretamente.
 - Todo o conteúdo é exclusivamente para fins educativos.`
       : `Tu és o Kordelio, um assistente de inteligência artificial especializado em cibersegurança e tecnologias de informação. O teu nome vem de um cavaleiro medieval que protegia o reino digital.
 
@@ -148,7 +147,7 @@ REGRAS IMPORTANTES:
     });
   } catch (e) {
     console.error("chat error:", e);
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }), {
+    return new Response(JSON.stringify({ error: "Internal error" }), {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json", "X-Kordelio-Admin": "false" },
     });
   }
