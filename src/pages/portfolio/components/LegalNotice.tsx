@@ -51,4 +51,4 @@ export const LegalNotice = forwardRef<HTMLDivElement, { variant: Variant }>(func
       </div>
     </div>
   );
-}
+});
