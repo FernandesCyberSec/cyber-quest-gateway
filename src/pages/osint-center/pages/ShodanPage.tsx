@@ -16,7 +16,7 @@ const HOSTS = [
 export default function ShodanPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="shodan"
       eyebrow="OSINT · INFRA"
       title={t("Inteligência Shodan", "Shodan Intelligence")}
       description={t(

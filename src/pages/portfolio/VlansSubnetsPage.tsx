@@ -54,7 +54,7 @@ export default function VlansSubnetsPage() {
 
   return (
     <PortfolioShell>
-      <PageHeader
+      <PageHeader toolKey="vlans-subnets"
         eyebrow={t("Redes — Endereçamento", "Networks — Addressing")}
         title="VLANs & Subnets"
         description={t(

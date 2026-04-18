@@ -56,7 +56,7 @@ export default function RiskTreatmentPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
-      <PageHeader
+      <PageHeader toolKey="risk-treatment"
         eyebrow="GRC · Risk Management"
         title={t("Tratamento de Riscos", "Risk Treatment")}
         description={t(

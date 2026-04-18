@@ -29,7 +29,7 @@ const SUMMARY = [
 export default function SocialNetworksPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="social-networks"
       eyebrow="OSINT · PEOPLE"
       title={t("Redes Sociais", "Social Networks")}
       description={t(

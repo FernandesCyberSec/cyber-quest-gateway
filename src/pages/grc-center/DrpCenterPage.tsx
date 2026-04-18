@@ -24,7 +24,7 @@ export default function DrpCenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
-      <PageHeader
+      <PageHeader toolKey="drp"
         eyebrow="GRC · Business Continuity"
         title={t("DRP · Disaster Recovery Plan", "DRP · Disaster Recovery Plan")}
         description={t(

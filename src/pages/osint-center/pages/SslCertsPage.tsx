@@ -23,7 +23,7 @@ const CT_LOGS = [
 export default function SslCertsPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="ssl-certs"
       eyebrow="OSINT · INFRA"
       title={t("Certificados SSL/TLS", "SSL/TLS Certificates")}
       description={t(

@@ -18,7 +18,7 @@ export default function PortHardeningPage() {
   const { lang, t } = useLang();
   return (
     <PortfolioShell>
-      <PageHeader
+      <PageHeader toolKey="port-hardening"
         eyebrow={t("Redes — Hardening", "Networks — Hardening")}
         title={t("Hardening de Portas", "Port Hardening")}
         description={t(

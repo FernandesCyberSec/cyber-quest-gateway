@@ -22,7 +22,7 @@ export default function AwarenessCenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="Security Awareness" />
-      <PageHeader eyebrow="Phishing Simulation · KnowBe4" title={t("Security Awareness", "Security Awareness")} description={t("Evolução da taxa de clique em phishing simulado nos últimos 6 meses.", "6-month evolution of click rate in simulated phishing.")} />
+      <PageHeader toolKey="awareness" eyebrow="Phishing Simulation · KnowBe4" title={t("Security Awareness", "Security Awareness")} description={t("Evolução da taxa de clique em phishing simulado nos últimos 6 meses.", "6-month evolution of click rate in simulated phishing.")} />
       <div className="grid gap-4 md:grid-cols-2">
         <Panel title={t("Taxa de clique (6 meses)", "Click rate (6 months)")} icon={<Users className="h-4 w-4" />} accent="accent">
           <div style={{ height: 240 }}>

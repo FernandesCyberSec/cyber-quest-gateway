@@ -16,7 +16,7 @@ const FILES = [
 export default function MetadataPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="metadata"
       eyebrow="OSINT · INFRA"
       title={t("Análise de Metadados", "Metadata Analysis")}
       description={t(

@@ -19,7 +19,7 @@ export default function CybercrimeLawPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
-      <PageHeader
+      <PageHeader toolKey="cybercrime-law"
         eyebrow="GRC · Compliance"
         title={t("Lei do Cibercrime · Lei 109/2009", "Cybercrime Law · Law 109/2009")}
         description={t(

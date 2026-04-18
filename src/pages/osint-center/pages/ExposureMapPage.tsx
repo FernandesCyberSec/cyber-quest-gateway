@@ -27,7 +27,7 @@ const ATTACK_SURFACE: { pt: string; en: string; items: number; risk: string }[] 
 export default function ExposureMapPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="exposure-map"
       eyebrow="OSINT · REPORT"
       title={t("Mapa de Exposição", "Exposure Map")}
       description={t(

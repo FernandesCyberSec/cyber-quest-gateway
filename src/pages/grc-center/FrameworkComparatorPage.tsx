@@ -56,7 +56,7 @@ export default function FrameworkComparatorPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="Framework Comparator" />
-      <PageHeader
+      <PageHeader toolKey="framework-comparator"
         eyebrow="GRC · COMPARATOR"
         title={t("Comparador de Frameworks", "Framework Comparator")}
         description={t(

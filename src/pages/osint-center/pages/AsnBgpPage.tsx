@@ -23,7 +23,7 @@ const PREFIXES = [
 export default function AsnBgpPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="asn-bgp"
       eyebrow="OSINT · INFRA"
       title={t("ASN & BGP", "ASN & BGP")}
       description={t(

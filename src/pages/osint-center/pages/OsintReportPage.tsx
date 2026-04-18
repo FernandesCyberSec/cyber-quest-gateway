@@ -196,7 +196,7 @@ export default function OsintReportPage() {
   }
 
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="osint-report"
       eyebrow="OSINT · REPORT"
       title={t("Relatório OSINT", "OSINT Report")}
       description={t(

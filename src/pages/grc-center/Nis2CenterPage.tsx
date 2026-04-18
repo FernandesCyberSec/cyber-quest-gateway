@@ -29,7 +29,7 @@ export default function Nis2CenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
-      <PageHeader
+      <PageHeader toolKey="nis2"
         eyebrow="GRC · Compliance"
         title="NIS2 · Directive (EU) 2022/2555"
         description={t(

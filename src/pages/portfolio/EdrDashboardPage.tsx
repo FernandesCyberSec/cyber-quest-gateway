@@ -37,7 +37,7 @@ export default function EdrDashboardPage() {
   return (
     <PortfolioShell>
       <LiveHeader centerName="EDR / XDR Dashboard" />
-      <PageHeader
+      <PageHeader toolKey="edr-dashboard"
         eyebrow="EDR / XDR"
         title={t("EDR/XDR Dashboard — KPIs Operacionais", "EDR/XDR Dashboard — Operational KPIs")}
         description={t(

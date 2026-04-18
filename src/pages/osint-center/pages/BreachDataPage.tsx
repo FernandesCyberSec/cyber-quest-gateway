@@ -24,7 +24,7 @@ const ACCOUNTS = [
 export default function BreachDataPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="breach-data"
       eyebrow="OSINT · PEOPLE"
       title={t("Breach Data", "Breach Data")}
       description={t(

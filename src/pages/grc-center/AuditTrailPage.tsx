@@ -131,7 +131,7 @@ export default function AuditTrailPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="GRC · Audit Trail" />
-      <PageHeader
+      <PageHeader toolKey="audit-trail"
         eyebrow="Reporting"
         title={t("Audit Trail", "Audit Trail")}
         description={t(

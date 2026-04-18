@@ -41,7 +41,7 @@ export default function ArsenalLogsPage() {
 
   return (
     <PortfolioShell>
-      <PageHeader
+      <PageHeader toolKey="log-analysis"
         eyebrow="Arsenal"
         title={t("Análise de Logs", "Log Analysis")}
         description={t(

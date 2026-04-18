@@ -40,7 +40,7 @@ export default function SiemDashboardPage() {
   return (
     <PortfolioShell>
       <LiveHeader centerName="SIEM Dashboard" />
-      <PageHeader
+      <PageHeader toolKey="siem-dashboard"
         eyebrow="SIEM"
         title={t("SIEM Dashboard — Visão Operacional", "SIEM Dashboard — Operational View")}
         description={t(

@@ -193,7 +193,7 @@ export default function GenerateReportPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="GRC · Generate Report" />
-      <PageHeader
+      <PageHeader toolKey="generate-report"
         eyebrow="Reporting"
         title={t("Gerar Relatório PDF", "Generate PDF Report")}
         description={t(

@@ -16,7 +16,7 @@ export default function EdrThreatsPage() {
   const { lang, t } = useLang();
   return (
     <PortfolioShell>
-      <PageHeader
+      <PageHeader toolKey="edr-threats"
         eyebrow="EDR / XDR"
         title={t("Deteção de Ameaças", "Threat Detection")}
         description={t(

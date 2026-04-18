@@ -30,7 +30,7 @@ const TECHNIQUES = [
 export default function MitreAttackPage() {
   const { t } = useLang();
   return (
-    <OsintSubPage
+    <OsintSubPage toolKey="mitre-attack"
       eyebrow="OSINT · TI"
       title={t("MITRE ATT&CK", "MITRE ATT&CK")}
       description={t(
