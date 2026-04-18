@@ -18,7 +18,7 @@ export default function CybercrimeLawPage() {
   const { t, lang } = useLang();
   return (
     <GrcShell>
-      <LiveHeader />
+      <LiveHeader centerName="GRC Center" />
       <PageHeader
         eyebrow="GRC · Compliance"
         title={t("Lei do Cibercrime · Lei 109/2009", "Cybercrime Law · Law 109/2009")}
@@ -69,7 +69,7 @@ export default function CybercrimeLawPage() {
           </p>
         </Panel>
       </div>
-      <LegalNotice />
+      <LegalNotice variant="grc" />
     </GrcShell>
   );
 }

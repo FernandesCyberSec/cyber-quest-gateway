@@ -28,7 +28,7 @@ export default function Nis2CenterPage() {
   const { t, lang } = useLang();
   return (
     <GrcShell>
-      <LiveHeader />
+      <LiveHeader centerName="GRC Center" />
       <PageHeader
         eyebrow="GRC · Compliance"
         title="NIS2 · Directive (EU) 2022/2555"
@@ -89,7 +89,7 @@ export default function Nis2CenterPage() {
           )}
         </p>
       </Panel>
-      <LegalNotice />
+      <LegalNotice variant="grc" />
     </GrcShell>
   );
 }

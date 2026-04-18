@@ -55,7 +55,7 @@ export default function RiskTreatmentPage() {
   const { t, lang } = useLang();
   return (
     <GrcShell>
-      <LiveHeader />
+      <LiveHeader centerName="GRC Center" />
       <PageHeader
         eyebrow="GRC · Risk Management"
         title={t("Tratamento de Riscos", "Risk Treatment")}
@@ -109,7 +109,7 @@ export default function RiskTreatmentPage() {
           </table>
         </div>
       </Panel>
-      <LegalNotice />
+      <LegalNotice variant="grc" />
     </GrcShell>
   );
 }

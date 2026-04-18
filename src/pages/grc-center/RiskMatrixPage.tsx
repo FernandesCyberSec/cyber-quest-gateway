@@ -85,7 +85,7 @@ export default function RiskMatrixPage() {
   const { t } = useLang();
   return (
     <GrcShell>
-      <LiveHeader />
+      <LiveHeader centerName="GRC Center" />
       <PageHeader
         eyebrow="GRC · Risk Management"
         title={t("Matriz de Risco 5×5", "5×5 Risk Matrix")}
@@ -112,7 +112,7 @@ export default function RiskMatrixPage() {
           <li>{t("Crítico (17-25): escalar à direção, plano de tratamento urgente.", "Critical (17-25): escalate to executives, urgent treatment plan.")}</li>
         </ul>
       </Panel>
-      <LegalNotice />
+      <LegalNotice variant="grc" />
     </GrcShell>
   );
 }

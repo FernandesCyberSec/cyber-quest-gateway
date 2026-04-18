@@ -25,7 +25,7 @@ export default function Iso22301Page() {
   const { t, lang } = useLang();
   return (
     <GrcShell>
-      <LiveHeader />
+      <LiveHeader centerName="GRC Center" />
       <PageHeader
         eyebrow="GRC · Business Continuity"
         title="ISO 22301:2019"
@@ -64,7 +64,7 @@ export default function Iso22301Page() {
           <li>{t("Cultura organizacional preparada para crises.", "Crisis-ready organizational culture.")}</li>
         </ul>
       </Panel>
-      <LegalNotice />
+      <LegalNotice variant="grc" />
     </GrcShell>
   );
 }

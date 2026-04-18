@@ -23,7 +23,7 @@ export default function DrpCenterPage() {
   const { t, lang } = useLang();
   return (
     <GrcShell>
-      <LiveHeader />
+      <LiveHeader centerName="GRC Center" />
       <PageHeader
         eyebrow="GRC · Business Continuity"
         title={t("DRP · Disaster Recovery Plan", "DRP · Disaster Recovery Plan")}
@@ -77,7 +77,7 @@ export default function DrpCenterPage() {
           </div>
         </div>
       </Panel>
-      <LegalNotice />
+      <LegalNotice variant="grc" />
     </GrcShell>
   );
 }
