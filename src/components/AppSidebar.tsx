@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, ChevronDown } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
@@ -16,17 +16,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-type CollapsibleId = "resources" | "tools" | null;
-
 export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const { t } = useLang();
-
-  // Single-open accordion state — only one collapsible group open at a time
-  const [openMenu, setOpenMenu] = useState<CollapsibleId>("resources");
-  const toggle = (id: Exclude<CollapsibleId, null>) =>
-    setOpenMenu((prev) => (prev === id ? null : id));
 
   // Primary nav: Home | SecOps | GRC | OSINT Center
   const primary = [
@@ -36,14 +29,14 @@ export function AppSidebar() {
     { title: "OSINT", url: "/osint-center", icon: Search },
   ];
 
-  // "Recursos" — Cursos lives here now (moved out of primary nav)
+  // "Recursos" — Cursos, Certificações, Ferramentas Gratuitas
   const recursos = [
     { title: t("Cursos", "Courses"), url: "/cursos", icon: GraduationCap },
     { title: t("Certificações", "Certifications"), url: "/certificacoes", icon: Award },
     { title: t("Ferramentas Gratuitas", "Free Tools"), url: "/ferramentas-gratuitas", icon: Wrench },
   ];
 
-  // Other tooling pages grouped together
+  // Ferramentas e referências
   const tools = [
     { title: t("Legislação", "Legislation"), url: "/legislacao", icon: BookOpen },
     { title: "EDR/XDR/SIEM", url: "/siem", icon: Shield },
@@ -99,7 +92,7 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
-              {/* Kordelio — placed BELOW OSINT */}
+              {/* Kordelio */}
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <NavLink
@@ -116,27 +109,61 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {/* Recursos — collapsible, single-open */}
-        <CollapsibleGroup
-          id="resources"
-          label={t("Recursos", "Resources")}
-          icon={GraduationCap}
-          items={recursos}
-          collapsed={collapsed}
-          openId={openMenu}
-          onToggle={toggle}
-        />
+        {/* Recursos — flat/always visible (no toggle) */}
+        <SidebarGroup>
+          {!collapsed && (
+            <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
+              {t("Recursos", "Resources")}
+            </SidebarGroupLabel>
+          )}
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {recursos.map((item) => (
+                <SidebarMenuItem key={item.url}>
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      to={item.url}
+                      className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors duration-150"
+                      activeClassName="bg-primary/10 text-primary border-l-2 border-primary"
+                      title={item.title}
+                    >
+                      <item.icon className="h-4 w-4 shrink-0" />
+                      {!collapsed && <span>{item.title}</span>}
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
 
-        {/* Ferramentas e referências — collapsible, single-open */}
-        <CollapsibleGroup
-          id="tools"
-          label={t("Ferramentas & Referências", "Tools & References")}
-          icon={Terminal}
-          items={tools}
-          collapsed={collapsed}
-          openId={openMenu}
-          onToggle={toggle}
-        />
+        {/* Ferramentas e referências — flat/always visible (no toggle) */}
+        <SidebarGroup>
+          {!collapsed && (
+            <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
+              {t("Ferramentas & Referências", "Tools & References")}
+            </SidebarGroupLabel>
+          )}
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {tools.map((item) => (
+                <SidebarMenuItem key={item.url}>
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      to={item.url}
+                      className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors duration-150"
+                      activeClassName="bg-primary/10 text-primary border-l-2 border-primary"
+                      title={item.title}
+                    >
+                      <item.icon className="h-4 w-4 shrink-0" />
+                      {!collapsed && <span>{item.title}</span>}
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
 
       <SidebarFooter className="border-t border-sidebar-border p-2 space-y-1">
@@ -147,84 +174,5 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
-  );
-}
-
-/* ---------------------- Collapsible group ---------------------- */
-type Item = { title: string; url: string; icon: typeof Home };
-
-function CollapsibleGroup({
-  id, label, icon: GroupIcon, items, collapsed, openId, onToggle,
-}: {
-  id: Exclude<CollapsibleId, null>;
-  label: string;
-  icon: typeof Home;
-  items: Item[];
-  collapsed: boolean;
-  openId: CollapsibleId;
-  onToggle: (id: Exclude<CollapsibleId, null>) => void;
-}) {
-  const open = openId === id;
-
-  // When sidebar is icon-collapsed, render a flat list (no toggle UI)
-  if (collapsed) {
-    return (
-      <SidebarGroup>
-        <SidebarGroupContent>
-          <SidebarMenu>
-            {items.map((item) => (
-              <SidebarMenuItem key={item.url}>
-                <SidebarMenuButton asChild>
-                  <NavLink
-                    to={item.url}
-                    className="group flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors duration-150"
-                    activeClassName="bg-primary/10 text-primary"
-                    title={item.title}
-                  >
-                    <item.icon className="h-4 w-4 shrink-0" />
-                  </NavLink>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarGroup>
-    );
-  }
-
-  return (
-    <SidebarGroup>
-      <button
-        type="button"
-        onClick={() => onToggle(id)}
-        className="w-full flex items-center gap-2 px-3 py-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70 hover:text-foreground transition-colors"
-        aria-expanded={open}
-        aria-controls={`group-${id}`}
-      >
-        <GroupIcon className="h-3 w-3" aria-hidden="true" />
-        <span className="flex-1 text-left">{label}</span>
-        <ChevronDown className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
-      </button>
-      {open && (
-        <SidebarGroupContent id={`group-${id}`}>
-          <SidebarMenu>
-            {items.map((item) => (
-              <SidebarMenuItem key={item.url}>
-                <SidebarMenuButton asChild>
-                  <NavLink
-                    to={item.url}
-                    className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors duration-150"
-                    activeClassName="bg-primary/10 text-primary border-l-2 border-primary"
-                  >
-                    <item.icon className="h-4 w-4 shrink-0" />
-                    <span>{item.title}</span>
-                  </NavLink>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroupContent>
-      )}
-    </SidebarGroup>
   );
 }
