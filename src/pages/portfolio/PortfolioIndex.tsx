@@ -5,6 +5,7 @@ import { PortfolioShell } from "./PortfolioLayout";
 import { CountUp } from "./components/CountUp";
 import { LiveHeader } from "./components/LiveHeader";
 import { LegalNotice } from "./components/LegalNotice";
+import { AnalyzeNowDialog } from "@/components/AnalyzeNowDialog";
 import { useLang } from "@/contexts/LanguageContext";
 
 type Card = {
@@ -94,14 +95,17 @@ export default function PortfolioIndex() {
   return (
     <PortfolioShell>
       <LiveHeader centerName="SecOps Center" />
-      <PageHeader
-        eyebrow="SecOps Center"
-        title={t("Security Operations Dashboard", "Security Operations Dashboard")}
-        description={t(
-          "Projetos práticos com escopo, ferramentas e resultados — todos executados em laboratórios self-hosted.",
-          "Hands-on projects with scope, tools and outcomes — all executed in self-hosted labs.",
-        )}
-      />
+      <div className="flex items-start justify-between gap-3 mb-2">
+        <PageHeader
+          eyebrow="SecOps Center"
+          title={t("Security Operations Dashboard", "Security Operations Dashboard")}
+          description={t(
+            "Projetos práticos com escopo, ferramentas e resultados — todos executados em laboratórios self-hosted.",
+            "Hands-on projects with scope, tools and outcomes — all executed in self-hosted labs.",
+          )}
+        />
+        <div className="shrink-0 pt-1"><AnalyzeNowDialog accent="primary" /></div>
+      </div>
 
       {/* Global stats — fixed height to reserve space (CLS-safe) */}
       <div className="mb-6 grid grid-cols-2 md:grid-cols-4 gap-3" style={{ minHeight: 92 }}>
