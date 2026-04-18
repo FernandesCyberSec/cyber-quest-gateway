@@ -1,23 +1,27 @@
-import { ReactNode } from "react";
+import { forwardRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
  * Dashboard-style panel with subtle "scan/glow" effect to feel like an active system.
  * Uses semantic tokens only — colors come from index.css.
  */
-export function Panel({
-  title, subtitle, icon, children, className, accent = "primary",
-}: {
+type PanelProps = {
   title: string;
   subtitle?: string;
   icon?: ReactNode;
   children: ReactNode;
   className?: string;
   accent?: "primary" | "accent";
-}) {
+};
+
+export const Panel = forwardRef<HTMLDivElement, PanelProps>(function Panel(
+  { title, subtitle, icon, children, className, accent = "primary" },
+  ref,
+) {
   const ringColor = accent === "accent" ? "hsl(var(--accent))" : "hsl(var(--primary))";
   return (
     <div
+      ref={ref}
       className={cn(
         "relative rounded-xl border border-border/60 bg-card/60 backdrop-blur",
         "shadow-[0_0_0_1px_hsl(var(--border)/0.4)] overflow-hidden",
@@ -48,7 +52,7 @@ export function Panel({
       <div className="p-4">{children}</div>
     </div>
   );
-}
+});
 
 export function PageHeader({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   return (
