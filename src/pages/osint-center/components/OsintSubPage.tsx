@@ -24,9 +24,7 @@ export function OsintSubPage({
       <LiveHeader centerName="OSINT Operations Center" />
       <PageHeader eyebrow={eyebrow} title={title} description={description} />
       <div className="space-y-4">{children}</div>
-      <div className="mt-6">
-        <LegalNotice />
-      </div>
+      <LegalNotice variant="secops" />
     </OsintShell>
   );
 }
