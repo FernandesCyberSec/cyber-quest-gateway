@@ -1,14 +1,19 @@
+import { forwardRef } from "react";
 import { AlertTriangle } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
 type Variant = "secops" | "grc";
 
 /** Reserved-height legal banner for SecOps/GRC dashboards. CLS-safe. */
-export function LegalNotice({ variant }: { variant: Variant }) {
+export const LegalNotice = forwardRef<HTMLDivElement, { variant: Variant }>(function LegalNotice(
+  { variant },
+  ref,
+) {
   const { t } = useLang();
   const isSec = variant === "secops";
   return (
     <div
+      ref={ref}
       role="note"
       className="mt-8 rounded-md border border-warning/30 bg-warning/5 px-3 py-2.5 text-[11px] text-foreground/85"
       style={{ minHeight: 64 }}
@@ -46,4 +51,4 @@ export function LegalNotice({ variant }: { variant: Variant }) {
       </div>
     </div>
   );
-}
+});
