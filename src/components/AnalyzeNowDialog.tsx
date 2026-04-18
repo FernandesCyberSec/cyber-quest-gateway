@@ -69,16 +69,22 @@ function parseUserAgent(ua: string): { os: string; browser: string } {
   return { os, browser };
 }
 
-const LegalDisclaimer = ({ t }: { t: (pt: string, en: string) => string }) => (
-  <div className="rounded-md border border-warning/30 bg-warning/5 px-3 py-2 text-[11px] text-foreground/85 flex items-start gap-2">
-    <AlertTriangle className="h-3.5 w-3.5 text-warning mt-0.5 shrink-0" aria-hidden="true" />
-    <p>
-      {t(
-        "Esta análise usa apenas APIs públicas e dados disponíveis publicamente. Nenhum scan ativo é realizado. Uso legal em qualquer jurisdição. Realizado em conformidade com RGPD (UE 2016/679) e leis de crimes informáticos aplicáveis.",
-        "This analysis uses only public APIs and publicly available data. No active scan is performed. Legal use in any jurisdiction. Conducted in compliance with GDPR (EU 2016/679) and applicable cybercrime laws.",
-      )}
-    </p>
-  </div>
+import { forwardRef } from "react";
+
+const LegalDisclaimer = forwardRef<HTMLDivElement, { t: (pt: string, en: string) => string }>(
+  function LegalDisclaimer({ t }, ref) {
+    return (
+      <div ref={ref} className="rounded-md border border-warning/30 bg-warning/5 px-3 py-2 text-[11px] text-foreground/85 flex items-start gap-2">
+        <AlertTriangle className="h-3.5 w-3.5 text-warning mt-0.5 shrink-0" aria-hidden="true" />
+        <p>
+          {t(
+            "Esta análise usa apenas APIs públicas e dados disponíveis publicamente. Nenhum scan ativo é realizado. Uso legal em qualquer jurisdição. Realizado em conformidade com RGPD (UE 2016/679) e leis de crimes informáticos aplicáveis.",
+            "This analysis uses only public APIs and publicly available data. No active scan is performed. Legal use in any jurisdiction. Conducted in compliance with GDPR (EU 2016/679) and applicable cybercrime laws.",
+          )}
+        </p>
+      </div>
+    );
+  },
 );
 
 export function AnalyzeNowDialog({ accent = "primary" }: { accent?: "primary" | "accent" }) {
@@ -363,10 +369,58 @@ function IpTab() {
 }
 
 /* ----------------------------- Site tab ----------------------------- */
+type SiteReport = {
+  dns: DnsReport;
+  rdap: { handle?: string; registrar?: string; created?: string; expires?: string; nameservers?: string[]; status?: string[] } | null;
+  ssl: { issuer?: string; subject?: string; valid_from?: string; valid_to?: string; days_left?: number } | null;
+};
+
+async function fetchRdapDomain(domain: string) {
+  try {
+    const r = await fetch(`https://rdap.org/domain/${domain}`);
+    if (!r.ok) return null;
+    const j = await r.json();
+    const reg = j.entities?.find((e: { roles?: string[] }) => e.roles?.includes("registrar"));
+    const events: { eventAction: string; eventDate: string }[] = j.events ?? [];
+    return {
+      handle: j.handle,
+      registrar: reg?.vcardArray?.[1]?.find((v: unknown[]) => v[0] === "fn")?.[3] ?? reg?.handle,
+      created: events.find(e => e.eventAction === "registration")?.eventDate,
+      expires: events.find(e => e.eventAction === "expiration")?.eventDate,
+      nameservers: (j.nameservers ?? []).map((n: { ldhName: string }) => n.ldhName),
+      status: j.status,
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchSslInfo(domain: string) {
+  // crt.sh public Certificate Transparency log — real, no key required
+  try {
+    const r = await fetch(`https://crt.sh/?q=${encodeURIComponent(domain)}&output=json&exclude=expired&limit=1`);
+    if (!r.ok) return null;
+    const list = await r.json();
+    if (!Array.isArray(list) || list.length === 0) return null;
+    const c = list[0];
+    const validTo = new Date(c.not_after);
+    const days = Math.floor((validTo.getTime() - Date.now()) / 86400000);
+    return {
+      issuer: c.issuer_name,
+      subject: c.common_name,
+      valid_from: c.not_before,
+      valid_to: c.not_after,
+      days_left: days,
+    };
+  } catch {
+    return null;
+  }
+}
+
 function SiteTab() {
   const { t } = useLang();
   const [domain, setDomain] = useState("");
-  const [report, setReport] = useState<DnsReport | null>(null);
+  const [report, setReport] = useState<SiteReport | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -382,20 +436,25 @@ function SiteTab() {
     }
     setLoading(true);
     try {
-      const types: Array<["A" | "MX" | "NS", number]> = [["A", 1], ["MX", 15], ["NS", 2]];
-      const results = await Promise.all(types.map(async ([_label, type]) => {
-        const r = await fetch(`https://dns.google/resolve?name=${d}&type=${type}`);
-        if (!r.ok) return { Answer: [], AD: false };
-        return r.json();
-      }));
+      const [aRes, mxRes, nsRes, rdap, ssl] = await Promise.all([
+        fetch(`https://dns.google/resolve?name=${d}&type=1`).then(r => r.ok ? r.json() : { Answer: [], AD: false }),
+        fetch(`https://dns.google/resolve?name=${d}&type=15`).then(r => r.ok ? r.json() : { Answer: [] }),
+        fetch(`https://dns.google/resolve?name=${d}&type=2`).then(r => r.ok ? r.json() : { Answer: [] }),
+        fetchRdapDomain(d),
+        fetchSslInfo(d),
+      ]);
       setReport({
-        a: results[0].Answer ?? [],
-        mx: results[1].Answer ?? [],
-        ns: results[2].Answer ?? [],
-        dnssec: !!results[0].AD,
+        dns: {
+          a: aRes.Answer ?? [],
+          mx: mxRes.Answer ?? [],
+          ns: nsRes.Answer ?? [],
+          dnssec: !!aRes.AD,
+        },
+        rdap,
+        ssl,
       });
     } catch {
-      setError(t("Falha na consulta DNS.", "DNS query failed."));
+      setError(t("Falha na consulta.", "Query failed."));
     } finally {
       setLoading(false);
     }
@@ -431,25 +490,55 @@ function SiteTab() {
           </TabsList>
           <TabsContent value="dns" className="mt-3">
             <div className="rounded-md border border-border/60 bg-card/60 p-3 font-mono text-[11px] space-y-2" style={{ minHeight: 140 }}>
-              <DnsBlock label="A" rows={report.a} empty={t("sem registos", "no records")} />
-              <DnsBlock label="MX" rows={report.mx} empty={t("sem registos", "no records")} />
-              <DnsBlock label="NS" rows={report.ns} empty={t("sem registos", "no records")} />
-              <Row k="DNSSEC" v={report.dnssec ? "✅ AD bit set" : "❌"} />
+              <DnsBlock label="A" rows={report.dns.a} empty={t("sem registos", "no records")} />
+              <DnsBlock label="MX" rows={report.dns.mx} empty={t("sem registos", "no records")} />
+              <DnsBlock label="NS" rows={report.dns.ns} empty={t("sem registos", "no records")} />
+              <Row k="DNSSEC" v={report.dns.dnssec ? "✅ AD bit set" : "❌"} />
             </div>
           </TabsContent>
           <TabsContent value="ssl" className="mt-3">
-            <div className="rounded-md border border-border/60 bg-card/60 p-3 font-mono text-[11px] text-muted-foreground" style={{ minHeight: 140 }}>
-              {t(
-                "Inspeção SSL não disponível por restrições CORS de browsers. Usa ferramentas server-side (ex.: SSL Labs) para detalhes do certificado.",
-                "SSL inspection not available due to browser CORS restrictions. Use server-side tools (e.g. SSL Labs) for certificate details.",
+            <div className="rounded-md border border-border/60 bg-card/60 p-3 font-mono text-[11px] space-y-1" style={{ minHeight: 140 }}>
+              {report.ssl ? (
+                <>
+                  <Row k={t("Emissor", "Issuer")} v={report.ssl.issuer ?? "—"} />
+                  <Row k={t("Sujeito", "Subject")} v={report.ssl.subject ?? "—"} />
+                  <Row k={t("Válido desde", "Valid from")} v={report.ssl.valid_from?.slice(0, 10) ?? "—"} />
+                  <Row k={t("Válido até", "Valid until")} v={report.ssl.valid_to?.slice(0, 10) ?? "—"} />
+                  <Row k={t("Dias restantes", "Days left")} v={report.ssl.days_left ?? "—"} />
+                  <div className="pt-1 text-[10px] text-muted-foreground">
+                    {t("Fonte: crt.sh (Certificate Transparency)", "Source: crt.sh (Certificate Transparency)")}
+                  </div>
+                </>
+              ) : (
+                <div className="text-muted-foreground">
+                  {t("Sem certificados públicos encontrados.", "No public certificates found.")}
+                </div>
               )}
             </div>
           </TabsContent>
           <TabsContent value="whois" className="mt-3">
-            <div className="rounded-md border border-border/60 bg-card/60 p-3 font-mono text-[11px] text-muted-foreground" style={{ minHeight: 140 }}>
-              {t(
-                "WHOIS público requer endpoint server-side. Usa rdap.org ou whois.com para consulta direta.",
-                "Public WHOIS requires a server-side endpoint. Use rdap.org or whois.com for direct lookup.",
+            <div className="rounded-md border border-border/60 bg-card/60 p-3 font-mono text-[11px] space-y-1" style={{ minHeight: 140 }}>
+              {report.rdap ? (
+                <>
+                  <Row k="Handle" v={report.rdap.handle ?? "—"} />
+                  <Row k={t("Registrar", "Registrar")} v={report.rdap.registrar ?? "—"} />
+                  <Row k={t("Criado", "Created")} v={report.rdap.created?.slice(0, 10) ?? "—"} />
+                  <Row k={t("Expira", "Expires")} v={report.rdap.expires?.slice(0, 10) ?? "—"} />
+                  <Row k="Status" v={report.rdap.status?.join(", ") ?? "—"} />
+                  <div className="pt-1">
+                    <div className="text-violet-300">Nameservers</div>
+                    {(report.rdap.nameservers ?? []).map((ns, i) => (
+                      <div key={i} className="pl-3 text-foreground/80">{ns}</div>
+                    ))}
+                  </div>
+                  <div className="pt-1 text-[10px] text-muted-foreground">
+                    {t("Fonte: RDAP (rdap.org)", "Source: RDAP (rdap.org)")}
+                  </div>
+                </>
+              ) : (
+                <div className="text-muted-foreground">
+                  {t("RDAP indisponível para este TLD.", "RDAP unavailable for this TLD.")}
+                </div>
               )}
             </div>
           </TabsContent>

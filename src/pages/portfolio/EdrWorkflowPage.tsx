@@ -55,7 +55,36 @@ export default function EdrWorkflowPage() {
     low: INCIDENTS.filter(i => i.severity === "low").length,
   }), []);
 
-  const current = INCIDENTS.find(i => i.id === selected)!;
+  // Detect = all; Triage = signal>=50; Respond = high+critical
+  const visibleIncidents = useMemo(() => {
+    if (stage === "triage") return INCIDENTS.filter(i => i.signal >= 50);
+    if (stage === "respond") return INCIDENTS.filter(i => i.severity === "high" || i.severity === "critical");
+    return INCIDENTS;
+  }, [stage]);
+
+  const current = visibleIncidents.find(i => i.id === selected) ?? visibleIncidents[0] ?? INCIDENTS[0];
+
+  const stageActions: Record<Stage, string[]> = {
+    detect: [
+      t("Validar sinal contra baseline (Sigma/Yara)", "Validate signal against baseline (Sigma/Yara)"),
+      t("Enriquecer com Threat Intel (MISP, VirusTotal)", "Enrich with Threat Intel (MISP, VirusTotal)"),
+      t("Correlacionar com eventos adjacentes no SIEM", "Correlate with adjacent events in SIEM"),
+      t("Classificar fase MITRE ATT&CK e gravidade", "Classify MITRE ATT&CK phase and severity"),
+    ],
+    triage: [
+      t("Confirmar true-positive vs false-positive", "Confirm true-positive vs false-positive"),
+      t("Recolher triage package: memória, prefetch, eventos", "Collect triage package: memory, prefetch, events"),
+      t("Avaliar impacto: utilizador, dados, lateralização", "Assess impact: user, data, lateral movement"),
+      t("Atribuir severidade final e abrir ticket SOAR", "Assign final severity and open SOAR ticket"),
+    ],
+    respond: [
+      t("Isolar host na rede (network containment)", "Isolate host (network containment)"),
+      t("Bloquear hash/IOC no firewall e proxy", "Block hash/IOC at firewall and proxy"),
+      t("Forçar reset de credenciais comprometidas", "Force reset of compromised credentials"),
+      t("Eradicar artefatos e validar com re-scan", "Eradicate artifacts and validate with re-scan"),
+      t("Documentar post-mortem e lessons learned", "Document post-mortem and lessons learned"),
+    ],
+  };
 
   return (
     <PortfolioShell>
@@ -115,39 +144,48 @@ export default function EdrWorkflowPage() {
           </div>
 
           <div>
-            <h4 className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
-              {t("Fila de Incidentes", "Incident Queue")}
+            <h4 className="text-xs uppercase tracking-wider text-muted-foreground mb-2 flex items-center justify-between">
+              <span>{t("Fila de Incidentes", "Incident Queue")}</span>
+              <span className="font-mono text-[10px] text-primary normal-case tracking-normal">
+                {visibleIncidents.length}/{INCIDENTS.length} {stage}
+              </span>
             </h4>
-            <ul className="divide-y divide-border/40 rounded-lg border border-border/50 bg-card/30 overflow-hidden">
-              {INCIDENTS.map(inc => {
-                const sel = inc.id === selected;
-                return (
-                  <li key={inc.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSelected(inc.id)}
-                      className={`w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm transition ${
-                        sel ? "bg-primary/10" : "hover:bg-secondary/40"
-                      }`}
-                      aria-pressed={sel}
-                    >
-                      <span className={`h-2 w-2 rounded-full ${sevBar[inc.severity]} shrink-0`} aria-hidden="true" />
-                      <span className="font-mono text-[11px] text-muted-foreground w-20 shrink-0">{inc.id}</span>
-                      <span className="flex-1 truncate text-foreground">{inc.title}</span>
-                      <span className="hidden md:inline font-mono text-[11px] text-muted-foreground">{inc.host}</span>
-                      <span className="hidden md:inline font-mono text-[11px] text-accent">{inc.technique}</span>
-                      <div className="hidden sm:flex items-center gap-1.5 w-24">
-                        <div className="flex-1 h-1 rounded bg-secondary overflow-hidden">
-                          <div className={`h-full ${sevBar[inc.severity]}`} style={{ width: `${inc.signal}%` }} />
+            {visibleIncidents.length === 0 ? (
+              <div className="rounded-lg border border-border/50 bg-card/30 p-6 text-center text-xs text-muted-foreground">
+                {t("Sem incidentes nesta fase.", "No incidents in this stage.")}
+              </div>
+            ) : (
+              <ul className="divide-y divide-border/40 rounded-lg border border-border/50 bg-card/30 overflow-hidden">
+                {visibleIncidents.map(inc => {
+                  const sel = inc.id === current.id;
+                  return (
+                    <li key={inc.id}>
+                      <button
+                        type="button"
+                        onClick={() => setSelected(inc.id)}
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm transition ${
+                          sel ? "bg-primary/10" : "hover:bg-secondary/40"
+                        }`}
+                        aria-pressed={sel}
+                      >
+                        <span className={`h-2 w-2 rounded-full ${sevBar[inc.severity]} shrink-0`} aria-hidden="true" />
+                        <span className="font-mono text-[11px] text-muted-foreground w-20 shrink-0">{inc.id}</span>
+                        <span className="flex-1 truncate text-foreground">{inc.title}</span>
+                        <span className="hidden md:inline font-mono text-[11px] text-muted-foreground">{inc.host}</span>
+                        <span className="hidden md:inline font-mono text-[11px] text-accent">{inc.technique}</span>
+                        <div className="hidden sm:flex items-center gap-1.5 w-24">
+                          <div className="flex-1 h-1 rounded bg-secondary overflow-hidden">
+                            <div className={`h-full ${sevBar[inc.severity]}`} style={{ width: `${inc.signal}%` }} />
+                          </div>
+                          <span className="font-mono text-[10px] text-muted-foreground w-7 text-right">{inc.signal}</span>
                         </div>
-                        <span className="font-mono text-[10px] text-muted-foreground w-7 text-right">{inc.signal}</span>
-                      </div>
-                      <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                        <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
         </Panel>
 
@@ -177,16 +215,10 @@ export default function EdrWorkflowPage() {
           </dl>
 
           <h4 className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
-            {t("Ações Recomendadas", "Recommended Actions")}
+            {t("Ações Recomendadas", "Recommended Actions")} — <span className="text-primary normal-case">{stage}</span>
           </h4>
           <ul className="space-y-2 text-sm">
-            {[
-              t("Isolar host na rede (network containment)", "Isolate host (network containment)"),
-              t("Recolher triage package: memória, prefetch, eventos", "Collect triage package: memory, prefetch, events"),
-              t("Bloquear hash/IOC no firewall e proxy", "Block hash/IOC at firewall and proxy"),
-              t("Forçar reset de credenciais comprometidas", "Force reset of compromised credentials"),
-              t("Registar ticket no SOAR e notificar SOC L2", "Open SOAR ticket and notify SOC L2"),
-            ].map((step, i) => (
+            {stageActions[stage].map((step, i) => (
               <li key={i} className="flex items-start gap-2 text-foreground/90">
                 <span className="mt-0.5 inline-flex items-center justify-center h-5 w-5 rounded bg-primary/15 text-primary text-[10px] font-bold">
                   {i + 1}
