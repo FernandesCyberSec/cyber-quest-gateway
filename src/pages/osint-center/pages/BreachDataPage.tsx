@@ -13,11 +13,12 @@ const BREACHES = [
   { name: "Twitter scrape", year: 2022, records: "5.4M",   types: "email, phone, handle",      level: "warn" },
 ];
 
+// Emails fictícios em domínio reservado RFC-2606 (`example.com`). Pseudonimizados — não correspondem a contas reais (RGPD art. 4(5)).
 const ACCOUNTS = [
-  { email: "j.silva@exemplo.com",  pwned: 4, sources: "LinkedIn, Adobe, Collection #1, Twitter" },
-  { email: "m.santos@exemplo.com", pwned: 1, sources: "Dropbox" },
-  { email: "admin@exemplo.com",    pwned: 6, sources: "MyFitnessPal, LinkedIn, Adobe, Collection #1, Dropbox, Twitter" },
-  { email: "info@exemplo.com",     pwned: 0, sources: "—" },
+  { email: "persona-alpha@example.com", pwned: 4, sources: "LinkedIn, Adobe, Collection #1, Twitter" },
+  { email: "persona-bravo@example.com", pwned: 1, sources: "Dropbox" },
+  { email: "admin@example.com",         pwned: 6, sources: "MyFitnessPal, LinkedIn, Adobe, Collection #1, Dropbox, Twitter" },
+  { email: "info@example.com",          pwned: 0, sources: "—" },
 ];
 
 export default function BreachDataPage() {
