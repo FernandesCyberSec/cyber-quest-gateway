@@ -55,15 +55,18 @@ export const Panel = forwardRef<HTMLDivElement, PanelProps>(function Panel(
   );
 });
 
-type PageHeaderProps = { eyebrow: string; title: string; description: string };
+type PageHeaderProps = { eyebrow: string; title: string; description: string; toolKey?: string };
 export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function PageHeader(
-  { eyebrow, title, description },
+  { eyebrow, title, description, toolKey },
   ref,
 ) {
   return (
     <header ref={ref} className="mb-6">
       <div className="text-[10px] uppercase tracking-[0.2em] text-primary mb-2">{eyebrow}</div>
-      <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{title}</h1>
+      <div className="flex items-start justify-between gap-3 flex-wrap">
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{title}</h1>
+        {toolKey && <ToolExplainer toolKey={toolKey} />}
+      </div>
       <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{description}</p>
     </header>
   );
