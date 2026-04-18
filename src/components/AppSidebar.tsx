@@ -28,12 +28,12 @@ export function AppSidebar() {
   const toggle = (id: Exclude<CollapsibleId, null>) =>
     setOpenMenu((prev) => (prev === id ? null : id));
 
-  // Primary nav: Home | SecOps | GRC | OSINT
+  // Primary nav: Home | SecOps | GRC | OSINT Center
   const primary = [
     { title: t("Início", "Home"), url: "/", icon: Home, end: true },
     { title: "SecOps", url: "/portfolio", icon: ShieldCheck },
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },
-    { title: "OSINT", url: "/osint", icon: Search },
+    { title: "OSINT", url: "/osint-center", icon: Search },
   ];
 
   // "Recursos" — Cursos lives here now (moved out of primary nav)
@@ -51,6 +51,7 @@ export function AppSidebar() {
     { title: t("Ferramentas", "Tools"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },
     { title: t("Redes", "Networks"), url: "/redes", icon: Wifi },
+    { title: t("OSINT ferramentas", "OSINT tools"), url: "/osint", icon: Search },
     { title: t("GRC ferramentas", "GRC tools"), url: "/grc", icon: ClipboardCheck },
   ];
 
