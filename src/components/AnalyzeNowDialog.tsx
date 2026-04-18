@@ -69,16 +69,22 @@ function parseUserAgent(ua: string): { os: string; browser: string } {
   return { os, browser };
 }
 
-const LegalDisclaimer = ({ t }: { t: (pt: string, en: string) => string }) => (
-  <div className="rounded-md border border-warning/30 bg-warning/5 px-3 py-2 text-[11px] text-foreground/85 flex items-start gap-2">
-    <AlertTriangle className="h-3.5 w-3.5 text-warning mt-0.5 shrink-0" aria-hidden="true" />
-    <p>
-      {t(
-        "Esta análise usa apenas APIs públicas e dados disponíveis publicamente. Nenhum scan ativo é realizado. Uso legal em qualquer jurisdição. Realizado em conformidade com RGPD (UE 2016/679) e leis de crimes informáticos aplicáveis.",
-        "This analysis uses only public APIs and publicly available data. No active scan is performed. Legal use in any jurisdiction. Conducted in compliance with GDPR (EU 2016/679) and applicable cybercrime laws.",
-      )}
-    </p>
-  </div>
+import { forwardRef } from "react";
+
+const LegalDisclaimer = forwardRef<HTMLDivElement, { t: (pt: string, en: string) => string }>(
+  function LegalDisclaimer({ t }, ref) {
+    return (
+      <div ref={ref} className="rounded-md border border-warning/30 bg-warning/5 px-3 py-2 text-[11px] text-foreground/85 flex items-start gap-2">
+        <AlertTriangle className="h-3.5 w-3.5 text-warning mt-0.5 shrink-0" aria-hidden="true" />
+        <p>
+          {t(
+            "Esta análise usa apenas APIs públicas e dados disponíveis publicamente. Nenhum scan ativo é realizado. Uso legal em qualquer jurisdição. Realizado em conformidade com RGPD (UE 2016/679) e leis de crimes informáticos aplicáveis.",
+            "This analysis uses only public APIs and publicly available data. No active scan is performed. Legal use in any jurisdiction. Conducted in compliance with GDPR (EU 2016/679) and applicable cybercrime laws.",
+          )}
+        </p>
+      </div>
+    );
+  },
 );
 
 export function AnalyzeNowDialog({ accent = "primary" }: { accent?: "primary" | "accent" }) {
