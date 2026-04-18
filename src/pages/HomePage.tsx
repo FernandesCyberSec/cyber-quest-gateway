@@ -10,7 +10,7 @@ const sections = [
   { icon: Laptop, path: "/kali-parrot", titlePt: "Kali & Parrot", titleEn: "Kali & Parrot", descPt: "Instalação, ferramentas e uso diário", descEn: "Installation, tools and daily use", gradient: "from-emerald-500/20 to-green-500/10" },
   { icon: Wifi, path: "/redes", titlePt: "Segurança de Redes", titleEn: "Network Security", descPt: "Redes, protocolos e segurança", descEn: "Networks, protocols and security", gradient: "from-cyan-500/20 to-sky-500/10" },
   { icon: Search, path: "/osint", titlePt: "OSINT", titleEn: "OSINT", descPt: "Maltego, Shodan, theHarvester e mais", descEn: "Maltego, Shodan, theHarvester and more", gradient: "from-amber-500/20 to-yellow-500/10" },
-  { icon: ClipboardCheck, path: "/grc", titlePt: "GRC Center", titleEn: "GRC Center", descPt: "ISO 27001, NIST, RGPD, Risk Register", descEn: "ISO 27001, NIST, GDPR, Risk Register", gradient: "from-violet-500/20 to-indigo-500/10" },
+  { icon: ClipboardCheck, path: "/grc", titlePt: "GRC ferramentas", titleEn: "GRC tools", descPt: "ISO 27001, NIST, RGPD, Risk Register", descEn: "ISO 27001, NIST, GDPR, Risk Register", gradient: "from-violet-500/20 to-indigo-500/10" },
   { icon: GraduationCap, path: "/cursos", titlePt: "Cursos Gratuitos", titleEn: "Free Courses", descPt: "CISCO, Google, Microsoft, CNCS", descEn: "CISCO, Google, Microsoft, CNCS", gradient: "from-emerald-500/20 to-teal-500/10" },
 ];
 
