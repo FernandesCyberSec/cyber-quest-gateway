@@ -31,10 +31,10 @@ const CARDS: Card[] = [
     en: { title: "Network Security",   desc: "Cisco IOS simulator, VLANs, subnets and port-security in lab.",      outcome: "L2 hardening validated in lab.",       metrics: "12 VLANs · port-security 48 ports · 0 violations" },
   },
   {
-    to: "/portfolio/osint/domains", icon: Search, scope: "OSINT",
+    to: "/osint-center", icon: Search, scope: "OSINT",
     tools: ["DNS-over-HTTPS", "RDAP", "EXIF"],
-    pt: { title: "Ferramentas OSINT", desc: "DNS/RDAP reais e parser EXIF local para análise de metadados.", outcome: "Footprint de domínios e fugas de metadados identificadas.", metrics: "43 domínios · 7 fugas de metadados encontradas" },
-    en: { title: "OSINT Tools",       desc: "Real DNS/RDAP and local EXIF metadata parser.",                 outcome: "Domain footprint and metadata leaks identified.",         metrics: "43 domains · 7 metadata leaks found" },
+    pt: { title: "OSINT Center", desc: "Centro dedicado de OSINT — DNS/RDAP, subdomínios, metadados e threat intel.", outcome: "Footprint de domínios e fugas de metadados identificadas.", metrics: "16 ferramentas · dados 100% sintéticos · RGPD-compliant" },
+    en: { title: "OSINT Center", desc: "Dedicated OSINT center — DNS/RDAP, subdomains, metadata and threat intel.",  outcome: "Domain footprint and metadata leaks identified.",         metrics: "16 tools · 100% synthetic data · GDPR-compliant" },
   },
   {
     to: "/portfolio/arsenal/pentest", icon: Wrench, scope: "Host",
@@ -43,16 +43,16 @@ const CARDS: Card[] = [
     en: { title: "Tool Arsenal",           desc: "PTES pentest commands and SIEM-style log viewer.",            outcome: "Vulnerabilities documented and mitigated.",  metrics: "15 CVEs tested · 8 vulnerabilities documented" },
   },
   {
-    to: "/portfolio/grc/iso27001", icon: ClipboardCheck, scope: "Organization",
+    to: "/grc-center", icon: ClipboardCheck, scope: "Organization",
     tools: ["ISO 27001", "NIST CSF", "RGPD"],
-    pt: { title: "GRC & Compliance", desc: "Avaliação de maturidade ISO 27001 com gap analysis e plano de tratamento.", outcome: "Risk register com 23 controlos avaliados.", metrics: "23 controlos · 4 gaps críticos · maturidade nível 3" },
-    en: { title: "GRC & Compliance", desc: "ISO 27001 maturity assessment with gap analysis and treatment plan.",       outcome: "Risk register with 23 controls assessed.",  metrics: "23 controls · 4 critical gaps · maturity level 3" },
+    pt: { title: "GRC Center", desc: "Centro dedicado de Governance, Risk & Compliance — ISO, NIST, RGPD, NIS2, BIA, DRP.", outcome: "Risk register, gap analysis e relatórios de auditoria.", metrics: "17 módulos · 5 frameworks · auditoria completa" },
+    en: { title: "GRC Center", desc: "Dedicated Governance, Risk & Compliance center — ISO, NIST, GDPR, NIS2, BIA, DRP.",   outcome: "Risk register, gap analysis and audit reports.",         metrics: "17 modules · 5 frameworks · full audit trail" },
   },
   {
-    to: "/portfolio/recon/threat-intel", icon: Radar, scope: "Network",
+    to: "/osint-center/ioc", icon: Radar, scope: "Network",
     tools: ["MISP", "VirusTotal", "Shodan"],
-    pt: { title: "Threat Intelligence", desc: "Recolha e correlação de IOCs com feeds de threat intel públicos e privados.", outcome: "15 IOCs identificados e partilhados via MISP.", metrics: "15 IOCs · 3 campanhas ativas · TTPs MITRE ATT&CK" },
-    en: { title: "Threat Intelligence", desc: "IOC collection and correlation with public and private threat intel feeds.", outcome: "15 IOCs identified and shared via MISP.",       metrics: "15 IOCs · 3 active campaigns · MITRE ATT&CK TTPs" },
+    pt: { title: "Threat Intelligence", desc: "Recolha e correlação de IOCs (movido para o OSINT Center).", outcome: "15 IOCs identificados e partilhados via MISP.", metrics: "15 IOCs · 3 campanhas ativas · TTPs MITRE ATT&CK" },
+    en: { title: "Threat Intelligence", desc: "IOC collection and correlation (moved to OSINT Center).",   outcome: "15 IOCs identified and shared via MISP.",       metrics: "15 IOCs · 3 active campaigns · MITRE ATT&CK TTPs" },
   },
   {
     to: "/portfolio/siem/dashboard", icon: Database, scope: "Network",
