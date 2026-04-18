@@ -79,6 +79,38 @@ export default function HomePage() {
         </div>
       </Link>
 
+      {/* Kordelio AI — Featured Action Card (matches SecOps Center style) */}
+      <Link
+        to="/kordelio"
+        className="group relative block mb-6 overflow-hidden rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 via-card to-card p-5 md:p-6 card-hover"
+        aria-label={t("Abrir IA Kordelio", "Open AI Kordelio")}
+      >
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-accent/15 to-transparent" />
+        <div className="relative flex items-center gap-4">
+          <div className="rounded-lg bg-accent/15 p-3 ring-1 ring-accent/30 shrink-0">
+            <img src="/icons/kordelio-helmet.png" alt="" width={24} height={24} className="h-6 w-6" loading="lazy" decoding="async" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="text-[10px] uppercase tracking-[0.18em] text-accent font-mono">
+                {t("Assistente IA", "AI Assistant")}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
+                <Activity className="h-2.5 w-2.5" /> ONLINE
+              </span>
+            </div>
+            <h2 className="text-lg md:text-xl font-bold text-foreground">Kordelio</h2>
+            <p className="text-sm text-muted-foreground">
+              {t(
+                "Assistente de IA especializado em cibersegurança — pergunta sobre EDR, OSINT, GRC e mais.",
+                "AI assistant specialized in cybersecurity — ask about EDR, OSINT, GRC and more.",
+              )}
+            </p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-accent group-hover:translate-x-1 transition-transform shrink-0" />
+        </div>
+      </Link>
+
       {/* Section Grid */}
       <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map((s) => (
@@ -86,9 +118,9 @@ export default function HomePage() {
             key={s.path}
             to={s.path}
             className="group relative overflow-hidden rounded-xl border border-border/60 bg-card p-5 md:p-6 card-hover"
+            style={{ minHeight: 168 }}
           >
             <div className={`absolute inset-0 bg-gradient-to-br ${s.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-            
             <div className="relative">
               <div className="flex items-start justify-between mb-4">
                 <div className="rounded-lg bg-muted/50 p-2.5 group-hover:bg-primary/10 transition-colors duration-300">
@@ -96,7 +128,6 @@ export default function HomePage() {
                 </div>
                 <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
               </div>
-              
               <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">
                 {t(s.titlePt, s.titleEn)}
               </h2>
@@ -106,34 +137,6 @@ export default function HomePage() {
             </div>
           </Link>
         ))}
-
-        {/* Spacer to push Kordelio to middle column on lg */}
-        <div className="hidden lg:block" aria-hidden="true" />
-
-        {/* Kordelio AI card — aligned with middle column (EDR, Kali, GRC) */}
-        <Link
-          to="/kordelio"
-          className="group relative overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5 p-5 md:p-6 card-hover glow-green"
-        >
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -translate-y-8 translate-x-8 group-hover:scale-150 transition-transform duration-700" />
-
-          <div className="relative">
-            <div className="flex items-start justify-between mb-4">
-              <div className="rounded-lg bg-primary/10 p-2.5 group-hover:bg-primary/20 transition-colors duration-300 ring-1 ring-primary/20">
-                <img src="/icons/kordelio-helmet.png" alt="" className="h-5 w-5" width={20} height={20} loading="lazy" />
-              </div>
-              <ArrowRight className="h-4 w-4 text-primary/60 group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
-            </div>
-
-            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">
-              {t("Pergunta à IA Kordelio", "Ask AI Kordelio")}
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {t("Assistente de IA especializado em cibersegurança", "AI assistant specialized in cybersecurity")}
-            </p>
-          </div>
-        </Link>
       </div>
 
       <p className="text-center text-xs text-muted-foreground pt-6 mt-8 border-t border-border">
