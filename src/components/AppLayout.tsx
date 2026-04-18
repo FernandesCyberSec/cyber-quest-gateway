@@ -9,6 +9,7 @@ import { RefreshCw, Sparkles, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { DATA_FILES } from "@/shared/lib/constants";
+import { GlobalFooter } from "@/components/GlobalFooter";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
@@ -104,9 +105,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
 
-          <footer className="text-right px-4 py-2 text-[10px] text-muted-foreground border-t border-border/30" role="contentinfo">
+          <GlobalFooter />
+          <div className="text-right px-4 py-2 text-[10px] text-muted-foreground border-t border-border/30">
             Designed with <span aria-label="love">💙</span> by jpg.fernandes@gmail.com
-          </footer>
+          </div>
         </div>
       </div>
       
