@@ -17,6 +17,7 @@ export type ProjectDetailProps = {
   metrics: Metric[];
   lessons: string[];
   diagram?: ReactNode;
+  toolKey?: string;
 };
 
 /**
@@ -26,7 +27,7 @@ export function ProjectDetail(p: ProjectDetailProps) {
   const { t } = useLang();
   return (
     <PortfolioShell>
-      <PageHeader eyebrow={p.eyebrow} title={p.title} description={p.description} />
+      <PageHeader eyebrow={p.eyebrow} title={p.title} description={p.description} toolKey={p.toolKey} />
 
       <div className="grid gap-4 md:grid-cols-3">
         <Panel

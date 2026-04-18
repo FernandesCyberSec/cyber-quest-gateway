@@ -4,7 +4,7 @@ import { useLang } from "@/contexts/LanguageContext";
 export default function CveLabPage() {
   const { t } = useLang();
   return (
-    <ProjectDetail
+    <ProjectDetail toolKey="cve-lab"
       eyebrow="Offensive Security"
       title={t("CVE Lab", "CVE Lab")}
       description={t(

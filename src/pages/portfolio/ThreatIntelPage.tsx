@@ -4,7 +4,7 @@ import { useLang } from "@/contexts/LanguageContext";
 export default function ThreatIntelPage() {
   const { t } = useLang();
   return (
-    <ProjectDetail
+    <ProjectDetail toolKey="threat-intel"
       eyebrow="Reconnaissance"
       title={t("Threat Intelligence", "Threat Intelligence")}
       description={t(
