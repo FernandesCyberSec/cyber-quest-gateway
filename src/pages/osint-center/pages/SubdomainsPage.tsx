@@ -7,14 +7,14 @@ import { useLang } from "@/contexts/LanguageContext";
 import { OsintSubPage, Pill, downloadCsv } from "../components/OsintSubPage";
 
 const SUBS = [
-  { name: "mail.exemplo.com",     ip: "192.0.2.11",  status: "active",  ports: "25,465,993" },
-  { name: "vpn.exemplo.com",      ip: "192.0.2.12",  status: "active",  ports: "443,1194" },
-  { name: "dev.exemplo.com",      ip: "192.0.2.13",  status: "exposed", ports: "22,80,3000" },
-  { name: "staging.exemplo.com",  ip: "192.0.2.14",  status: "exposed", ports: "22,8080" },
-  { name: "api.exemplo.com",      ip: "192.0.2.15",  status: "active",  ports: "443" },
-  { name: "git.exemplo.com",      ip: "192.0.2.16",  status: "exposed", ports: "22,80,443" },
-  { name: "old-cms.exemplo.com",  ip: "192.0.2.17",  status: "exposed", ports: "80" },
-  { name: "cdn.exemplo.com",      ip: "192.0.2.18",  status: "active",  ports: "443" },
+  { name: "mail.example.com",     ip: "192.0.2.11",  status: "active",  ports: "25,465,993" },
+  { name: "vpn.example.com",      ip: "192.0.2.12",  status: "active",  ports: "443,1194" },
+  { name: "dev.example.com",      ip: "192.0.2.13",  status: "exposed", ports: "22,80,3000" },
+  { name: "staging.example.com",  ip: "192.0.2.14",  status: "exposed", ports: "22,8080" },
+  { name: "api.example.com",      ip: "192.0.2.15",  status: "active",  ports: "443" },
+  { name: "git.example.com",      ip: "192.0.2.16",  status: "exposed", ports: "22,80,443" },
+  { name: "old-cms.example.com",  ip: "192.0.2.17",  status: "exposed", ports: "80" },
+  { name: "cdn.example.com",      ip: "192.0.2.18",  status: "active",  ports: "443" },
 ];
 
 export default function SubdomainsPage() {

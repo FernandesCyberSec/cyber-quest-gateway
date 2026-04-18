@@ -5,16 +5,16 @@ import { useLang } from "@/contexts/LanguageContext";
 import { OsintSubPage, Pill, downloadCsv } from "../components/OsintSubPage";
 
 const CERTS = [
-  { host: "exemplo.com",          issuer: "Let's Encrypt R3",   expires: "2026-07-12", days: 84,  level: "ok",   sigAlg: "SHA256-RSA" },
-  { host: "mail.exemplo.com",     issuer: "DigiCert TLS RSA",   expires: "2026-09-30", days: 164, level: "ok",   sigAlg: "SHA256-RSA" },
-  { host: "vpn.exemplo.com",      issuer: "Let's Encrypt R3",   expires: "2026-05-04", days: 16,  level: "warn", sigAlg: "SHA256-ECDSA" },
-  { host: "dev.exemplo.com",      issuer: "Self-signed",        expires: "2026-04-22", days: 4,   level: "crit", sigAlg: "SHA256-RSA" },
-  { host: "api.exemplo.com",      issuer: "GlobalSign GCC R6",  expires: "2027-01-18", days: 275, level: "ok",   sigAlg: "SHA384-ECDSA" },
-  { host: "legacy.exemplo.com",   issuer: "GeoTrust (expired)", expires: "2025-12-01", days: -138, level: "crit", sigAlg: "SHA1-RSA" },
+  { host: "example.com",          issuer: "Let's Encrypt R3",   expires: "2026-07-12", days: 84,  level: "ok",   sigAlg: "SHA256-RSA" },
+  { host: "mail.example.com",     issuer: "DigiCert TLS RSA",   expires: "2026-09-30", days: 164, level: "ok",   sigAlg: "SHA256-RSA" },
+  { host: "vpn.example.com",      issuer: "Let's Encrypt R3",   expires: "2026-05-04", days: 16,  level: "warn", sigAlg: "SHA256-ECDSA" },
+  { host: "dev.example.com",      issuer: "Self-signed",        expires: "2026-04-22", days: 4,   level: "crit", sigAlg: "SHA256-RSA" },
+  { host: "api.example.com",      issuer: "GlobalSign GCC R6",  expires: "2027-01-18", days: 275, level: "ok",   sigAlg: "SHA384-ECDSA" },
+  { host: "legacy.example.com",   issuer: "GeoTrust (expired)", expires: "2025-12-01", days: -138, level: "crit", sigAlg: "SHA1-RSA" },
 ];
 
 const CT_LOGS = [
-  { log: "crt.sh — exemplo.com",          count: 47 },
+  { log: "crt.sh — example.com",          count: 47 },
   { log: "Google Argon 2026",              count: 18 },
   { log: "Cloudflare Nimbus 2026",         count: 11 },
   { log: "Let's Encrypt Oak 2026",         count: 23 },

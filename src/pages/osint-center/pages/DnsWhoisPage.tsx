@@ -5,12 +5,12 @@ import { useLang } from "@/contexts/LanguageContext";
 import { OsintSubPage, Pill, downloadCsv } from "../components/OsintSubPage";
 
 const RECORDS = [
-  { type: "A",     host: "exemplo.com",       value: "192.0.2.10",     ttl: 3600 },
-  { type: "AAAA",  host: "exemplo.com",       value: "2001:db8::10",   ttl: 3600 },
-  { type: "MX",    host: "exemplo.com",       value: "10 mail.exemplo.com", ttl: 1800 },
-  { type: "TXT",   host: "exemplo.com",       value: "v=spf1 include:_spf.google.com ~all", ttl: 3600 },
-  { type: "NS",    host: "exemplo.com",       value: "ns1.exemplo.com", ttl: 86400 },
-  { type: "CNAME", host: "www.exemplo.com",   value: "exemplo.com",     ttl: 3600 },
+  { type: "A",     host: "example.com",       value: "192.0.2.10",     ttl: 3600 },
+  { type: "AAAA",  host: "example.com",       value: "2001:db8::10",   ttl: 3600 },
+  { type: "MX",    host: "example.com",       value: "10 mail.example.com", ttl: 1800 },
+  { type: "TXT",   host: "example.com",       value: "v=spf1 include:_spf.google.com ~all", ttl: 3600 },
+  { type: "NS",    host: "example.com",       value: "ns1.example.com", ttl: 86400 },
+  { type: "CNAME", host: "www.example.com",   value: "example.com",     ttl: 3600 },
 ];
 
 const WHOIS = [
@@ -33,7 +33,7 @@ export default function DnsWhoisPage() {
       )}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Panel title={t("Registos DNS", "DNS Records")} subtitle="exemplo.com" icon={<Globe className="h-4 w-4" />} className="lg:col-span-2">
+        <Panel title={t("Registos DNS", "DNS Records")} subtitle="example.com" icon={<Globe className="h-4 w-4" />} className="lg:col-span-2">
           <div className="flex justify-end mb-2">
             <Button
               size="sm"
@@ -63,7 +63,7 @@ export default function DnsWhoisPage() {
           </div>
         </Panel>
 
-        <Panel title="WHOIS" subtitle="exemplo.com" icon={<Globe className="h-4 w-4" />}>
+        <Panel title="WHOIS" subtitle="example.com" icon={<Globe className="h-4 w-4" />}>
           <dl className="space-y-2 text-xs">
             {WHOIS.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-3 border-b border-border/30 pb-1.5">
