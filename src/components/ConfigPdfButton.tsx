@@ -59,27 +59,33 @@ ${configHtml}
 </body></html>`;
 }
 
-export function ConfigPdfButton({ data }: { data: ConfigPdfData }) {
-  const { t, lang } = useLang();
+import { forwardRef } from "react";
 
-  const download = () => {
-    const html = generateConfigPdfHtml(data, lang);
-    const blob = new Blob([html], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${data.toolName.replace(/[^a-zA-Z0-9]/g, "_")}_config_guide.html`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+export const ConfigPdfButton = forwardRef<HTMLButtonElement, { data: ConfigPdfData }>(
+  function ConfigPdfButton({ data }, ref) {
+    const { t, lang } = useLang();
 
-  return (
-    <button
-      onClick={download}
-      className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
-    >
-      <Download className="h-3.5 w-3.5" />
-      {t("PDF Configuração + Comandos", "PDF Config + Commands")}
-    </button>
-  );
-}
+    const download = () => {
+      const html = generateConfigPdfHtml(data, lang);
+      const blob = new Blob([html], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${data.toolName.replace(/[^a-zA-Z0-9]/g, "_")}_config_guide.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    return (
+      <button
+        ref={ref}
+        type="button"
+        onClick={download}
+        className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
+      >
+        <Download className="h-3.5 w-3.5" />
+        {t("PDF Configuração + Comandos", "PDF Config + Commands")}
+      </button>
+    );
+  },
+);

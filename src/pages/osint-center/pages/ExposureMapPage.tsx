@@ -15,13 +15,13 @@ const ASSETS = [
   { asset: "@j_silva",             category: "Identity",   score: 56, level: "warn" },
 ];
 
-const ATTACK_SURFACE = [
-  { layer: t => t("Perímetro web", "Web perimeter"),    items: 14, risk: "warn" },
-  { layer: t => t("Email/DNS",     "Email/DNS"),         items: 9,  risk: "ok"   },
-  { layer: t => t("Cloud público", "Public cloud"),      items: 5,  risk: "warn" },
-  { layer: t => t("IoT exposto",   "Exposed IoT"),       items: 4,  risk: "crit" },
-  { layer: t => t("Identidades",   "Identities"),        items: 23, risk: "warn" },
-  { layer: t => t("Código público","Public code"),       items: 11, risk: "warn" },
+const ATTACK_SURFACE: { pt: string; en: string; items: number; risk: string }[] = [
+  { pt: "Perímetro web", en: "Web perimeter", items: 14, risk: "warn" },
+  { pt: "Email/DNS",     en: "Email/DNS",      items: 9,  risk: "ok"   },
+  { pt: "Cloud público", en: "Public cloud",   items: 5,  risk: "warn" },
+  { pt: "IoT exposto",   en: "Exposed IoT",    items: 4,  risk: "crit" },
+  { pt: "Identidades",   en: "Identities",     items: 23, risk: "warn" },
+  { pt: "Código público",en: "Public code",    items: 11, risk: "warn" },
 ];
 
 export default function ExposureMapPage() {
@@ -64,9 +64,9 @@ export default function ExposureMapPage() {
       <Panel title={t("Camadas da superfície de ataque", "Attack surface layers")}>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
           {ATTACK_SURFACE.map((l) => (
-            <div key={l.layer(t)} className="rounded-md border border-border/50 bg-secondary/20 px-3 py-2 flex items-center justify-between">
+            <div key={l.en} className="rounded-md border border-border/50 bg-secondary/20 px-3 py-2 flex items-center justify-between">
               <div>
-                <div className="text-xs font-medium">{l.layer(t)}</div>
+                <div className="text-xs font-medium">{t(l.pt, l.en)}</div>
                 <div className="text-[11px] text-muted-foreground tabular-nums">{l.items} {t("itens", "items")}</div>
               </div>
               <Pill text={l.risk === "crit" ? t("alto", "high") : l.risk === "warn" ? t("médio", "med") : "ok"} level={l.risk} />
