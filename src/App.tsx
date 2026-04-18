@@ -63,6 +63,12 @@ const ExecutiveDashboardPage = lazy(() => import("./pages/grc-center/ExecutiveDa
 const FrameworkComparatorPage = lazy(() => import("./pages/grc-center/FrameworkComparatorPage"));
 const AuditTrailPage = lazy(() => import("./pages/grc-center/AuditTrailPage"));
 const GenerateReportPage = lazy(() => import("./pages/grc-center/GenerateReportPage"));
+const RiskMatrixPage = lazy(() => import("./pages/grc-center/RiskMatrixPage"));
+const RiskTreatmentPage = lazy(() => import("./pages/grc-center/RiskTreatmentPage"));
+const Nis2CenterPage = lazy(() => import("./pages/grc-center/Nis2CenterPage"));
+const CybercrimeLawPage = lazy(() => import("./pages/grc-center/CybercrimeLawPage"));
+const DrpCenterPage = lazy(() => import("./pages/grc-center/DrpCenterPage"));
+const Iso22301Page = lazy(() => import("./pages/grc-center/Iso22301Page"));
 
 /* OSINT Center */
 const OsintCenterIndex = lazy(() => import("./pages/osint-center/OsintCenterIndex"));
@@ -150,14 +156,14 @@ const App = () => (
                   <Route path="/grc-center/iso27001" element={<Iso27001CenterPage />} />
                   <Route path="/grc-center/nist" element={<NistCenterPage />} />
                   <Route path="/grc-center/risk-register" element={<RiskRegisterCenterPage />} />
-                  <Route path="/grc-center/risk-matrix" element={<RiskRegisterCenterPage />} />
-                  <Route path="/grc-center/treatment" element={<RiskRegisterCenterPage />} />
+                  <Route path="/grc-center/risk-matrix" element={<RiskMatrixPage />} />
+                  <Route path="/grc-center/treatment" element={<RiskTreatmentPage />} />
                   <Route path="/grc-center/gdpr" element={<GdprCenterPage />} />
-                  <Route path="/grc-center/nis2" element={<GdprCenterPage />} />
-                  <Route path="/grc-center/cybercrime" element={<GdprCenterPage />} />
+                  <Route path="/grc-center/nis2" element={<Nis2CenterPage />} />
+                  <Route path="/grc-center/cybercrime" element={<CybercrimeLawPage />} />
                   <Route path="/grc-center/bia" element={<BiaCenterPage />} />
-                  <Route path="/grc-center/drp" element={<BiaCenterPage />} />
-                  <Route path="/grc-center/iso22301" element={<BiaCenterPage />} />
+                  <Route path="/grc-center/drp" element={<DrpCenterPage />} />
+                  <Route path="/grc-center/iso22301" element={<Iso22301Page />} />
                   <Route path="/grc-center/cis" element={<CheckerCenterPage />} />
                   <Route path="/grc-center/awareness" element={<AwarenessCenterPage />} />
                   <Route path="/grc-center/checker" element={<CheckerCenterPage />} />

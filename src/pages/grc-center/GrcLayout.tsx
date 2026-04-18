@@ -1,4 +1,4 @@
-import { ReactNode, memo, useEffect, useMemo, useState } from "react";
+import { ReactNode, memo, useCallback, useEffect, useMemo, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   ChevronDown, ShieldCheck, ClipboardCheck, FileBarChart, Grid3x3,
@@ -21,9 +21,9 @@ const GROUPS: Group[] = [
   {
     id: "risk", labelPt: "Risk Management", labelEn: "Risk Management", icon: FileBarChart,
     subs: [
-      { to: "/grc-center/risk-register", labelPt: "Risk Register",      labelEn: "Risk Register",      icon: FileBarChart },
-      { to: "/grc-center/risk-matrix",   labelPt: "Risk Matrix",        labelEn: "Risk Matrix",        icon: Grid3x3 },
-      { to: "/grc-center/treatment",     labelPt: "Tratamento de Riscos", labelEn: "Risk Treatment",   icon: Workflow },
+      { to: "/grc-center/risk-register", labelPt: "Risk Register",        labelEn: "Risk Register",   icon: FileBarChart },
+      { to: "/grc-center/risk-matrix",   labelPt: "Matriz de Risco 5×5",  labelEn: "5×5 Risk Matrix", icon: Grid3x3 },
+      { to: "/grc-center/treatment",     labelPt: "Tratamento de Riscos", labelEn: "Risk Treatment",  icon: Workflow },
     ],
   },
   {
@@ -112,14 +112,15 @@ export function GrcShell({ children }: { children?: ReactNode }) {
     setOpenId(activeId);
   }, [activeId]);
 
-  // Stable per-group toggle handler so memoized GroupItem doesn't re-render
-  // every time `openId` changes elsewhere.
-  const toggles = useMemo(
-    () =>
-      Object.fromEntries(
-        GROUPS.map((g) => [g.id, () => setOpenId((prev) => (prev === g.id ? null : g.id))]),
-      ) as Record<string, () => void>,
+  // Stable per-group toggle handler (useCallback factory) so memoized
+  // GroupItem children don't re-render when `openId` changes elsewhere.
+  const makeToggle = useCallback(
+    (id: string) => () => setOpenId((prev) => (prev === id ? null : id)),
     [],
+  );
+  const toggles = useMemo(
+    () => Object.fromEntries(GROUPS.map((g) => [g.id, makeToggle(g.id)])) as Record<string, () => void>,
+    [makeToggle],
   );
 
   return (
