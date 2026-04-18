@@ -24,6 +24,18 @@ const InstallPage = lazy(() => import("./pages/InstallPage"));
 const KordelioPage = lazy(() => import("./pages/KordelioPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
+/* Portfolio (Security Operations) */
+const PortfolioIndex = lazy(() => import("./pages/portfolio/PortfolioIndex"));
+const EdrWorkflowPage = lazy(() => import("./pages/portfolio/EdrWorkflowPage"));
+const EdrThreatsPage = lazy(() => import("./pages/portfolio/EdrThreatsPage"));
+const NetworkCliPage = lazy(() => import("./pages/portfolio/NetworkCliPage"));
+const VlansSubnetsPage = lazy(() => import("./pages/portfolio/VlansSubnetsPage"));
+const PortHardeningPage = lazy(() => import("./pages/portfolio/PortHardeningPage"));
+const OsintDomainsPage = lazy(() => import("./pages/portfolio/OsintDomainsPage"));
+const OsintMetadataPage = lazy(() => import("./pages/portfolio/OsintMetadataPage"));
+const ArsenalPentestPage = lazy(() => import("./pages/portfolio/ArsenalPentestPage"));
+const ArsenalLogsPage = lazy(() => import("./pages/portfolio/ArsenalLogsPage"));
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -65,6 +77,16 @@ const App = () => (
                   <Route path="/grc" element={<GRCPage />} />
                   <Route path="/install" element={<InstallPage />} />
                   <Route path="/kordelio" element={<KordelioPage />} />
+                  <Route path="/portfolio" element={<PortfolioIndex />} />
+                  <Route path="/portfolio/edr/workflow" element={<EdrWorkflowPage />} />
+                  <Route path="/portfolio/edr/threats" element={<EdrThreatsPage />} />
+                  <Route path="/portfolio/network/cli" element={<NetworkCliPage />} />
+                  <Route path="/portfolio/network/vlans" element={<VlansSubnetsPage />} />
+                  <Route path="/portfolio/network/portsec" element={<PortHardeningPage />} />
+                  <Route path="/portfolio/osint/domains" element={<OsintDomainsPage />} />
+                  <Route path="/portfolio/osint/metadata" element={<OsintMetadataPage />} />
+                  <Route path="/portfolio/arsenal/pentest" element={<ArsenalPentestPage />} />
+                  <Route path="/portfolio/arsenal/logs" element={<ArsenalLogsPage />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
