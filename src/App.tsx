@@ -28,6 +28,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 /* Portfolio (Security Operations) */
 const PortfolioIndex = lazy(() => import("./pages/portfolio/PortfolioIndex"));
+const EdrDashboardPage = lazy(() => import("./pages/portfolio/EdrDashboardPage"));
 const EdrWorkflowPage = lazy(() => import("./pages/portfolio/EdrWorkflowPage"));
 const EdrThreatsPage = lazy(() => import("./pages/portfolio/EdrThreatsPage"));
 const NetworkCliPage = lazy(() => import("./pages/portfolio/NetworkCliPage"));
@@ -58,6 +59,9 @@ const BiaCenterPage = lazy(() => import("./pages/grc-center/BiaCenterPage"));
 const AwarenessCenterPage = lazy(() => import("./pages/grc-center/AwarenessCenterPage"));
 const CheckerCenterPage = lazy(() => import("./pages/grc-center/CheckerCenterPage"));
 const ExecutiveDashboardPage = lazy(() => import("./pages/grc-center/ExecutiveDashboardPage"));
+
+/* OSINT Center */
+const OsintCenterIndex = lazy(() => import("./pages/osint-center/OsintCenterIndex"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -103,7 +107,7 @@ const App = () => (
                   <Route path="/install" element={<InstallPage />} />
                   <Route path="/kordelio" element={<KordelioPage />} />
                   <Route path="/portfolio" element={<PortfolioIndex />} />
-                  <Route path="/portfolio/edr/dashboard" element={<EdrWorkflowPage />} />
+                  <Route path="/portfolio/edr/dashboard" element={<EdrDashboardPage />} />
                   <Route path="/portfolio/edr/workflow" element={<EdrWorkflowPage />} />
                   <Route path="/portfolio/edr/threats" element={<EdrThreatsPage />} />
                   <Route path="/portfolio/network/cli" element={<NetworkCliPage />} />
@@ -139,6 +143,8 @@ const App = () => (
                   <Route path="/grc-center/executive" element={<ExecutiveDashboardPage />} />
                   <Route path="/grc-center/audit" element={<ExecutiveDashboardPage />} />
                   <Route path="/grc-center/report" element={<ExecutiveDashboardPage />} />
+                  <Route path="/osint-center" element={<OsintCenterIndex />} />
+                  <Route path="/osint-center/*" element={<OsintCenterIndex />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

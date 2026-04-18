@@ -113,6 +113,39 @@ export default function HomePage() {
         </div>
       </Link>
 
+      {/* OSINT Center — Featured Action Card */}
+      <Link
+        to="/osint-center"
+        className="group relative block mb-6 overflow-hidden rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card p-5 md:p-6 card-hover"
+        style={{ minHeight: 100 }}
+        aria-label={t("Abrir OSINT Center", "Open OSINT Center")}
+      >
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-amber-500/15 to-transparent" />
+        <div className="relative flex items-center gap-4">
+          <div className="rounded-lg bg-amber-500/15 p-3 ring-1 ring-amber-500/30 shrink-0">
+            <Search className="h-6 w-6 text-amber-400" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-amber-400 font-mono">
+                {t("Reconhecimento", "Reconnaissance")}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
+                <Activity className="h-2.5 w-2.5" /> LIVE
+              </span>
+            </div>
+            <h2 className="text-lg md:text-xl font-bold text-foreground">OSINT Center</h2>
+            <p className="text-sm text-muted-foreground">
+              {t(
+                "Domínios, metadados, dorks, threat intel — apenas fontes públicas, ambiente de laboratório.",
+                "Domains, metadata, dorks, threat intel — public sources only, lab environment.",
+              )}
+            </p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-amber-400 group-hover:translate-x-1 transition-transform" />
+        </div>
+      </Link>
+
       {/* Section Grid */}
       <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map((s) => (
