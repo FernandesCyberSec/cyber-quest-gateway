@@ -51,7 +51,7 @@ export function AppSidebar() {
     { title: t("Ferramentas", "Tools"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },
     { title: t("Redes", "Networks"), url: "/redes", icon: Wifi },
-    { title: t("GRC (legacy)", "GRC (legacy)"), url: "/grc", icon: ClipboardCheck },
+    { title: t("GRC ferramentas", "GRC tools"), url: "/grc", icon: ClipboardCheck },
   ];
 
   return (
