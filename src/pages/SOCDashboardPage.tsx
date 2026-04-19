@@ -4,6 +4,7 @@ import {
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
+import { ToolExplainer } from "@/shared/components/ToolExplainer";
 
 /* --------- Static feeds (zero fetch) --------- */
 type Sev = "critical" | "high" | "medium" | "low";
@@ -150,11 +151,14 @@ export default function SOCDashboardPage() {
 }
 
 /* --------- Reusable terminal card --------- */
-function TermCard({ title, children, accent = "emerald" }: { title: string; children: React.ReactNode; accent?: "emerald" | "cyan" }) {
+function TermCard({ title, children, accent = "emerald", toolKey }: { title: string; children: React.ReactNode; accent?: "emerald" | "cyan"; toolKey?: string }) {
   const ring = accent === "cyan" ? "border-cyan-500/40" : "border-emerald-500/30";
   return (
     <section className={`rounded-lg border ${ring} bg-[#0a0e1a] p-3 font-mono text-[13px] flex flex-col`} style={{ minHeight: 420 }}>
-      <header className="border-b border-border/40 pb-2 mb-2 text-cyan-300">{title}</header>
+      <header className="border-b border-border/40 pb-2 mb-2 flex items-center justify-between gap-2">
+        <span className="text-cyan-300 truncate">{title}</span>
+        {toolKey && <ToolExplainer toolKey={toolKey} />}
+      </header>
       <div className="flex-1 min-h-0 space-y-2">{children}</div>
     </section>
   );
@@ -163,7 +167,7 @@ function TermCard({ title, children, accent = "emerald" }: { title: string; chil
 /* --------- Column 1 --------- */
 function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
   return (
-    <TermCard title="> THREAT_INTELLIGENCE.exe">
+    <TermCard title="> THREAT_INTELLIGENCE.exe" toolKey="soc-threat-intel">
       <div className="text-[11px] text-emerald-400">↑ 247 {lang === "pt" ? "novas ameaças nas últimas 24h" : "new threats in the last 24h"}</div>
       <ul className="space-y-1.5">
         {FEEDS.map((f) => (
@@ -196,7 +200,7 @@ function InvestigationToolsCard({ lang }: { lang: "pt" | "en" }) {
     : { files: "Files / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" };
 
   return (
-    <TermCard title="> INVESTIGATION_TOOLS.exe" accent="cyan">
+    <TermCard title="> INVESTIGATION_TOOLS.exe" accent="cyan" toolKey="soc-investigation-tools">
       {TOOLS.map((g) => (
         <div key={g.cat}>
           <div className={`text-[11px] uppercase tracking-wider ${g.color} mb-1`}>{labels[g.cat]}</div>
@@ -224,7 +228,7 @@ function NetworkDefenseCard({ lang }: { lang: "pt" | "en" }) {
     medium: "border-yellow-500/40 text-yellow-300",
   };
   return (
-    <TermCard title="> NETWORK_DEFENSE_PROTOCOLS.exe">
+    <TermCard title="> NETWORK_DEFENSE_PROTOCOLS.exe" toolKey="soc-network-defense">
       <ul className="space-y-1">
         {PROTOCOLS.map((p) => {
           const isOpen = open === p.name;
@@ -261,7 +265,7 @@ function QuickScriptsCard() {
     navigator.clipboard.writeText(txt).then(() => toast.success("Copiado")).catch(() => toast.error("Falha ao copiar"));
   }, []);
   return (
-    <TermCard title="> QUICK_SCRIPTS.exe" accent="cyan">
+    <TermCard title="> QUICK_SCRIPTS.exe" accent="cyan" toolKey="soc-quick-scripts">
       <div className="flex gap-1 mb-2">
         {(["bash", "python", "powershell"] as const).map((k) => (
           <button key={k} type="button" onClick={() => setTab(k)}
@@ -323,9 +327,10 @@ function LiveActivityLog({ lang }: { lang: "pt" | "en" }) {
 
   return (
     <section className="rounded-lg border border-emerald-500/30 bg-[#0a0e1a] p-3 font-mono text-[12px]" style={{ minHeight: 280 }}>
-      <header className="flex items-center justify-between mb-2">
+      <header className="flex items-center justify-between mb-2 gap-2 flex-wrap">
         <span className="text-cyan-300">&gt; LIVE_ACTIVITY_MONITOR.log</span>
         <div className="flex items-center gap-2">
+          <ToolExplainer toolKey="soc-activity-log" />
           <button type="button" onClick={() => setPaused((p) => !p)}
             className="text-[11px] px-2 py-1 rounded border border-border/60 hover:border-cyan-400/70 inline-flex items-center gap-1"
             aria-pressed={paused}>

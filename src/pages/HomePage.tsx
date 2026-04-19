@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText, UserCog } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const sections = [
@@ -174,32 +174,6 @@ export default function HomePage() {
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-emerald-400 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
-
-      {/* Career Manager — full-width featured card */}
-      <Link
-        to="/carreira"
-        className="group relative block mb-6 overflow-hidden rounded-xl border border-pink-500/30 bg-gradient-to-br from-pink-500/10 via-card to-card p-5 md:p-6 card-hover"
-        style={{ minHeight: 100 }}
-        aria-label={t("Abrir Career Manager", "Open Career Manager")}
-      >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-pink-500/15 to-transparent" />
-        <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-pink-500/15 p-3 ring-1 ring-pink-500/30 shrink-0">
-            <UserCog className="h-6 w-6 text-pink-400" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-pink-400 font-mono">{t("Carreira", "Career")}</span>
-              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
-            </div>
-            <h2 className="text-lg md:text-xl font-bold text-foreground">Career Manager</h2>
-            <p className="text-sm text-muted-foreground">
-              {t("Gere o teu percurso: perfil, plataformas, certificações, projetos e portfolio público.", "Manage your journey: profile, platforms, certifications, projects and public portfolio.")}
-            </p>
-          </div>
-          <ArrowRight className="h-5 w-5 text-pink-400 group-hover:translate-x-1 transition-transform" />
         </div>
       </Link>
 

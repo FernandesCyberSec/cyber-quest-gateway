@@ -1246,5 +1246,209 @@
       "Implement rate-limit and per-object authorization (BOLA).",
       "Audit with OWASP MASTG and API Security Top 10."
     ]
+  },
+  "soc-threat-intel": {
+    "whatPt": "Painel de Threat Intelligence que agrega feeds públicos (OTX, Abuse.ch, MISP, CISA, ENISA, NVD) com indicadores de ameaças, vulnerabilidades e dispositivos expostos.",
+    "whatEn": "Threat Intelligence panel aggregating public feeds (OTX, Abuse.ch, MISP, CISA, ENISA, NVD) with threat indicators, vulnerabilities and exposed devices.",
+    "whatBulletsPt": [
+      "Feeds classificados por severidade (critical → low).",
+      "Atalhos diretos para fontes oficiais e comunitárias.",
+      "Cobre IOCs, CVEs e botnets ativos."
+    ],
+    "whatBulletsEn": [
+      "Feeds classified by severity (critical → low).",
+      "Direct shortcuts to official and community sources.",
+      "Covers IOCs, CVEs and active botnets."
+    ],
+    "preventsPt": "Reduz o tempo entre divulgação pública de uma ameaça e a sua deteção/bloqueio na organização.",
+    "preventsEn": "Reduces the time between public disclosure of a threat and its detection/blocking in the organisation.",
+    "preventsBulletsPt": [
+      "Ataques baseados em IOCs já conhecidos (IPs, hashes, domínios).",
+      "Exploração de CVEs recentes sem patch.",
+      "Campanhas de malware de famílias conhecidas (Emotet, TrickBot)."
+    ],
+    "preventsBulletsEn": [
+      "Attacks based on known IOCs (IPs, hashes, domains).",
+      "Exploitation of recent unpatched CVEs.",
+      "Malware campaigns from known families (Emotet, TrickBot)."
+    ],
+    "howToPt": "Integra os feeds num pipeline de threat intel automatizado e correlaciona com a tua telemetria interna.",
+    "howToEn": "Integrate feeds into an automated threat intel pipeline and correlate with your internal telemetry.",
+    "howToBulletsPt": [
+      "Ingere IOCs no SIEM/EDR via MISP ou STIX/TAXII.",
+      "Define TLP (Traffic Light Protocol) ao partilhar internamente.",
+      "Atribui um score de confiança a cada fonte.",
+      "Revê periodicamente IOCs expirados para evitar falsos positivos."
+    ],
+    "howToBulletsEn": [
+      "Ingest IOCs into SIEM/EDR via MISP or STIX/TAXII.",
+      "Apply TLP (Traffic Light Protocol) when sharing internally.",
+      "Assign a confidence score to each source.",
+      "Periodically prune expired IOCs to avoid false positives."
+    ]
+  },
+  "soc-investigation-tools": {
+    "whatPt": "Conjunto curado de ferramentas online para investigação rápida de ficheiros, URLs, IPs, DNS, certificados SSL e fugas de dados — tipicamente usadas no triage de alertas.",
+    "whatEn": "Curated set of online tools for rapid investigation of files, URLs, IPs, DNS, SSL certificates and data breaches — typically used during alert triage.",
+    "whatBulletsPt": [
+      "Análise de malware (VirusTotal, Any.run).",
+      "Reputação de IPs/URLs (AbuseIPDB, URLScan).",
+      "Postura SSL/TLS e cabeçalhos HTTP.",
+      "Verificação de credenciais comprometidas."
+    ],
+    "whatBulletsEn": [
+      "Malware analysis (VirusTotal, Any.run).",
+      "IP/URL reputation (AbuseIPDB, URLScan).",
+      "SSL/TLS posture and HTTP headers.",
+      "Compromised credential checks."
+    ],
+    "preventsPt": "Evita decisões erradas durante triage por falta de contexto sobre o artefacto suspeito.",
+    "preventsEn": "Prevents wrong triage decisions caused by lack of context on the suspicious artefact.",
+    "preventsBulletsPt": [
+      "Falsos positivos descartados sem análise.",
+      "Falsos negativos por desconhecer reputação histórica.",
+      "Engenharia social com domínios recém-registados."
+    ],
+    "preventsBulletsEn": [
+      "False positives dismissed without analysis.",
+      "False negatives due to unknown historical reputation.",
+      "Social engineering using newly registered domains."
+    ],
+    "howToPt": "Cria um runbook que indique qual ferramenta consultar em cada tipo de alerta e regista os resultados no ticket.",
+    "howToEn": "Build a runbook that maps each alert type to the relevant tool and record results in the ticket.",
+    "howToBulletsPt": [
+      "Nunca submetas dados sensíveis em serviços públicos sem autorização.",
+      "Prefere APIs com rate-limit e cache para repetir consultas.",
+      "Documenta o hash/URL consultado e o veredito.",
+      "Combina sempre 2+ fontes antes de classificar como malicioso."
+    ],
+    "howToBulletsEn": [
+      "Never submit sensitive data to public services without authorisation.",
+      "Prefer rate-limited cached APIs for repeated queries.",
+      "Document the hash/URL consulted and the verdict.",
+      "Always combine 2+ sources before classifying as malicious."
+    ]
+  },
+  "soc-network-defense": {
+    "whatPt": "Catálogo de protocolos de rede monitorizados pelo SOC (TCP/IP, DNS, HTTP/S, SMTP, SMB, ICMP) com risco associado, exemplos de deteção e comandos de captura.",
+    "whatEn": "Catalogue of network protocols monitored by the SOC (TCP/IP, DNS, HTTP/S, SMTP, SMB, ICMP) with associated risk, detection examples and capture commands.",
+    "whatBulletsPt": [
+      "Risco classificado por protocolo (critical/high/medium).",
+      "Exemplos de comandos com tcpdump, nmap, grep.",
+      "Cobertura para perímetro e movimento lateral interno."
+    ],
+    "whatBulletsEn": [
+      "Risk classified per protocol (critical/high/medium).",
+      "Command examples with tcpdump, nmap, grep.",
+      "Coverage for perimeter and internal lateral movement."
+    ],
+    "preventsPt": "Detecta ataques na camada de rede antes de impactarem aplicações ou dados.",
+    "preventsEn": "Detects network-layer attacks before they reach applications or data.",
+    "preventsBulletsPt": [
+      "DNS tunneling e exfiltração via porta 53.",
+      "SQL injection visível em logs HTTP.",
+      "Lateral movement via SMB (EternalBlue, PsExec).",
+      "Phishing e spoofing detetáveis em headers SMTP."
+    ],
+    "preventsBulletsEn": [
+      "DNS tunneling and exfiltration via port 53.",
+      "SQL injection visible in HTTP logs.",
+      "Lateral movement via SMB (EternalBlue, PsExec).",
+      "Phishing and spoofing detectable in SMTP headers."
+    ],
+    "howToPt": "Implementa monitorização passiva (Zeek, Suricata) e ativa (Nmap autorizado), com baselines por VLAN.",
+    "howToEn": "Implement passive monitoring (Zeek, Suricata) and authorised active scanning (Nmap), with baselines per VLAN.",
+    "howToBulletsPt": [
+      "Bloqueia DNS recursivo para resolvers não corporativos.",
+      "Aplica SPF/DKIM/DMARC estrito (p=reject).",
+      "Desativa SMBv1 e segmenta tráfego SMB com firewall.",
+      "Usa apenas em sistemas autorizados — captura de tráfego é regulada por lei."
+    ],
+    "howToBulletsEn": [
+      "Block recursive DNS to non-corporate resolvers.",
+      "Enforce strict SPF/DKIM/DMARC (p=reject).",
+      "Disable SMBv1 and segment SMB traffic with firewall.",
+      "Use only on authorised systems — traffic capture is regulated by law."
+    ]
+  },
+  "soc-quick-scripts": {
+    "whatPt": "Snippets prontos a usar em Bash, Python e PowerShell para tarefas comuns de SOC: scan de portas, leitura de logs, hashing forense, captura de tráfego e triagem rápida.",
+    "whatEn": "Ready-to-use snippets in Bash, Python and PowerShell for common SOC tasks: port scanning, log reading, forensic hashing, traffic capture and quick triage.",
+    "whatBulletsPt": [
+      "Comandos copy-paste com clipboard direto.",
+      "Cobre Linux, Windows e scripts multiplataforma.",
+      "Foco em deteção, recolha de evidência e resposta inicial."
+    ],
+    "whatBulletsEn": [
+      "Copy-paste commands with direct clipboard.",
+      "Covers Linux, Windows and cross-platform scripts.",
+      "Focus on detection, evidence collection and initial response."
+    ],
+    "preventsPt": "Reduz erro humano em comandos críticos durante incidentes, garantindo consistência operacional.",
+    "preventsEn": "Reduces human error on critical commands during incidents, ensuring operational consistency.",
+    "preventsBulletsPt": [
+      "Perda de evidência por comandos mal escritos.",
+      "Atraso na resposta por procurar sintaxe ad-hoc.",
+      "Inconsistência entre analistas no mesmo turno."
+    ],
+    "preventsBulletsEn": [
+      "Loss of evidence due to poorly written commands.",
+      "Response delay caused by ad-hoc syntax lookup.",
+      "Inconsistency between analysts on the same shift."
+    ],
+    "howToPt": "Versiona estes snippets num repositório interno e revê-os com pair-review antes de execução em produção.",
+    "howToEn": "Version these snippets in an internal repository and pair-review them before production execution.",
+    "howToBulletsPt": [
+      "USA APENAS em sistemas autorizados (lei do cibercrime — art.º 6.º Lei 109/2009).",
+      "Testa primeiro num lab self-hosted antes de produção.",
+      "Não submetas hashes ou ficheiros confidenciais a serviços públicos.",
+      "Mantém um log do que foi executado, quando e por quem."
+    ],
+    "howToBulletsEn": [
+      "USE ONLY on authorised systems (cybercrime law — art. 6 Law 109/2009).",
+      "Test first in a self-hosted lab before production.",
+      "Do not submit confidential hashes or files to public services.",
+      "Keep a log of what was executed, when and by whom."
+    ]
+  },
+  "soc-activity-log": {
+    "whatPt": "Monitor de atividade simulado que demonstra como um SIEM/SOC apresenta eventos em tempo real, com níveis INFO/WARN/ALERT/OK e timestamps ISO-8601.",
+    "whatEn": "Simulated activity monitor that demonstrates how a SIEM/SOC presents real-time events with INFO/WARN/ALERT/OK levels and ISO-8601 timestamps.",
+    "whatBulletsPt": [
+      "Eventos gerados localmente (sem rede, sem dados reais).",
+      "Pausa, retoma e limpeza para análise didática.",
+      "Buffer limitado a 50 entradas para performance."
+    ],
+    "whatBulletsEn": [
+      "Locally generated events (no network, no real data).",
+      "Pause, resume and clear for didactic analysis.",
+      "Buffer capped at 50 entries for performance."
+    ],
+    "preventsPt": "Demonstra a importância de log centralizado contínuo — sem logs não há deteção nem prova forense.",
+    "preventsEn": "Demonstrates the importance of continuous centralised logging — without logs there is no detection or forensic evidence.",
+    "preventsBulletsPt": [
+      "Cegueira operacional em incidentes.",
+      "Impossibilidade de reconstruir o ataque (forense).",
+      "Falha em obrigações de conservação de logs (NIS2, RGPD)."
+    ],
+    "preventsBulletsEn": [
+      "Operational blindness during incidents.",
+      "Inability to reconstruct the attack (forensics).",
+      "Failure to meet log retention obligations (NIS2, GDPR)."
+    ],
+    "howToPt": "Em produção, encaminha logs para um SIEM com retenção definida e proteção contra adulteração.",
+    "howToEn": "In production, ship logs to a SIEM with defined retention and tamper protection.",
+    "howToBulletsPt": [
+      "Define retenção mínima de 6-12 meses (NIS2 / setor regulado).",
+      "Protege a integridade (hash chain, WORM storage).",
+      "Anonimiza ou pseudonimiza dados pessoais (RGPD art.º 5.º).",
+      "Define alertas para ausência de logs (silent failure)."
+    ],
+    "howToBulletsEn": [
+      "Set minimum retention of 6-12 months (NIS2 / regulated sectors).",
+      "Protect integrity (hash chain, WORM storage).",
+      "Anonymise or pseudonymise personal data (GDPR art. 5).",
+      "Set alerts for log absence (silent failure)."
+    ]
   }
 }
