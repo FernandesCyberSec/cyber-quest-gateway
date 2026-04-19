@@ -193,9 +193,7 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
               </div>
             </a>
             {FEED_EXPLANATIONS[f.name] && (
-              <div className="shrink-0 mt-0.5">
-                <ToolExplainer toolKey={`soc-feed-${f.name}`} explanation={FEED_EXPLANATIONS[f.name]} />
-              </div>
+              <ToolExplainer compact toolKey={`soc-feed-${f.name}`} explanation={FEED_EXPLANATIONS[f.name]} />
             )}
           </li>
         ))}
@@ -217,16 +215,14 @@ function InvestigationToolsCard({ lang }: { lang: "pt" | "en" }) {
           <div className={`text-[11px] uppercase tracking-wider ${g.color} mb-1`}>{labels[g.cat]}</div>
           <div className="grid grid-cols-2 gap-1.5">
             {g.items.map((it) => (
-              <div key={it.u} className="flex items-stretch gap-1">
+              <div key={it.u} className="flex items-center gap-1">
                 <a href={it.u} target="_blank" rel="noopener noreferrer"
                   className="flex-1 min-w-0 text-[12px] px-2 py-1.5 rounded border border-border/60 hover:border-cyan-400/70 hover:bg-cyan-500/5 transition-colors flex items-center justify-between gap-1">
                   <span className="truncate">{it.n}</span>
                   <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
                 </a>
                 {INVESTIGATION_EXPLANATIONS[it.n] && (
-                  <div className="shrink-0 self-center">
-                    <ToolExplainer toolKey={`soc-tool-${it.n}`} explanation={INVESTIGATION_EXPLANATIONS[it.n]} />
-                  </div>
+                  <ToolExplainer compact toolKey={`soc-tool-${it.n}`} explanation={INVESTIGATION_EXPLANATIONS[it.n]} />
                 )}
               </div>
             ))}
@@ -262,7 +258,7 @@ function NetworkDefenseCard({ lang }: { lang: "pt" | "en" }) {
                   <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 {PROTOCOL_EXPLANATIONS[p.name] && (
-                  <ToolExplainer toolKey={`soc-proto-${p.name}`} explanation={PROTOCOL_EXPLANATIONS[p.name]} />
+                  <ToolExplainer compact toolKey={`soc-proto-${p.name}`} explanation={PROTOCOL_EXPLANATIONS[p.name]} />
                 )}
               </div>
               {isOpen && (
@@ -304,7 +300,7 @@ function QuickScriptsCard() {
               <span className="truncate flex-1">{s.c}</span>
               <div className="flex items-center gap-1 shrink-0">
                 {SCRIPT_EXPLANATIONS[s.k] && (
-                  <ToolExplainer toolKey={`soc-script-${tab}-${i}`} explanation={SCRIPT_EXPLANATIONS[s.k]} />
+                  <ToolExplainer compact toolKey={`soc-script-${tab}-${i}`} explanation={SCRIPT_EXPLANATIONS[s.k]} />
                 )}
                 <button type="button" onClick={() => copy(s.k)} className="hover:text-cyan-300 inline-flex items-center gap-1 px-1" aria-label="Copiar">
                   <Clipboard className="h-3 w-3" />

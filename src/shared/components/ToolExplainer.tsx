@@ -21,6 +21,8 @@ type Props = {
   explanation?: ToolExplanation;
   triggerLabelPt?: string;
   triggerLabelEn?: string;
+  /** Icon-only trigger for dense layouts (e.g. SOC Dashboard lists). */
+  compact?: boolean;
 };
 
 /**
@@ -36,6 +38,7 @@ export const ToolExplainer = memo(function ToolExplainer({
   explanation,
   triggerLabelPt,
   triggerLabelEn,
+  compact = false,
 }: Props) {
   const { t, lang } = useLang();
   const [open, setOpen] = useState(false);
@@ -64,20 +67,30 @@ export const ToolExplainer = memo(function ToolExplainer({
   const howTo = lang === "pt" ? data.howToPt : data.howToEn;
   const howToBullets = lang === "pt" ? data.howToBulletsPt : data.howToBulletsEn;
 
+  const label = t(triggerLabelPt ?? "Sobre esta ferramenta", triggerLabelEn ?? "About this tool");
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
-        <button
-          type="button"
-          className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/5 px-2.5 py-1 text-[11px] font-medium text-primary hover:bg-primary/10 transition-colors"
-          aria-label={t(
-            triggerLabelPt ?? "Sobre esta ferramenta",
-            triggerLabelEn ?? "About this tool",
-          )}
-        >
-          <Info className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{t(triggerLabelPt ?? "Sobre esta ferramenta", triggerLabelEn ?? "About this tool")}</span>
-        </button>
+        {compact ? (
+          <button
+            type="button"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 transition-colors shrink-0"
+            aria-label={label}
+            title={label}
+          >
+            <Info className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/5 px-2.5 py-1 text-[11px] font-medium text-primary hover:bg-primary/10 transition-colors"
+            aria-label={label}
+          >
+            <Info className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{label}</span>
+          </button>
+        )}
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
