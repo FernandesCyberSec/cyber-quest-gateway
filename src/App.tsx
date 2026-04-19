@@ -31,6 +31,7 @@ const AdminToolExplanationsPage = lazy(() => import("./pages/admin/AdminToolExpl
 
 /* Reports */
 const ReportsHubPage = lazy(() => import("./pages/reports/ReportsHubPage"));
+const ReportsStatsPage = lazy(() => import("./pages/reports/ReportsStatsPage"));
 const RgpdDpiaReportPage = lazy(() => import("./pages/reports/RgpdDpiaReportPage"));
 const Iso27001SoaReportPage = lazy(() => import("./pages/reports/Iso27001SoaReportPage"));
 const Nis2IncidentReportPage = lazy(() => import("./pages/reports/Nis2IncidentReportPage"));
@@ -226,6 +227,7 @@ const App = () => (
 
                   {/* Reports — require sign-in for cloud drafts */}
                   <Route path="/reports" element={<RequireAuth><ReportsHubPage /></RequireAuth>} />
+                  <Route path="/reports/stats" element={<RequireAuth><ReportsStatsPage /></RequireAuth>} />
                   <Route path="/reports/rgpd-dpia/:draftId?" element={<RequireAuth><RgpdDpiaReportPage /></RequireAuth>} />
                   <Route path="/reports/iso27001-soa/:draftId?" element={<RequireAuth><Iso27001SoaReportPage /></RequireAuth>} />
                   <Route path="/reports/nis2-incident/:draftId?" element={<RequireAuth><Nis2IncidentReportPage /></RequireAuth>} />
