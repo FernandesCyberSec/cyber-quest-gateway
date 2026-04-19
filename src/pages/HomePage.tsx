@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const sections = [
