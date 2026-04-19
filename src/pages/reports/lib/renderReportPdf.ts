@@ -1,10 +1,20 @@
 import { jsPDF } from "jspdf";
 
+interface PdfTable {
+  /** Column headers in display order. */
+  headers: string[];
+  /** Each row: same length as headers. */
+  rows: string[][];
+  /** Optional column widths (relative weights). */
+  widths?: number[];
+}
+
 interface PdfSection {
   heading: string;
   body?: string;
   bullets?: string[];
   fields?: Array<{ label: string; value: string }>;
+  table?: PdfTable;
 }
 
 interface PdfOptions {
@@ -124,6 +134,63 @@ export function renderReportPdf(opts: PdfOptions): jsPDF {
         }
       }
       y += 6;
+    }
+
+    if (sec.table && sec.table.rows.length) {
+      const { headers, rows, widths } = sec.table;
+      const totalW = pageW - margin * 2;
+      const weightSum = (widths ?? headers.map(() => 1)).reduce((a, b) => a + b, 0);
+      const colW = (widths ?? headers.map(() => 1)).map((w) => (w / weightSum) * totalW);
+      const cellPad = 4;
+      const rowH = 16;
+
+      // Header row
+      ensureSpace(rowH + 6);
+      doc.setFillColor(accent[0], accent[1], accent[2]);
+      doc.setDrawColor(220);
+      doc.rect(margin, y, totalW, rowH, "F");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.setTextColor(255, 255, 255);
+      let x = margin;
+      headers.forEach((h, i) => {
+        doc.text(h, x + cellPad, y + 11);
+        x += colW[i];
+      });
+      y += rowH;
+
+      // Data rows
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(50, 50, 60);
+      doc.setFontSize(9);
+      rows.forEach((row, rIdx) => {
+        // Compute height needed by tallest cell
+        const wrapped = row.map((cell, i) => doc.splitTextToSize(cell || "—", colW[i] - cellPad * 2));
+        const lineCount = Math.max(...wrapped.map((w) => w.length));
+        const h = Math.max(rowH, lineCount * 11 + 6);
+        ensureSpace(h);
+
+        // Zebra
+        if (rIdx % 2 === 0) {
+          doc.setFillColor(245, 245, 250);
+          doc.rect(margin, y, totalW, h, "F");
+        }
+        x = margin;
+        wrapped.forEach((cellLines, i) => {
+          let ty = y + 11;
+          for (const line of cellLines) {
+            doc.text(line, x + cellPad, ty);
+            ty += 11;
+          }
+          x += colW[i];
+        });
+        // Row border
+        doc.setDrawColor(220);
+        doc.setLineWidth(0.3);
+        doc.line(margin, y + h, margin + totalW, y + h);
+        y += h;
+      });
+      y += 8;
     }
 
     y += 8;

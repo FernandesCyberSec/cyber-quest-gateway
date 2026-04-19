@@ -35,7 +35,7 @@ export default function Nis2IncidentReportPage() {
       template="nis2_incident"
       titlePt="NIS2 — Notificação de Incidente Significativo"
       titleEn="NIS2 — Significant Incident Notification"
-      legalNotice="Diretiva (UE) 2022/2555 Art. 23 · DL 65/2021 · CSIRT/CNCS PT"
+      legalNotice="Diretiva (UE) 2022/2555 Art. 23 · DL 65/2021 · CSIRT/CNCS PT · Lei 46/2018"
       emptyData={empty}
       renderForm={(d, set) => (
         <div className="grid md:grid-cols-2 gap-3">
