@@ -221,21 +221,19 @@ const App = () => (
                   <Route path="/osint-center/exposure" element={<ExposureMapPage />} />
                   <Route path="/osint-center/exec" element={<ExecutiveSummaryPage />} />
                   <Route path="/auth" element={<AuthPage />} />
-                  <Route path="/admin/tool-explanations" element={
-                    <RequireAuth requireAdmin><AdminToolExplanationsPage /></RequireAuth>
-                  } />
+                  <Route path="/admin/tool-explanations" element={<AdminToolExplanationsPage />} />
 
-                  {/* Reports — require sign-in for cloud drafts */}
-                  <Route path="/reports" element={<RequireAuth><ReportsHubPage /></RequireAuth>} />
-                  <Route path="/reports/stats" element={<RequireAuth><ReportsStatsPage /></RequireAuth>} />
-                  <Route path="/reports/rgpd-dpia/:draftId?" element={<RequireAuth><RgpdDpiaReportPage /></RequireAuth>} />
-                  <Route path="/reports/iso27001-soa/:draftId?" element={<RequireAuth><Iso27001SoaReportPage /></RequireAuth>} />
-                  <Route path="/reports/nis2-incident/:draftId?" element={<RequireAuth><Nis2IncidentReportPage /></RequireAuth>} />
-                  <Route path="/reports/bia/:draftId?" element={<RequireAuth><BiaReportPage /></RequireAuth>} />
-                  <Route path="/reports/incident-response/:draftId?" element={<RequireAuth><IncidentResponseReportPage /></RequireAuth>} />
-                  <Route path="/reports/vulnerability-assessment/:draftId?" element={<RequireAuth><VulnAssessmentReportPage /></RequireAuth>} />
-                  <Route path="/reports/threat-hunt/:draftId?" element={<RequireAuth><ThreatHuntReportPage /></RequireAuth>} />
-                  <Route path="/reports/pentest-engagement/:draftId?" element={<RequireAuth><PentestEngagementReportPage /></RequireAuth>} />
+                  {/* Reports — public, drafts persisted locally */}
+                  <Route path="/reports" element={<ReportsHubPage />} />
+                  <Route path="/reports/stats" element={<ReportsStatsPage />} />
+                  <Route path="/reports/rgpd-dpia/:draftId?" element={<RgpdDpiaReportPage />} />
+                  <Route path="/reports/iso27001-soa/:draftId?" element={<Iso27001SoaReportPage />} />
+                  <Route path="/reports/nis2-incident/:draftId?" element={<Nis2IncidentReportPage />} />
+                  <Route path="/reports/bia/:draftId?" element={<BiaReportPage />} />
+                  <Route path="/reports/incident-response/:draftId?" element={<IncidentResponseReportPage />} />
+                  <Route path="/reports/vulnerability-assessment/:draftId?" element={<VulnAssessmentReportPage />} />
+                  <Route path="/reports/threat-hunt/:draftId?" element={<ThreatHuntReportPage />} />
+                  <Route path="/reports/pentest-engagement/:draftId?" element={<PentestEngagementReportPage />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
