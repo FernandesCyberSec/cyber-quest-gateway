@@ -258,7 +258,7 @@ function NetworkDefenseCard({ lang }: { lang: "pt" | "en" }) {
                   <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 {PROTOCOL_EXPLANATIONS[p.name] && (
-                  <ToolExplainer toolKey={`soc-proto-${p.name}`} explanation={PROTOCOL_EXPLANATIONS[p.name]} />
+                  <ToolExplainer compact toolKey={`soc-proto-${p.name}`} explanation={PROTOCOL_EXPLANATIONS[p.name]} />
                 )}
               </div>
               {isOpen && (
