@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 
@@ -15,6 +15,12 @@ import { GlobalFooter } from "@/components/GlobalFooter";
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
   const [updating, setUpdating] = useState(false);
+
+  // Background refresh of the tool-explanations catalogue on app mount,
+  // so visitors get the latest copy without needing to press "Update".
+  useEffect(() => {
+    void loadToolExplanations();
+  }, []);
 
   const handleRefresh = () => {
     window.location.reload();
