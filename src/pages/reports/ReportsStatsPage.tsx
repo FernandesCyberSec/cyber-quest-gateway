@@ -1,15 +1,22 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Copy, FileText, Loader2, Pencil, RefreshCw } from "lucide-react";
+import { ArrowLeft, Copy, FileArchive, FileText, Loader2, Pencil, RefreshCw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useLang } from "@/contexts/LanguageContext";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 import {
+  deleteDrafts,
   duplicateDraft,
+  getDraft,
   listAllUserDrafts,
   REPORT_TEMPLATES,
   type ReportTemplate,
@@ -35,6 +42,9 @@ export default function ReportsStatsPage() {
   const [drafts, setDrafts] = useState<DraftRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [bulkAction, setBulkAction] = useState<"none" | "delete" | "duplicate" | "export">("none");
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const fetchDrafts = useCallback(async () => {
     setLoading(true);
@@ -49,7 +59,16 @@ export default function ReportsStatsPage() {
 
   useEffect(() => { void fetchDrafts(); }, [fetchDrafts]);
 
-  /** Counts + last update per template. */
+  /** Drop selections that no longer exist after a refresh. */
+  useEffect(() => {
+    setSelected((prev) => {
+      const valid = new Set(drafts.map((d) => d.id));
+      const next = new Set<string>();
+      prev.forEach((id) => { if (valid.has(id)) next.add(id); });
+      return next.size === prev.size ? prev : next;
+    });
+  }, [drafts]);
+
   const summary = useMemo(() => {
     const map = new Map<ReportTemplate, { count: number; last?: string }>();
     for (const d of drafts) {
@@ -67,6 +86,20 @@ export default function ReportsStatsPage() {
     [],
   ) as Record<ReportTemplate, (typeof REPORT_TEMPLATES)[number]>;
 
+  const allSelected = drafts.length > 0 && selected.size === drafts.length;
+  const someSelected = selected.size > 0 && !allSelected;
+
+  const toggleAll = () => {
+    setSelected(allSelected ? new Set() : new Set(drafts.map((d) => d.id)));
+  };
+  const toggleOne = (id: string) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
+
   const handleDuplicate = async (id: string) => {
     setBusyId(id);
     const { error } = await duplicateDraft(id);
@@ -79,6 +112,114 @@ export default function ReportsStatsPage() {
     void fetchDrafts();
   };
 
+  /** Bulk: delete selected rows (after confirmation). */
+  const runBulkDelete = async () => {
+    setConfirmDelete(false);
+    const ids = Array.from(selected);
+    if (!ids.length) return;
+    setBulkAction("delete");
+    const { error } = await deleteDrafts(ids);
+    setBulkAction("none");
+    if (error) {
+      toast({ title: t("Erro a apagar", "Delete failed"), description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: t("Rascunhos apagados", "Drafts deleted"), description: `${ids.length}` });
+    setSelected(new Set());
+    void fetchDrafts();
+  };
+
+  /** Bulk: duplicate every selected draft sequentially. */
+  const runBulkDuplicate = async () => {
+    const ids = Array.from(selected);
+    if (!ids.length) return;
+    setBulkAction("duplicate");
+    let ok = 0; let fail = 0;
+    for (const id of ids) {
+      const { error } = await duplicateDraft(id);
+      if (error) fail += 1; else ok += 1;
+    }
+    setBulkAction("none");
+    toast({
+      title: t("Duplicação em massa concluída", "Bulk duplicate finished"),
+      description: `${ok} OK · ${fail} ${t("falhas", "failures")}`,
+      variant: fail > 0 ? "destructive" : "default",
+    });
+    setSelected(new Set());
+    void fetchDrafts();
+  };
+
+  /**
+   * Bulk: build PDFs for every selected draft and pack them into a ZIP.
+   * Loads jszip + the centralized PDF builder lazily to keep the page chunk small.
+   */
+  const runBulkExportZip = async () => {
+    const ids = Array.from(selected);
+    if (!ids.length) return;
+    setBulkAction("export");
+    try {
+      const [{ default: JSZip }, { buildReportPdf, reportFilename }] = await Promise.all([
+        import("jszip"),
+        import("./lib/buildReportPdf"),
+      ]);
+      const zip = new JSZip();
+      const folder = zip.folder("cyberstart-reports") ?? zip;
+      let ok = 0; let fail = 0;
+      const usedNames = new Set<string>();
+
+      for (const id of ids) {
+        const { data, error } = await getDraft(id);
+        if (error || !data) { fail += 1; continue; }
+        try {
+          const doc = buildReportPdf(data.template, (data.data ?? {}) as Record<string, unknown>, data.title);
+          // jsPDF v4: arraybuffer is the most portable Blob-friendly output
+          const buf = doc.output("arraybuffer");
+          let name = reportFilename(data.template, data.title);
+          // De-dupe filenames inside the archive
+          let n = 2;
+          while (usedNames.has(name)) {
+            name = name.replace(/\.pdf$/, `-${n}.pdf`);
+            n += 1;
+          }
+          usedNames.add(name);
+          folder.file(name, buf);
+          ok += 1;
+        } catch (err) {
+          console.error("PDF build failed", id, err);
+          fail += 1;
+        }
+      }
+
+      if (ok === 0) {
+        toast({ title: t("Nada para exportar", "Nothing to export"), description: t("Falha em todos os rascunhos.", "All drafts failed."), variant: "destructive" });
+        return;
+      }
+
+      const blob = await zip.generateAsync({ type: "blob" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `cyberstart-reports-${new Date().toISOString().slice(0, 10)}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      toast({
+        title: t("ZIP exportado", "ZIP exported"),
+        description: `${ok} PDF · ${fail} ${t("falhas", "failures")}`,
+        variant: fail > 0 ? "destructive" : "default",
+      });
+    } catch (err) {
+      console.error(err);
+      toast({ title: t("Erro a exportar ZIP", "ZIP export failed"), description: String((err as Error)?.message ?? err), variant: "destructive" });
+    } finally {
+      setBulkAction("none");
+    }
+  };
+
+  const busy = bulkAction !== "none";
+
   return (
     <div className="container max-w-6xl py-8 space-y-6">
       <div className="flex items-center justify-between gap-3 flex-wrap">
@@ -89,8 +230,8 @@ export default function ReportsStatsPage() {
           <h1 className="text-2xl font-bold">{t("Estatísticas de Rascunhos", "Drafts Statistics")}</h1>
           <p className="text-sm text-muted-foreground mt-1">
             {t(
-              "Visão geral dos teus rascunhos por template, com datas de modificação e duplicação rápida.",
-              "Overview of your drafts per template, with modification dates and quick duplication.",
+              "Visão geral dos teus rascunhos por template, com seleção múltipla, ações em massa e exportação em ZIP.",
+              "Overview of your drafts per template, with multi-select, bulk actions and ZIP export.",
             )}
           </p>
           {user?.email && (
@@ -99,7 +240,7 @@ export default function ReportsStatsPage() {
             </p>
           )}
         </div>
-        <Button variant="outline" size="sm" onClick={() => void fetchDrafts()} disabled={loading}>
+        <Button variant="outline" size="sm" onClick={() => void fetchDrafts()} disabled={loading || busy}>
           <RefreshCw className={`h-4 w-4 mr-1 ${loading ? "animate-spin" : ""}`} />
           {t("Atualizar", "Refresh")}
         </Button>
@@ -131,7 +272,7 @@ export default function ReportsStatsPage() {
         <CardContent>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {REPORT_TEMPLATES.map((tpl) => {
-              const s = summary.get(tpl.key);
+              const stats = summary.get(tpl.key);
               return (
                 <Link
                   key={tpl.key}
@@ -141,9 +282,9 @@ export default function ReportsStatsPage() {
                   <div className="text-xs text-muted-foreground">{tpl.category}</div>
                   <div className="text-sm font-medium mt-0.5 line-clamp-2">{lang === "pt" ? tpl.titlePt : tpl.titleEn}</div>
                   <div className="mt-2 flex items-center justify-between">
-                    <span className="text-2xl font-bold text-primary tabular-nums">{s?.count ?? 0}</span>
+                    <span className="text-2xl font-bold text-primary tabular-nums">{stats?.count ?? 0}</span>
                     <span className="text-[10px] font-mono text-muted-foreground">
-                      {s?.last ? fmt(s.last, lang) : "—"}
+                      {stats?.last ? fmt(stats.last, lang) : "—"}
                     </span>
                   </div>
                 </Link>
@@ -153,9 +294,48 @@ export default function ReportsStatsPage() {
         </CardContent>
       </Card>
 
-      {/* All drafts table */}
+      {/* All drafts table with bulk actions */}
       <Card>
-        <CardHeader><CardTitle className="text-base">{t("Todos os rascunhos", "All drafts")}</CardTitle></CardHeader>
+        <CardHeader>
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <CardTitle className="text-base">{t("Todos os rascunhos", "All drafts")}</CardTitle>
+            <div
+              className="flex items-center gap-2 text-xs"
+              role="toolbar"
+              aria-label={t("Ações em massa", "Bulk actions")}
+            >
+              <span className="text-muted-foreground" aria-live="polite">
+                {selected.size > 0
+                  ? t(`${selected.size} selecionado(s)`, `${selected.size} selected`)
+                  : t("Selecione rascunhos para ações em massa", "Select drafts for bulk actions")}
+              </span>
+              <Button
+                size="sm" variant="outline"
+                disabled={selected.size === 0 || busy}
+                onClick={() => void runBulkDuplicate()}
+              >
+                {bulkAction === "duplicate" ? <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" /> : <Copy className="h-3.5 w-3.5 mr-1" />}
+                {t("Duplicar", "Duplicate")}
+              </Button>
+              <Button
+                size="sm" variant="outline"
+                disabled={selected.size === 0 || busy}
+                onClick={() => void runBulkExportZip()}
+              >
+                {bulkAction === "export" ? <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" /> : <FileArchive className="h-3.5 w-3.5 mr-1" />}
+                {t("Exportar ZIP", "Export ZIP")}
+              </Button>
+              <Button
+                size="sm" variant="destructive"
+                disabled={selected.size === 0 || busy}
+                onClick={() => setConfirmDelete(true)}
+              >
+                {bulkAction === "delete" ? <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" /> : <Trash2 className="h-3.5 w-3.5 mr-1" />}
+                {t("Apagar", "Delete")}
+              </Button>
+            </div>
+          </div>
+        </CardHeader>
         <CardContent>
           {loading ? (
             <div className="flex items-center justify-center py-10"><Loader2 className="h-5 w-5 animate-spin text-primary" /></div>
@@ -168,6 +348,14 @@ export default function ReportsStatsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-10">
+                      <Checkbox
+                        checked={allSelected ? true : someSelected ? "indeterminate" : false}
+                        onCheckedChange={toggleAll}
+                        aria-label={t("Selecionar todos", "Select all")}
+                        disabled={busy}
+                      />
+                    </TableHead>
                     <TableHead>{t("Título", "Title")}</TableHead>
                     <TableHead>{t("Template", "Template")}</TableHead>
                     <TableHead className="hidden md:table-cell">{t("Criado", "Created")}</TableHead>
@@ -178,8 +366,17 @@ export default function ReportsStatsPage() {
                 <TableBody>
                   {drafts.map((d) => {
                     const tpl = meta[d.template];
+                    const isSelected = selected.has(d.id);
                     return (
-                      <TableRow key={d.id}>
+                      <TableRow key={d.id} data-state={isSelected ? "selected" : undefined}>
+                        <TableCell>
+                          <Checkbox
+                            checked={isSelected}
+                            onCheckedChange={() => toggleOne(d.id)}
+                            aria-label={t(`Selecionar ${d.title}`, `Select ${d.title}`)}
+                            disabled={busy}
+                          />
+                        </TableCell>
                         <TableCell className="font-medium max-w-[280px] truncate">{d.title}</TableCell>
                         <TableCell>
                           <Badge variant="outline" className="text-[10px]">
@@ -200,7 +397,7 @@ export default function ReportsStatsPage() {
                             size="sm"
                             variant="ghost"
                             onClick={() => handleDuplicate(d.id)}
-                            disabled={busyId === d.id}
+                            disabled={busyId === d.id || busy}
                             aria-label={t("Duplicar", "Duplicate")}
                           >
                             {busyId === d.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Copy className="h-3.5 w-3.5" />}
@@ -219,10 +416,33 @@ export default function ReportsStatsPage() {
       <p className="text-[11px] text-muted-foreground italic flex items-start gap-1.5">
         <FileText className="h-3 w-3 mt-0.5 shrink-0" />
         {t(
-          "Os rascunhos são privados (RLS por utilizador). Apenas tu vês os teus dados.",
-          "Drafts are private (per-user RLS). Only you can see your data.",
+          "Os rascunhos são privados (RLS por utilizador). PDFs são gerados localmente no browser; nenhum dado é enviado para servidores externos.",
+          "Drafts are private (per-user RLS). PDFs are generated locally in your browser; no data is sent to external servers.",
         )}
       </p>
+
+      <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("Apagar rascunhos selecionados?", "Delete selected drafts?")}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t(
+                `Esta ação é permanente e remove ${selected.size} rascunho(s). Os PDFs já exportados não são afetados.`,
+                `This action is permanent and removes ${selected.size} draft(s). Already-exported PDFs are unaffected.`,
+              )}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("Cancelar", "Cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => void runBulkDelete()}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {t("Apagar", "Delete")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
