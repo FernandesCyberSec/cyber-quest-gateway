@@ -21,7 +21,7 @@ export function AppSidebar() {
   const collapsed = state === "collapsed";
   const { t } = useLang();
 
-  // Primary nav: Home | SecOps | SOC | GRC | OSINT | Reports | Career
+  // Primary nav: Home | SecOps | SOC | GRC | OSINT | Reports
   const primary = [
     { title: t("Início", "Home"), url: "/", icon: Home, end: true },
     { title: "SecOps", url: "/portfolio", icon: ShieldCheck },
@@ -29,7 +29,6 @@ export function AppSidebar() {
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },
     { title: "OSINT", url: "/osint-center", icon: Search },
     { title: t("Relatórios", "Reports"), url: "/reports", icon: FileText },
-    { title: "Career Manager", url: "/carreira", icon: UserCog },
   ];
 
   // "Recursos" — Cursos, Certificações, Ferramentas Gratuitas
