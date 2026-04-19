@@ -5,6 +5,12 @@ import {
 import { useLang } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
 import { ToolExplainer } from "@/shared/components/ToolExplainer";
+import {
+  FEED_EXPLANATIONS,
+  INVESTIGATION_EXPLANATIONS,
+  PROTOCOL_EXPLANATIONS,
+  SCRIPT_EXPLANATIONS,
+} from "./soc/socExplanations";
 
 /* --------- Static feeds (zero fetch) --------- */
 type Sev = "critical" | "high" | "medium" | "low";
@@ -171,9 +177,9 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
       <div className="text-[11px] text-emerald-400">↑ 247 {lang === "pt" ? "novas ameaças nas últimas 24h" : "new threats in the last 24h"}</div>
       <ul className="space-y-1.5">
         {FEEDS.map((f) => (
-          <li key={f.url}>
+          <li key={f.url} className="flex items-start gap-1.5">
             <a href={f.url} target="_blank" rel="noopener noreferrer"
-              className="group flex items-start gap-2 rounded px-1.5 py-1 hover:bg-cyan-500/10 transition-colors">
+              className="group flex-1 min-w-0 flex items-start gap-2 rounded px-1.5 py-1 hover:bg-cyan-500/10 transition-colors">
               <span className={`mt-1 h-2 w-2 rounded-full ${SEV_DOT[f.sev].replace("text-", "bg-")}`} />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -186,6 +192,11 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
                 <div className="text-[11px] text-muted-foreground truncate">{lang === "pt" ? f.descPt : f.descEn}</div>
               </div>
             </a>
+            {FEED_EXPLANATIONS[f.name] && (
+              <div className="shrink-0 mt-0.5">
+                <ToolExplainer toolKey={`soc-feed-${f.name}`} explanation={FEED_EXPLANATIONS[f.name]} />
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -206,11 +217,18 @@ function InvestigationToolsCard({ lang }: { lang: "pt" | "en" }) {
           <div className={`text-[11px] uppercase tracking-wider ${g.color} mb-1`}>{labels[g.cat]}</div>
           <div className="grid grid-cols-2 gap-1.5">
             {g.items.map((it) => (
-              <a key={it.u} href={it.u} target="_blank" rel="noopener noreferrer"
-                className={`text-[12px] px-2 py-1.5 rounded border border-border/60 hover:border-cyan-400/70 hover:bg-cyan-500/5 transition-colors flex items-center justify-between gap-1`}>
-                <span className="truncate">{it.n}</span>
-                <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
-              </a>
+              <div key={it.u} className="flex items-stretch gap-1">
+                <a href={it.u} target="_blank" rel="noopener noreferrer"
+                  className="flex-1 min-w-0 text-[12px] px-2 py-1.5 rounded border border-border/60 hover:border-cyan-400/70 hover:bg-cyan-500/5 transition-colors flex items-center justify-between gap-1">
+                  <span className="truncate">{it.n}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
+                </a>
+                {INVESTIGATION_EXPLANATIONS[it.n] && (
+                  <div className="shrink-0 self-center">
+                    <ToolExplainer toolKey={`soc-tool-${it.n}`} explanation={INVESTIGATION_EXPLANATIONS[it.n]} />
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </div>
