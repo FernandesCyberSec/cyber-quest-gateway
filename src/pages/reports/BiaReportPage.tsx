@@ -20,7 +20,7 @@ export default function BiaReportPage() {
       template="bia"
       titlePt="BIA — Análise de Impacto no Negócio"
       titleEn="BIA — Business Impact Analysis"
-      legalNotice="ISO 22301:2019 §8.2.2 · ENISA Business Continuity"
+      legalNotice="ISO 22301:2019 §8.2.2 · ENISA Business Continuity · NIS2 Art. 21 (medidas de gestão de risco)"
       emptyData={empty}
       renderForm={(d, set) => (
         <div className="grid md:grid-cols-2 gap-3">
