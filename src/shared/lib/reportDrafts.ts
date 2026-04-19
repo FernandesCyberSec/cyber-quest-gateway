@@ -56,6 +56,13 @@ export async function deleteDraft(id: string) {
   return supabase.from("report_drafts").delete().eq("id", id);
 }
 
+/** Bulk delete drafts by ID list (RLS still enforces per-user ownership). */
+export async function deleteDrafts(ids: string[]) {
+  if (!ids.length) return { error: null, count: 0 } as const;
+  const { error } = await supabase.from("report_drafts").delete().in("id", ids);
+  return { error, count: ids.length } as const;
+}
+
 /** Duplicate a draft (creates a new row with " (cópia)" suffix). */
 export async function duplicateDraft(id: string) {
   const { data: auth } = await supabase.auth.getUser();
