@@ -338,7 +338,7 @@ export default function KordelioPage() {
               </div>
               <p className="text-sm text-muted-foreground mt-0.5 max-w-md">
                 {t("O teu mentor de cibersegurança 24/7 — pergunta-me sobre RGPD, NIS2, OSINT, SecOps ou pentest e muito mais.",
-                   "Your 24/7 cybersecurity mentor — ask me about GDPR, NIS2, OSINT, SecOps or pentest.")}
+                   "Your 24/7 cybersecurity mentor — ask me about GDPR, NIS2, OSINT, SecOps, pentest and much more.")}
               </p>
             </div>
           </div>
