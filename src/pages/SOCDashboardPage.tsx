@@ -15,7 +15,10 @@ import {
 /* --------- Static feeds (zero fetch) --------- */
 type Sev = "critical" | "high" | "medium" | "low";
 const SEV_DOT: Record<Sev, string> = {
-  critical: "text-red-500", high: "text-orange-400", medium: "text-yellow-400", low: "text-emerald-400",
+  critical: "bg-destructive",
+  high: "bg-warning",
+  medium: "bg-yellow-500",
+  low: "bg-accent",
 };
 type Feed = { name: string; url: string; descPt: string; descEn: string; sev: Sev; live?: boolean };
 
@@ -33,24 +36,24 @@ const FEEDS: Feed[] = [
 ];
 
 const TOOLS = [
-  { cat: "files", color: "text-cyan-400", items: [
+  { cat: "files", items: [
     { n: "VirusTotal", u: "https://www.virustotal.com" },
     { n: "AbuseIPDB", u: "https://www.abuseipdb.com" },
     { n: "URLScan.io", u: "https://urlscan.io" },
     { n: "Any.run", u: "https://any.run" },
   ]},
-  { cat: "dns", color: "text-emerald-400", items: [
+  { cat: "dns", items: [
     { n: "MXToolbox", u: "https://mxtoolbox.com" },
     { n: "DNSChecker", u: "https://dnschecker.org" },
     { n: "ViewDNS", u: "https://viewdns.info" },
     { n: "WHOIS Lookup", u: "https://whois.domaintools.com" },
   ]},
-  { cat: "ssl", color: "text-violet-400", items: [
+  { cat: "ssl", items: [
     { n: "SSL Labs", u: "https://www.ssllabs.com/ssltest/" },
     { n: "Security Headers", u: "https://securityheaders.com" },
     { n: "Observatory Mozilla", u: "https://observatory.mozilla.org" },
   ]},
-  { cat: "breach", color: "text-amber-400", items: [
+  { cat: "breach", items: [
     { n: "HaveIBeenPwned", u: "https://haveibeenpwned.com" },
     { n: "Dehashed", u: "https://www.dehashed.com" },
     { n: "Phonebook.cz", u: "https://phonebook.cz" },
@@ -123,16 +126,16 @@ export default function SOCDashboardPage() {
   return (
     <div className="max-w-[1400px] mx-auto space-y-4" style={{ minHeight: 480 }}>
       {/* Terminal header */}
-      <header className="rounded-lg border border-emerald-500/30 bg-[#0a0e1a] px-4 py-3 font-mono text-sm" style={{ minHeight: 64 }}>
+      <header className="rounded-lg border border-term-border/40 bg-term-bg px-4 py-3 font-mono text-sm" style={{ minHeight: 64 }}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center gap-1.5 text-emerald-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />◉ LIVE
+          <span className="inline-flex items-center gap-1.5 text-term-text-strong">
+            <span className="h-2 w-2 rounded-full bg-term-text-strong animate-pulse" />◉ LIVE
           </span>
-          <span className="text-cyan-300">SOC Analyst Dashboard</span>
+          <span className="text-term-title font-semibold">SOC Analyst Dashboard</span>
           <span className="text-muted-foreground">|</span>
           <time className="text-foreground/80" dateTime={now}>{now}</time>
           <span className="text-muted-foreground">|</span>
-          <span className="text-emerald-300">{t("Status: Operacional", "Status: Operational")}</span>
+          <span className="text-term-text">{t("Status: Operacional", "Status: Operational")}</span>
         </div>
       </header>
 
@@ -157,13 +160,12 @@ export default function SOCDashboardPage() {
 }
 
 /* --------- Reusable terminal card --------- */
-function TermCard({ title, children, accent = "emerald", toolKey }: { title: string; children: React.ReactNode; accent?: "emerald" | "cyan"; toolKey?: string }) {
-  const ring = accent === "cyan" ? "border-cyan-500/40" : "border-emerald-500/30";
+function TermCard({ title, children, accent = "emerald" }: { title: string; children: React.ReactNode; accent?: "emerald" | "cyan" }) {
+  const ring = accent === "cyan" ? "border-term-border-alt/40" : "border-term-border/40";
   return (
-    <section className={`rounded-lg border ${ring} bg-[#0a0e1a] p-3 font-mono text-[13px] flex flex-col`} style={{ minHeight: 420 }}>
+    <section className={`rounded-lg border ${ring} bg-term-bg p-3 font-mono text-[13px] flex flex-col`} style={{ minHeight: 420 }}>
       <header className="border-b border-border/40 pb-2 mb-2 flex items-center justify-between gap-2">
-        <span className="text-cyan-300 truncate">{title}</span>
-        {toolKey && <ToolExplainer toolKey={toolKey} />}
+        <span className="text-term-title font-semibold truncate">{title}</span>
       </header>
       <div className="flex-1 min-h-0 space-y-2">{children}</div>
     </section>
@@ -173,19 +175,19 @@ function TermCard({ title, children, accent = "emerald", toolKey }: { title: str
 /* --------- Column 1 --------- */
 function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
   return (
-    <TermCard title="> THREAT_INTELLIGENCE.exe" toolKey="soc-threat-intel">
-      <div className="text-[11px] text-emerald-400">↑ 247 {lang === "pt" ? "novas ameaças nas últimas 24h" : "new threats in the last 24h"}</div>
+    <TermCard title="> THREAT_INTELLIGENCE.exe">
+      <div className="text-[11px] text-term-text-strong">↑ 247 {lang === "pt" ? "novas ameaças nas últimas 24h" : "new threats in the last 24h"}</div>
       <ul className="space-y-1.5">
         {FEEDS.map((f) => (
           <li key={f.url} className="flex items-start gap-1.5">
             <a href={f.url} target="_blank" rel="noopener noreferrer"
-              className="group flex-1 min-w-0 flex items-start gap-2 rounded px-1.5 py-1 hover:bg-cyan-500/10 transition-colors">
-              <span className={`mt-1 h-2 w-2 rounded-full ${SEV_DOT[f.sev].replace("text-", "bg-")}`} />
+              className="group flex-1 min-w-0 flex items-start gap-2 rounded px-1.5 py-1 hover:bg-term-border-alt/10 transition-colors">
+              <span className={`mt-1 h-2 w-2 rounded-full ${SEV_DOT[f.sev]}`} />
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-cyan-200 truncate">{f.name}</span>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-term-title truncate">{f.name}</span>
                   <span className={`text-[9px] px-1.5 py-0.5 rounded border ${
-                    f.live ? "border-emerald-500/40 text-emerald-300 animate-pulse" : "border-border/60 text-muted-foreground"
+                    f.live ? "border-term-border/50 text-term-text-strong animate-pulse" : "border-border/60 text-muted-foreground"
                   }`}>{f.live ? "LIVE FEED" : "DATABASE"}</span>
                   <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />
                 </div>
@@ -209,15 +211,15 @@ function InvestigationToolsCard({ lang }: { lang: "pt" | "en" }) {
     : { files: "Files / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" };
 
   return (
-    <TermCard title="> INVESTIGATION_TOOLS.exe" accent="cyan" toolKey="soc-investigation-tools">
+    <TermCard title="> INVESTIGATION_TOOLS.exe" accent="cyan">
       {TOOLS.map((g) => (
         <div key={g.cat}>
-          <div className={`text-[11px] uppercase tracking-wider ${g.color} mb-1`}>{labels[g.cat]}</div>
+          <div className="text-[11px] uppercase tracking-wider text-term-text mb-1">{labels[g.cat]}</div>
           <div className="grid grid-cols-2 gap-1.5">
             {g.items.map((it) => (
               <div key={it.u} className="flex items-center gap-1">
                 <a href={it.u} target="_blank" rel="noopener noreferrer"
-                  className="flex-1 min-w-0 text-[12px] px-2 py-1.5 rounded border border-border/60 hover:border-cyan-400/70 hover:bg-cyan-500/5 transition-colors flex items-center justify-between gap-1">
+                  className="flex-1 min-w-0 text-[12px] px-2 py-1.5 rounded border border-border/60 hover:border-term-border-alt/70 hover:bg-term-border-alt/5 transition-colors flex items-center justify-between gap-1">
                   <span className="truncate">{it.n}</span>
                   <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
                 </a>
@@ -237,12 +239,12 @@ function InvestigationToolsCard({ lang }: { lang: "pt" | "en" }) {
 function NetworkDefenseCard({ lang }: { lang: "pt" | "en" }) {
   const [open, setOpen] = useState<string | null>(null);
   const riskBadge: Record<Risk, string> = {
-    critical: "border-red-500/40 text-red-400",
-    high: "border-orange-500/40 text-orange-300",
-    medium: "border-yellow-500/40 text-yellow-300",
+    critical: "border-destructive/40 text-destructive",
+    high: "border-warning/40 text-warning",
+    medium: "border-yellow-500/40 text-yellow-600 dark:text-yellow-300",
   };
   return (
-    <TermCard title="> NETWORK_DEFENSE_PROTOCOLS.exe" toolKey="soc-network-defense">
+    <TermCard title="> NETWORK_DEFENSE_PROTOCOLS.exe">
       <ul className="space-y-1">
         {PROTOCOLS.map((p) => {
           const isOpen = open === p.name;
@@ -250,11 +252,11 @@ function NetworkDefenseCard({ lang }: { lang: "pt" | "en" }) {
             <li key={p.name}>
               <div className="flex items-center gap-1">
                 <button type="button" onClick={() => setOpen(isOpen ? null : p.name)}
-                  className="flex-1 flex items-center gap-2 rounded px-2 py-1.5 hover:bg-emerald-500/10 transition-colors text-left"
+                  className="flex-1 flex items-center gap-2 rounded px-2 py-1.5 hover:bg-term-border/10 transition-colors text-left"
                   aria-expanded={isOpen}>
-                  <span className="text-cyan-200 flex-1 truncate">{p.name}</span>
+                  <span className="text-term-title flex-1 truncate">{p.name}</span>
                   <span className={`text-[9px] px-1.5 py-0.5 rounded border ${riskBadge[p.risk]}`}>{p.risk.toUpperCase()}</span>
-                  <span className="text-[10px] text-emerald-400">{lang === "pt" ? "MONITORIZADO ✅" : "MONITORED ✅"}</span>
+                  <span className="text-[10px] text-term-text-strong">{lang === "pt" ? "MONITORIZADO ✅" : "MONITORED ✅"}</span>
                   <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 {PROTOCOL_EXPLANATIONS[p.name] && (
@@ -265,7 +267,7 @@ function NetworkDefenseCard({ lang }: { lang: "pt" | "en" }) {
                 <div className="ml-3 border-l border-border/50 pl-3 py-1.5 space-y-1 text-[12px]">
                   {p.lines.map((l) => <div key={l} className="text-muted-foreground">↳ {l}</div>)}
                   {p.cmd && (
-                    <pre className="mt-1 rounded bg-black/60 border border-border/40 px-2 py-1.5 text-emerald-300 overflow-x-auto"><code>{p.cmd}</code></pre>
+                    <pre className="mt-1 rounded bg-term-bg-deep border border-border/40 px-2 py-1.5 text-term-text overflow-x-auto"><code>{p.cmd}</code></pre>
                   )}
                 </div>
               )}
@@ -284,34 +286,34 @@ function QuickScriptsCard() {
     navigator.clipboard.writeText(txt).then(() => toast.success("Copiado")).catch(() => toast.error("Falha ao copiar"));
   }, []);
   return (
-    <TermCard title="> QUICK_SCRIPTS.exe" accent="cyan" toolKey="soc-quick-scripts">
+    <TermCard title="> QUICK_SCRIPTS.exe" accent="cyan">
       <div className="flex gap-1 mb-2">
         {(["bash", "python", "powershell"] as const).map((k) => (
           <button key={k} type="button" onClick={() => setTab(k)}
-            className={`text-[11px] px-2 py-1 rounded border ${tab === k ? "border-cyan-400 text-cyan-300 bg-cyan-500/10" : "border-border/50 text-muted-foreground hover:text-foreground"}`}>
+            className={`text-[11px] px-2 py-1 rounded border ${tab === k ? "border-term-border-alt text-term-title bg-term-border-alt/10" : "border-border/50 text-muted-foreground hover:text-foreground"}`}>
             {k}
           </button>
         ))}
       </div>
       <div className="space-y-2 overflow-y-auto max-h-[360px] pr-1">
         {SCRIPTS[tab].map((s, i) => (
-          <div key={i} className="rounded border border-border/40 bg-black/60">
+          <div key={i} className="rounded border border-border/40 bg-term-bg-deep">
             <div className="flex items-center justify-between px-2 py-1 border-b border-border/30 text-[10px] text-muted-foreground gap-1">
               <span className="truncate flex-1">{s.c}</span>
               <div className="flex items-center gap-1 shrink-0">
                 {SCRIPT_EXPLANATIONS[s.k] && (
                   <ToolExplainer compact toolKey={`soc-script-${tab}-${i}`} explanation={SCRIPT_EXPLANATIONS[s.k]} />
                 )}
-                <button type="button" onClick={() => copy(s.k)} className="hover:text-cyan-300 inline-flex items-center gap-1 px-1" aria-label="Copiar">
+                <button type="button" onClick={() => copy(s.k)} className="hover:text-term-title inline-flex items-center gap-1 px-1" aria-label="Copiar">
                   <Clipboard className="h-3 w-3" />
                 </button>
               </div>
             </div>
-            <pre className="px-2 py-1.5 text-emerald-300 text-[11.5px] overflow-x-auto"><code>{s.k}</code></pre>
+            <pre className="px-2 py-1.5 text-term-text text-[11.5px] overflow-x-auto"><code>{s.k}</code></pre>
           </div>
         ))}
       </div>
-      <p className="text-[10px] text-amber-300 inline-flex items-center gap-1 mt-1">
+      <p className="text-[10px] text-warning inline-flex items-center gap-1 mt-1">
         <AlertTriangle className="h-3 w-3" /> Usar apenas em sistemas autorizados
       </p>
     </TermCard>
@@ -346,37 +348,39 @@ function LiveActivityLog({ lang }: { lang: "pt" | "en" }) {
   }, [logs]);
 
   const colorOf = (l: LogLine["level"]) => ({
-    INFO: "text-cyan-400", WARN: "text-yellow-400", ALERT: "text-red-500 animate-pulse", OK: "text-emerald-400",
+    INFO: "text-term-title",
+    WARN: "text-warning",
+    ALERT: "text-destructive animate-pulse",
+    OK: "text-term-text-strong",
   }[l]);
 
   return (
-    <section className="rounded-lg border border-emerald-500/30 bg-[#0a0e1a] p-3 font-mono text-[12px]" style={{ minHeight: 280 }}>
+    <section className="rounded-lg border border-term-border/40 bg-term-bg p-3 font-mono text-[12px]" style={{ minHeight: 280 }}>
       <header className="flex items-center justify-between mb-2 gap-2 flex-wrap">
-        <span className="text-cyan-300">&gt; LIVE_ACTIVITY_MONITOR.log</span>
+        <span className="text-term-title font-semibold">&gt; LIVE_ACTIVITY_MONITOR.log</span>
         <div className="flex items-center gap-2">
-          <ToolExplainer toolKey="soc-activity-log" />
           <button type="button" onClick={() => setPaused((p) => !p)}
-            className="text-[11px] px-2 py-1 rounded border border-border/60 hover:border-cyan-400/70 inline-flex items-center gap-1"
+            className="text-[11px] px-2 py-1 rounded border border-border/60 hover:border-term-border-alt/70 inline-flex items-center gap-1"
             aria-pressed={paused}>
             {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
             {paused ? (lang === "pt" ? "Retomar" : "Resume") : (lang === "pt" ? "Pausar" : "Pause")}
           </button>
           <button type="button" onClick={() => setLogs([])}
-            className="text-[11px] px-2 py-1 rounded border border-border/60 hover:border-red-400/70 inline-flex items-center gap-1">
+            className="text-[11px] px-2 py-1 rounded border border-border/60 hover:border-destructive/70 inline-flex items-center gap-1">
             <Trash2 className="h-3 w-3" />{lang === "pt" ? "Limpar" : "Clear"}
           </button>
         </div>
       </header>
-      <div ref={boxRef} className="bg-black rounded h-[260px] overflow-y-auto p-2 text-[12px] leading-relaxed" role="log" aria-live="polite" aria-atomic="false">
+      <div ref={boxRef} className="bg-term-bg-deep rounded h-[260px] overflow-y-auto p-2 text-[12px] leading-relaxed" role="log" aria-live="polite" aria-atomic="false">
         {logs.map((l) => (
           <div key={l.id} className="whitespace-pre-wrap">
             <span className="text-muted-foreground">[{l.ts}]</span>{" "}
             <span className={colorOf(l.level)}>{l.level.padEnd(5)}</span>
-            <span className="text-emerald-200"> - {l.msg}</span>
+            <span className="text-term-text"> - {l.msg}</span>
           </div>
         ))}
       </div>
-      <p className="mt-2 text-[10px] text-amber-300 inline-flex items-center gap-1">
+      <p className="mt-2 text-[10px] text-warning inline-flex items-center gap-1">
         <Activity className="h-3 w-3" /> {lang === "pt"
           ? "⚠️ Simulação educativa — dados gerados localmente"
           : "⚠️ Educational simulation — data generated locally"}
