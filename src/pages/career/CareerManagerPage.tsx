@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import { useAuth } from "@/shared/hooks/useAuth";
@@ -39,6 +38,7 @@ export default function CareerManagerPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    document.title = "Career Manager — CyberStart";
     if (!user) return;
     void (async () => {
       const { data } = await getMyProfile(user.id);
@@ -88,11 +88,6 @@ export default function CareerManagerPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-4" style={{ minHeight: 480 }}>
-      <Helmet>
-        <title>Career Manager — CyberStart</title>
-        <meta name="description" content="Gestão do percurso em cibersegurança: perfil, plataformas, certificações, projetos e skills." />
-      </Helmet>
-
       <header className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold inline-flex items-center gap-2"><User2 className="h-6 w-6 text-primary" /> Career Manager</h1>

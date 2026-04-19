@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
 import { useLang } from "@/contexts/LanguageContext";
 import { getPublicProfileBySlug, listPublicByUser, type CareerProfile } from "@/shared/lib/career";
@@ -25,14 +24,18 @@ export default function CareerPublicPage() {
       const { data } = await getPublicProfileBySlug(slug);
       if (!data) { setNotFound(true); setLoading(false); return; }
       setProfile(data);
+      document.title = `${data.full_name ?? "Portfolio"} — Cybersecurity`;
       const [c, p, s] = await Promise.all([
         listPublicByUser("career_certifications", data.user_id),
         listPublicByUser("career_projects", data.user_id),
         listPublicByUser("career_skills", data.user_id),
       ]);
-      setCerts((c.data ?? []).map((r) => ({ name: r.name, issuer: r.issuer })));
-      setProjects((p.data ?? []).map((r) => ({ id: r.id, title: r.title, description: r.description, demo_url: r.demo_url, repo_url: r.repo_url })));
-      setSkills((s.data ?? []).map((r) => ({ name: r.name, category: r.category })));
+      const cRows = (c.data ?? []) as Array<{ name: string; issuer: string | null }>;
+      const pRows = (p.data ?? []) as Array<{ id: string; title: string; description: string | null; demo_url: string | null; repo_url: string | null }>;
+      const sRows = (s.data ?? []) as Array<{ name: string; category: string }>;
+      setCerts(cRows.map((r) => ({ name: r.name, issuer: r.issuer })));
+      setProjects(pRows.map((r) => ({ id: r.id, title: r.title, description: r.description, demo_url: r.demo_url, repo_url: r.repo_url })));
+      setSkills(sRows.map((r) => ({ name: r.name, category: r.category })));
       setLoading(false);
     })();
   }, [slug]);
@@ -42,12 +45,6 @@ export default function CareerPublicPage() {
 
   return (
     <article className="max-w-3xl mx-auto py-6 space-y-6" style={{ minHeight: 480 }}>
-      <Helmet>
-        <title>{`${profile.full_name ?? "Portfolio"} — Cybersecurity`}</title>
-        <meta name="description" content={profile.bio ?? "Cybersecurity portfolio"} />
-        <link rel="canonical" href={`${window.location.origin}/carreira/publico/${profile.public_slug}`} />
-      </Helmet>
-
       <header className="space-y-2">
         <h1 className="text-3xl font-bold">{profile.full_name ?? "—"}</h1>
         {profile.title && <p className="text-lg text-muted-foreground">{profile.title}</p>}

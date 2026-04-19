@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity, AlertTriangle, ChevronDown, Clipboard, ExternalLink, Pause, Play, Trash2,
 } from "lucide-react";
@@ -109,17 +108,13 @@ export default function SOCDashboardPage() {
   const { t, lang } = useLang();
   const [now, setNow] = useState<string>(fmtTs());
   useEffect(() => {
+    document.title = "SOC Analyst Dashboard — CyberStart";
     const i = window.setInterval(() => setNow(fmtTs()), 1000);
     return () => window.clearInterval(i);
   }, []);
 
   return (
     <div className="max-w-[1400px] mx-auto space-y-4" style={{ minHeight: 480 }}>
-      <Helmet>
-        <title>SOC Analyst Dashboard — CyberStart</title>
-        <meta name="description" content="Dashboard educativo de SOC com threat intel, ferramentas de investigação, protocolos e scripts." />
-      </Helmet>
-
       {/* Terminal header */}
       <header className="rounded-lg border border-emerald-500/30 bg-[#0a0e1a] px-4 py-3 font-mono text-sm" style={{ minHeight: 64 }}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

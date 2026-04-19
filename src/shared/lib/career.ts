@@ -10,7 +10,10 @@ export type CareerEducation = Database["public"]["Tables"]["career_education"]["
 export type CareerExperience = Database["public"]["Tables"]["career_experience"]["Row"];
 export type CareerSkill = Database["public"]["Tables"]["career_skills"]["Row"];
 
-/** Fetch the current user's profile (or null if not yet created). */
+export type PublicTable =
+  | "career_profile" | "career_platforms" | "career_achievements" | "career_certifications"
+  | "career_projects" | "career_education" | "career_experience" | "career_skills";
+
 export async function getMyProfile(userId: string) {
   return supabase.from("career_profile").select("*").eq("user_id", userId).maybeSingle();
 }
@@ -20,14 +23,13 @@ export async function upsertMyProfile(userId: string, patch: Partial<CareerProfi
   return supabase.from("career_profile").upsert(payload, { onConflict: "user_id" }).select().single();
 }
 
-/** Public (recruiter) view — uses RLS public-read policies. */
 export async function getPublicProfileBySlug(slug: string) {
   return supabase.from("career_profile").select("*").eq("public_slug", slug).eq("is_public", true).maybeSingle();
 }
 
-export async function listPublicByUser<T extends keyof Database["public"]["Tables"]>(
-  table: T,
-  userId: string,
-) {
+/** Lists rows for a user from a public-readable table (RLS enforces the filter). */
+export async function listPublicByUser(table: PublicTable, userId: string) {
+  // RLS already restricts to is_public=true for anon readers; adding the filter
+  // is a belt-and-braces guard for authenticated owners viewing as recruiter.
   return supabase.from(table).select("*").eq("user_id", userId).eq("is_public", true);
 }
