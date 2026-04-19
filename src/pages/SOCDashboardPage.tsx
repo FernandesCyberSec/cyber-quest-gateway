@@ -5,6 +5,12 @@ import {
 import { useLang } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
 import { ToolExplainer } from "@/shared/components/ToolExplainer";
+import {
+  FEED_EXPLANATIONS,
+  INVESTIGATION_EXPLANATIONS,
+  PROTOCOL_EXPLANATIONS,
+  SCRIPT_EXPLANATIONS,
+} from "./soc/socExplanations";
 
 /* --------- Static feeds (zero fetch) --------- */
 type Sev = "critical" | "high" | "medium" | "low";
@@ -171,9 +177,9 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
       <div className="text-[11px] text-emerald-400">↑ 247 {lang === "pt" ? "novas ameaças nas últimas 24h" : "new threats in the last 24h"}</div>
       <ul className="space-y-1.5">
         {FEEDS.map((f) => (
-          <li key={f.url}>
+          <li key={f.url} className="flex items-start gap-1.5">
             <a href={f.url} target="_blank" rel="noopener noreferrer"
-              className="group flex items-start gap-2 rounded px-1.5 py-1 hover:bg-cyan-500/10 transition-colors">
+              className="group flex-1 min-w-0 flex items-start gap-2 rounded px-1.5 py-1 hover:bg-cyan-500/10 transition-colors">
               <span className={`mt-1 h-2 w-2 rounded-full ${SEV_DOT[f.sev].replace("text-", "bg-")}`} />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -186,6 +192,11 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
                 <div className="text-[11px] text-muted-foreground truncate">{lang === "pt" ? f.descPt : f.descEn}</div>
               </div>
             </a>
+            {FEED_EXPLANATIONS[f.name] && (
+              <div className="shrink-0 mt-0.5">
+                <ToolExplainer toolKey={`soc-feed-${f.name}`} explanation={FEED_EXPLANATIONS[f.name]} />
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -206,11 +217,18 @@ function InvestigationToolsCard({ lang }: { lang: "pt" | "en" }) {
           <div className={`text-[11px] uppercase tracking-wider ${g.color} mb-1`}>{labels[g.cat]}</div>
           <div className="grid grid-cols-2 gap-1.5">
             {g.items.map((it) => (
-              <a key={it.u} href={it.u} target="_blank" rel="noopener noreferrer"
-                className={`text-[12px] px-2 py-1.5 rounded border border-border/60 hover:border-cyan-400/70 hover:bg-cyan-500/5 transition-colors flex items-center justify-between gap-1`}>
-                <span className="truncate">{it.n}</span>
-                <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
-              </a>
+              <div key={it.u} className="flex items-stretch gap-1">
+                <a href={it.u} target="_blank" rel="noopener noreferrer"
+                  className="flex-1 min-w-0 text-[12px] px-2 py-1.5 rounded border border-border/60 hover:border-cyan-400/70 hover:bg-cyan-500/5 transition-colors flex items-center justify-between gap-1">
+                  <span className="truncate">{it.n}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
+                </a>
+                {INVESTIGATION_EXPLANATIONS[it.n] && (
+                  <div className="shrink-0 self-center">
+                    <ToolExplainer toolKey={`soc-tool-${it.n}`} explanation={INVESTIGATION_EXPLANATIONS[it.n]} />
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </div>
@@ -234,14 +252,19 @@ function NetworkDefenseCard({ lang }: { lang: "pt" | "en" }) {
           const isOpen = open === p.name;
           return (
             <li key={p.name}>
-              <button type="button" onClick={() => setOpen(isOpen ? null : p.name)}
-                className="w-full flex items-center gap-2 rounded px-2 py-1.5 hover:bg-emerald-500/10 transition-colors text-left"
-                aria-expanded={isOpen}>
-                <span className="text-cyan-200 flex-1 truncate">{p.name}</span>
-                <span className={`text-[9px] px-1.5 py-0.5 rounded border ${riskBadge[p.risk]}`}>{p.risk.toUpperCase()}</span>
-                <span className="text-[10px] text-emerald-400">{lang === "pt" ? "MONITORIZADO ✅" : "MONITORED ✅"}</span>
-                <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
-              </button>
+              <div className="flex items-center gap-1">
+                <button type="button" onClick={() => setOpen(isOpen ? null : p.name)}
+                  className="flex-1 flex items-center gap-2 rounded px-2 py-1.5 hover:bg-emerald-500/10 transition-colors text-left"
+                  aria-expanded={isOpen}>
+                  <span className="text-cyan-200 flex-1 truncate">{p.name}</span>
+                  <span className={`text-[9px] px-1.5 py-0.5 rounded border ${riskBadge[p.risk]}`}>{p.risk.toUpperCase()}</span>
+                  <span className="text-[10px] text-emerald-400">{lang === "pt" ? "MONITORIZADO ✅" : "MONITORED ✅"}</span>
+                  <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                </button>
+                {PROTOCOL_EXPLANATIONS[p.name] && (
+                  <ToolExplainer toolKey={`soc-proto-${p.name}`} explanation={PROTOCOL_EXPLANATIONS[p.name]} />
+                )}
+              </div>
               {isOpen && (
                 <div className="ml-3 border-l border-border/50 pl-3 py-1.5 space-y-1 text-[12px]">
                   {p.lines.map((l) => <div key={l} className="text-muted-foreground">↳ {l}</div>)}
@@ -277,11 +300,16 @@ function QuickScriptsCard() {
       <div className="space-y-2 overflow-y-auto max-h-[360px] pr-1">
         {SCRIPTS[tab].map((s, i) => (
           <div key={i} className="rounded border border-border/40 bg-black/60">
-            <div className="flex items-center justify-between px-2 py-1 border-b border-border/30 text-[10px] text-muted-foreground">
-              <span className="truncate">{s.c}</span>
-              <button type="button" onClick={() => copy(s.k)} className="hover:text-cyan-300 inline-flex items-center gap-1" aria-label="Copiar">
-                <Clipboard className="h-3 w-3" />
-              </button>
+            <div className="flex items-center justify-between px-2 py-1 border-b border-border/30 text-[10px] text-muted-foreground gap-1">
+              <span className="truncate flex-1">{s.c}</span>
+              <div className="flex items-center gap-1 shrink-0">
+                {SCRIPT_EXPLANATIONS[s.k] && (
+                  <ToolExplainer toolKey={`soc-script-${tab}-${i}`} explanation={SCRIPT_EXPLANATIONS[s.k]} />
+                )}
+                <button type="button" onClick={() => copy(s.k)} className="hover:text-cyan-300 inline-flex items-center gap-1 px-1" aria-label="Copiar">
+                  <Clipboard className="h-3 w-3" />
+                </button>
+              </div>
             </div>
             <pre className="px-2 py-1.5 text-emerald-300 text-[11.5px] overflow-x-auto"><code>{s.k}</code></pre>
           </div>
