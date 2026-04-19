@@ -50,6 +50,386 @@ export type Database = {
         }
         Relationships: []
       }
+      career_achievements: {
+        Row: {
+          category: Database["public"]["Enums"]["career_achievement_category"]
+          completed_at: string | null
+          created_at: string
+          difficulty: Database["public"]["Enums"]["career_difficulty"]
+          id: string
+          is_public: boolean
+          name: string
+          notes: string | null
+          platform_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["career_achievement_category"]
+          completed_at?: string | null
+          created_at?: string
+          difficulty?: Database["public"]["Enums"]["career_difficulty"]
+          id?: string
+          is_public?: boolean
+          name: string
+          notes?: string | null
+          platform_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["career_achievement_category"]
+          completed_at?: string | null
+          created_at?: string
+          difficulty?: Database["public"]["Enums"]["career_difficulty"]
+          id?: string
+          is_public?: boolean
+          name?: string
+          notes?: string | null
+          platform_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "career_achievements_platform_id_fkey"
+            columns: ["platform_id"]
+            isOneToOne: false
+            referencedRelation: "career_platforms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      career_certifications: {
+        Row: {
+          badge_url: string | null
+          completed_at: string | null
+          cpe_credits: number | null
+          created_at: string
+          id: string
+          is_public: boolean
+          issuer: string | null
+          name: string
+          status: Database["public"]["Enums"]["career_cert_status"]
+          updated_at: string
+          user_id: string
+          validity_years: number | null
+        }
+        Insert: {
+          badge_url?: string | null
+          completed_at?: string | null
+          cpe_credits?: number | null
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          issuer?: string | null
+          name: string
+          status?: Database["public"]["Enums"]["career_cert_status"]
+          updated_at?: string
+          user_id: string
+          validity_years?: number | null
+        }
+        Update: {
+          badge_url?: string | null
+          completed_at?: string | null
+          cpe_credits?: number | null
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          issuer?: string | null
+          name?: string
+          status?: Database["public"]["Enums"]["career_cert_status"]
+          updated_at?: string
+          user_id?: string
+          validity_years?: number | null
+        }
+        Relationships: []
+      }
+      career_education: {
+        Row: {
+          area: string | null
+          course: string
+          created_at: string
+          id: string
+          institution: string | null
+          is_public: boolean
+          status: Database["public"]["Enums"]["career_education_status"]
+          updated_at: string
+          user_id: string
+          year_end: number | null
+          year_start: number | null
+        }
+        Insert: {
+          area?: string | null
+          course: string
+          created_at?: string
+          id?: string
+          institution?: string | null
+          is_public?: boolean
+          status?: Database["public"]["Enums"]["career_education_status"]
+          updated_at?: string
+          user_id: string
+          year_end?: number | null
+          year_start?: number | null
+        }
+        Update: {
+          area?: string | null
+          course?: string
+          created_at?: string
+          id?: string
+          institution?: string | null
+          is_public?: boolean
+          status?: Database["public"]["Enums"]["career_education_status"]
+          updated_at?: string
+          user_id?: string
+          year_end?: number | null
+          year_start?: number | null
+        }
+        Relationships: []
+      }
+      career_experience: {
+        Row: {
+          company: string | null
+          created_at: string
+          date_end: string | null
+          date_start: string | null
+          description: string | null
+          id: string
+          is_public: boolean
+          kind: Database["public"]["Enums"]["career_experience_kind"]
+          role_title: string
+          skills: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          date_end?: string | null
+          date_start?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          kind?: Database["public"]["Enums"]["career_experience_kind"]
+          role_title: string
+          skills?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          date_end?: string | null
+          date_start?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          kind?: Database["public"]["Enums"]["career_experience_kind"]
+          role_title?: string
+          skills?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      career_platforms: {
+        Row: {
+          badge: string | null
+          created_at: string
+          id: string
+          is_public: boolean
+          kind: Database["public"]["Enums"]["career_platform_kind"]
+          profile_url: string | null
+          rank: string | null
+          rooms_completed: number
+          score: number | null
+          start_date: string | null
+          updated_at: string
+          user_id: string
+          username: string | null
+        }
+        Insert: {
+          badge?: string | null
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          kind: Database["public"]["Enums"]["career_platform_kind"]
+          profile_url?: string | null
+          rank?: string | null
+          rooms_completed?: number
+          score?: number | null
+          start_date?: string | null
+          updated_at?: string
+          user_id: string
+          username?: string | null
+        }
+        Update: {
+          badge?: string | null
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          kind?: Database["public"]["Enums"]["career_platform_kind"]
+          profile_url?: string | null
+          rank?: string | null
+          rooms_completed?: number
+          score?: number | null
+          start_date?: string | null
+          updated_at?: string
+          user_id?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
+      career_profile: {
+        Row: {
+          available_freelance: boolean
+          available_internship: boolean
+          available_junior: boolean
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          email: string | null
+          full_name: string | null
+          github_url: string | null
+          id: string
+          is_public: boolean
+          linkedin_url: string | null
+          location: string | null
+          public_slug: string | null
+          title: string | null
+          updated_at: string
+          user_id: string
+          years_experience: number
+        }
+        Insert: {
+          available_freelance?: boolean
+          available_internship?: boolean
+          available_junior?: boolean
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          github_url?: string | null
+          id?: string
+          is_public?: boolean
+          linkedin_url?: string | null
+          location?: string | null
+          public_slug?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id: string
+          years_experience?: number
+        }
+        Update: {
+          available_freelance?: boolean
+          available_internship?: boolean
+          available_junior?: boolean
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          github_url?: string | null
+          id?: string
+          is_public?: boolean
+          linkedin_url?: string | null
+          location?: string | null
+          public_slug?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id?: string
+          years_experience?: number
+        }
+        Relationships: []
+      }
+      career_projects: {
+        Row: {
+          category: Database["public"]["Enums"]["career_project_category"]
+          created_at: string
+          demo_url: string | null
+          description: string | null
+          featured: boolean
+          id: string
+          is_public: boolean
+          project_date: string | null
+          repo_url: string | null
+          sort_order: number
+          status: Database["public"]["Enums"]["career_project_status"]
+          title: string
+          tools: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["career_project_category"]
+          created_at?: string
+          demo_url?: string | null
+          description?: string | null
+          featured?: boolean
+          id?: string
+          is_public?: boolean
+          project_date?: string | null
+          repo_url?: string | null
+          sort_order?: number
+          status?: Database["public"]["Enums"]["career_project_status"]
+          title: string
+          tools?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["career_project_category"]
+          created_at?: string
+          demo_url?: string | null
+          description?: string | null
+          featured?: boolean
+          id?: string
+          is_public?: boolean
+          project_date?: string | null
+          repo_url?: string | null
+          sort_order?: number
+          status?: Database["public"]["Enums"]["career_project_status"]
+          title?: string
+          tools?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      career_skills: {
+        Row: {
+          category: Database["public"]["Enums"]["career_skill_category"]
+          created_at: string
+          id: string
+          is_public: boolean
+          level: Database["public"]["Enums"]["career_skill_level"]
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["career_skill_category"]
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          level?: Database["public"]["Enums"]["career_skill_level"]
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["career_skill_category"]
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          level?: Database["public"]["Enums"]["career_skill_level"]
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -204,6 +584,51 @@ export type Database = {
     Enums: {
       app_role: "admin" | "moderator" | "user"
       audit_outcome: "success" | "warning" | "failure"
+      career_achievement_category:
+        | "pentest"
+        | "osint"
+        | "forensics"
+        | "blueteam"
+        | "grc"
+        | "web"
+        | "crypto"
+        | "other"
+      career_cert_status: "planned" | "studying" | "completed"
+      career_difficulty: "easy" | "medium" | "hard" | "insane"
+      career_education_status: "ongoing" | "completed"
+      career_experience_kind:
+        | "employment"
+        | "internship"
+        | "volunteer"
+        | "freelance"
+      career_platform_kind:
+        | "tryhackme"
+        | "hackthebox"
+        | "letsdefend"
+        | "blueteamlabs"
+        | "other"
+      career_project_category:
+        | "secops"
+        | "grc"
+        | "osint"
+        | "forensics"
+        | "pentest"
+        | "blueteam"
+        | "dev"
+        | "other"
+      career_project_status: "in_progress" | "completed"
+      career_skill_category:
+        | "technical"
+        | "framework"
+        | "tool"
+        | "soft"
+        | "language"
+      career_skill_level:
+        | "beginner"
+        | "basic"
+        | "intermediate"
+        | "advanced"
+        | "expert"
       report_template:
         | "rgpd_dpia"
         | "iso27001_soa"
@@ -342,6 +767,57 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "moderator", "user"],
       audit_outcome: ["success", "warning", "failure"],
+      career_achievement_category: [
+        "pentest",
+        "osint",
+        "forensics",
+        "blueteam",
+        "grc",
+        "web",
+        "crypto",
+        "other",
+      ],
+      career_cert_status: ["planned", "studying", "completed"],
+      career_difficulty: ["easy", "medium", "hard", "insane"],
+      career_education_status: ["ongoing", "completed"],
+      career_experience_kind: [
+        "employment",
+        "internship",
+        "volunteer",
+        "freelance",
+      ],
+      career_platform_kind: [
+        "tryhackme",
+        "hackthebox",
+        "letsdefend",
+        "blueteamlabs",
+        "other",
+      ],
+      career_project_category: [
+        "secops",
+        "grc",
+        "osint",
+        "forensics",
+        "pentest",
+        "blueteam",
+        "dev",
+        "other",
+      ],
+      career_project_status: ["in_progress", "completed"],
+      career_skill_category: [
+        "technical",
+        "framework",
+        "tool",
+        "soft",
+        "language",
+      ],
+      career_skill_level: [
+        "beginner",
+        "basic",
+        "intermediate",
+        "advanced",
+        "expert",
+      ],
       report_template: [
         "rgpd_dpia",
         "iso27001_soa",

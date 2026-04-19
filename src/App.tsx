@@ -41,6 +41,11 @@ const VulnAssessmentReportPage = lazy(() => import("./pages/reports/VulnAssessme
 const ThreatHuntReportPage = lazy(() => import("./pages/reports/ThreatHuntReportPage"));
 const PentestEngagementReportPage = lazy(() => import("./pages/reports/PentestEngagementReportPage"));
 
+/* New top-level modules */
+const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
+const CareerManagerPage = lazy(() => import("./pages/career/CareerManagerPage"));
+const CareerPublicPage = lazy(() => import("./pages/career/CareerPublicPage"));
+
 /* Portfolio (Security Operations) */
 const PortfolioIndex = lazy(() => import("./pages/portfolio/PortfolioIndex"));
 const EdrDashboardPage = lazy(() => import("./pages/portfolio/EdrDashboardPage"));
@@ -222,6 +227,13 @@ const App = () => (
                   <Route path="/osint-center/exec" element={<ExecutiveSummaryPage />} />
                   <Route path="/auth" element={<AuthPage />} />
                   <Route path="/admin/tool-explanations" element={<AdminToolExplanationsPage />} />
+
+                  {/* SOC Dashboard — fully static, public */}
+                  <Route path="/soc" element={<SOCDashboardPage />} />
+
+                  {/* Career Manager — auth-gated; public recruiter view */}
+                  <Route path="/carreira" element={<RequireAuth><CareerManagerPage /></RequireAuth>} />
+                  <Route path="/carreira/publico/:slug" element={<CareerPublicPage />} />
 
                   {/* Reports — public, drafts persisted locally */}
                   <Route path="/reports" element={<ReportsHubPage />} />

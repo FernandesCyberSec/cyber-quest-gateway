@@ -1,4 +1,4 @@
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Settings } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Settings, Activity, UserCog } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
@@ -21,13 +21,15 @@ export function AppSidebar() {
   const collapsed = state === "collapsed";
   const { t } = useLang();
 
-  // Primary nav: Home | SecOps | GRC | OSINT | Reports
+  // Primary nav: Home | SecOps | SOC | GRC | OSINT | Reports | Career
   const primary = [
     { title: t("Início", "Home"), url: "/", icon: Home, end: true },
     { title: "SecOps", url: "/portfolio", icon: ShieldCheck },
+    { title: "SOC Dashboard", url: "/soc", icon: Activity },
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },
     { title: "OSINT", url: "/osint-center", icon: Search },
     { title: t("Relatórios", "Reports"), url: "/reports", icon: FileText },
+    { title: "Career Manager", url: "/carreira", icon: UserCog },
   ];
 
   // "Recursos" — Cursos, Certificações, Ferramentas Gratuitas
