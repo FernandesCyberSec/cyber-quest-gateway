@@ -300,7 +300,7 @@ function QuickScriptsCard() {
               <span className="truncate flex-1">{s.c}</span>
               <div className="flex items-center gap-1 shrink-0">
                 {SCRIPT_EXPLANATIONS[s.k] && (
-                  <ToolExplainer toolKey={`soc-script-${tab}-${i}`} explanation={SCRIPT_EXPLANATIONS[s.k]} />
+                  <ToolExplainer compact toolKey={`soc-script-${tab}-${i}`} explanation={SCRIPT_EXPLANATIONS[s.k]} />
                 )}
                 <button type="button" onClick={() => copy(s.k)} className="hover:text-cyan-300 inline-flex items-center gap-1 px-1" aria-label="Copiar">
                   <Clipboard className="h-3 w-3" />
