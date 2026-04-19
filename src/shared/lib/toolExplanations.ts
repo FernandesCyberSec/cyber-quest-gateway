@@ -83,17 +83,30 @@ export function subscribeToolExplanations(cb: () => void): () => void {
 export async function loadToolExplanations(version?: string | number): Promise<boolean> {
   if (typeof window === "undefined") return false;
   const v = version ?? Date.now();
+
+  // 1) Prefer DB+Storage (admin-editable). Lazy-loaded so the public bundle
+  //    doesn't pull in supabase-js for users who never need it.
+  try {
+    const { loadCatalogFromStorageOrDb } = await import("./toolExplanationsRemote");
+    const remote = await loadCatalogFromStorageOrDb(v);
+    if (remote && Object.keys(remote).length > 0) {
+      runtimeCatalog = { ...runtimeCatalog, ...remote };
+      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(runtimeCatalog)); } catch { /* ignore */ }
+      listeners.forEach((cb) => cb());
+      return true;
+    }
+  } catch {
+    /* ignore — fall through to static JSON */
+  }
+
+  // 2) Fallback to the bundled / public static JSON snapshot.
   try {
     const res = await fetch(`/tool-explanations.json?v=${v}`, { cache: "no-store" });
     if (!res.ok) return false;
     const data = (await res.json()) as ToolExplanationCatalog;
     if (!data || typeof data !== "object") return false;
     runtimeCatalog = data;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch {
-      /* quota / private mode — ignore */
-    }
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch { /* ignore */ }
     listeners.forEach((cb) => cb());
     return true;
   } catch {

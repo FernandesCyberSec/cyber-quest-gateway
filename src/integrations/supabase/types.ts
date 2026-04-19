@@ -80,6 +80,96 @@ export type Database = {
         }
         Relationships: []
       }
+      report_drafts: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          template: Database["public"]["Enums"]["report_template"]
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          id?: string
+          template: Database["public"]["Enums"]["report_template"]
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          template?: Database["public"]["Enums"]["report_template"]
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      tool_explanations: {
+        Row: {
+          created_at: string
+          how_to_bullets_en: Json
+          how_to_bullets_pt: Json
+          how_to_en: string
+          how_to_pt: string
+          id: string
+          prevents_bullets_en: Json
+          prevents_bullets_pt: Json
+          prevents_en: string
+          prevents_pt: string
+          tool_key: string
+          updated_at: string
+          updated_by: string | null
+          what_bullets_en: Json
+          what_bullets_pt: Json
+          what_en: string
+          what_pt: string
+        }
+        Insert: {
+          created_at?: string
+          how_to_bullets_en?: Json
+          how_to_bullets_pt?: Json
+          how_to_en?: string
+          how_to_pt?: string
+          id?: string
+          prevents_bullets_en?: Json
+          prevents_bullets_pt?: Json
+          prevents_en?: string
+          prevents_pt?: string
+          tool_key: string
+          updated_at?: string
+          updated_by?: string | null
+          what_bullets_en?: Json
+          what_bullets_pt?: Json
+          what_en?: string
+          what_pt?: string
+        }
+        Update: {
+          created_at?: string
+          how_to_bullets_en?: Json
+          how_to_bullets_pt?: Json
+          how_to_en?: string
+          how_to_pt?: string
+          id?: string
+          prevents_bullets_en?: Json
+          prevents_bullets_pt?: Json
+          prevents_en?: string
+          prevents_pt?: string
+          tool_key?: string
+          updated_at?: string
+          updated_by?: string | null
+          what_bullets_en?: Json
+          what_bullets_pt?: Json
+          what_en?: string
+          what_pt?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -114,6 +204,15 @@ export type Database = {
     Enums: {
       app_role: "admin" | "moderator" | "user"
       audit_outcome: "success" | "warning" | "failure"
+      report_template:
+        | "rgpd_dpia"
+        | "iso27001_soa"
+        | "nis2_incident"
+        | "bia"
+        | "incident_response"
+        | "vulnerability_assessment"
+        | "threat_hunt"
+        | "pentest_engagement"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -243,6 +342,16 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "moderator", "user"],
       audit_outcome: ["success", "warning", "failure"],
+      report_template: [
+        "rgpd_dpia",
+        "iso27001_soa",
+        "nis2_incident",
+        "bia",
+        "incident_response",
+        "vulnerability_assessment",
+        "threat_hunt",
+        "pentest_engagement",
+      ],
     },
   },
 } as const
