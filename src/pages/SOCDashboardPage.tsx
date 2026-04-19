@@ -193,9 +193,7 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
               </div>
             </a>
             {FEED_EXPLANATIONS[f.name] && (
-              <div className="shrink-0 mt-0.5">
-                <ToolExplainer toolKey={`soc-feed-${f.name}`} explanation={FEED_EXPLANATIONS[f.name]} />
-              </div>
+              <ToolExplainer compact toolKey={`soc-feed-${f.name}`} explanation={FEED_EXPLANATIONS[f.name]} />
             )}
           </li>
         ))}
