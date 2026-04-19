@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Settings, LogIn, LogOut } from "lucide-react";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
+import { prefetchRoute } from "@/shared/lib/routePrefetch";
 import {
   Sidebar,
   SidebarContent,
