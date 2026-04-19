@@ -56,6 +56,16 @@ export default {
           blue: "hsl(var(--cyber-blue))",
           purple: "hsl(var(--cyber-purple))",
         },
+        term: {
+          bg: "hsl(var(--term-bg))",
+          "bg-deep": "hsl(var(--term-bg-deep))",
+          border: "hsl(var(--term-border))",
+          "border-alt": "hsl(var(--term-border-alt))",
+          title: "hsl(var(--term-title))",
+          text: "hsl(var(--term-text))",
+          "text-strong": "hsl(var(--term-text-strong))",
+          muted: "hsl(var(--term-muted))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
