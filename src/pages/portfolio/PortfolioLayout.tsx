@@ -36,7 +36,12 @@ const GROUPS: Group[] = [
       { to: "/portfolio/blueteam/threat-hunting",        labelPt: "Threat Hunting",          labelEn: "Threat Hunting",          icon: SearchIcon },
       { to: "/portfolio/blueteam/detection-engineering", labelPt: "Detection Engineering",   labelEn: "Detection Engineering",   icon: FileCode },
       { to: "/portfolio/blueteam/forensics",             labelPt: "Forensics & Memory",      labelEn: "Forensics & Memory",      icon: HardDrive },
-      { to: "/portfolio/blueteam/purple-teaming",        labelPt: "Purple Teaming",          labelEn: "Purple Teaming",          icon: GitCompareArrows },
+    ],
+  },
+  {
+    id: "purpleteam", labelPt: "Purple Team", labelEn: "Purple Team", icon: GitCompareArrows,
+    subs: [
+      { to: "/portfolio/blueteam/purple-teaming", labelPt: "Purple Teaming & Atomic RT", labelEn: "Purple Teaming & Atomic RT", icon: GitCompareArrows },
     ],
   },
   {
@@ -107,7 +112,8 @@ export function PortfolioShell({ children }: { children?: ReactNode }) {
       GROUPS.find((g) =>
         (g.id === "monitoring" && (pathname.includes("/portfolio/edr") || pathname.includes("/portfolio/siem") || pathname.includes("/portfolio/ir"))) ||
         (g.id === "infra" && pathname.includes("/portfolio/network")) ||
-        (g.id === "blueteam" && pathname.includes("/portfolio/blueteam")) ||
+        (g.id === "blueteam" && pathname.includes("/portfolio/blueteam") && !pathname.includes("/purple-teaming")) ||
+        (g.id === "purpleteam" && pathname.includes("/purple-teaming")) ||
         (g.id === "offsec" && (pathname.includes("/portfolio/arsenal") || pathname.includes("/portfolio/vulnmgmt") || pathname.includes("/portfolio/offsec"))),
       )?.id ?? "monitoring"
     );
