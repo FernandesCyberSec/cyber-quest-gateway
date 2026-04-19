@@ -111,12 +111,12 @@ export async function deleteDraft(id: string): Promise<{ error: { message: strin
 }
 
 /** Bulk delete drafts by ID list. */
-export async function deleteDrafts(ids: string[]) {
-  if (!ids.length) return { error: null, count: 0 } as const;
+export async function deleteDrafts(ids: string[]): Promise<{ error: { message: string } | null; count: number }> {
+  if (!ids.length) return { error: null, count: 0 };
   const set = new Set(ids);
   const rows = readAll().filter((d) => !set.has(d.id));
   writeAll(rows);
-  return { error: null, count: ids.length } as const;
+  return { error: null, count: ids.length };
 }
 
 /** Duplicate a draft (creates a new row with " (cópia)" suffix). */
