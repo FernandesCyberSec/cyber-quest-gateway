@@ -54,6 +54,16 @@
 
     --surface-glass: 240 8% 5% / 0.7;
     --surface-elevated: 240 7% 7%;
+
+    /* Terminal / SOC palette — adapts to theme */
+    --term-bg: 222 47% 6%;
+    --term-bg-deep: 222 50% 3%;
+    --term-border: 152 60% 40%;
+    --term-border-alt: 199 89% 48%;
+    --term-title: 199 89% 70%;
+    --term-text: 152 60% 70%;
+    --term-text-strong: 152 80% 60%;
+    --term-muted: 215 12% 62%;
   }
 
   /* Light theme */
@@ -103,6 +113,16 @@
 
     --surface-glass: 0 0% 100% / 0.8;
     --surface-elevated: 210 15% 96%;
+
+    /* Terminal / SOC palette — light variant keeps mono look but readable */
+    --term-bg: 220 25% 96%;
+    --term-bg-deep: 220 25% 92%;
+    --term-border: 152 50% 38%;
+    --term-border-alt: 199 80% 38%;
+    --term-title: 199 80% 28%;
+    --term-text: 152 60% 26%;
+    --term-text-strong: 152 70% 22%;
+    --term-muted: 215 15% 35%;
   }
 }
 
