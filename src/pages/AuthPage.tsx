@@ -48,13 +48,17 @@ export default function AuthPage() {
         if (error) throw error;
         toast.success(t("Sessão iniciada", "Signed in"));
       } else {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email: eR.data,
           password: pR.data,
           options: { emailRedirectTo: `${window.location.origin}/carreira` },
         });
         if (error) throw error;
-        toast.success(t("Conta criada — verifica o teu email", "Account created — check your email"));
+        if (data.session) {
+          toast.success(t("Conta criada — bem-vindo!", "Account created — welcome!"));
+        } else {
+          toast.success(t("Conta criada. Inicia sessão.", "Account created. Please sign in."));
+        }
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
