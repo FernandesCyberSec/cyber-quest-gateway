@@ -313,23 +313,32 @@ export default function KordelioPage() {
   return (
     <div className="max-w-4xl mx-auto flex flex-col" style={{ height: "calc(100vh - 8rem)" }}>
       {/* Hero header */}
-      <header className="relative mb-4 overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-primary/10 via-card/60 to-violet-500/10 backdrop-blur p-5">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.15),transparent_60%)] pointer-events-none" aria-hidden="true" />
+      <header className="relative mb-4 overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/15 via-card/70 to-violet-500/15 backdrop-blur p-5 shadow-[0_0_40px_-10px_hsl(var(--primary)/0.3)]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.2),transparent_60%)] pointer-events-none" aria-hidden="true" />
+        <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-violet-500/10 blur-3xl pointer-events-none" aria-hidden="true" />
         <div className="relative flex items-start justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-4">
-            <div className="h-14 w-14 rounded-2xl bg-primary/15 ring-1 ring-primary/30 flex items-center justify-center overflow-hidden shrink-0">
-              <img src="/icons/kordelio-helmet.webp" alt="Kordelio" className="h-11 w-11" width={44} height={44} loading="eager" />
+            <div className="relative h-16 w-16 rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 ring-2 ring-primary/40 flex items-center justify-center overflow-visible shrink-0 shadow-[0_0_25px_-5px_hsl(var(--primary)/0.5)]">
+              <img
+                src="/icons/kordelio-helmet.webp"
+                alt={t("Capacete do Kordelio com chapéu de estudante", "Kordelio helmet with student cap")}
+                className="h-14 w-14 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
+                width={56}
+                height={56}
+                loading="eager"
+              />
+              <span className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-emerald-500 ring-2 ring-background" aria-label={t("Disponível", "Online")} title={t("Disponível", "Online")} />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-2xl font-bold text-foreground tracking-tight">Kordelio</h1>
                 <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-primary">
-                  <Sparkles className="h-3 w-3" /> AI
+                  <Sparkles className="h-3 w-3" /> AI · 5.2
                 </span>
               </div>
-              <p className="text-sm text-muted-foreground mt-0.5">
-                {t("Assistente IA de Cibersegurança · GRC, OSINT, SecOps e Legislação PT/UE",
-                   "Cybersecurity AI Assistant · GRC, OSINT, SecOps and PT/EU Law")}
+              <p className="text-sm text-muted-foreground mt-0.5 max-w-md">
+                {t("O teu mentor de cibersegurança 24/7 — pergunta-me sobre RGPD, NIS2, OSINT, SecOps ou pentest.",
+                   "Your 24/7 cybersecurity mentor — ask me about GDPR, NIS2, OSINT, SecOps or pentest.")}
               </p>
             </div>
           </div>

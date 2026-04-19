@@ -45,6 +45,18 @@ const VulnMgmtPage = lazy(() => import("./pages/portfolio/VulnMgmtPage"));
 const IncidentTimelinePage = lazy(() => import("./pages/portfolio/IncidentTimelinePage"));
 const AnomalyDetectionPage = lazy(() => import("./pages/portfolio/AnomalyDetectionPage"));
 
+/* Blue Team */
+const ThreatHuntingPage = lazy(() => import("./pages/portfolio/blueteam/ThreatHuntingPage"));
+const DetectionEngineeringPage = lazy(() => import("./pages/portfolio/blueteam/DetectionEngineeringPage"));
+const ForensicsPage = lazy(() => import("./pages/portfolio/blueteam/ForensicsPage"));
+const PurpleTeamingPage = lazy(() => import("./pages/portfolio/blueteam/PurpleTeamingPage"));
+
+/* OffSec extras */
+const WebPentestPage = lazy(() => import("./pages/portfolio/offsec/WebPentestPage"));
+const AdAttacksPage = lazy(() => import("./pages/portfolio/offsec/AdAttacksPage"));
+const WirelessPage = lazy(() => import("./pages/portfolio/offsec/WirelessPage"));
+const MobileApiPage = lazy(() => import("./pages/portfolio/offsec/MobileApiPage"));
+
 /* GRC Center */
 const GrcCenterIndex = lazy(() => import("./pages/grc-center/GrcCenterIndex"));
 const Iso27001CenterPage = lazy(() => import("./pages/grc-center/Iso27001CenterPage"));
@@ -147,6 +159,16 @@ const App = () => (
                   <Route path="/portfolio/vulnmgmt" element={<VulnMgmtPage />} />
                   <Route path="/portfolio/ir/timeline" element={<IncidentTimelinePage />} />
                   <Route path="/portfolio/anomaly" element={<AnomalyDetectionPage />} />
+                  {/* Blue Team */}
+                  <Route path="/portfolio/blueteam/threat-hunting" element={<ThreatHuntingPage />} />
+                  <Route path="/portfolio/blueteam/detection-engineering" element={<DetectionEngineeringPage />} />
+                  <Route path="/portfolio/blueteam/forensics" element={<ForensicsPage />} />
+                  <Route path="/portfolio/blueteam/purple-teaming" element={<PurpleTeamingPage />} />
+                  {/* OffSec extras */}
+                  <Route path="/portfolio/offsec/web-pentest" element={<WebPentestPage />} />
+                  <Route path="/portfolio/offsec/ad-attacks" element={<AdAttacksPage />} />
+                  <Route path="/portfolio/offsec/wireless" element={<WirelessPage />} />
+                  <Route path="/portfolio/offsec/mobile-api" element={<MobileApiPage />} />
                   <Route path="/grc-center" element={<GrcCenterIndex />} />
                   <Route path="/grc-center/iso27001" element={<Iso27001CenterPage />} />
                   <Route path="/grc-center/nist" element={<NistCenterPage />} />
