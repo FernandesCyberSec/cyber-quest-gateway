@@ -47,102 +47,107 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* SecOps Center — Featured Action Card */}
-      <Link
-        to="/portfolio"
-        className="group relative block mb-4 overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card p-5 md:p-6 card-hover"
-        style={{ minHeight: 100 }}
-        aria-label={t("Abrir SecOps Center", "Open SecOps Center")}
-      >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-primary/15 to-transparent" />
-        <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-primary/15 p-3 ring-1 ring-primary/30 shrink-0">
-            <ShieldCheck className="h-6 w-6 text-primary" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-primary font-mono">
-                {t("Projetos", "Projects")}
-              </span>
-              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
-                <Activity className="h-2.5 w-2.5" /> LIVE
-              </span>
+      {/* SecOps / GRC / OSINT — 3 columns like the section grid below */}
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4">
+        <Link
+          to="/portfolio"
+          className="group relative overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir SecOps Center", "Open SecOps Center")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-primary/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-primary/15 p-2.5 ring-1 ring-primary/30">
+                <ShieldCheck className="h-5 w-5 text-primary" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-primary group-hover:translate-x-1 transition-transform" />
             </div>
-            <h2 className="text-lg md:text-xl font-bold text-foreground">SecOps Center</h2>
-            <p className="text-sm text-muted-foreground">
-              {t(
-                "Dashboard SOC: EDR/XDR, SIEM, IR Timeline, OSINT, GRC, threat intel.",
-                "SOC dashboard: EDR/XDR, SIEM, IR Timeline, OSINT, GRC, threat intel.",
-              )}
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-primary font-mono">{t("Projetos", "Projects")}</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">SecOps Center</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("Dashboard SOC: EDR/XDR, SIEM, IR Timeline, OSINT, GRC.", "SOC dashboard: EDR/XDR, SIEM, IR Timeline, OSINT, GRC.")}
             </p>
           </div>
-          <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
+        </Link>
 
-      {/* GRC Center — Featured Action Card */}
-      <Link
-        to="/grc-center"
-        className="group relative block mb-4 overflow-hidden rounded-xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 via-card to-card p-5 md:p-6 card-hover"
-        style={{ minHeight: 100 }}
-        aria-label={t("Abrir GRC Center", "Open GRC Center")}
-      >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-violet-500/15 to-transparent" />
-        <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-violet-500/15 p-3 ring-1 ring-violet-500/30 shrink-0">
-            <ClipboardCheck className="h-6 w-6 text-violet-400" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-violet-400 font-mono">
-                {t("Compliance", "Compliance")}
-              </span>
-              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
-                <Activity className="h-2.5 w-2.5" /> LIVE
-              </span>
+        <Link
+          to="/grc-center"
+          className="group relative overflow-hidden rounded-xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir GRC Center", "Open GRC Center")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-violet-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-violet-500/15 p-2.5 ring-1 ring-violet-500/30">
+                <ClipboardCheck className="h-5 w-5 text-violet-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-violet-400 group-hover:translate-x-1 transition-transform" />
             </div>
-            <h2 className="text-lg md:text-xl font-bold text-foreground">GRC Center</h2>
-            <p className="text-sm text-muted-foreground">
-              {t(
-                "ISO 27001, NIST CSF 2.0, RGPD, Risk Register, BIA e Security Awareness.",
-                "ISO 27001, NIST CSF 2.0, GDPR, Risk Register, BIA and Security Awareness.",
-              )}
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-violet-400 font-mono">{t("Compliance", "Compliance")}</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">GRC Center</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("ISO 27001, NIST CSF 2.0, RGPD, Risk Register, BIA.", "ISO 27001, NIST CSF 2.0, GDPR, Risk Register, BIA.")}
             </p>
           </div>
-          <ArrowRight className="h-5 w-5 text-violet-400 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
+        </Link>
 
-      {/* OSINT Center — Featured Action Card */}
+        <Link
+          to="/osint-center"
+          className="group relative overflow-hidden rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir OSINT Center", "Open OSINT Center")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-amber-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-amber-500/15 p-2.5 ring-1 ring-amber-500/30">
+                <Search className="h-5 w-5 text-amber-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-amber-400 font-mono">{t("Reconhecimento", "Reconnaissance")}</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">OSINT Center</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("Domínios, metadados, dorks — fontes públicas, ambiente de laboratório.", "Domains, metadata, dorks — public sources, lab environment.")}
+            </p>
+          </div>
+        </Link>
+      </div>
+
+      {/* Reports — full-width featured card below OSINT */}
       <Link
-        to="/osint-center"
-        className="group relative block mb-6 overflow-hidden rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card p-5 md:p-6 card-hover"
+        to="/reports"
+        className="group relative block mb-6 overflow-hidden rounded-xl border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-card to-card p-5 md:p-6 card-hover"
         style={{ minHeight: 100 }}
-        aria-label={t("Abrir OSINT Center", "Open OSINT Center")}
+        aria-label={t("Abrir Relatórios", "Open Reports")}
       >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-amber-500/15 to-transparent" />
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-sky-500/15 to-transparent" />
         <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-amber-500/15 p-3 ring-1 ring-amber-500/30 shrink-0">
-            <Search className="h-6 w-6 text-amber-400" />
+          <div className="rounded-lg bg-sky-500/15 p-3 ring-1 ring-sky-500/30 shrink-0">
+            <FileText className="h-6 w-6 text-sky-400" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-amber-400 font-mono">
-                {t("Reconhecimento", "Reconnaissance")}
-              </span>
-              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
-                <Activity className="h-2.5 w-2.5" /> LIVE
-              </span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-sky-400 font-mono">{t("Documentação", "Documentation")}</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
-            <h2 className="text-lg md:text-xl font-bold text-foreground">OSINT Center</h2>
+            <h2 className="text-lg md:text-xl font-bold text-foreground">{t("Relatórios", "Reports")}</h2>
             <p className="text-sm text-muted-foreground">
-              {t(
-                "Domínios, metadados, dorks, threat intel — apenas fontes públicas, ambiente de laboratório.",
-                "Domains, metadata, dorks, threat intel — public sources only, lab environment.",
-              )}
+              {t("DPIA RGPD, ISO 27001 SoA, NIS2 Incident, BIA, IR, Pentest e mais — exporta em PDF.", "GDPR DPIA, ISO 27001 SoA, NIS2 Incident, BIA, IR, Pentest and more — export to PDF.")}
             </p>
           </div>
-          <ArrowRight className="h-5 w-5 text-amber-400 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="h-5 w-5 text-sky-400 group-hover:translate-x-1 transition-transform" />
         </div>
       </Link>
 
