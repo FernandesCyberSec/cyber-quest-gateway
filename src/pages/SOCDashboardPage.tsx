@@ -215,16 +215,14 @@ function InvestigationToolsCard({ lang }: { lang: "pt" | "en" }) {
           <div className={`text-[11px] uppercase tracking-wider ${g.color} mb-1`}>{labels[g.cat]}</div>
           <div className="grid grid-cols-2 gap-1.5">
             {g.items.map((it) => (
-              <div key={it.u} className="flex items-stretch gap-1">
+              <div key={it.u} className="flex items-center gap-1">
                 <a href={it.u} target="_blank" rel="noopener noreferrer"
                   className="flex-1 min-w-0 text-[12px] px-2 py-1.5 rounded border border-border/60 hover:border-cyan-400/70 hover:bg-cyan-500/5 transition-colors flex items-center justify-between gap-1">
                   <span className="truncate">{it.n}</span>
                   <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
                 </a>
                 {INVESTIGATION_EXPLANATIONS[it.n] && (
-                  <div className="shrink-0 self-center">
-                    <ToolExplainer toolKey={`soc-tool-${it.n}`} explanation={INVESTIGATION_EXPLANATIONS[it.n]} />
-                  </div>
+                  <ToolExplainer compact toolKey={`soc-tool-${it.n}`} explanation={INVESTIGATION_EXPLANATIONS[it.n]} />
                 )}
               </div>
             ))}
