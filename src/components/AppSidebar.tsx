@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Settings, LogIn, LogOut } from "lucide-react";
+import { useAuth } from "@/shared/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
@@ -20,13 +22,15 @@ export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const { t } = useLang();
+  const { user, isAdmin } = useAuth();
 
-  // Primary nav: Home | SecOps | GRC | OSINT Center
+  // Primary nav: Home | SecOps | GRC | OSINT | Reports
   const primary = [
     { title: t("Início", "Home"), url: "/", icon: Home, end: true },
     { title: "SecOps", url: "/portfolio", icon: ShieldCheck },
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },
     { title: "OSINT", url: "/osint-center", icon: Search },
+    { title: t("Relatórios", "Reports"), url: "/reports", icon: FileText },
   ];
 
   // "Recursos" — Cursos, Certificações, Ferramentas Gratuitas
@@ -168,6 +172,34 @@ export function AppSidebar() {
 
       <SidebarFooter className="border-t border-sidebar-border p-2 space-y-1">
         <SidebarMenu>
+          {isAdmin && (
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild>
+                <NavLink to="/admin/tool-explanations"
+                  className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
+                  activeClassName="bg-primary/10 text-primary border-l-2 border-primary">
+                  <Settings className="h-4 w-4 shrink-0" />
+                  {!collapsed && <span>{t("Admin: Explicações", "Admin: Explanations")}</span>}
+                </NavLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )}
+          <SidebarMenuItem>
+            {user ? (
+              <SidebarMenuButton onClick={() => supabase.auth.signOut()} className="w-full">
+                <LogOut className="h-4 w-4 shrink-0" />
+                {!collapsed && <span>{t("Terminar sessão", "Sign out")}</span>}
+              </SidebarMenuButton>
+            ) : (
+              <SidebarMenuButton asChild>
+                <NavLink to="/auth"
+                  className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent transition-colors">
+                  <LogIn className="h-4 w-4 shrink-0" />
+                  {!collapsed && <span>{t("Iniciar sessão", "Sign in")}</span>}
+                </NavLink>
+              </SidebarMenuButton>
+            )}
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <ContactAuthorDialog collapsed={collapsed} />
           </SidebarMenuItem>

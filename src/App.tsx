@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AppLayout } from "@/components/AppLayout";
 import { ErrorBoundary } from "@/shared/components";
+import { RequireAuth } from "@/shared/components/RequireAuth";
 import { Loader2 } from "lucide-react";
 import HomePage from "./pages/HomePage";
 
@@ -25,6 +26,19 @@ const GRCPage = lazy(() => import("./pages/GRCPage"));
 const InstallPage = lazy(() => import("./pages/InstallPage"));
 const KordelioPage = lazy(() => import("./pages/KordelioPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const AuthPage = lazy(() => import("./pages/AuthPage"));
+const AdminToolExplanationsPage = lazy(() => import("./pages/admin/AdminToolExplanationsPage"));
+
+/* Reports */
+const ReportsHubPage = lazy(() => import("./pages/reports/ReportsHubPage"));
+const RgpdDpiaReportPage = lazy(() => import("./pages/reports/RgpdDpiaReportPage"));
+const Iso27001SoaReportPage = lazy(() => import("./pages/reports/Iso27001SoaReportPage"));
+const Nis2IncidentReportPage = lazy(() => import("./pages/reports/Nis2IncidentReportPage"));
+const BiaReportPage = lazy(() => import("./pages/reports/BiaReportPage"));
+const IncidentResponseReportPage = lazy(() => import("./pages/reports/IncidentResponseReportPage"));
+const VulnAssessmentReportPage = lazy(() => import("./pages/reports/VulnAssessmentReportPage"));
+const ThreatHuntReportPage = lazy(() => import("./pages/reports/ThreatHuntReportPage"));
+const PentestEngagementReportPage = lazy(() => import("./pages/reports/PentestEngagementReportPage"));
 
 /* Portfolio (Security Operations) */
 const PortfolioIndex = lazy(() => import("./pages/portfolio/PortfolioIndex"));
@@ -205,6 +219,22 @@ const App = () => (
                   <Route path="/osint-center/report" element={<OsintReportPage />} />
                   <Route path="/osint-center/exposure" element={<ExposureMapPage />} />
                   <Route path="/osint-center/exec" element={<ExecutiveSummaryPage />} />
+                  <Route path="/auth" element={<AuthPage />} />
+                  <Route path="/admin/tool-explanations" element={
+                    <RequireAuth requireAdmin><AdminToolExplanationsPage /></RequireAuth>
+                  } />
+
+                  {/* Reports — require sign-in for cloud drafts */}
+                  <Route path="/reports" element={<RequireAuth><ReportsHubPage /></RequireAuth>} />
+                  <Route path="/reports/rgpd-dpia/:draftId?" element={<RequireAuth><RgpdDpiaReportPage /></RequireAuth>} />
+                  <Route path="/reports/iso27001-soa/:draftId?" element={<RequireAuth><Iso27001SoaReportPage /></RequireAuth>} />
+                  <Route path="/reports/nis2-incident/:draftId?" element={<RequireAuth><Nis2IncidentReportPage /></RequireAuth>} />
+                  <Route path="/reports/bia/:draftId?" element={<RequireAuth><BiaReportPage /></RequireAuth>} />
+                  <Route path="/reports/incident-response/:draftId?" element={<RequireAuth><IncidentResponseReportPage /></RequireAuth>} />
+                  <Route path="/reports/vulnerability-assessment/:draftId?" element={<RequireAuth><VulnAssessmentReportPage /></RequireAuth>} />
+                  <Route path="/reports/threat-hunt/:draftId?" element={<RequireAuth><ThreatHuntReportPage /></RequireAuth>} />
+                  <Route path="/reports/pentest-engagement/:draftId?" element={<RequireAuth><PentestEngagementReportPage /></RequireAuth>} />
+
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
