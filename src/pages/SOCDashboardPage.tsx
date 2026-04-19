@@ -252,14 +252,19 @@ function NetworkDefenseCard({ lang }: { lang: "pt" | "en" }) {
           const isOpen = open === p.name;
           return (
             <li key={p.name}>
-              <button type="button" onClick={() => setOpen(isOpen ? null : p.name)}
-                className="w-full flex items-center gap-2 rounded px-2 py-1.5 hover:bg-emerald-500/10 transition-colors text-left"
-                aria-expanded={isOpen}>
-                <span className="text-cyan-200 flex-1 truncate">{p.name}</span>
-                <span className={`text-[9px] px-1.5 py-0.5 rounded border ${riskBadge[p.risk]}`}>{p.risk.toUpperCase()}</span>
-                <span className="text-[10px] text-emerald-400">{lang === "pt" ? "MONITORIZADO ✅" : "MONITORED ✅"}</span>
-                <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
-              </button>
+              <div className="flex items-center gap-1">
+                <button type="button" onClick={() => setOpen(isOpen ? null : p.name)}
+                  className="flex-1 flex items-center gap-2 rounded px-2 py-1.5 hover:bg-emerald-500/10 transition-colors text-left"
+                  aria-expanded={isOpen}>
+                  <span className="text-cyan-200 flex-1 truncate">{p.name}</span>
+                  <span className={`text-[9px] px-1.5 py-0.5 rounded border ${riskBadge[p.risk]}`}>{p.risk.toUpperCase()}</span>
+                  <span className="text-[10px] text-emerald-400">{lang === "pt" ? "MONITORIZADO ✅" : "MONITORED ✅"}</span>
+                  <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                </button>
+                {PROTOCOL_EXPLANATIONS[p.name] && (
+                  <ToolExplainer toolKey={`soc-proto-${p.name}`} explanation={PROTOCOL_EXPLANATIONS[p.name]} />
+                )}
+              </div>
               {isOpen && (
                 <div className="ml-3 border-l border-border/50 pl-3 py-1.5 space-y-1 text-[12px]">
                   {p.lines.map((l) => <div key={l} className="text-muted-foreground">↳ {l}</div>)}
@@ -295,11 +300,16 @@ function QuickScriptsCard() {
       <div className="space-y-2 overflow-y-auto max-h-[360px] pr-1">
         {SCRIPTS[tab].map((s, i) => (
           <div key={i} className="rounded border border-border/40 bg-black/60">
-            <div className="flex items-center justify-between px-2 py-1 border-b border-border/30 text-[10px] text-muted-foreground">
-              <span className="truncate">{s.c}</span>
-              <button type="button" onClick={() => copy(s.k)} className="hover:text-cyan-300 inline-flex items-center gap-1" aria-label="Copiar">
-                <Clipboard className="h-3 w-3" />
-              </button>
+            <div className="flex items-center justify-between px-2 py-1 border-b border-border/30 text-[10px] text-muted-foreground gap-1">
+              <span className="truncate flex-1">{s.c}</span>
+              <div className="flex items-center gap-1 shrink-0">
+                {SCRIPT_EXPLANATIONS[s.k] && (
+                  <ToolExplainer toolKey={`soc-script-${tab}-${i}`} explanation={SCRIPT_EXPLANATIONS[s.k]} />
+                )}
+                <button type="button" onClick={() => copy(s.k)} className="hover:text-cyan-300 inline-flex items-center gap-1 px-1" aria-label="Copiar">
+                  <Clipboard className="h-3 w-3" />
+                </button>
+              </div>
             </div>
             <pre className="px-2 py-1.5 text-emerald-300 text-[11.5px] overflow-x-auto"><code>{s.k}</code></pre>
           </div>
