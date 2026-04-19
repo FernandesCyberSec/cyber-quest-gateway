@@ -1,4 +1,7 @@
-import { supabase } from "@/integrations/supabase/client";
+/**
+ * Report drafts — local-first persistence (browser localStorage).
+ * No authentication required. All data lives 100% on the user's device.
+ */
 
 export type ReportTemplate =
   | "rgpd_dpia"
@@ -12,7 +15,6 @@ export type ReportTemplate =
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
-  user_id: string;
   template: ReportTemplate;
   title: string;
   data: T;
@@ -20,78 +22,126 @@ export interface ReportDraft<T = Record<string, unknown>> {
   updated_at: string;
 }
 
-export async function listDrafts(template: ReportTemplate) {
-  return supabase
-    .from("report_drafts")
-    .select("id, template, title, updated_at, created_at")
-    .eq("template", template)
-    .order("updated_at", { ascending: false });
+const STORAGE_KEY = "cyberstart.report_drafts.v1";
+
+function readAll(): ReportDraft[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
 }
 
-export async function getDraft(id: string) {
-  return supabase.from("report_drafts").select("*").eq("id", id).maybeSingle();
+function writeAll(rows: ReportDraft[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+  } catch {
+    /* quota or privacy mode — ignore */
+  }
 }
 
-export async function createDraft<T extends Record<string, unknown>>(template: ReportTemplate, title: string, data: T) {
-  const { data: auth } = await supabase.auth.getUser();
-  const userId = auth.user?.id;
-  if (!userId) throw new Error("Not authenticated");
-  return supabase
-    .from("report_drafts")
-    .insert({ user_id: userId, template, title, data: data as never })
-    .select()
-    .single();
+function newId(): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export async function updateDraft<T extends Record<string, unknown>>(id: string, title: string, data: T) {
-  return supabase
-    .from("report_drafts")
-    .update({ title, data: data as never })
-    .eq("id", id)
-    .select()
-    .single();
+/** Result shape mirrors Supabase responses ({ data, error }) so callers don't need to change. */
+type Result<T> = { data: T | null; error: { message: string } | null };
+
+export async function listDrafts(template: ReportTemplate): Promise<Result<ReportDraft[]>> {
+  const rows = readAll()
+    .filter((d) => d.template === template)
+    .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  return { data: rows, error: null };
 }
 
-export async function deleteDraft(id: string) {
-  return supabase.from("report_drafts").delete().eq("id", id);
+export async function getDraft(id: string): Promise<Result<ReportDraft>> {
+  const row = readAll().find((d) => d.id === id) ?? null;
+  return { data: row, error: null };
 }
 
-/** Bulk delete drafts by ID list (RLS still enforces per-user ownership). */
+export async function createDraft<T extends Record<string, unknown>>(
+  template: ReportTemplate,
+  title: string,
+  data: T,
+): Promise<Result<ReportDraft<T>>> {
+  const now = new Date().toISOString();
+  const row: ReportDraft<T> = {
+    id: newId(),
+    template,
+    title: title || "Untitled draft",
+    data,
+    created_at: now,
+    updated_at: now,
+  };
+  const rows = readAll();
+  rows.push(row as ReportDraft);
+  writeAll(rows);
+  return { data: row, error: null };
+}
+
+export async function updateDraft<T extends Record<string, unknown>>(
+  id: string,
+  title: string,
+  data: T,
+): Promise<Result<ReportDraft<T>>> {
+  const rows = readAll();
+  const idx = rows.findIndex((d) => d.id === id);
+  if (idx === -1) return { data: null, error: { message: "Draft not found" } };
+  const updated: ReportDraft<T> = {
+    ...(rows[idx] as ReportDraft<T>),
+    title,
+    data,
+    updated_at: new Date().toISOString(),
+  };
+  rows[idx] = updated as ReportDraft;
+  writeAll(rows);
+  return { data: updated, error: null };
+}
+
+export async function deleteDraft(id: string): Promise<{ error: { message: string } | null }> {
+  const rows = readAll().filter((d) => d.id !== id);
+  writeAll(rows);
+  return { error: null };
+}
+
+/** Bulk delete drafts by ID list. */
 export async function deleteDrafts(ids: string[]) {
   if (!ids.length) return { error: null, count: 0 } as const;
-  const { error } = await supabase.from("report_drafts").delete().in("id", ids);
-  return { error, count: ids.length } as const;
+  const set = new Set(ids);
+  const rows = readAll().filter((d) => !set.has(d.id));
+  writeAll(rows);
+  return { error: null, count: ids.length } as const;
 }
 
 /** Duplicate a draft (creates a new row with " (cópia)" suffix). */
-export async function duplicateDraft(id: string) {
-  const { data: auth } = await supabase.auth.getUser();
-  const userId = auth.user?.id;
-  if (!userId) throw new Error("Not authenticated");
-  const { data: src, error } = await supabase
-    .from("report_drafts")
-    .select("template, title, data")
-    .eq("id", id)
-    .maybeSingle();
-  if (error || !src) throw error ?? new Error("Draft not found");
-  return supabase
-    .from("report_drafts")
-    .insert({
-      user_id: userId,
-      template: src.template,
-      title: `${src.title} (cópia)`,
-      data: src.data as never,
-    })
-    .select()
-    .single();
+export async function duplicateDraft(id: string): Promise<Result<ReportDraft>> {
+  const rows = readAll();
+  const src = rows.find((d) => d.id === id);
+  if (!src) return { data: null, error: { message: "Draft not found" } };
+  const now = new Date().toISOString();
+  const copy: ReportDraft = {
+    id: newId(),
+    template: src.template,
+    title: `${src.title} (cópia)`,
+    data: src.data,
+    created_at: now,
+    updated_at: now,
+  };
+  rows.push(copy);
+  writeAll(rows);
+  return { data: copy, error: null };
 }
 
-/** List ALL drafts for the current user across all templates (for stats dashboard). */
-export async function listAllUserDrafts() {
-  return supabase
-    .from("report_drafts")
-    .select("id, template, title, created_at, updated_at")
-    .order("updated_at", { ascending: false });
+/** List ALL drafts for the stats dashboard. */
+export async function listAllUserDrafts(): Promise<Result<ReportDraft[]>> {
+  const rows = readAll().sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  return { data: rows, error: null };
 }
 
 /** Template metadata (PT + EN labels, route, legal basis). */
