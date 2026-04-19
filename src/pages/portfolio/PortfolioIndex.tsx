@@ -1,4 +1,4 @@
-import { Activity, Network, Search, Wrench, ArrowRight, ShieldCheck, ClipboardCheck, Radar, Database, Bug, Clock } from "lucide-react";
+import { Activity, Network, Wrench, ArrowRight, ShieldCheck, Database, Bug, Clock, Search, GitCompareArrows } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageHeader, Panel } from "./components/Panel";
 import { PortfolioShell } from "./PortfolioLayout";
@@ -31,28 +31,22 @@ const CARDS: Card[] = [
     en: { title: "Network Security",   desc: "Cisco IOS simulator, VLANs, subnets and port-security in lab.",      outcome: "L2 hardening validated in lab.",       metrics: "12 VLANs · port-security 48 ports · 0 violations" },
   },
   {
-    to: "/osint-center", icon: Search, scope: "OSINT",
-    tools: ["DNS-over-HTTPS", "RDAP", "EXIF"],
-    pt: { title: "OSINT Center", desc: "Centro dedicado de OSINT — DNS/RDAP, subdomínios, metadados e threat intel.", outcome: "Footprint de domínios e fugas de metadados identificadas.", metrics: "16 ferramentas · dados 100% sintéticos · RGPD-compliant" },
-    en: { title: "OSINT Center", desc: "Dedicated OSINT center — DNS/RDAP, subdomains, metadata and threat intel.",  outcome: "Domain footprint and metadata leaks identified.",         metrics: "16 tools · 100% synthetic data · GDPR-compliant" },
-  },
-  {
     to: "/portfolio/arsenal/pentest", icon: Wrench, scope: "Host",
     tools: ["Nmap", "Suricata", "Metasploit"],
     pt: { title: "Arsenal de Ferramentas", desc: "Comandos PTES de pentest e visualizador de logs SIEM-style.", outcome: "Vulnerabilidades documentadas e mitigadas.", metrics: "15 CVEs testados · 8 vulnerabilidades documentadas" },
     en: { title: "Tool Arsenal",           desc: "PTES pentest commands and SIEM-style log viewer.",            outcome: "Vulnerabilities documented and mitigated.",  metrics: "15 CVEs tested · 8 vulnerabilities documented" },
   },
   {
-    to: "/grc-center", icon: ClipboardCheck, scope: "Organization",
-    tools: ["ISO 27001", "NIST CSF", "RGPD"],
-    pt: { title: "GRC Center", desc: "Centro dedicado de Governance, Risk & Compliance — ISO, NIST, RGPD, NIS2, BIA, DRP.", outcome: "Risk register, gap analysis e relatórios de auditoria.", metrics: "17 módulos · 5 frameworks · auditoria completa" },
-    en: { title: "GRC Center", desc: "Dedicated Governance, Risk & Compliance center — ISO, NIST, GDPR, NIS2, BIA, DRP.",   outcome: "Risk register, gap analysis and audit reports.",         metrics: "17 modules · 5 frameworks · full audit trail" },
+    to: "/portfolio/blueteam/threat-hunting", icon: Search, scope: "Host",
+    tools: ["Sigma", "Wazuh", "Sysmon"],
+    pt: { title: "Threat Hunting", desc: "Caça proativa baseada em hipóteses MITRE ATT&CK e queries Sigma/KQL/SPL.", outcome: "Hipóteses validadas e regras Sigma versionadas.", metrics: "12 TTPs · regras Sigma open-source" },
+    en: { title: "Threat Hunting", desc: "Proactive hunting using MITRE ATT&CK hypotheses and Sigma/KQL/SPL queries.", outcome: "Validated hypotheses and versioned Sigma rules.", metrics: "12 TTPs · open-source Sigma rules" },
   },
   {
-    to: "/osint-center/ioc", icon: Radar, scope: "Network",
-    tools: ["MISP", "VirusTotal", "Shodan"],
-    pt: { title: "Threat Intelligence", desc: "Recolha e correlação de IOCs (movido para o OSINT Center).", outcome: "15 IOCs identificados e partilhados via MISP.", metrics: "15 IOCs · 3 campanhas ativas · TTPs MITRE ATT&CK" },
-    en: { title: "Threat Intelligence", desc: "IOC collection and correlation (moved to OSINT Center).",   outcome: "15 IOCs identified and shared via MISP.",       metrics: "15 IOCs · 3 active campaigns · MITRE ATT&CK TTPs" },
+    to: "/portfolio/blueteam/purple-teaming", icon: GitCompareArrows, scope: "Organization",
+    tools: ["Atomic RT", "Caldera", "VECTR"],
+    pt: { title: "Purple Teaming", desc: "Validação de deteções via Atomic Red Team / Caldera + ATT&CK Navigator.", outcome: "Coverage MITRE medida e gaps documentados.", metrics: "Atomic RT · Caldera · 100% open-source" },
+    en: { title: "Purple Teaming", desc: "Detection validation via Atomic Red Team / Caldera + ATT&CK Navigator.", outcome: "MITRE coverage measured and gaps documented.", metrics: "Atomic RT · Caldera · 100% open-source" },
   },
   {
     to: "/portfolio/siem/dashboard", icon: Database, scope: "Network",
