@@ -1,10 +1,20 @@
 import { jsPDF } from "jspdf";
 
+interface PdfTable {
+  /** Column headers in display order. */
+  headers: string[];
+  /** Each row: same length as headers. */
+  rows: string[][];
+  /** Optional column widths (relative weights). */
+  widths?: number[];
+}
+
 interface PdfSection {
   heading: string;
   body?: string;
   bullets?: string[];
   fields?: Array<{ label: string; value: string }>;
+  table?: PdfTable;
 }
 
 interface PdfOptions {
