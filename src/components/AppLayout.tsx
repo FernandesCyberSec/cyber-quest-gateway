@@ -9,6 +9,7 @@ import { RefreshCw, Sparkles, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { DATA_FILES } from "@/shared/lib/constants";
+import { loadToolExplanations } from "@/shared/lib/toolExplanations";
 import { GlobalFooter } from "@/components/GlobalFooter";
 
 export function AppLayout({ children }: { children: ReactNode }) {
@@ -28,7 +29,9 @@ export function AppLayout({ children }: { children: ReactNode }) {
       const fetches = DATA_FILES.map(f =>
         fetch(f + bustParam).then(r => r.ok ? r.json() : null).catch(() => null)
       );
-      await Promise.all(fetches);
+      // Refresh the "About this tool" catalogue from /tool-explanations.json
+      // alongside all other JSON databases.
+      await Promise.all([...fetches, loadToolExplanations()]);
 
       if ('caches' in window) {
         const names = await caches.keys();

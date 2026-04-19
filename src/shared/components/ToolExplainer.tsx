@@ -41,6 +41,13 @@ export const ToolExplainer = memo(function ToolExplainer({
   const [open, setOpen] = useState(false);
   const onOpenChange = useCallback((v: boolean) => setOpen(v), []);
 
+  // Re-render when the runtime catalogue is refreshed by the "Update" button.
+  useSyncExternalStore(
+    subscribeToolExplanations,
+    () => TOOL_EXPLANATIONS[toolKey],
+    () => TOOL_EXPLANATIONS[toolKey],
+  );
+
   const data = explanation ?? TOOL_EXPLANATIONS[toolKey];
   if (!data) {
     if (typeof window !== "undefined" && import.meta.env.DEV) {
