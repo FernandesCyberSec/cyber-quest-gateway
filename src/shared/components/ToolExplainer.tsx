@@ -21,6 +21,8 @@ type Props = {
   explanation?: ToolExplanation;
   triggerLabelPt?: string;
   triggerLabelEn?: string;
+  /** Icon-only trigger for dense layouts (e.g. SOC Dashboard lists). */
+  compact?: boolean;
 };
 
 /**
