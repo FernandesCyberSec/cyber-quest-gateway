@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { Info, Lightbulb, ShieldCheck, Wrench } from "lucide-react";
 import {
   Dialog,
@@ -9,7 +9,11 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useLang } from "@/contexts/LanguageContext";
-import { TOOL_EXPLANATIONS, type ToolExplanation } from "@/shared/lib/toolExplanations";
+import {
+  TOOL_EXPLANATIONS,
+  subscribeToolExplanations,
+  type ToolExplanation,
+} from "@/shared/lib/toolExplanations";
 
 type Props = {
   toolKey: string;
