@@ -56,6 +56,37 @@ export async function deleteDraft(id: string) {
   return supabase.from("report_drafts").delete().eq("id", id);
 }
 
+/** Duplicate a draft (creates a new row with " (cópia)" suffix). */
+export async function duplicateDraft(id: string) {
+  const { data: auth } = await supabase.auth.getUser();
+  const userId = auth.user?.id;
+  if (!userId) throw new Error("Not authenticated");
+  const { data: src, error } = await supabase
+    .from("report_drafts")
+    .select("template, title, data")
+    .eq("id", id)
+    .maybeSingle();
+  if (error || !src) throw error ?? new Error("Draft not found");
+  return supabase
+    .from("report_drafts")
+    .insert({
+      user_id: userId,
+      template: src.template,
+      title: `${src.title} (cópia)`,
+      data: src.data as never,
+    })
+    .select()
+    .single();
+}
+
+/** List ALL drafts for the current user across all templates (for stats dashboard). */
+export async function listAllUserDrafts() {
+  return supabase
+    .from("report_drafts")
+    .select("id, template, title, created_at, updated_at")
+    .order("updated_at", { ascending: false });
+}
+
 /** Template metadata (PT + EN labels, route, legal basis). */
 export const REPORT_TEMPLATES: Array<{
   key: ReportTemplate;
