@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 
@@ -9,11 +9,18 @@ import { RefreshCw, Sparkles, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { DATA_FILES } from "@/shared/lib/constants";
+import { loadToolExplanations } from "@/shared/lib/toolExplanations";
 import { GlobalFooter } from "@/components/GlobalFooter";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
   const [updating, setUpdating] = useState(false);
+
+  // Background refresh of the tool-explanations catalogue on app mount,
+  // so visitors get the latest copy without needing to press "Update".
+  useEffect(() => {
+    void loadToolExplanations();
+  }, []);
 
   const handleRefresh = () => {
     window.location.reload();
@@ -28,7 +35,9 @@ export function AppLayout({ children }: { children: ReactNode }) {
       const fetches = DATA_FILES.map(f =>
         fetch(f + bustParam).then(r => r.ok ? r.json() : null).catch(() => null)
       );
-      await Promise.all(fetches);
+      // Refresh the "About this tool" catalogue from /tool-explanations.json
+      // alongside all other JSON databases.
+      await Promise.all([...fetches, loadToolExplanations()]);
 
       if ('caches' in window) {
         const names = await caches.keys();

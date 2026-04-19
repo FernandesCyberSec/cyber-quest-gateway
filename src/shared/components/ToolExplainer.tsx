@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { Info, Lightbulb, ShieldCheck, Wrench } from "lucide-react";
 import {
   Dialog,
@@ -9,7 +9,11 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useLang } from "@/contexts/LanguageContext";
-import { TOOL_EXPLANATIONS, type ToolExplanation } from "@/shared/lib/toolExplanations";
+import {
+  TOOL_EXPLANATIONS,
+  subscribeToolExplanations,
+  type ToolExplanation,
+} from "@/shared/lib/toolExplanations";
 
 type Props = {
   toolKey: string;
@@ -36,6 +40,13 @@ export const ToolExplainer = memo(function ToolExplainer({
   const { t, lang } = useLang();
   const [open, setOpen] = useState(false);
   const onOpenChange = useCallback((v: boolean) => setOpen(v), []);
+
+  // Re-render when the runtime catalogue is refreshed by the "Update" button.
+  useSyncExternalStore(
+    subscribeToolExplanations,
+    () => TOOL_EXPLANATIONS[toolKey],
+    () => TOOL_EXPLANATIONS[toolKey],
+  );
 
   const data = explanation ?? TOOL_EXPLANATIONS[toolKey];
   if (!data) {
