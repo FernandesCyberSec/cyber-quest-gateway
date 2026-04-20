@@ -35,6 +35,9 @@ const PHASES: Phase[] = [
     items: [
       { tool: "huntpedia", pt: "Catálogo aberto de hipóteses de hunting", en: "Open catalogue of hunting hypotheses", cmd: "# Consulta playbooks comunitários (TaHiTI, PEAK)", level: "basico", explain: TH.huntpedia },
       { tool: "jupyter", cmd: "jupyter lab  # notebooks com pandas + msticpy", pt: "Notebooks reproduzíveis para análise forense", en: "Reproducible notebooks for forensic analysis", level: "intermedio", explain: TH.jupyter },
+      { tool: "hayabusa", cmd: "hayabusa csv-timeline -d evtx/ -o timeline.csv", pt: "Hunter rápido em Rust com 3000+ regras Sigma", en: "Fast Rust hunter with 3000+ bundled Sigma rules", level: "intermedio", explain: TH.hayabusa },
+      { tool: "velociraptor", cmd: "# velociraptor server + agentes em endpoints", pt: "DFIR & hunting em massa baseado em VQL", en: "Fleet-wide DFIR & hunting based on VQL", level: "avancado", explain: TH.velociraptor },
+      { tool: "thehive", cmd: "# Cria caso, importa observables, liga ao Cortex", pt: "SIRP open-source para gerir cases de hunt", en: "Open-source SIRP to manage hunt cases", level: "intermedio", explain: TH.thehive },
     ],
   },
 ];

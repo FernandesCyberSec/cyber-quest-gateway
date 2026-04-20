@@ -28,11 +28,14 @@ const PHASES: Phase[] = [
     ],
   },
   {
-    id: "validate", pt: "Validação", en: "Validation",
+    id: "validate", pt: "Validação & alerting", en: "Validation & alerting",
     icon: TestTube, accent: "accent",
     items: [
       { tool: "atomic-red-team", cmd: "Invoke-AtomicTest T1059.001-1", pt: "Atomic Red Team simula a TTP para validar a regra", en: "Atomic Red Team simulates the TTP to validate the rule", level: "intermedio", explain: DE.atomicValidate },
       { tool: "caldera", cmd: "# MITRE Caldera — agentes para emulação adversária", pt: "Plataforma open-source de emulação adversária", en: "Open-source adversary emulation platform", level: "avancado", explain: DE.caldera },
+      { tool: "panther", cmd: "# detection-as-code Python (Panther Community)", pt: "Detection-as-code para SIEMs cloud-native", en: "Detection-as-code for cloud-native SIEMs", level: "avancado", explain: DE.panther },
+      { tool: "elastalert", cmd: "elastalert-test-rule rule.yml", pt: "Alerting open-source sobre Elasticsearch", en: "Open-source alerting over Elasticsearch", level: "intermedio", explain: DE.elastalert },
+      { tool: "ossec", cmd: "/var/ossec/bin/ossec-control restart", pt: "HIDS open-source com FIM e rootkit-check", en: "Open-source HIDS with FIM and rootkit-check", level: "basico", explain: DE.ossec },
     ],
   },
 ];
