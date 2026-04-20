@@ -117,6 +117,30 @@ export const TH = {
     bestPt: ["Versiona notebooks em Git.", "Limpa outputs antes de commit (jupyter nbconvert --clear-output).", "Nunca incluas IOCs reais em notebooks públicos."],
     bestEn: ["Version notebooks in Git.", "Clear outputs before commit (jupyter nbconvert --clear-output).", "Never include real IOCs in public notebooks."],
   }),
+  hayabusa: explain({
+    whatPt: "Hayabusa é um hunter rápido em Rust para Windows EVTX, com ~3000 regras Sigma incluídas.",
+    whatEn: "Hayabusa is a fast Rust-based Windows EVTX hunter shipping with ~3000 bundled Sigma rules.",
+    preventsPt: "Substitui dezenas de scripts ad-hoc por uma timeline única e priorizada.",
+    preventsEn: "Replaces dozens of ad-hoc scripts with a single prioritised timeline.",
+    bestPt: ["Corre `hayabusa csv-timeline -d evtx/` para CSV.", "Filtra por nível `critical|high`.", "Combina com Timeline Explorer."],
+    bestEn: ["Run `hayabusa csv-timeline -d evtx/` for CSV.", "Filter by `critical|high` level.", "Combine with Timeline Explorer."],
+  }),
+  velociraptor: explain({
+    whatPt: "Velociraptor (Rapid7, open-source) é uma plataforma DFIR / endpoint hunting baseada em VQL.",
+    whatEn: "Velociraptor (Rapid7, open-source) is an open DFIR / endpoint hunting platform based on VQL.",
+    preventsPt: "Permite hunts em massa em endpoints reais sem deploy de SIEM completo.",
+    preventsEn: "Enables fleet-wide hunts on real endpoints without deploying a full SIEM.",
+    bestPt: ["Usa artifacts comunitários antes de criar próprios.", "Encripta tráfego cliente-servidor com TLS.", "Define quotas de upload."],
+    bestEn: ["Use community artifacts before writing your own.", "Encrypt client-server with TLS.", "Set upload quotas."],
+  }),
+  thehive: explain({
+    whatPt: "TheHive é um SIRP (Security Incident Response Platform) open-source para gerir casos e observables.",
+    whatEn: "TheHive is an open-source SIRP (Security Incident Response Platform) to manage cases and observables.",
+    preventsPt: "Sem case management, hunts ficam em emails — perdes contexto e auditoria.",
+    preventsEn: "Without case management, hunts live in emails — context and audit trail lost.",
+    bestPt: ["Liga ao Cortex para enriquecer IOCs.", "Define case templates por tipo de ameaça.", "Exporta MISP events."],
+    bestEn: ["Connect to Cortex to enrich IOCs.", "Define case templates per threat type.", "Export MISP events."],
+  }),
 } as const;
 
 /* ============================================================
@@ -186,6 +210,30 @@ export const DE = {
     preventsEn: "Enables multi-step TTP chains instead of isolated atomic tests.",
     bestPt: ["Lab isolado, fora da rede de produção.", "Limpa agentes Sandcat após cada operação.", "Documenta perfil de adversário emulado."],
     bestEn: ["Isolated lab, outside production network.", "Clean Sandcat agents after each operation.", "Document the emulated adversary profile."],
+  }),
+  panther: explain({
+    whatPt: "Panther (Community) é um detection-as-code framework Python para SIEMs cloud-native (S3/Snowflake).",
+    whatEn: "Panther (Community) is a Python detection-as-code framework for cloud-native SIEMs (S3/Snowflake).",
+    preventsPt: "Detecções em Python são mais expressivas que YAML para lógica complexa.",
+    preventsEn: "Python detections are more expressive than YAML for complex logic.",
+    bestPt: ["Testes unitários obrigatórios por regra.", "PR review por par antes de deploy.", "Mede MTTD por regra."],
+    bestEn: ["Mandatory unit tests per rule.", "Peer PR review before deploy.", "Measure MTTD per rule."],
+  }),
+  elastalert: explain({
+    whatPt: "ElastAlert 2 é um sistema open-source de alerting sobre Elasticsearch com regras YAML.",
+    whatEn: "ElastAlert 2 is an open-source alerting system over Elasticsearch with YAML rules.",
+    preventsPt: "Sem alerting, eventos críticos ficam soterrados em milhões de logs.",
+    preventsEn: "Without alerting, critical events get buried in millions of logs.",
+    bestPt: ["Define throttle por tipo de alerta.", "Encadeia para PagerDuty/OpsGenie.", "Usa `whitelist` para reduzir FP."],
+    bestEn: ["Set throttle per alert type.", "Chain to PagerDuty/OpsGenie.", "Use `whitelist` to reduce FP."],
+  }),
+  ossec: explain({
+    whatPt: "OSSEC é um HIDS open-source maduro com regras OOTB para Linux/Windows (FIM, rootkit check, log analysis).",
+    whatEn: "OSSEC is a mature open-source HIDS with OOTB rules for Linux/Windows (FIM, rootkit check, log analysis).",
+    preventsPt: "Detecta rootkits e alterações de ficheiros críticos sem custo de licenciamento.",
+    preventsEn: "Detects rootkits and critical file changes with no licensing cost.",
+    bestPt: ["Activa active-response com cuidado (pode bloquear admins).", "Sincroniza ossec.conf via configuration management.", "Encaminha para SIEM."],
+    bestEn: ["Enable active-response carefully (can block admins).", "Sync ossec.conf via config management.", "Forward to SIEM."],
   }),
 } as const;
 
@@ -289,6 +337,38 @@ export const FX = {
     bestPt: ["Usa as regras Linux Audit do CIS Benchmark.", "Encaminha para SIEM via auditbeat.", "Roda os logs (`max_log_file=50`)."],
     bestEn: ["Use the Linux Audit CIS Benchmark rules.", "Forward to SIEM via auditbeat.", "Rotate logs (`max_log_file=50`)."],
   }),
+  cyberchef: explain({
+    whatPt: "CyberChef (GCHQ, open-source) é o 'canivete suíço' para decode/encode (base64, XOR, magic).",
+    whatEn: "CyberChef (GCHQ, open-source) is the 'Swiss-army knife' for decode/encode (base64, XOR, magic).",
+    preventsPt: "Sem CyberChef, decodificar payloads obfuscados leva horas.",
+    preventsEn: "Without CyberChef, decoding obfuscated payloads takes hours.",
+    bestPt: ["Usa receitas guardadas para fluxos repetidos.", "Corre offline em ambientes air-gapped.", "Combina com `Magic` para auto-detecção."],
+    bestEn: ["Use saved recipes for repeated flows.", "Run offline in air-gapped environments.", "Combine with `Magic` for auto-detection."],
+  }),
+  bulkExtractor: explain({
+    whatPt: "bulk_extractor faz scan paralelo de imagens forenses extraindo emails, URLs, cartões, EXIF.",
+    whatEn: "bulk_extractor does parallel scanning of forensic images extracting emails, URLs, cards, EXIF.",
+    preventsPt: "Encontra artefactos em espaço não alocado que ferramentas convencionais ignoram.",
+    preventsEn: "Finds artifacts in unallocated space that conventional tools ignore.",
+    bestPt: ["Output em `feature files` por tipo.", "Usa `-E` para activar scanners específicos.", "Combina com Autopsy para visualização."],
+    bestEn: ["Output as per-type `feature files`.", "Use `-E` to enable specific scanners.", "Combine with Autopsy for visualisation."],
+  }),
+  ftkImager: explain({
+    whatPt: "FTK Imager (freeware AccessData) cria imagens forense (E01, dd) com hash automático.",
+    whatEn: "FTK Imager (AccessData freeware) creates forensic images (E01, dd) with automatic hashing.",
+    preventsPt: "Alternativa GUI ao `dd` para Windows — reduz erros em campo.",
+    preventsEn: "GUI alternative to `dd` for Windows — reduces field errors.",
+    bestPt: ["Sempre confirma hash MD5+SHA1 no fim.", "Usa write-blocker físico.", "Documenta serial do disco."],
+    bestEn: ["Always confirm MD5+SHA1 hash at end.", "Use a physical write-blocker.", "Document the disk serial."],
+  }),
+  timesketch: explain({
+    whatPt: "Timesketch (Google, open-source) é uma plataforma colaborativa para análise de timelines forenses.",
+    whatEn: "Timesketch (Google, open-source) is a collaborative platform for forensic timeline analysis.",
+    preventsPt: "Permite vários analistas trabalharem na mesma timeline sem conflitos.",
+    preventsEn: "Lets multiple analysts work on the same timeline without conflicts.",
+    bestPt: ["Importa output Plaso (`.plaso`).", "Usa `tags` e `stars` por evento.", "Saved searches partilhadas por sketch."],
+    bestEn: ["Import Plaso output (`.plaso`).", "Use per-event `tags` and `stars`.", "Shared saved searches per sketch."],
+  }),
 } as const;
 
 /* ============================================================
@@ -366,6 +446,30 @@ export const PT_ = {
     preventsEn: "Without follow-up, gaps recur in every exercise.",
     bestPt: ["Cada gap vira ticket no JIRA/Linear.", "Owner único por ticket.", "Re-testa na próxima ronda."],
     bestEn: ["Each gap becomes a JIRA/Linear ticket.", "Single owner per ticket.", "Re-test in the next round."],
+  }),
+  prelude: explain({
+    whatPt: "Prelude Operator (Community) é uma plataforma open-source de emulação adversária contínua, sucessora espiritual do Caldera para CI.",
+    whatEn: "Prelude Operator (Community) is an open-source platform for continuous adversary emulation — Caldera's spiritual successor for CI.",
+    preventsPt: "Sem emulação contínua, deteções degradam silenciosamente entre exercícios trimestrais.",
+    preventsEn: "Without continuous emulation, detections silently degrade between quarterly exercises.",
+    bestPt: ["Agenda runs diários em ambientes lab.", "Integra resultados com VECTR.", "Usa pacotes ATT&CK pré-feitos."],
+    bestEn: ["Schedule daily runs in lab environments.", "Integrate results with VECTR.", "Use pre-built ATT&CK packs."],
+  }),
+  infection: explain({
+    whatPt: "Infection Monkey (Akamai/Guardicore, open-source) testa segmentação de rede e propaga TTPs sem destruir dados.",
+    whatEn: "Infection Monkey (Akamai/Guardicore, open-source) tests network segmentation and propagates TTPs without destroying data.",
+    preventsPt: "Detecta segmentação fraca antes que ransomware real explore o mesmo caminho.",
+    preventsEn: "Detects weak segmentation before real ransomware exploits the same path.",
+    bestPt: ["Define cenário ATT&CK específico (ex.: lateral via SMB).", "Apenas em sub-redes lab.", "Lê o relatório MITRE gerado."],
+    bestEn: ["Define a specific ATT&CK scenario (e.g. lateral via SMB).", "Lab subnets only.", "Read the generated MITRE report."],
+  }),
+  metta: explain({
+    whatPt: "Metta (Uber, open-source) é um framework simples de simulação adversária com playbooks YAML por TTP.",
+    whatEn: "Metta (Uber, open-source) is a simple adversary simulation framework with per-TTP YAML playbooks.",
+    preventsPt: "Permite executar TTPs reproduzíveis em pipelines CI sem complexidade do Caldera.",
+    preventsEn: "Lets you run reproducible TTPs in CI pipelines without Caldera's complexity.",
+    bestPt: ["Versiona playbooks em Git.", "Encadeia com Atomic Red Team.", "Sempre em VMs descartáveis."],
+    bestEn: ["Version playbooks in Git.", "Chain with Atomic Red Team.", "Always on disposable VMs."],
   }),
 } as const;
 
