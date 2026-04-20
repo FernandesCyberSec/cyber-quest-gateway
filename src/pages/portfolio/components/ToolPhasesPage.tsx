@@ -4,6 +4,8 @@ import { PageHeader, Panel } from "./Panel";
 import { PortfolioShell } from "../PortfolioLayout";
 import { LegalNotice } from "./LegalNotice";
 import { useLang } from "@/contexts/LanguageContext";
+import { ToolExplainer } from "@/shared/components/ToolExplainer";
+import type { ToolExplanation } from "@/shared/lib/toolExplanations";
 
 /**
  * Reusable shell for tool/phase reference pages.
@@ -20,6 +22,8 @@ export type PhaseItem = {
   pt: string;
   en: string;
   level: Difficulty;
+  /** Optional pedagogical explanation rendered via ToolExplainer button. */
+  explain?: ToolExplanation;
 };
 
 export type Phase = {
@@ -120,6 +124,13 @@ const ItemRow = memo(function ItemRow({
           <span className={`text-[9px] uppercase tracking-wider font-medium border rounded px-1.5 py-px ${LEVEL_STYLE[item.level]}`}>
             {levelLabel}
           </span>
+          {item.explain && (
+            <ToolExplainer
+              toolKey={`phase-item-${item.tool}-${item.cmd.slice(0, 16)}`}
+              explanation={item.explain}
+              compact
+            />
+          )}
         </div>
         <CopyBtn text={item.cmd} />
       </div>

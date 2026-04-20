@@ -33,7 +33,7 @@ export function AppSidebar() {
 
   // "Recursos" — Cursos, Certificações, Ferramentas Gratuitas
   const recursos = [
-    { title: t("Cursos", "Courses"), url: "/cursos", icon: GraduationCap },
+    { title: t("Cursos Gratuitos", "Free Courses"), url: "/cursos", icon: GraduationCap },
     { title: t("Certificações", "Certifications"), url: "/certificacoes", icon: Award },
     { title: t("Ferramentas Gratuitas", "Free Tools"), url: "/ferramentas-gratuitas", icon: Wrench },
   ];
@@ -46,8 +46,8 @@ export function AppSidebar() {
     { title: t("Ferramentas", "Tools"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },
     { title: t("Redes", "Networks"), url: "/redes", icon: Wifi },
-    { title: t("OSINT ferramentas", "OSINT tools"), url: "/osint", icon: Search },
-    { title: t("GRC ferramentas", "GRC tools"), url: "/grc", icon: ClipboardCheck },
+    { title: t("OSINT Ferramentas", "OSINT Tools"), url: "/osint", icon: Search },
+    { title: t("GRC Ferramentas", "GRC Tools"), url: "/grc", icon: ClipboardCheck },
   ];
 
   return (

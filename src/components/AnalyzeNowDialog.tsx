@@ -168,8 +168,31 @@ function DeviceTab() {
       const { os, browser } = parseUserAgent(ua);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const conn = (navigator as any).connection;
+
+      // RAM detection — combina várias APIs para ler o máximo possível.
+      // navigator.deviceMemory: tetto de 8 GB por privacidade (W3C).
+      // performance.memory.jsHeapSizeLimit: heurística adicional do V8.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const mem = (navigator as any).deviceMemory;
+      const navMem: number | undefined = (navigator as any).deviceMemory;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const perfMem = (performance as any).memory;
+      let memStr = t("não disponível", "not available");
+      if (typeof navMem === "number" && navMem > 0) {
+        // navigator.deviceMemory devolve um valor "floor" (0.25/0.5/1/2/4/8).
+        // Quando é 8, a spec diz "≥8 GB" — adicionamos a heurística de heap.
+        if (navMem >= 8 && perfMem?.jsHeapSizeLimit) {
+          // jsHeapSizeLimit ≈ 25–50% da RAM total do dispositivo (V8 heuristics).
+          const heapGb = perfMem.jsHeapSizeLimit / (1024 ** 3);
+          const estTotal = Math.max(8, Math.round(heapGb * 4));
+          memStr = `≥ ${estTotal} GB ${t("(estimado)", "(estimated)")}`;
+        } else {
+          memStr = `${navMem} GB`;
+        }
+      } else if (perfMem?.jsHeapSizeLimit) {
+        const heapGb = perfMem.jsHeapSizeLimit / (1024 ** 3);
+        const estTotal = Math.max(1, Math.round(heapGb * 4));
+        memStr = `~${estTotal} GB ${t("(estimado via heap)", "(estimated via heap)")}`;
+      }
 
       let ip = "—", country = "—", city = "—", isp = "—";
       try {
@@ -195,7 +218,7 @@ function DeviceTab() {
         os, browser,
         language: navigator.language,
         cores: navigator.hardwareConcurrency ?? "—",
-        memory: mem ? `${mem} GB` : t("não disponível", "not available"),
+        memory: memStr,
         connection: conn?.effectiveType ?? t("não disponível", "not available"),
         resolution: `${screen.width}×${screen.height}`,
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
