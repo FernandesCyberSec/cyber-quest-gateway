@@ -1,39 +1,40 @@
 import ToolPhasesPage, { type Phase } from "../components/ToolPhasesPage";
 import { Search, Database, GitBranch, ListChecks } from "lucide-react";
+import { TH } from "../components/phaseExplanations";
 
 const PHASES: Phase[] = [
   {
     id: "hypothesis", pt: "Formulação de hipóteses", en: "Hypothesis formulation",
     icon: GitBranch, accent: "primary",
     items: [
-      { tool: "MITRE ATT&CK", cmd: "# Mapeia hipótese a TTP, ex.: T1059.001 PowerShell", pt: "Define hipótese baseada em TTP MITRE conhecido", en: "Define hypothesis based on a known MITRE TTP", level: "basico" },
-      { tool: "diamond-model", cmd: "# Adversário · Capacidade · Infra · Vítima", pt: "Modelo Diamond para enquadrar a hipótese", en: "Diamond Model to frame the hypothesis", level: "intermedio" },
+      { tool: "MITRE ATT&CK", cmd: "# Mapeia hipótese a TTP, ex.: T1059.001 PowerShell", pt: "Define hipótese baseada em TTP MITRE conhecido", en: "Define hypothesis based on a known MITRE TTP", level: "basico", explain: TH.mitre },
+      { tool: "diamond-model", cmd: "# Adversário · Capacidade · Infra · Vítima", pt: "Modelo Diamond para enquadrar a hipótese", en: "Diamond Model to frame the hypothesis", level: "intermedio", explain: TH.diamond },
     ],
   },
   {
     id: "queries", pt: "Queries de hunting (Sigma/KQL)", en: "Hunting queries (Sigma/KQL)",
     icon: Search, accent: "accent",
     items: [
-      { tool: "sigma", cmd: "title: Suspicious PowerShell EncodedCommand\ndetection:\n  selection:\n    Image|endswith: \\powershell.exe\n    CommandLine|contains: -enc\n  condition: selection", pt: "Regra Sigma genérica para PowerShell encoded", en: "Generic Sigma rule for encoded PowerShell", level: "intermedio" },
-      { tool: "kql", cmd: "DeviceProcessEvents\n| where FileName =~ \"powershell.exe\"\n| where ProcessCommandLine has \"-enc\"\n| project Timestamp, DeviceName, AccountName, ProcessCommandLine", pt: "Equivalente em KQL (Defender / Sentinel)", en: "Equivalent in KQL (Defender / Sentinel)", level: "intermedio" },
-      { tool: "spl", cmd: "index=wineventlog EventCode=4688\n| search CommandLine=\"*-enc *\"\n| stats count by host, user, CommandLine", pt: "Equivalente em SPL (Splunk)", en: "Equivalent in SPL (Splunk)", level: "intermedio" },
+      { tool: "sigma", cmd: "title: Suspicious PowerShell EncodedCommand\ndetection:\n  selection:\n    Image|endswith: \\powershell.exe\n    CommandLine|contains: -enc\n  condition: selection", pt: "Regra Sigma genérica para PowerShell encoded", en: "Generic Sigma rule for encoded PowerShell", level: "intermedio", explain: TH.sigma },
+      { tool: "kql", cmd: "DeviceProcessEvents\n| where FileName =~ \"powershell.exe\"\n| where ProcessCommandLine has \"-enc\"\n| project Timestamp, DeviceName, AccountName, ProcessCommandLine", pt: "Equivalente em KQL (Defender / Sentinel)", en: "Equivalent in KQL (Defender / Sentinel)", level: "intermedio", explain: TH.kql },
+      { tool: "spl", cmd: "index=wineventlog EventCode=4688\n| search CommandLine=\"*-enc *\"\n| stats count by host, user, CommandLine", pt: "Equivalente em SPL (Splunk)", en: "Equivalent in SPL (Splunk)", level: "intermedio", explain: TH.spl },
     ],
   },
   {
     id: "datasets", pt: "Fontes de dados (open-source)", en: "Data sources (open-source)",
     icon: Database, accent: "primary",
     items: [
-      { tool: "wazuh", cmd: "# Wazuh agents → manager → Kibana", pt: "Open-source XDR/SIEM ideal para hunting em laboratório", en: "Open-source XDR/SIEM ideal for lab hunting", level: "basico" },
-      { tool: "elk", cmd: "# Elasticsearch + Logstash + Kibana (free tier)", pt: "Stack ELK para indexar logs Sysmon/Auditbeat", en: "ELK stack to index Sysmon/Auditbeat logs", level: "intermedio" },
-      { tool: "sysmon", cmd: "sysmon -accepteula -i sysmonconfig.xml", pt: "Telemetria Windows detalhada (config @SwiftOnSecurity)", en: "Detailed Windows telemetry (@SwiftOnSecurity config)", level: "basico" },
+      { tool: "wazuh", cmd: "# Wazuh agents → manager → Kibana", pt: "Open-source XDR/SIEM ideal para hunting em laboratório", en: "Open-source XDR/SIEM ideal for lab hunting", level: "basico", explain: TH.wazuh },
+      { tool: "elk", cmd: "# Elasticsearch + Logstash + Kibana (free tier)", pt: "Stack ELK para indexar logs Sysmon/Auditbeat", en: "ELK stack to index Sysmon/Auditbeat logs", level: "intermedio", explain: TH.elk },
+      { tool: "sysmon", cmd: "sysmon -accepteula -i sysmonconfig.xml", pt: "Telemetria Windows detalhada (config @SwiftOnSecurity)", en: "Detailed Windows telemetry (@SwiftOnSecurity config)", level: "basico", explain: TH.sysmon },
     ],
   },
   {
     id: "tracking", pt: "Documentação & repetição", en: "Documentation & repeatability",
     icon: ListChecks, accent: "accent",
     items: [
-      { tool: "huntpedia", pt: "Catálogo aberto de hipóteses de hunting", en: "Open catalogue of hunting hypotheses", cmd: "# Consulta playbooks comunitários (TaHiTI, PEAK)", level: "basico" },
-      { tool: "jupyter", cmd: "jupyter lab  # notebooks com pandas + msticpy", pt: "Notebooks reproduzíveis para análise forense", en: "Reproducible notebooks for forensic analysis", level: "intermedio" },
+      { tool: "huntpedia", pt: "Catálogo aberto de hipóteses de hunting", en: "Open catalogue of hunting hypotheses", cmd: "# Consulta playbooks comunitários (TaHiTI, PEAK)", level: "basico", explain: TH.huntpedia },
+      { tool: "jupyter", cmd: "jupyter lab  # notebooks com pandas + msticpy", pt: "Notebooks reproduzíveis para análise forense", en: "Reproducible notebooks for forensic analysis", level: "intermedio", explain: TH.jupyter },
     ],
   },
 ];
