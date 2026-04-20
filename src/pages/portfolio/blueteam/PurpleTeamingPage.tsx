@@ -10,6 +10,9 @@ const PHASES: Phase[] = [
       { tool: "atomic-red-team", cmd: "Invoke-AtomicTest T1003.001 -CheckPrereqs", pt: "Atomic Red Team — testes ligeiros por TTP", en: "Atomic Red Team — lightweight tests per TTP", level: "basico", explain: PT_.atomic },
       { tool: "caldera", cmd: "# server.py + agente Sandcat → operação automatizada", pt: "MITRE Caldera — emulação automatizada", en: "MITRE Caldera — automated emulation", level: "intermedio", explain: PT_.calderaP },
       { tool: "stratus-red-team", cmd: "stratus warmup aws.credential-access.ec2-get-password-data", pt: "Emulação de TTPs em ambientes cloud", en: "Cloud-native TTP emulation", level: "avancado", explain: PT_.stratus },
+      { tool: "prelude-operator", cmd: "# Prelude Operator Community (sucessor do Caldera p/ CI)", pt: "Emulação adversária contínua (open-source)", en: "Continuous adversary emulation (open-source)", level: "avancado", explain: PT_.prelude },
+      { tool: "infection-monkey", cmd: "# Infection Monkey (Akamai/Guardicore) — testa segmentação", pt: "Testa segmentação de rede sem destruir dados", en: "Tests network segmentation without destroying data", level: "intermedio", explain: PT_.infection },
+      { tool: "metta", cmd: "metta playbook.yml", pt: "Framework Uber: simulação simples por playbook YAML", en: "Uber framework: simple per-playbook YAML simulation", level: "intermedio", explain: PT_.metta },
     ],
   },
   {
@@ -43,10 +46,10 @@ export default function PurpleTeamingPage() {
     <ToolPhasesPage
       toolKey="purple-teaming"
       eyebrow="Blue Team · Purple"
-      titlePt="Purple Teaming & Atomic Red Team"
-      titleEn="Purple Teaming & Atomic Red Team"
-      descriptionPt="Exercícios colaborativos red↔blue para validar e melhorar deteções. Atomic Red Team, Caldera, ATT&CK Navigator e VECTR."
-      descriptionEn="Collaborative red↔blue exercises to validate and improve detections. Atomic Red Team, Caldera, ATT&CK Navigator and VECTR."
+      titlePt="Purple Teaming & Adversary Emulation"
+      titleEn="Purple Teaming & Adversary Emulation"
+      descriptionPt="Exercícios colaborativos red↔blue para validar e melhorar deteções. Atomic Red Team, Caldera, Prelude Operator, Infection Monkey, Metta, ATT&CK Navigator e VECTR."
+      descriptionEn="Collaborative red↔blue exercises to validate and improve detections. Atomic Red Team, Caldera, Prelude Operator, Infection Monkey, Metta, ATT&CK Navigator and VECTR."
       phases={PHASES}
     />
   );
