@@ -27,7 +27,6 @@ const InstallPage = lazy(() => import("./pages/InstallPage"));
 const KordelioPage = lazy(() => import("./pages/KordelioPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
-const AdminToolExplanationsPage = lazy(() => import("./pages/admin/AdminToolExplanationsPage"));
 
 /* Reports */
 const ReportsHubPage = lazy(() => import("./pages/reports/ReportsHubPage"));
@@ -226,7 +225,6 @@ const App = () => (
                   <Route path="/osint-center/exposure" element={<ExposureMapPage />} />
                   <Route path="/osint-center/exec" element={<ExecutiveSummaryPage />} />
                   <Route path="/auth" element={<AuthPage />} />
-                  <Route path="/admin/tool-explanations" element={<AdminToolExplanationsPage />} />
 
                   {/* SOC Dashboard — fully static, public */}
                   <Route path="/soc" element={<SOCDashboardPage />} />
