@@ -177,8 +177,8 @@ export default function HomePage() {
         </div>
       </Link>
 
-      {/* Section Grid — Ferramentas & Referências em duas colunas */}
-      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2">
+      {/* Section Grid — Ferramentas & Referências (3 colunas) */}
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map((s) => (
           <Link
             key={s.path}

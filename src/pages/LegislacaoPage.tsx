@@ -33,7 +33,8 @@ export default function LegislacaoPage() {
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="overview" className="space-y-6 mt-6">
+        <TabsContent value="overview" className="mt-6">
+          <div className="grid gap-4 md:grid-cols-2">
           {[
             {
               key: "nis2",
@@ -141,6 +142,7 @@ export default function LegislacaoPage() {
               </ul>
             </div>
           ))}
+          </div>
         </TabsContent>
 
         <TabsContent value="quizzes" className="space-y-6 mt-6">

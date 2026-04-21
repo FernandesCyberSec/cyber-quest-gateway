@@ -61,11 +61,11 @@ export default function RgpdDpiaReportPage() {
             <div className="grid md:grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs">{t("Responsável pelo tratamento", "Data controller")}</Label>
-                <Input value={d.controller} onChange={(e) => set({ controller: e.target.value })} maxLength={200} />
+                <Input value={d.controller} onChange={(e) => set({ controller: e.target.value })} maxLength={200} placeholder={t("Ex: Acme Lda. — NIPC 500000000, Lisboa", "e.g. Acme Ltd. — VAT 500000000, Lisbon")} />
               </div>
               <div>
                 <Label className="text-xs">{t("Encarregado de Proteção de Dados (DPO)", "Data Protection Officer (DPO)")}</Label>
-                <Input value={d.dpo} onChange={(e) => set({ dpo: e.target.value })} maxLength={200} />
+                <Input value={d.dpo} onChange={(e) => set({ dpo: e.target.value })} maxLength={200} placeholder={t("Nome, contacto, email do DPO", "DPO name, contact, email")} />
               </div>
             </div>
           </fieldset>
@@ -78,12 +78,12 @@ export default function RgpdDpiaReportPage() {
             <div className="grid md:grid-cols-2 gap-3">
               <div className="md:col-span-2">
                 <Label className="text-xs">{t("Finalidade", "Purpose")}</Label>
-                <Textarea rows={2} value={d.processingPurpose} onChange={(e) => set({ processingPurpose: e.target.value })} />
+                <Textarea rows={2} value={d.processingPurpose} onChange={(e) => set({ processingPurpose: e.target.value })} placeholder={t("Descreve a finalidade concreta do tratamento. Ex: gestão de candidaturas a emprego, marketing direto, prevenção de fraude.", "Describe the specific purpose. e.g. recruitment management, direct marketing, fraud prevention.")} />
               </div>
               <div>
                 <Label className="text-xs">{t("Base jurídica (Art. 6.º)", "Legal basis (Art. 6)")}</Label>
                 <Select value={d.legalBasis} onValueChange={(v) => set({ legalBasis: v })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger><SelectValue placeholder={t("Seleciona a base jurídica", "Select legal basis")} /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="consent">{t("Consentimento", "Consent")}</SelectItem>
                     <SelectItem value="contract">{t("Execução de contrato", "Contract")}</SelectItem>
@@ -97,7 +97,7 @@ export default function RgpdDpiaReportPage() {
               <div>
                 <Label className="text-xs">{t("Categorias especiais (Art. 9.º)", "Special categories (Art. 9)")}</Label>
                 <Select value={d.specialCategories} onValueChange={(v) => set({ specialCategories: v })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger><SelectValue placeholder={t("Nenhuma se não aplicável", "None if not applicable")} /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="none">{t("Nenhuma", "None")}</SelectItem>
                     <SelectItem value="health">{t("Saúde", "Health")}</SelectItem>
@@ -110,23 +110,23 @@ export default function RgpdDpiaReportPage() {
               </div>
               <div>
                 <Label className="text-xs">{t("Titulares dos dados", "Data subjects")}</Label>
-                <Input value={d.dataSubjects} onChange={(e) => set({ dataSubjects: e.target.value })} />
+                <Input value={d.dataSubjects} onChange={(e) => set({ dataSubjects: e.target.value })} placeholder={t("Ex: clientes, colaboradores, candidatos, menores", "e.g. customers, employees, candidates, minors")} />
               </div>
               <div>
                 <Label className="text-xs">{t("Categorias de dados", "Data categories")}</Label>
-                <Input value={d.dataCategories} onChange={(e) => set({ dataCategories: e.target.value })} />
+                <Input value={d.dataCategories} onChange={(e) => set({ dataCategories: e.target.value })} placeholder={t("Ex: nome, email, NIF, IP, geolocalização", "e.g. name, email, tax ID, IP, geolocation")} />
               </div>
               <div>
                 <Label className="text-xs">{t("Destinatários / subcontratantes", "Recipients / processors")}</Label>
-                <Input value={d.recipients} onChange={(e) => set({ recipients: e.target.value })} />
+                <Input value={d.recipients} onChange={(e) => set({ recipients: e.target.value })} placeholder={t("Ex: AWS (hosting), Stripe (pagamentos), DPA assinado", "e.g. AWS (hosting), Stripe (payments), DPA signed")} />
               </div>
               <div>
                 <Label className="text-xs">{t("Transferências internacionais", "International transfers")}</Label>
-                <Input value={d.transfers} onChange={(e) => set({ transfers: e.target.value })} placeholder={t("Ex: SCCs UE/EUA", "e.g. EU/US SCCs")} />
+                <Input value={d.transfers} onChange={(e) => set({ transfers: e.target.value })} placeholder={t("Ex: SCCs UE/EUA, decisão de adequação, BCR", "e.g. EU/US SCCs, adequacy decision, BCR")} />
               </div>
               <div className="md:col-span-2">
                 <Label className="text-xs">{t("Prazo de conservação", "Retention period")}</Label>
-                <Input value={d.retention} onChange={(e) => set({ retention: e.target.value })} />
+                <Input value={d.retention} onChange={(e) => set({ retention: e.target.value })} placeholder={t("Ex: 5 anos após fim do contrato (obrigação legal)", "e.g. 5 years after contract end (legal obligation)")} />
               </div>
             </div>
           </fieldset>
@@ -139,15 +139,15 @@ export default function RgpdDpiaReportPage() {
             <div className="grid md:grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs">{t("Necessidade", "Necessity")}</Label>
-                <Textarea rows={3} value={d.necessity} onChange={(e) => set({ necessity: e.target.value })} />
+                <Textarea rows={3} value={d.necessity} onChange={(e) => set({ necessity: e.target.value })} placeholder={t("Justifica porque os dados são necessários para a finalidade. Demonstra que não há alternativas menos intrusivas.", "Explain why the data is needed for the purpose. Show no less-intrusive alternatives exist.")} />
               </div>
               <div>
                 <Label className="text-xs">{t("Proporcionalidade / minimização", "Proportionality / minimization")}</Label>
-                <Textarea rows={3} value={d.proportionality} onChange={(e) => set({ proportionality: e.target.value })} />
+                <Textarea rows={3} value={d.proportionality} onChange={(e) => set({ proportionality: e.target.value })} placeholder={t("Que dados foram excluídos? Que pseudonimização/agregação aplicaste? (Art. 5(1)(c))", "Which data was excluded? Pseudonymization/aggregation applied? (Art. 5(1)(c))")} />
               </div>
               <div className="md:col-span-2">
                 <Label className="text-xs">{t("Medidas para garantir os direitos dos titulares (Arts. 12-22)", "Measures safeguarding data subject rights (Arts. 12-22)")}</Label>
-                <Textarea rows={3} value={d.rightsMeasures} onChange={(e) => set({ rightsMeasures: e.target.value })} />
+                <Textarea rows={3} value={d.rightsMeasures} onChange={(e) => set({ rightsMeasures: e.target.value })} placeholder={t("Ex: portal self-service para acesso/retificação, prazos de resposta a pedidos, processos para portabilidade e apagamento.", "e.g. self-service portal for access/rectification, response SLAs, portability and erasure workflows.")} />
               </div>
             </div>
           </fieldset>
@@ -182,15 +182,15 @@ export default function RgpdDpiaReportPage() {
               </div>
               <div className="md:col-span-2">
                 <Label className="text-xs">{t("Descrição dos riscos identificados", "Identified risks description")}</Label>
-                <Textarea rows={3} value={d.riskDescription} onChange={(e) => set({ riskDescription: e.target.value })} />
+                <Textarea rows={3} value={d.riskDescription} onChange={(e) => set({ riskDescription: e.target.value })} placeholder={t("Identifica riscos para os titulares: acesso indevido, perda, divulgação, discriminação. Considera Art. 32 e Considerando 75.", "Identify risks to data subjects: unauthorized access, loss, disclosure, discrimination. Consider Art. 32 and Recital 75.")} />
               </div>
               <div className="md:col-span-2">
                 <Label className="text-xs">{t("Medidas de mitigação (técnicas e organizacionais)", "Mitigation measures (technical and organizational)")}</Label>
-                <Textarea rows={3} value={d.mitigations} onChange={(e) => set({ mitigations: e.target.value })} />
+                <Textarea rows={3} value={d.mitigations} onChange={(e) => set({ mitigations: e.target.value })} placeholder={t("Ex: cifra AES-256 em repouso, TLS 1.3 em trânsito, MFA, RBAC, formação anual, retenção automática, logs auditáveis.", "e.g. AES-256 at rest, TLS 1.3 in transit, MFA, RBAC, annual training, automatic retention, audit logs.")} />
               </div>
               <div className="md:col-span-2">
                 <Label className="text-xs">{t("Risco residual", "Residual risk")}</Label>
-                <Textarea rows={2} value={d.residualRisk} onChange={(e) => set({ residualRisk: e.target.value })} />
+                <Textarea rows={2} value={d.residualRisk} onChange={(e) => set({ residualRisk: e.target.value })} placeholder={t("Após mitigações, qual o risco que permanece? Se Alto, considera consulta prévia à CNPD (Art. 36).", "After mitigations, what risk remains? If High, consider prior consultation with the SA (Art. 36).")} />
               </div>
             </div>
           </fieldset>
@@ -203,11 +203,11 @@ export default function RgpdDpiaReportPage() {
             <div className="grid md:grid-cols-2 gap-3">
               <div className="md:col-span-2">
                 <Label className="text-xs">{t("Parecer do DPO", "DPO opinion")}</Label>
-                <Textarea rows={2} value={d.dpoOpinion} onChange={(e) => set({ dpoOpinion: e.target.value })} />
+                <Textarea rows={2} value={d.dpoOpinion} onChange={(e) => set({ dpoOpinion: e.target.value })} placeholder={t("Resumo do parecer do DPO sobre adequação das medidas e conformidade com o RGPD.", "Summary of DPO opinion on measure adequacy and GDPR compliance.")} />
               </div>
               <div className="md:col-span-2">
                 <Label className="text-xs">{t("Consulta a titulares (se aplicável)", "Consultation with data subjects (if applicable)")}</Label>
-                <Textarea rows={2} value={d.consultation} onChange={(e) => set({ consultation: e.target.value })} />
+                <Textarea rows={2} value={d.consultation} onChange={(e) => set({ consultation: e.target.value })} placeholder={t("Foram consultados titulares ou seus representantes? Resume método e resultados (Art. 35(9)).", "Were data subjects or representatives consulted? Summarize method and results (Art. 35(9)).")} />
               </div>
               <div>
                 <Label className="text-xs">{t("Próxima revisão", "Next review")}</Label>
