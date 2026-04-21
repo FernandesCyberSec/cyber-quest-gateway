@@ -45,7 +45,18 @@ export default function AuthPage() {
     try {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email: eR.data, password: pR.data });
-        if (error) throw error;
+        if (error) {
+          // Friendlier error mapping
+          const msg = error.message.toLowerCase();
+          if (msg.includes("invalid login")) {
+            throw new Error(t("Email ou password incorretos. Se ainda não tens conta, cria uma no separador 'Criar conta'.",
+              "Invalid email or password. If you don't have an account yet, create one in the 'Sign up' tab."));
+          }
+          if (msg.includes("email not confirmed")) {
+            throw new Error(t("Confirma o teu email antes de entrar.", "Please confirm your email before signing in."));
+          }
+          throw error;
+        }
         toast.success(t("Sessão iniciada", "Signed in"));
       } else {
         const { data, error } = await supabase.auth.signUp({
@@ -53,7 +64,17 @@ export default function AuthPage() {
           password: pR.data,
           options: { emailRedirectTo: `${window.location.origin}/carreira` },
         });
-        if (error) throw error;
+        if (error) {
+          const msg = error.message.toLowerCase();
+          if (msg.includes("already registered") || msg.includes("user already")) {
+            throw new Error(t("Este email já tem conta. Vai a 'Entrar'.", "This email is already registered. Go to 'Sign in'."));
+          }
+          if (msg.includes("pwned") || msg.includes("compromised")) {
+            throw new Error(t("Esta password já apareceu em fugas de dados conhecidas. Escolhe outra.",
+              "This password has appeared in known data breaches. Please choose another."));
+          }
+          throw error;
+        }
         if (data.session) {
           toast.success(t("Conta criada — bem-vindo!", "Account created — welcome!"));
         } else {

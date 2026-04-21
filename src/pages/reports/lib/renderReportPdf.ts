@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import { addPdfFooter } from "@/shared/lib/pdfFooter";
 
 interface PdfTable {
   /** Column headers in display order. */
@@ -71,8 +72,10 @@ export function renderReportPdf(opts: PdfOptions): jsPDF {
   if (opts.author) doc.text(`Author: ${opts.author}`, margin + 380, y);
   y += 24;
 
+  // Reserve room at the bottom for footer (disclaimer + signature + page #).
+  const footerReserve = 46;
   const ensureSpace = (need: number) => {
-    if (y + need > pageH - margin) { doc.addPage(); y = margin; }
+    if (y + need > pageH - margin - footerReserve) { doc.addPage(); y = margin; }
   };
 
   for (const sec of opts.sections) {
@@ -196,15 +199,8 @@ export function renderReportPdf(opts: PdfOptions): jsPDF {
     y += 8;
   }
 
-  // Footer with page numbers
-  const total = doc.getNumberOfPages();
-  for (let p = 1; p <= total; p++) {
-    doc.setPage(p);
-    doc.setFontSize(8);
-    doc.setTextColor(150);
-    doc.text(`${opts.title} · ${p}/${total}`, pageW / 2, pageH - 18, { align: "center" });
-    doc.text("CyberStart Student — generated locally, no data transmitted.", pageW / 2, pageH - 8, { align: "center" });
-  }
+  // Centralised disclaimer + signature footer (PT).
+  addPdfFooter(doc, { title: opts.title, lang: "pt" });
 
   return doc;
 }

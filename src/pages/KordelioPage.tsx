@@ -271,11 +271,17 @@ export default function KordelioPage() {
 
   const downloadPdf = useCallback(async () => {
     if (messages.length === 0) return;
-    const { jsPDF } = await import("jspdf");
+    const [{ jsPDF }, { addPdfFooter }] = await Promise.all([
+      import("jspdf"),
+      import("@/shared/lib/pdfFooter"),
+    ]);
     const doc = new jsPDF();
     const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
     const margin = 15;
     const maxW = pageW - margin * 2;
+    // Reserve bottom space for disclaimer + signature.
+    const bottomReserve = 22;
     let y = 20;
 
     doc.setFontSize(16);
@@ -291,6 +297,7 @@ export default function KordelioPage() {
       doc.setFontSize(10);
       doc.setFont("helvetica", "bold");
       const label = m.role === "user" ? t("Utilizador", "User") : "Kordelio";
+      if (y > pageH - bottomReserve - 12) { doc.addPage(); y = 20; }
       doc.text(`${label}:`, margin, y);
       y += 6;
       doc.setFont("helvetica", "normal");
@@ -298,15 +305,16 @@ export default function KordelioPage() {
       const cleaned = m.content.replace(/\*\*/g, "").replace(/\*/g, "");
       const lines = doc.splitTextToSize(cleaned, maxW);
       for (const line of lines) {
-        if (y > 280) { doc.addPage(); y = 20; }
+        if (y > pageH - bottomReserve) { doc.addPage(); y = 20; }
         doc.text(line, margin, y);
         y += 5;
       }
       y += 6;
     });
 
+    addPdfFooter(doc, { title: "Kordelio", lang });
     doc.save("kordelio-conversa.pdf");
-  }, [messages, t]);
+  }, [messages, t, lang]);
 
   const suggestions = lang === "pt" ? currentCategory.questionsPt : currentCategory.questionsEn;
 
@@ -317,26 +325,26 @@ export default function KordelioPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.2),transparent_60%)] pointer-events-none" aria-hidden="true" />
         <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-violet-500/10 blur-3xl pointer-events-none" aria-hidden="true" />
         <div className="relative flex items-start justify-between gap-4 flex-wrap">
-          <div className="flex items-center gap-5">
-            <div className="relative h-[5.6rem] w-[5.6rem] rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 ring-2 ring-primary/40 flex items-center justify-center overflow-visible shrink-0 shadow-[0_0_25px_-5px_hsl(var(--primary)/0.5)]">
+          <div className="flex items-center gap-6">
+            <div className="relative h-[7.8rem] w-[7.8rem] rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 ring-2 ring-primary/40 flex items-center justify-center overflow-visible shrink-0 shadow-[0_0_25px_-5px_hsl(var(--primary)/0.5)]">
               <img
                 src="/icons/kordelio-helmet.webp"
                 alt={t("Capacete do Kordelio com chapéu de estudante", "Kordelio helmet with student cap")}
-                className="h-[4.9rem] w-[4.9rem] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
-                width={78}
-                height={78}
+                className="h-[6.85rem] w-[6.85rem] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
+                width={110}
+                height={110}
                 loading="eager"
               />
               <span className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-emerald-500 ring-2 ring-background" aria-label={t("Disponível", "Online")} title={t("Disponível", "Online")} />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-3xl font-bold text-foreground tracking-tight">Kordelio</h1>
-                <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-mono uppercase tracking-wider text-primary">
-                  <Sparkles className="h-3 w-3" /> AI · 5.2
+                <h1 className="text-4xl font-bold text-foreground tracking-tight">Kordelio</h1>
+                <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[12px] font-mono uppercase tracking-wider text-primary">
+                  <Sparkles className="h-3.5 w-3.5" /> AI · 5.2
                 </span>
               </div>
-              <p className="text-base text-muted-foreground mt-1 max-w-md">
+              <p className="text-lg text-muted-foreground mt-2 max-w-md leading-snug">
                 {t("O teu mentor de cibersegurança 24/7 — pergunta-me sobre RGPD, NIS2, OSINT, SecOps ou pentest e muito mais.",
                    "Your 24/7 cybersecurity mentor — ask me about GDPR, NIS2, OSINT, SecOps, pentest and much more.")}
               </p>
@@ -526,8 +534,8 @@ export default function KordelioPage() {
         )}
       </div>
 
-      {/* Input — destacado e elevado */}
-      <div className="flex gap-2 items-end -mt-1 mb-3 rounded-2xl border-2 border-primary/40 bg-card/80 p-2 shadow-[0_0_30px_-10px_hsl(var(--primary)/0.4)] ring-1 ring-primary/20">
+      {/* Input — destacado, elevado e com glow forte */}
+      <div className="flex gap-2 items-end -mt-4 mb-3 rounded-2xl border-2 border-primary/60 bg-card/95 p-3 shadow-[0_-4px_30px_-8px_hsl(var(--primary)/0.5),0_0_40px_-10px_hsl(var(--primary)/0.4)] ring-2 ring-primary/30 relative z-10">
         <div className="flex-1 relative">
           <textarea
             ref={inputRef}
@@ -539,7 +547,7 @@ export default function KordelioPage() {
             aria-label={t("Mensagem para Kordelio", "Message for Kordelio")}
             placeholder={t("Escreve a tua pergunta… (Enter para enviar · Shift+Enter para nova linha · Esc para limpar)",
                           "Type your question… (Enter to send · Shift+Enter for newline · Esc to clear)")}
-            className="w-full resize-none rounded-xl border border-primary/30 bg-background px-4 py-3 pr-14 text-base placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/60 focus:border-primary/60"
+            className="w-full resize-none rounded-xl border-2 border-primary/40 bg-background px-4 py-3 pr-14 text-base font-medium placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
           />
           <span className="absolute bottom-2 right-3 text-[10px] font-mono text-muted-foreground/60 tabular-nums" aria-hidden="true">
             {input.length}/2000
@@ -549,7 +557,7 @@ export default function KordelioPage() {
           onClick={() => void sendMessage()}
           disabled={!input.trim() || isLoading || !disclaimerAccepted}
           aria-label={t("Enviar mensagem", "Send message")}
-          className="rounded-xl bg-primary px-5 py-4 text-primary-foreground hover:brightness-110 transition-all disabled:opacity-50 shrink-0 shadow-lg"
+          className="rounded-xl bg-primary px-6 py-4 text-primary-foreground hover:brightness-110 transition-all disabled:opacity-50 shrink-0 shadow-lg shadow-primary/40"
         >
           {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
         </button>
