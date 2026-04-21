@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FileText, Download, Loader2, CheckCircle2 } from "lucide-react";
 import { jsPDF } from "jspdf";
+import { addPdfFooter } from "@/shared/lib/pdfFooter";
 import { GrcShell } from "./GrcLayout";
 import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { LiveHeader } from "../portfolio/components/LiveHeader";
@@ -60,8 +61,11 @@ export default function GenerateReportPage() {
       doc.text(`${t("Data", "Date")}: ${new Date().toISOString().slice(0, 10)}`, margin, y + 84);
       y += 120;
 
+      // Reserve bottom for global disclaimer + signature footer.
+      const pageH = doc.internal.pageSize.getHeight();
+      const bottomReserve = 46;
       const writeSection = (title: string, lines: string[]) => {
-        if (y > 760) { doc.addPage(); y = margin; }
+        if (y > pageH - bottomReserve - 30) { doc.addPage(); y = margin; }
         doc.setFont("helvetica", "bold");
         doc.setFontSize(13);
         doc.setTextColor(40, 40, 60);
@@ -77,7 +81,7 @@ export default function GenerateReportPage() {
         for (const l of lines) {
           const wrapped = doc.splitTextToSize(l, pageW - margin * 2);
           for (const w of wrapped) {
-            if (y > 790) { doc.addPage(); y = margin; }
+            if (y > pageH - bottomReserve) { doc.addPage(); y = margin; }
             doc.text(w, margin, y);
             y += 14;
           }
@@ -163,15 +167,8 @@ export default function GenerateReportPage() {
         writeSection(lang === "pt" ? d.titlePt : d.titleEn, d.lines);
       }
 
-      // Footer page numbers
-      const pages = doc.getNumberOfPages();
-      for (let p = 1; p <= pages; p++) {
-        doc.setPage(p);
-        doc.setFontSize(8);
-        doc.setTextColor(150);
-        doc.text(`${org} · ${t("Confidencial", "Confidential")}  ·  ${p}/${pages}`,
-          pageW / 2, doc.internal.pageSize.getHeight() - 18, { align: "center" });
-      }
+      // Centralised disclaimer + signature + page numbers footer.
+      addPdfFooter(doc, { title: `${org} · ${t("Confidencial", "Confidential")}`, lang });
 
       doc.save(`grc-report-${new Date().toISOString().slice(0, 10)}.pdf`);
       setDone(true);
