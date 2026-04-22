@@ -34,7 +34,7 @@ export default function LegislacaoPage() {
         </TabsList>
 
         <TabsContent value="overview" className="mt-6">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4">
           {[
             {
               key: "nis2",
