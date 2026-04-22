@@ -42,7 +42,7 @@ export default function IncidentResponseReportPage() {
       renderForm={(d, set) => (
         <div className="space-y-3">
           <div className="grid md:grid-cols-2 gap-3">
-            <div><Label className="text-xs">{t("ID do incidente", "Incident ID")}</Label><Input value={d.incidentId} onChange={(e) => set({ incidentId: e.target.value })} /></div>
+            <div><Label className="text-xs">{t("ID do incidente", "Incident ID")}</Label><Input value={d.incidentId} onChange={(e) => set({ incidentId: e.target.value })} placeholder={t("Ex: INC-2026-0042", "e.g. INC-2026-0042")} /></div>
             <div>
               <Label className="text-xs">{t("Severidade", "Severity")}</Label>
               <Select value={d.severity} onValueChange={(v) => set({ severity: v as Data["severity"] })}>
@@ -55,22 +55,22 @@ export default function IncidentResponseReportPage() {
             </div>
             <div><Label className="text-xs">{t("Detetado em", "Detected at")}</Label><Input type="datetime-local" value={d.detectedAt} onChange={(e) => set({ detectedAt: e.target.value })} /></div>
             <div><Label className="text-xs">{t("Encerrado em", "Closed at")}</Label><Input type="datetime-local" value={d.closedAt} onChange={(e) => set({ closedAt: e.target.value })} /></div>
-            <div className="md:col-span-2"><Label className="text-xs">{t("Detecção", "Detection")}</Label><Textarea rows={2} value={d.detection} onChange={(e) => set({ detection: e.target.value })} /></div>
-            <div className="md:col-span-2"><Label className="text-xs">Triage</Label><Textarea rows={2} value={d.triage} onChange={(e) => set({ triage: e.target.value })} /></div>
-            <div><Label className="text-xs">Containment</Label><Textarea rows={3} value={d.containment} onChange={(e) => set({ containment: e.target.value })} /></div>
-            <div><Label className="text-xs">Eradication</Label><Textarea rows={3} value={d.eradication} onChange={(e) => set({ eradication: e.target.value })} /></div>
-            <div className="md:col-span-2"><Label className="text-xs">Recovery</Label><Textarea rows={2} value={d.recovery} onChange={(e) => set({ recovery: e.target.value })} /></div>
-            <div className="md:col-span-2"><Label className="text-xs">{t("Causa raiz", "Root cause")}</Label><Textarea rows={2} value={d.rootCause} onChange={(e) => set({ rootCause: e.target.value })} /></div>
+            <div className="md:col-span-2"><Label className="text-xs">{t("Detecção", "Detection")}</Label><Textarea rows={2} value={d.detection} onChange={(e) => set({ detection: e.target.value })} placeholder={t("Como foi detectado. Ex: alerta SIEM (regra T1059.001 — PowerShell encoded) às 10:42 UTC", "How it was detected. e.g. SIEM alert (T1059.001 PS encoded) at 10:42 UTC")} /></div>
+            <div className="md:col-span-2"><Label className="text-xs">Triage</Label><Textarea rows={2} value={d.triage} onChange={(e) => set({ triage: e.target.value })} placeholder={t("Validação inicial e classificação. Ex: confirmado TP — execução ofuscada em WS-FIN-01; severidade elevada para HIGH", "Initial validation and class. e.g. confirmed TP — obfuscated exec on WS-FIN-01; raised to HIGH")} /></div>
+            <div><Label className="text-xs">Containment</Label><Textarea rows={3} value={d.containment} onChange={(e) => set({ containment: e.target.value })} placeholder={t("Ex: isolamento via EDR, bloqueio firewall, desactivação conta", "e.g. EDR isolation, firewall block, account disable")} /></div>
+            <div><Label className="text-xs">Eradication</Label><Textarea rows={3} value={d.eradication} onChange={(e) => set({ eradication: e.target.value })} placeholder={t("Remoção do attacker. Ex: limpeza persistência (Run keys), reimage, rotação credenciais Tier 0", "Remove attacker. e.g. clean persistence (Run keys), reimage, Tier 0 cred rotation")} /></div>
+            <div className="md:col-span-2"><Label className="text-xs">Recovery</Label><Textarea rows={2} value={d.recovery} onChange={(e) => set({ recovery: e.target.value })} placeholder={t("Reposição em produção e monitorização reforçada. Ex: hosts repostos com baseline + 7 dias monitorização", "Restore + heightened monitoring. e.g. baselined hosts + 7d monitoring")} /></div>
+            <div className="md:col-span-2"><Label className="text-xs">{t("Causa raiz", "Root cause")}</Label><Textarea rows={2} value={d.rootCause} onChange={(e) => set({ rootCause: e.target.value })} placeholder={t("Cadeia técnica. Ex: phishing → macro → reverse shell → kerberoasting → DCSync", "Technical chain. e.g. phishing → macro → reverse shell → kerberoasting → DCSync")} /></div>
           </div>
 
           <DynamicRows<TimelineRow>
-            label={t("Linha do tempo", "Timeline")}
+            label={t("Linha do tempo (cronologia em UTC)", "Timeline (UTC chronology)")}
             rows={d.timeline}
             empty={{ ts: "", event: "", source: "" }}
             onChange={(timeline) => set({ timeline })}
             fields={[
               { key: "ts", label: t("Hora UTC", "UTC time"), placeholder: "2026-04-19T10:42Z", width: "1.2fr" },
-              { key: "event", label: t("Evento", "Event"), placeholder: t("Alerta SIEM", "SIEM alert"), width: "2.5fr" },
+              { key: "event", label: t("Evento", "Event"), placeholder: t("Ex: Alerta SIEM gerado", "e.g. SIEM alert raised"), width: "2.5fr" },
               { key: "source", label: t("Fonte", "Source"), placeholder: "Sysmon / EDR / SIEM", width: "1.2fr" },
             ]}
           />
@@ -83,7 +83,7 @@ export default function IncidentResponseReportPage() {
             fields={[
               { key: "type", label: t("Tipo", "Type"), placeholder: "IP / SHA256 / Domain", width: "1fr" },
               { key: "value", label: t("Valor", "Value"), placeholder: "1.2.3.4", width: "2fr" },
-              { key: "context", label: t("Contexto", "Context"), placeholder: t("C2 confirmado", "Confirmed C2"), width: "1.5fr" },
+              { key: "context", label: t("Contexto", "Context"), placeholder: t("Ex: C2 confirmado por Suricata", "e.g. C2 confirmed via Suricata"), width: "1.5fr" },
             ]}
           />
 
@@ -95,16 +95,16 @@ export default function IncidentResponseReportPage() {
             fields={[
               { key: "name", label: t("Nome", "Name"), placeholder: "WS-FIN-01", width: "1.2fr" },
               { key: "ip", label: "IP", placeholder: "10.0.5.42", width: "1fr" },
-              { key: "role", label: t("Função", "Role"), placeholder: t("Workstation", "Workstation"), width: "1.2fr" },
-              { key: "impact", label: t("Impacto", "Impact"), placeholder: t("Confidencialidade", "Confidentiality"), width: "1.4fr" },
+              { key: "role", label: t("Função", "Role"), placeholder: t("Ex: Workstation Finanças", "e.g. Finance workstation"), width: "1.2fr" },
+              { key: "impact", label: t("Impacto", "Impact"), placeholder: t("C / I / D — Ex: Confidencialidade", "C / I / A — e.g. Confidentiality"), width: "1.4fr" },
             ]}
           />
 
           <div className="grid md:grid-cols-2 gap-3">
-            <div className="md:col-span-2"><Label className="text-xs">MITRE ATT&CK</Label><Textarea rows={2} value={d.mitreTechniques} onChange={(e) => set({ mitreTechniques: e.target.value })} placeholder="T1566, T1078, …" /></div>
-            <div><Label className="text-xs">{t("Lições aprendidas", "Lessons learned")}</Label><Textarea rows={3} value={d.lessonsLearned} onChange={(e) => set({ lessonsLearned: e.target.value })} /></div>
-            <div><Label className="text-xs">{t("Acções de seguimento", "Follow-up actions")}</Label><Textarea rows={3} value={d.followUp} onChange={(e) => set({ followUp: e.target.value })} /></div>
-            <div><Label className="text-xs">{t("Respondente principal", "Lead responder")}</Label><Input value={d.responder} onChange={(e) => set({ responder: e.target.value })} /></div>
+            <div className="md:col-span-2"><Label className="text-xs">MITRE ATT&CK</Label><Textarea rows={2} value={d.mitreTechniques} onChange={(e) => set({ mitreTechniques: e.target.value })} placeholder={t("Lista de técnicas separadas por vírgula. Ex: T1566.001, T1059.001, T1078, T1003", "Comma-separated techniques. e.g. T1566.001, T1059.001, T1078, T1003")} /></div>
+            <div><Label className="text-xs">{t("Lições aprendidas", "Lessons learned")}</Label><Textarea rows={3} value={d.lessonsLearned} onChange={(e) => set({ lessonsLearned: e.target.value })} placeholder={t("Ex: falta de MFA em conta de serviço; treino phishing necessário", "e.g. missing MFA on service account; phishing training needed")} /></div>
+            <div><Label className="text-xs">{t("Acções de seguimento", "Follow-up actions")}</Label><Textarea rows={3} value={d.followUp} onChange={(e) => set({ followUp: e.target.value })} placeholder={t("Tickets criados, deadlines, responsáveis. Ex: JIRA-1234 — implementar MFA até 2026-05-15 (responsável: J. Silva)", "Tickets, deadlines, owners. e.g. JIRA-1234 — implement MFA by 2026-05-15 (owner: J. Smith)")} /></div>
+            <div><Label className="text-xs">{t("Respondente principal", "Lead responder")}</Label><Input value={d.responder} onChange={(e) => set({ responder: e.target.value })} placeholder={t("Nome + função. Ex: A. Costa, IR Lead", "Name + role. e.g. A. Costa, IR Lead")} /></div>
           </div>
         </div>
       )}
