@@ -230,7 +230,7 @@ const App = () => (
                   <Route path="/soc" element={<SOCDashboardPage />} />
 
                   {/* Career Manager — auth-gated; public recruiter view */}
-                  <Route path="/carreira" element={<RequireAuth><CareerManagerPage /></RequireAuth>} />
+                  <Route path="/carreira" element={<RequireAuth requireOwner><CareerManagerPage /></RequireAuth>} />
                   <Route path="/carreira/publico/:slug" element={<CareerPublicPage />} />
 
                   {/* Reports — public, drafts persisted locally */}
