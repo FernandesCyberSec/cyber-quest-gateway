@@ -23,14 +23,18 @@ export async function upsertMyProfile(userId: string, patch: Partial<CareerProfi
   return supabase.from("career_profile").upsert(payload, { onConflict: "user_id" }).select().single();
 }
 
-export async function getPublicProfileBySlug(slug: string) {
+export async function getPublicProfileBySlug(slug: string): Promise<{ data: CareerProfile | null; error: unknown }> {
   // Reads from a SECURITY INVOKER view that intentionally excludes the
   // `email` column to avoid exposing user emails to anonymous visitors.
-  return supabase
-    .from("career_profile_public" as never)
+  // The view is not in the generated types yet, so we cast through `any`.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const client = supabase as any;
+  const { data, error } = await client
+    .from("career_profile_public")
     .select("*")
     .eq("public_slug", slug)
-    .maybeSingle() as unknown as ReturnType<typeof supabase.from<"career_profile">["select"] extends never ? never : Promise<{ data: CareerProfile | null; error: unknown }>>;
+    .maybeSingle();
+  return { data: (data as CareerProfile | null) ?? null, error };
 }
 
 /** Lists rows for a user from a public-readable table (RLS enforces the filter). */
