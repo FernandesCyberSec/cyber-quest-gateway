@@ -24,7 +24,13 @@ export async function upsertMyProfile(userId: string, patch: Partial<CareerProfi
 }
 
 export async function getPublicProfileBySlug(slug: string) {
-  return supabase.from("career_profile").select("*").eq("public_slug", slug).eq("is_public", true).maybeSingle();
+  // Reads from a SECURITY INVOKER view that intentionally excludes the
+  // `email` column to avoid exposing user emails to anonymous visitors.
+  return supabase
+    .from("career_profile_public" as never)
+    .select("*")
+    .eq("public_slug", slug)
+    .maybeSingle() as unknown as ReturnType<typeof supabase.from<"career_profile">["select"] extends never ? never : Promise<{ data: CareerProfile | null; error: unknown }>>;
 }
 
 /** Lists rows for a user from a public-readable table (RLS enforces the filter). */
