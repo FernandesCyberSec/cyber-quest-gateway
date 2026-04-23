@@ -328,7 +328,7 @@ export default function KordelioPage() {
           <div className="flex items-center gap-6">
             <div className="relative h-[7.8rem] w-[7.8rem] rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 ring-2 ring-primary/40 flex items-center justify-center overflow-visible shrink-0 shadow-[0_0_25px_-5px_hsl(var(--primary)/0.5)]">
               <img
-                src="/icons/kordelio-helmet.webp"
+                src="/icons/kordelio-helmet-96.webp"
                 alt={t("Capacete do Kordelio com chapéu de estudante", "Kordelio helmet with student cap")}
                 className="h-[6.85rem] w-[6.85rem] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
                 width={110}

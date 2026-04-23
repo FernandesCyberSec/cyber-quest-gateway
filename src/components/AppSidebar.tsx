@@ -131,7 +131,7 @@ export function AppSidebar() {
                     className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors duration-150"
                     activeClassName="bg-accent/10 text-accent border-l-2 border-accent"
                   >
-                    <img src="/icons/kordelio-helmet.webp" alt="" width={16} height={16} className="h-4 w-4 shrink-0" loading="lazy" decoding="async" />
+                    <img src="/icons/kordelio-helmet-48.webp" alt="" width={16} height={16} className="h-4 w-4 shrink-0" loading="lazy" decoding="async" />
                     {!collapsed && <span>Kordelio</span>}
                   </NavLink>
                 </SidebarMenuButton>
