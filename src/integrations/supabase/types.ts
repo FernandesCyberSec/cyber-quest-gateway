@@ -570,7 +570,66 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      career_profile_public: {
+        Row: {
+          available_freelance: boolean | null
+          available_internship: boolean | null
+          available_junior: boolean | null
+          avatar_url: string | null
+          bio: string | null
+          created_at: string | null
+          full_name: string | null
+          github_url: string | null
+          id: string | null
+          is_public: boolean | null
+          linkedin_url: string | null
+          location: string | null
+          public_slug: string | null
+          title: string | null
+          updated_at: string | null
+          user_id: string | null
+          years_experience: number | null
+        }
+        Insert: {
+          available_freelance?: boolean | null
+          available_internship?: boolean | null
+          available_junior?: boolean | null
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          github_url?: string | null
+          id?: string | null
+          is_public?: boolean | null
+          linkedin_url?: string | null
+          location?: string | null
+          public_slug?: string | null
+          title?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          years_experience?: number | null
+        }
+        Update: {
+          available_freelance?: boolean | null
+          available_internship?: boolean | null
+          available_junior?: boolean | null
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          github_url?: string | null
+          id?: string | null
+          is_public?: boolean | null
+          linkedin_url?: string | null
+          location?: string | null
+          public_slug?: string | null
+          title?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          years_experience?: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
