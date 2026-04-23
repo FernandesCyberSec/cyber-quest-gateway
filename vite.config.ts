@@ -23,20 +23,19 @@ export default defineConfig(({ mode }) => ({
     sourcemap: false,
     minify: "esbuild",
     cssMinify: true,
+    target: "es2020",
+    cssCodeSplit: true,
     rollupOptions: {
       output: {
         chunkFileNames: "assets/[name]-[hash].js",
         entryFileNames: "assets/[name]-[hash].js",
         assetFileNames: "assets/[name]-[hash].[ext]",
-        // Conservative vendor splitting. AVOID grouping recharts/d3 — that
-        // produces circular imports → "Cannot access 'P' before initialization".
+        // Single vendor chunk minimises round-trips on Slow 4G mobile.
+        // Avoid splitting recharts/d3 to prevent circular-import errors.
         manualChunks(id) {
           if (!id.includes("node_modules")) return undefined;
-          if (id.includes("/react-router") || id.includes("/@remix-run/")) return "vendor-router";
-          if (id.includes("/@tanstack/")) return "vendor-query";
           if (id.includes("/@supabase/")) return "vendor-supabase";
-          if (id.includes("/lucide-react/")) return "vendor-icons";
-          return undefined;
+          return "vendor";
         },
       },
     },
