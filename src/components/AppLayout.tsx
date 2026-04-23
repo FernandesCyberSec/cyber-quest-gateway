@@ -16,10 +16,17 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
   const [updating, setUpdating] = useState(false);
 
-  // Background refresh of the tool-explanations catalogue on app mount,
-  // so visitors get the latest copy without needing to press "Update".
+  // Background refresh of the tool-explanations catalogue, deferred until the
+  // browser is idle so it never competes with LCP-critical resources on slow networks.
   useEffect(() => {
-    void loadToolExplanations();
+    const run = () => { void loadToolExplanations(); };
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
+    if (typeof w.requestIdleCallback === "function") {
+      w.requestIdleCallback(run, { timeout: 4000 });
+    } else {
+      const id = window.setTimeout(run, 3000);
+      return () => window.clearTimeout(id);
+    }
   }, []);
 
   const handleRefresh = () => {
