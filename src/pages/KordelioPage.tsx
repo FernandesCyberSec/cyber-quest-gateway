@@ -328,7 +328,7 @@ export default function KordelioPage() {
           <div className="flex items-center gap-6">
             <div className="relative h-[7.8rem] w-[7.8rem] rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 ring-2 ring-primary/40 flex items-center justify-center overflow-visible shrink-0 shadow-[0_0_25px_-5px_hsl(var(--primary)/0.5)]">
               <img
-                src="/icons/kordelio-helmet.webp"
+                src="/icons/kordelio-helmet-96.webp"
                 alt={t("Capacete do Kordelio com chapéu de estudante", "Kordelio helmet with student cap")}
                 className="h-[6.85rem] w-[6.85rem] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
                 width={110}
@@ -493,7 +493,7 @@ export default function KordelioPage() {
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"} gap-2`}>
                 {m.role === "assistant" && (
                   <div className="h-8 w-8 mt-1 shrink-0 rounded-lg bg-primary/10 ring-1 ring-primary/20 flex items-center justify-center overflow-hidden">
-                    <img src="/icons/kordelio-helmet.webp" alt="" className="h-6 w-6" width={24} height={24} aria-hidden="true" />
+                    <img src="/icons/kordelio-helmet-48.webp" alt="" className="h-6 w-6" width={24} height={24} aria-hidden="true" />
                   </div>
                 )}
                 <div
@@ -518,7 +518,7 @@ export default function KordelioPage() {
             {isLoading && messages[messages.length - 1]?.role === "user" && (
               <div className="flex justify-start gap-2">
                 <div className="h-8 w-8 mt-1 shrink-0 rounded-lg bg-primary/10 ring-1 ring-primary/20 flex items-center justify-center overflow-hidden">
-                  <img src="/icons/kordelio-helmet.webp" alt="" className="h-6 w-6" width={24} height={24} aria-hidden="true" />
+                  <img src="/icons/kordelio-helmet-48.webp" alt="" className="h-6 w-6" width={24} height={24} aria-hidden="true" />
                 </div>
                 <div className="bg-muted/80 border border-border/40 rounded-2xl rounded-bl-sm px-4 py-3 inline-flex items-center gap-2">
                   <span className="flex gap-1" aria-label={t("A escrever…", "Typing…")}>

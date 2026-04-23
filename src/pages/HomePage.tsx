@@ -215,7 +215,7 @@ export default function HomePage() {
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-accent/15 to-transparent" />
         <div className="relative flex items-center gap-4">
           <div className="rounded-lg bg-accent/15 p-3 ring-1 ring-accent/30 shrink-0">
-            <img src="/icons/kordelio-helmet.webp" alt="" width={24} height={24} className="h-6 w-6" loading="lazy" decoding="async" />
+            <img src="/icons/kordelio-helmet-48.webp" alt="" width={24} height={24} className="h-6 w-6" loading="lazy" decoding="async" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
