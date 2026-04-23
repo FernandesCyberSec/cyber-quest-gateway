@@ -51,17 +51,22 @@ export async function loadCatalogFromDb(): Promise<ToolExplanationCatalog | null
 }
 
 /**
- * Try Storage snapshot first (fast, CDN-cached, public). On failure, fall back
- * to the DB.
+ * Try Storage snapshot first (fast, CDN-cached). Bucket is private, so we
+ * request a short-lived signed URL. On failure, fall back to the DB.
  */
 export async function loadCatalogFromStorageOrDb(version?: number | string): Promise<ToolExplanationCatalog | null> {
   try {
-    const v = version ?? Date.now();
-    const url = `${supabase.storage.from(STORAGE_BUCKET).getPublicUrl(STORAGE_FILE).data.publicUrl}?v=${v}`;
-    const res = await fetch(url, { cache: "no-store" });
-    if (res.ok) {
-      const json = (await res.json()) as ToolExplanationCatalog;
-      if (json && typeof json === "object") return json;
+    const { data: signed } = await supabase.storage
+      .from(STORAGE_BUCKET)
+      .createSignedUrl(STORAGE_FILE, 60);
+    if (signed?.signedUrl) {
+      const v = version ?? Date.now();
+      const sep = signed.signedUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${signed.signedUrl}${sep}v=${v}`, { cache: "no-store" });
+      if (res.ok) {
+        const json = (await res.json()) as ToolExplanationCatalog;
+        if (json && typeof json === "object") return json;
+      }
     }
   } catch {
     /* fall through */
