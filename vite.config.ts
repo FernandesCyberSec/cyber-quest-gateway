@@ -28,9 +28,16 @@ export default defineConfig(({ mode }) => ({
         chunkFileNames: "assets/[name]-[hash].js",
         entryFileNames: "assets/[name]-[hash].js",
         assetFileNames: "assets/[name]-[hash].[ext]",
-        // NOTE: Do NOT use manualChunks. Aggressive vendor splitting (esp. recharts+d3)
-        // produces circular imports → "Cannot access 'P' before initialization" TDZ
-        // crashes that black-screen the published app. Let Rollup auto-split.
+        // Conservative vendor splitting. AVOID grouping recharts/d3 — that
+        // produces circular imports → "Cannot access 'P' before initialization".
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("/react-router") || id.includes("/@remix-run/")) return "vendor-router";
+          if (id.includes("/@tanstack/")) return "vendor-query";
+          if (id.includes("/@supabase/")) return "vendor-supabase";
+          if (id.includes("/lucide-react/")) return "vendor-icons";
+          return undefined;
+        },
       },
     },
   },
