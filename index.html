@@ -13,18 +13,8 @@
     <meta name="author" content="jpg.fernandes@gmail.com" />
     <meta name="theme-color" content="#0a0f1a" />
     
-    <!-- Preconnect only to fonts (used immediately). Other API hosts are opt-in. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Backend preconnect only. Fonts use system stack to avoid 3rd-party round-trips on slow networks. -->
     <link rel="dns-prefetch" href="https://shgsrjrgmsyinurpjxiy.supabase.co" />
-    <!-- Non-render-blocking font stylesheet (media swap). Trimmed to weights actually used. -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" /></noscript>
 
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
