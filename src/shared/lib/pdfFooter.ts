@@ -78,6 +78,14 @@ export function addPdfFooter(doc: jsPDF, opts: FooterOpts = {}): void {
 
   const disclaimer = lang === "pt" ? PDF_DISCLAIMER_PT : PDF_DISCLAIMER_EN;
 
+  // Pre-render signature once (image with emoji preserved).
+  const sigImgPt = isPt
+    ? renderSignatureImage({ fontSize: 7.5, color: "#6e6e82" })
+    : null;
+  const sigImgMm = !isPt
+    ? renderSignatureImage({ fontSize: 7, color: "#6e6e82" })
+    : null;
+
   for (let p = 1; p <= total; p++) {
     doc.setPage(p);
 
@@ -92,7 +100,6 @@ export function addPdfFooter(doc: jsPDF, opts: FooterOpts = {}): void {
       doc.setTextColor(140, 140, 150);
 
       const wrapped = doc.splitTextToSize(disclaimer, pageW - margin * 2);
-      // Take only first 2 lines to avoid pushing into content area.
       const lines = (wrapped as string[]).slice(0, 2);
       let dy = disY - (lines.length - 1) * 9;
       for (const line of lines) {
@@ -106,11 +113,24 @@ export function addPdfFooter(doc: jsPDF, opts: FooterOpts = {}): void {
       doc.setTextColor(150);
       doc.text(`${title ? title + " · " : ""}${p}/${total}`, margin, pageY);
 
-      // Signature — right
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7.5);
-      doc.setTextColor(110, 110, 130);
-      doc.text(PDF_SIGNATURE, pageW - margin, sigY, { align: "right" });
+      // Signature — right (as image so emoji renders)
+      if (sigImgPt) {
+        const imgW = sigImgPt.width;
+        const imgH = sigImgPt.height;
+        try {
+          doc.addImage(sigImgPt.dataUrl, "PNG", pageW - margin - imgW, sigY - imgH + 2, imgW, imgH);
+        } catch {
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7.5);
+          doc.setTextColor(110, 110, 130);
+          doc.text(PDF_SIGNATURE_TEXT_LEFT + PDF_SIGNATURE_TEXT_RIGHT, pageW - margin, sigY, { align: "right" });
+        }
+      } else {
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.setTextColor(110, 110, 130);
+        doc.text(PDF_SIGNATURE_TEXT_LEFT + PDF_SIGNATURE_TEXT_RIGHT, pageW - margin, sigY, { align: "right" });
+      }
     } else {
       // mm-based layout (Kordelio, ConfigPdf when in mm)
       const sigY = pageH - 5;
@@ -134,10 +154,26 @@ export function addPdfFooter(doc: jsPDF, opts: FooterOpts = {}): void {
       doc.setTextColor(150);
       doc.text(`${title ? title + " · " : ""}${p}/${total}`, 15, pageY);
 
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7);
-      doc.setTextColor(110, 110, 130);
-      doc.text(PDF_SIGNATURE, pageW - 15, sigY, { align: "right" });
+      // Signature in mm — convert px image dimensions (~ at 72dpi pt) to mm.
+      // Image was rendered with fontSize in pt. 1 pt = 0.3528 mm.
+      if (sigImgMm) {
+        const ptToMm = 0.3528;
+        const imgW = sigImgMm.width * ptToMm;
+        const imgH = sigImgMm.height * ptToMm;
+        try {
+          doc.addImage(sigImgMm.dataUrl, "PNG", pageW - 15 - imgW, sigY - imgH + 1, imgW, imgH);
+        } catch {
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          doc.setTextColor(110, 110, 130);
+          doc.text(PDF_SIGNATURE_TEXT_LEFT + PDF_SIGNATURE_TEXT_RIGHT, pageW - 15, sigY, { align: "right" });
+        }
+      } else {
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7);
+        doc.setTextColor(110, 110, 130);
+        doc.text(PDF_SIGNATURE_TEXT_LEFT + PDF_SIGNATURE_TEXT_RIGHT, pageW - 15, sigY, { align: "right" });
+      }
     }
   }
 }
