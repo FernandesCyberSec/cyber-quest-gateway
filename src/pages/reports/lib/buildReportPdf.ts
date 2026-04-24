@@ -400,6 +400,18 @@ export function buildReportPdf(template: ReportTemplate, data: AnyData, title: s
         ],
       });
   }
+  // Fallback: generic single-section PDF for templates handled by SimpleReportPage.
+  // Bulk-export from the stats dashboard will still get a usable PDF, even if it
+  // doesn't know the template's specific layout.
+  return renderReportPdf({
+    title,
+    subtitle: template,
+    legalLine: "",
+    accent: [99, 102, 241],
+    sections: [
+      { heading: "Data", body: JSON.stringify(data, null, 2).slice(0, 4000) },
+    ],
+  });
 }
 
 /** Suggested filename per template, deterministic and filesystem-safe. */
