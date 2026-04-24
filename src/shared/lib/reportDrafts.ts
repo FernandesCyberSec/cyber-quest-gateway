@@ -10,13 +10,28 @@ export type ReportTemplate =
   | "iso27001_risk_assessment"
   | "nis2_incident"
   | "nis2_risk_management"
+  | "nis2_supply_chain"
+  | "nis2_business_continuity"
   | "nist_csf_assessment"
+  | "nist_800_53_assessment"
+  | "nist_800_61_ir_plan"
+  | "nist_privacy_framework"
   | "internal_audit"
+  | "cis_controls_assessment"
   | "bia"
   | "incident_response"
   | "vulnerability_assessment"
+  | "siem_engineering"
+  | "soc_shift_handover"
+  | "iam_access_review"
   | "threat_hunt"
-  | "pentest_engagement";
+  | "dfir_forensics"
+  | "purple_team_exercise"
+  | "detection_engineering"
+  | "pentest_engagement"
+  | "web_app_pentest"
+  | "ad_pentest"
+  | "red_team_engagement";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
