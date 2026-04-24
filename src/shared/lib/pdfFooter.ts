@@ -9,7 +9,7 @@ export const PDF_DISCLAIMER_PT =
   "Conteúdo exclusivamente para fins educativos. Verifica sempre informação crítica em fontes oficiais (CNCS, CNPD, ENISA). Em conformidade com os direitos de autor e legislação em vigor (RGPD, NIS2, Lei do Cibercrime).";
 export const PDF_DISCLAIMER_EN =
   "Content exclusively for educational purposes. Always verify critical information with official sources (CNCS, CNPD, ENISA). Compliant with applicable copyright and legislation (GDPR, NIS2, Cybercrime Law).";
-export const PDF_SIGNATURE = "Designed with \u{1F499} by jpg.fernandes@gmail.com";
+export const PDF_SIGNATURE = "Designed with love by jpg.fernandes@gmail.com";
 
 interface FooterOpts {
   /** Optional document title used inside the footer (left side). */
