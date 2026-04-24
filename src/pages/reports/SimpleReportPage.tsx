@@ -3,7 +3,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { DynamicRows } from "./components/DynamicRows";
-import { renderReportPdf, type PdfSection } from "./lib/renderReportPdf";
+import { renderReportPdf } from "./lib/renderReportPdf";
+
+type PdfSection = {
+  heading: string;
+  body?: string;
+  bullets?: string[];
+  fields?: Array<{ label: string; value: string }>;
+  table?: { headers: string[]; rows: string[][]; widths?: number[] };
+};
 import { useLang } from "@/contexts/LanguageContext";
 import type { ReportTemplate } from "@/shared/lib/reportDrafts";
 
