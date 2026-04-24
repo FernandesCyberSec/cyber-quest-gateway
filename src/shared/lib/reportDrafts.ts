@@ -6,7 +6,12 @@
 export type ReportTemplate =
   | "rgpd_dpia"
   | "iso27001_soa"
+  | "iso27001_internal_audit"
+  | "iso27001_risk_assessment"
   | "nis2_incident"
+  | "nis2_risk_management"
+  | "nist_csf_assessment"
+  | "internal_audit"
   | "bia"
   | "incident_response"
   | "vulnerability_assessment"
@@ -172,12 +177,57 @@ export const REPORT_TEMPLATES: Array<{
     category: "GRC",
   },
   {
+    key: "iso27001_internal_audit", route: "/reports/iso27001-internal-audit",
+    titlePt: "ISO 27001 — Relatório de Auditoria Interna",
+    titleEn: "ISO 27001 — Internal Audit Report",
+    descPt: "Plano, evidências, não-conformidades, oportunidades de melhoria (cláusula 9.2).",
+    descEn: "Plan, evidence, nonconformities and improvement opportunities (clause 9.2).",
+    legal: "ISO/IEC 27001:2022 §9.2 · ISO 19011:2018",
+    category: "GRC",
+  },
+  {
+    key: "iso27001_risk_assessment", route: "/reports/iso27001-risk-assessment",
+    titlePt: "ISO 27001 — Avaliação e Tratamento de Risco",
+    titleEn: "ISO 27001 — Risk Assessment & Treatment",
+    descPt: "Identificação de ativos, ameaças, vulnerabilidades, risco inerente/residual e plano de tratamento.",
+    descEn: "Asset identification, threats, vulnerabilities, inherent/residual risk and treatment plan.",
+    legal: "ISO/IEC 27001:2022 §6.1.2 / §6.1.3 · ISO 27005:2022",
+    category: "GRC",
+  },
+  {
     key: "nis2_incident", route: "/reports/nis2-incident",
     titlePt: "NIS2 — Notificação de Incidente Significativo",
     titleEn: "NIS2 — Significant Incident Notification",
     descPt: "Aviso preliminar em 24h, notificação em 72h, relatório final em 1 mês.",
     descEn: "Early warning in 24h, notification in 72h, final report in 1 month.",
     legal: "Diretiva (UE) 2022/2555 Art. 23 · DL 65/2021",
+    category: "GRC",
+  },
+  {
+    key: "nis2_risk_management", route: "/reports/nis2-risk-management",
+    titlePt: "NIS2 — Medidas de Gestão de Risco (Art. 21)",
+    titleEn: "NIS2 — Risk Management Measures (Art. 21)",
+    descPt: "Avaliação das 10 categorias mínimas obrigatórias do Art. 21 e responsabilização do órgão de gestão.",
+    descEn: "Assessment of the 10 mandatory categories of Art. 21 and management body accountability.",
+    legal: "Diretiva (UE) 2022/2555 Art. 20-21 · DL 65/2021 · ENISA NIS2 Implementation Guide",
+    category: "GRC",
+  },
+  {
+    key: "nist_csf_assessment", route: "/reports/nist-csf-assessment",
+    titlePt: "NIST CSF 2.0 — Avaliação de Maturidade",
+    titleEn: "NIST CSF 2.0 — Maturity Assessment",
+    descPt: "Tier atual vs. alvo nas 6 funções (GV, ID, PR, DE, RS, RC) com lacunas e roadmap.",
+    descEn: "Current vs. target tier across the 6 functions (GV, ID, PR, DE, RS, RC) with gaps and roadmap.",
+    legal: "NIST CSF 2.0 (Feb 2024) · NIST IR 8286",
+    category: "GRC",
+  },
+  {
+    key: "internal_audit", route: "/reports/internal-audit",
+    titlePt: "Relatório de Auditoria Interna (genérico)",
+    titleEn: "Internal Audit Report (generic)",
+    descPt: "Auditoria a controlos técnicos/processuais com evidências, achados e plano de ação.",
+    descEn: "Audit of technical/process controls with evidence, findings and action plan.",
+    legal: "ISO 19011:2018 · COSO Internal Control · NIST SP 800-53A",
     category: "GRC",
   },
   {
