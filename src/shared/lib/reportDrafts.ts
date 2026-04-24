@@ -10,13 +10,28 @@ export type ReportTemplate =
   | "iso27001_risk_assessment"
   | "nis2_incident"
   | "nis2_risk_management"
+  | "nis2_supply_chain"
+  | "nis2_business_continuity"
   | "nist_csf_assessment"
+  | "nist_800_53_assessment"
+  | "nist_800_61_ir_plan"
+  | "nist_privacy_framework"
   | "internal_audit"
+  | "cis_controls_assessment"
   | "bia"
   | "incident_response"
   | "vulnerability_assessment"
+  | "siem_engineering"
+  | "soc_shift_handover"
+  | "iam_access_review"
   | "threat_hunt"
-  | "pentest_engagement";
+  | "dfir_forensics"
+  | "purple_team_exercise"
+  | "detection_engineering"
+  | "pentest_engagement"
+  | "web_app_pentest"
+  | "ad_pentest"
+  | "red_team_engagement";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
@@ -157,7 +172,9 @@ export const REPORT_TEMPLATES: Array<{
   descPt: string; descEn: string;
   legal: string;
   category: "GRC" | "SecOps" | "BlueTeam" | "OffSec";
+  subcategory: string;
 }> = [
+  // ============ GRC ============
   {
     key: "rgpd_dpia", route: "/reports/rgpd-dpia",
     titlePt: "DPIA — Avaliação de Impacto sobre a Proteção de Dados",
@@ -165,7 +182,7 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Obrigatório para tratamentos de alto risco (Art. 35.º RGPD).",
     descEn: "Mandatory for high-risk processing (GDPR Art. 35).",
     legal: "RGPD Art. 35 · CNPD Reg. 798/2018",
-    category: "GRC",
+    category: "GRC", subcategory: "RGPD",
   },
   {
     key: "iso27001_soa", route: "/reports/iso27001-soa",
@@ -174,7 +191,7 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Justificação da inclusão/exclusão dos 93 controlos do Anexo A.",
     descEn: "Justification for inclusion/exclusion of the 93 Annex A controls.",
     legal: "ISO/IEC 27001:2022 §6.1.3 d)",
-    category: "GRC",
+    category: "GRC", subcategory: "ISO 27001",
   },
   {
     key: "iso27001_internal_audit", route: "/reports/iso27001-internal-audit",
@@ -183,7 +200,7 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Plano, evidências, não-conformidades, oportunidades de melhoria (cláusula 9.2).",
     descEn: "Plan, evidence, nonconformities and improvement opportunities (clause 9.2).",
     legal: "ISO/IEC 27001:2022 §9.2 · ISO 19011:2018",
-    category: "GRC",
+    category: "GRC", subcategory: "ISO 27001",
   },
   {
     key: "iso27001_risk_assessment", route: "/reports/iso27001-risk-assessment",
@@ -192,7 +209,7 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Identificação de ativos, ameaças, vulnerabilidades, risco inerente/residual e plano de tratamento.",
     descEn: "Asset identification, threats, vulnerabilities, inherent/residual risk and treatment plan.",
     legal: "ISO/IEC 27001:2022 §6.1.2 / §6.1.3 · ISO 27005:2022",
-    category: "GRC",
+    category: "GRC", subcategory: "ISO 27001",
   },
   {
     key: "nis2_incident", route: "/reports/nis2-incident",
@@ -201,7 +218,7 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Aviso preliminar em 24h, notificação em 72h, relatório final em 1 mês.",
     descEn: "Early warning in 24h, notification in 72h, final report in 1 month.",
     legal: "Diretiva (UE) 2022/2555 Art. 23 · DL 65/2021",
-    category: "GRC",
+    category: "GRC", subcategory: "NIS2",
   },
   {
     key: "nis2_risk_management", route: "/reports/nis2-risk-management",
@@ -210,7 +227,25 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Avaliação das 10 categorias mínimas obrigatórias do Art. 21 e responsabilização do órgão de gestão.",
     descEn: "Assessment of the 10 mandatory categories of Art. 21 and management body accountability.",
     legal: "Diretiva (UE) 2022/2555 Art. 20-21 · DL 65/2021 · ENISA NIS2 Implementation Guide",
-    category: "GRC",
+    category: "GRC", subcategory: "NIS2",
+  },
+  {
+    key: "nis2_supply_chain", route: "/reports/nis2-supply-chain",
+    titlePt: "NIS2 — Segurança da Cadeia de Fornecimento",
+    titleEn: "NIS2 — Supply Chain Security",
+    descPt: "Inventário de fornecedores críticos, due diligence e cláusulas contratuais de cibersegurança.",
+    descEn: "Critical supplier inventory, due diligence and cybersecurity contractual clauses.",
+    legal: "Diretiva (UE) 2022/2555 Art. 21(2)(d) · ENISA Supply Chain GP",
+    category: "GRC", subcategory: "NIS2",
+  },
+  {
+    key: "nis2_business_continuity", route: "/reports/nis2-business-continuity",
+    titlePt: "NIS2 — Continuidade de Negócio e Gestão de Crises",
+    titleEn: "NIS2 — Business Continuity & Crisis Management",
+    descPt: "Backup, recuperação de desastres, gestão de crises (Art. 21(2)(c)).",
+    descEn: "Backup, disaster recovery, crisis management (Art. 21(2)(c)).",
+    legal: "Diretiva (UE) 2022/2555 Art. 21(2)(c) · ISO 22301:2019",
+    category: "GRC", subcategory: "NIS2",
   },
   {
     key: "nist_csf_assessment", route: "/reports/nist-csf-assessment",
@@ -219,7 +254,34 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Tier atual vs. alvo nas 6 funções (GV, ID, PR, DE, RS, RC) com lacunas e roadmap.",
     descEn: "Current vs. target tier across the 6 functions (GV, ID, PR, DE, RS, RC) with gaps and roadmap.",
     legal: "NIST CSF 2.0 (Feb 2024) · NIST IR 8286",
-    category: "GRC",
+    category: "GRC", subcategory: "NIST",
+  },
+  {
+    key: "nist_800_53_assessment", route: "/reports/nist-800-53-assessment",
+    titlePt: "NIST SP 800-53 Rev. 5 — Avaliação de Controlos",
+    titleEn: "NIST SP 800-53 Rev. 5 — Control Assessment",
+    descPt: "Avaliação de controlos por família (AC, AU, CM, IA, IR, RA, SC, SI) com SP 800-53A.",
+    descEn: "Per-family control assessment (AC, AU, CM, IA, IR, RA, SC, SI) using SP 800-53A.",
+    legal: "NIST SP 800-53 Rev. 5 · SP 800-53A Rev. 5",
+    category: "GRC", subcategory: "NIST",
+  },
+  {
+    key: "nist_800_61_ir_plan", route: "/reports/nist-800-61-ir-plan",
+    titlePt: "NIST SP 800-61 — Plano de Resposta a Incidentes",
+    titleEn: "NIST SP 800-61 — Incident Response Plan",
+    descPt: "Estrutura de equipa, papéis, comunicação, playbooks e métricas (4 fases NIST).",
+    descEn: "Team structure, roles, communication, playbooks and metrics (NIST 4 phases).",
+    legal: "NIST SP 800-61r2 · NIST SP 800-184 (Recovery)",
+    category: "GRC", subcategory: "NIST",
+  },
+  {
+    key: "nist_privacy_framework", route: "/reports/nist-privacy-framework",
+    titlePt: "NIST Privacy Framework 1.0 — Avaliação",
+    titleEn: "NIST Privacy Framework 1.0 — Assessment",
+    descPt: "Cinco funções de privacidade (Identify-P, Govern-P, Control-P, Communicate-P, Protect-P).",
+    descEn: "Five privacy functions (Identify-P, Govern-P, Control-P, Communicate-P, Protect-P).",
+    legal: "NIST Privacy Framework 1.0 (Jan 2020)",
+    category: "GRC", subcategory: "NIST",
   },
   {
     key: "internal_audit", route: "/reports/internal-audit",
@@ -228,7 +290,16 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Auditoria a controlos técnicos/processuais com evidências, achados e plano de ação.",
     descEn: "Audit of technical/process controls with evidence, findings and action plan.",
     legal: "ISO 19011:2018 · COSO Internal Control · NIST SP 800-53A",
-    category: "GRC",
+    category: "GRC", subcategory: "Auditoria",
+  },
+  {
+    key: "cis_controls_assessment", route: "/reports/cis-controls-assessment",
+    titlePt: "CIS Controls v8.1 — Avaliação por IG",
+    titleEn: "CIS Controls v8.1 — IG Assessment",
+    descPt: "Avaliação dos 18 CIS Controls por Implementation Group (IG1/IG2/IG3) com Safeguards.",
+    descEn: "18 CIS Controls assessment per Implementation Group (IG1/IG2/IG3) with Safeguards.",
+    legal: "CIS Controls v8.1 (2024) · CIS-CAT",
+    category: "GRC", subcategory: "Frameworks",
   },
   {
     key: "bia", route: "/reports/bia",
@@ -237,8 +308,10 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Identificação de processos críticos, RTO/RPO e dependências.",
     descEn: "Identification of critical processes, RTO/RPO and dependencies.",
     legal: "ISO 22301:2019 §8.2.2",
-    category: "GRC",
+    category: "GRC", subcategory: "BCM",
   },
+
+  // ============ SecOps ============
   {
     key: "incident_response", route: "/reports/incident-response",
     titlePt: "Relatório de Resposta a Incidente (IR)",
@@ -246,7 +319,7 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Cronologia, contenção, erradicação, recuperação e lições aprendidas (NIST SP 800-61r2).",
     descEn: "Timeline, containment, eradication, recovery and lessons learned (NIST SP 800-61r2).",
     legal: "NIST SP 800-61r2 · ENISA CSIRT good practices",
-    category: "SecOps",
+    category: "SecOps", subcategory: "Incident Response",
   },
   {
     key: "vulnerability_assessment", route: "/reports/vulnerability-assessment",
@@ -255,8 +328,37 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Inventário de vulnerabilidades CVE/CVSS, criticidade e plano de remediação.",
     descEn: "CVE/CVSS vulnerability inventory, criticality and remediation plan.",
     legal: "NIST SP 800-115 · OWASP ASVS",
-    category: "SecOps",
+    category: "SecOps", subcategory: "Vulnerability Mgmt",
   },
+  {
+    key: "siem_engineering", route: "/reports/siem-engineering",
+    titlePt: "SIEM Engineering — Implementação de Use Cases",
+    titleEn: "SIEM Engineering — Use Case Implementation",
+    descPt: "Inventário de fontes, parsers, regras de correlação, dashboards e SLAs operacionais.",
+    descEn: "Source inventory, parsers, correlation rules, dashboards and operational SLAs.",
+    legal: "MITRE ATT&CK · Sigma Project · NIST SP 800-92 (logs)",
+    category: "SecOps", subcategory: "SIEM/SOC",
+  },
+  {
+    key: "soc_shift_handover", route: "/reports/soc-shift-handover",
+    titlePt: "SOC — Handover de Turno (Shift Report)",
+    titleEn: "SOC — Shift Handover Report",
+    descPt: "Estado dos alertas em curso, incidentes abertos, manutenções e ações pendentes.",
+    descEn: "Status of ongoing alerts, open incidents, maintenance windows and pending actions.",
+    legal: "ENISA SOC Reference Architecture · MITRE 11 Strategies of a World-Class SOC",
+    category: "SecOps", subcategory: "SIEM/SOC",
+  },
+  {
+    key: "iam_access_review", route: "/reports/iam-access-review",
+    titlePt: "Revisão de Acessos (IAM Access Review)",
+    titleEn: "Access Review (IAM)",
+    descPt: "Recertificação periódica de utilizadores, papéis e permissões privilegiadas.",
+    descEn: "Periodic recertification of users, roles and privileged permissions.",
+    legal: "ISO 27001 A.5.18 / A.8.2 · NIST SP 800-53 AC-2 · SOX/ITGC",
+    category: "SecOps", subcategory: "Identity",
+  },
+
+  // ============ BlueTeam ============
   {
     key: "threat_hunt", route: "/reports/threat-hunt",
     titlePt: "Relatório de Threat Hunting",
@@ -264,15 +366,71 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Hipótese, queries, achados, mapeamento MITRE ATT&CK e recomendações.",
     descEn: "Hypothesis, queries, findings, MITRE ATT&CK mapping and recommendations.",
     legal: "MITRE ATT&CK · TaHiTI methodology",
-    category: "BlueTeam",
+    category: "BlueTeam", subcategory: "Hunting",
   },
   {
+    key: "dfir_forensics", route: "/reports/dfir-forensics",
+    titlePt: "DFIR — Relatório Forense (Cadeia de Custódia)",
+    titleEn: "DFIR — Forensic Report (Chain of Custody)",
+    descPt: "Aquisição, hashes, análise (memória/disco/rede), achados e cadeia de custódia.",
+    descEn: "Acquisition, hashes, memory/disk/network analysis, findings and chain of custody.",
+    legal: "ISO/IEC 27037:2012 · NIST SP 800-86 · RFC 3227",
+    category: "BlueTeam", subcategory: "Forensics",
+  },
+  {
+    key: "purple_team_exercise", route: "/reports/purple-team-exercise",
+    titlePt: "Purple Team — Exercício de Validação de Deteções",
+    titleEn: "Purple Team — Detection Validation Exercise",
+    descPt: "Emulação adversarial, mapeamento ATT&CK, lacunas de deteção e melhorias.",
+    descEn: "Adversary emulation, ATT&CK mapping, detection gaps and improvements.",
+    legal: "MITRE ATT&CK · Atomic Red Team · CALDERA",
+    category: "BlueTeam", subcategory: "Purple",
+  },
+  {
+    key: "detection_engineering", route: "/reports/detection-engineering",
+    titlePt: "Detection Engineering — Catálogo de Regras Sigma/YARA",
+    titleEn: "Detection Engineering — Sigma/YARA Rule Catalogue",
+    descPt: "Ciclo de vida de regras (criação, teste, deploy, tuning, retiro) com KPIs.",
+    descEn: "Rule lifecycle (create, test, deploy, tune, retire) with KPIs.",
+    legal: "Sigma Project · YARA · MITRE ATT&CK",
+    category: "BlueTeam", subcategory: "Detection",
+  },
+
+  // ============ OffSec ============
+  {
     key: "pentest_engagement", route: "/reports/pentest-engagement",
-    titlePt: "Relatório de Pentest (Engagement)",
-    titleEn: "Pentest Engagement Report",
+    titlePt: "Relatório de Pentest (Engagement genérico)",
+    titleEn: "Pentest Engagement Report (generic)",
     descPt: "Sumário executivo, escopo, achados, prova de conceito ética e remediação (PTES/OWASP).",
     descEn: "Executive summary, scope, findings, ethical PoC and remediation (PTES/OWASP).",
     legal: "PTES · OWASP Testing Guide v4 · Lei 109/2009 (autorização escrita)",
-    category: "OffSec",
+    category: "OffSec", subcategory: "Pentest",
+  },
+  {
+    key: "web_app_pentest", route: "/reports/web-app-pentest",
+    titlePt: "Web Application Pentest (OWASP Top 10)",
+    titleEn: "Web Application Pentest (OWASP Top 10)",
+    descPt: "Avaliação alinhada com OWASP ASVS L2 e Top 10:2021 com PoC ético e CVSS.",
+    descEn: "Assessment aligned with OWASP ASVS L2 and Top 10:2021 with ethical PoC and CVSS.",
+    legal: "OWASP Top 10:2021 · OWASP ASVS v4.0.3 · OWASP WSTG v4.2",
+    category: "OffSec", subcategory: "Pentest",
+  },
+  {
+    key: "ad_pentest", route: "/reports/ad-pentest",
+    titlePt: "Active Directory Pentest (Internal)",
+    titleEn: "Active Directory Pentest (Internal)",
+    descPt: "Enumeração, Kerberos attacks, lateral movement, persistência e hardening AD.",
+    descEn: "Enumeration, Kerberos attacks, lateral movement, persistence and AD hardening.",
+    legal: "MITRE ATT&CK Enterprise · Microsoft Securing AD · PingCastle",
+    category: "OffSec", subcategory: "Pentest",
+  },
+  {
+    key: "red_team_engagement", route: "/reports/red-team-engagement",
+    titlePt: "Red Team Engagement (TIBER-EU / CBEST)",
+    titleEn: "Red Team Engagement (TIBER-EU / CBEST)",
+    descPt: "Operação completa: TI, ataque, deteção/resposta blue team, lições e métricas.",
+    descEn: "Full operation: TI, attack, blue-team detection/response, lessons and metrics.",
+    legal: "TIBER-EU Framework (ECB) · CBEST · MITRE ATT&CK",
+    category: "OffSec", subcategory: "Red Team",
   },
 ];
