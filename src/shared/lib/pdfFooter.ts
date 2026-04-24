@@ -9,7 +9,44 @@ export const PDF_DISCLAIMER_PT =
   "Conteúdo exclusivamente para fins educativos. Verifica sempre informação crítica em fontes oficiais (CNCS, CNPD, ENISA). Em conformidade com os direitos de autor e legislação em vigor (RGPD, NIS2, Lei do Cibercrime).";
 export const PDF_DISCLAIMER_EN =
   "Content exclusively for educational purposes. Always verify critical information with official sources (CNCS, CNPD, ENISA). Compliant with applicable copyright and legislation (GDPR, NIS2, Cybercrime Law).";
-export const PDF_SIGNATURE = "Designed with love by jpg.fernandes@gmail.com";
+export const PDF_SIGNATURE_TEXT_LEFT = "Designed with ";
+export const PDF_SIGNATURE_HEART = "\u{1F499}";
+export const PDF_SIGNATURE_TEXT_RIGHT = " by jpg.fernandes@gmail.com";
+export const PDF_SIGNATURE = `${PDF_SIGNATURE_TEXT_LEFT}${PDF_SIGNATURE_HEART}${PDF_SIGNATURE_TEXT_RIGHT}`;
+
+/**
+ * Renders the signature line ("Designed with 💙 by …") as a PNG data URL using
+ * a canvas, so the heart emoji survives jsPDF (helvetica is Latin-1 only).
+ * Returns { dataUrl, width, height } in CSS pixels at the given pixel ratio.
+ */
+function renderSignatureImage(opts: { fontSize: number; color: string; ratio?: number }): {
+  dataUrl: string;
+  width: number;
+  height: number;
+} | null {
+  if (typeof document === "undefined") return null;
+  const ratio = opts.ratio ?? 3;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  const fontPx = opts.fontSize * ratio;
+  // Use a font stack that includes color emoji on macOS / Windows / Linux / Android.
+  const font = `${fontPx}px -apple-system, "Segoe UI", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", Helvetica, Arial, sans-serif`;
+  ctx.font = font;
+  const text = PDF_SIGNATURE;
+  const metrics = ctx.measureText(text);
+  const w = Math.ceil(metrics.width) + 4;
+  const h = Math.ceil(fontPx * 1.4);
+  canvas.width = w;
+  canvas.height = h;
+  const ctx2 = canvas.getContext("2d");
+  if (!ctx2) return null;
+  ctx2.font = font;
+  ctx2.textBaseline = "middle";
+  ctx2.fillStyle = opts.color;
+  ctx2.fillText(text, 2, h / 2);
+  return { dataUrl: canvas.toDataURL("image/png"), width: w / ratio, height: h / ratio };
+}
 
 interface FooterOpts {
   /** Optional document title used inside the footer (left side). */
