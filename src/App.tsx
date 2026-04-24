@@ -44,6 +44,21 @@ const Iso27001RiskAssessmentReportPage = lazy(() => import("./pages/reports/Iso2
 const Nis2RiskManagementReportPage = lazy(() => import("./pages/reports/Nis2RiskManagementReportPage"));
 const NistCsfAssessmentReportPage = lazy(() => import("./pages/reports/NistCsfAssessmentReportPage"));
 const InternalAuditReportPage = lazy(() => import("./pages/reports/InternalAuditReportPage"));
+const CisControlsReportPage = lazy(() => import("./pages/reports/CisControlsReportPage"));
+const Nis2SupplyChainReportPage = lazy(() => import("./pages/reports/Nis2SupplyChainReportPage"));
+const Nis2BusinessContinuityReportPage = lazy(() => import("./pages/reports/Nis2BusinessContinuityReportPage"));
+const Nist80053ReportPage = lazy(() => import("./pages/reports/Nist80053ReportPage"));
+const Nist80061IrPlanReportPage = lazy(() => import("./pages/reports/Nist80061IrPlanReportPage"));
+const NistPrivacyFrameworkReportPage = lazy(() => import("./pages/reports/NistPrivacyFrameworkReportPage"));
+const SiemEngineeringReportPage = lazy(() => import("./pages/reports/SiemEngineeringReportPage"));
+const SocShiftHandoverReportPage = lazy(() => import("./pages/reports/SocShiftHandoverReportPage"));
+const IamAccessReviewReportPage = lazy(() => import("./pages/reports/IamAccessReviewReportPage"));
+const DfirForensicsReportPage = lazy(() => import("./pages/reports/DfirForensicsReportPage"));
+const PurpleTeamReportPage = lazy(() => import("./pages/reports/PurpleTeamReportPage"));
+const DetectionEngineeringReportPage = lazy(() => import("./pages/reports/DetectionEngineeringReportPage"));
+const WebAppPentestReportPage = lazy(() => import("./pages/reports/WebAppPentestReportPage"));
+const AdPentestReportPage = lazy(() => import("./pages/reports/AdPentestReportPage"));
+const RedTeamReportPage = lazy(() => import("./pages/reports/RedTeamReportPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
@@ -254,6 +269,21 @@ const App = () => (
                   <Route path="/reports/nis2-risk-management/:draftId?" element={<Nis2RiskManagementReportPage />} />
                   <Route path="/reports/nist-csf-assessment/:draftId?" element={<NistCsfAssessmentReportPage />} />
                   <Route path="/reports/internal-audit/:draftId?" element={<InternalAuditReportPage />} />
+                  <Route path="/reports/cis-controls-assessment/:draftId?" element={<CisControlsReportPage />} />
+                  <Route path="/reports/nis2-supply-chain/:draftId?" element={<Nis2SupplyChainReportPage />} />
+                  <Route path="/reports/nis2-business-continuity/:draftId?" element={<Nis2BusinessContinuityReportPage />} />
+                  <Route path="/reports/nist-800-53-assessment/:draftId?" element={<Nist80053ReportPage />} />
+                  <Route path="/reports/nist-800-61-ir-plan/:draftId?" element={<Nist80061IrPlanReportPage />} />
+                  <Route path="/reports/nist-privacy-framework/:draftId?" element={<NistPrivacyFrameworkReportPage />} />
+                  <Route path="/reports/siem-engineering/:draftId?" element={<SiemEngineeringReportPage />} />
+                  <Route path="/reports/soc-shift-handover/:draftId?" element={<SocShiftHandoverReportPage />} />
+                  <Route path="/reports/iam-access-review/:draftId?" element={<IamAccessReviewReportPage />} />
+                  <Route path="/reports/dfir-forensics/:draftId?" element={<DfirForensicsReportPage />} />
+                  <Route path="/reports/purple-team-exercise/:draftId?" element={<PurpleTeamReportPage />} />
+                  <Route path="/reports/detection-engineering/:draftId?" element={<DetectionEngineeringReportPage />} />
+                  <Route path="/reports/web-app-pentest/:draftId?" element={<WebAppPentestReportPage />} />
+                  <Route path="/reports/ad-pentest/:draftId?" element={<AdPentestReportPage />} />
+                  <Route path="/reports/red-team-engagement/:draftId?" element={<RedTeamReportPage />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
