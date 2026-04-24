@@ -39,6 +39,11 @@ const IncidentResponseReportPage = lazy(() => import("./pages/reports/IncidentRe
 const VulnAssessmentReportPage = lazy(() => import("./pages/reports/VulnAssessmentReportPage"));
 const ThreatHuntReportPage = lazy(() => import("./pages/reports/ThreatHuntReportPage"));
 const PentestEngagementReportPage = lazy(() => import("./pages/reports/PentestEngagementReportPage"));
+const Iso27001InternalAuditReportPage = lazy(() => import("./pages/reports/Iso27001InternalAuditReportPage"));
+const Iso27001RiskAssessmentReportPage = lazy(() => import("./pages/reports/Iso27001RiskAssessmentReportPage"));
+const Nis2RiskManagementReportPage = lazy(() => import("./pages/reports/Nis2RiskManagementReportPage"));
+const NistCsfAssessmentReportPage = lazy(() => import("./pages/reports/NistCsfAssessmentReportPage"));
+const InternalAuditReportPage = lazy(() => import("./pages/reports/InternalAuditReportPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
@@ -244,6 +249,11 @@ const App = () => (
                   <Route path="/reports/vulnerability-assessment/:draftId?" element={<VulnAssessmentReportPage />} />
                   <Route path="/reports/threat-hunt/:draftId?" element={<ThreatHuntReportPage />} />
                   <Route path="/reports/pentest-engagement/:draftId?" element={<PentestEngagementReportPage />} />
+                  <Route path="/reports/iso27001-internal-audit/:draftId?" element={<Iso27001InternalAuditReportPage />} />
+                  <Route path="/reports/iso27001-risk-assessment/:draftId?" element={<Iso27001RiskAssessmentReportPage />} />
+                  <Route path="/reports/nis2-risk-management/:draftId?" element={<Nis2RiskManagementReportPage />} />
+                  <Route path="/reports/nist-csf-assessment/:draftId?" element={<NistCsfAssessmentReportPage />} />
+                  <Route path="/reports/internal-audit/:draftId?" element={<InternalAuditReportPage />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
