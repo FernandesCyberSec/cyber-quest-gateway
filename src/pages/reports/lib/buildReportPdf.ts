@@ -234,6 +234,171 @@ export function buildReportPdf(template: ReportTemplate, data: AnyData, title: s
           ]},
         ],
       });
+
+    case "iso27001_internal_audit":
+      return renderReportPdf({
+        title, subtitle: "ISO 27001 Internal Audit (clause 9.2)",
+        legalLine: "ISO/IEC 27001:2022 §9.2 · ISO 19011:2018 (audit guidelines)",
+        org: s(data.organization), author: s(data.leadAuditor), accent: [16, 185, 129],
+        sections: [
+          { heading: "1. Audit identification", fields: [
+            { label: "Organization", value: s(data.organization) },
+            { label: "Audit ID", value: s(data.auditId) },
+            { label: "Audit period", value: s(data.auditPeriod) },
+            { label: "Lead auditor", value: s(data.leadAuditor) },
+            { label: "Audit team", value: s(data.auditTeam) },
+            { label: "Auditees", value: s(data.auditees) },
+          ]},
+          { heading: "2. Scope, objectives & criteria", fields: [
+            { label: "Scope (sites, processes, controls)", value: s(data.scope) },
+            { label: "Objectives", value: s(data.objectives) },
+            { label: "Audit criteria", value: s(data.criteria) },
+            { label: "Methodology", value: s(data.methodology) },
+          ]},
+          { heading: "3. Findings", table: {
+            headers: ["Ref.", "Clause / Annex A", "Type", "Severity", "Description", "Evidence"],
+            widths: [0.6, 1, 0.8, 0.8, 1.8, 1.4],
+            rows: arr(data.findings).map((f) => [s(f.ref), s(f.clause), s(f.type), s(f.severity), s(f.description), s(f.evidence)]),
+          }},
+          { heading: "4. Nonconformities & corrective actions", table: {
+            headers: ["NC ID", "Owner", "Action", "Due date"], widths: [0.7, 1.2, 2.5, 0.9],
+            rows: arr(data.actions).map((a) => [s(a.id), s(a.owner), s(a.action), s(a.due)]),
+          }},
+          { heading: "5. Opportunities for improvement", body: s(data.opportunities) },
+          { heading: "6. Audit conclusion", body: s(data.conclusion) },
+          { heading: "7. Sign-off", fields: [
+            { label: "Lead auditor", value: s(data.leadAuditor) },
+            { label: "Reviewed by", value: s(data.reviewedBy) },
+            { label: "Date", value: s(data.reportDate) },
+          ]},
+        ],
+      });
+
+    case "iso27001_risk_assessment":
+      return renderReportPdf({
+        title, subtitle: "ISO 27001 Risk Assessment & Treatment (ISO 27005)",
+        legalLine: "ISO/IEC 27001:2022 §6.1.2 / §6.1.3 · ISO/IEC 27005:2022",
+        org: s(data.organization), author: s(data.riskOwner), accent: [220, 38, 38],
+        sections: [
+          { heading: "1. Context", fields: [
+            { label: "Organization", value: s(data.organization) },
+            { label: "ISMS scope", value: s(data.scope) },
+            { label: "Methodology", value: s(data.methodology) },
+            { label: "Risk acceptance criteria", value: s(data.acceptanceCriteria) },
+          ]},
+          { heading: "2. Risk register", table: {
+            headers: ["ID", "Asset", "Threat", "Vulnerability", "Likelihood", "Impact", "Inherent", "Treatment", "Residual", "Owner"],
+            widths: [0.5, 1.1, 1.1, 1.1, 0.7, 0.6, 0.7, 0.9, 0.7, 1],
+            rows: arr(data.risks).map((r) => [s(r.id), s(r.asset), s(r.threat), s(r.vulnerability), s(r.likelihood), s(r.impact), s(r.inherent), s(r.treatment), s(r.residual), s(r.owner)]),
+          }},
+          { heading: "3. Treatment plan", table: {
+            headers: ["Risk", "Control (Annex A)", "Action", "Owner", "Due"], widths: [0.6, 1.4, 2.2, 1.1, 0.9],
+            rows: arr(data.treatments).map((t) => [s(t.riskId), s(t.control), s(t.action), s(t.owner), s(t.due)]),
+          }},
+          { heading: "4. Acceptance & sign-off", fields: [
+            { label: "Risk owner", value: s(data.riskOwner) },
+            { label: "Approver (top management)", value: s(data.approver) },
+            { label: "Date", value: s(data.reportDate) },
+          ]},
+        ],
+      });
+
+    case "nis2_risk_management":
+      return renderReportPdf({
+        title, subtitle: "NIS2 Risk Management Measures (Art. 21)",
+        legalLine: "Directive (EU) 2022/2555 Art. 20-21 · DL 65/2021 (PT) · ENISA NIS2 Implementation Guide",
+        org: s(data.entity), author: s(data.responsible), accent: [220, 38, 38],
+        sections: [
+          { heading: "1. Entity & scope", fields: [
+            { label: "Entity", value: s(data.entity) },
+            { label: "Sector (Annex I/II)", value: s(data.sector) },
+            { label: "Classification", value: s(data.classification) },
+            { label: "Responsible (CISO / mgmt body)", value: s(data.responsible) },
+            { label: "Assessment date", value: s(data.assessmentDate) },
+          ]},
+          { heading: "2. Art. 21 mandatory measures (status & evidence)", table: {
+            headers: ["#", "Measure (Art. 21(2))", "Status", "Evidence / Control", "Gap"],
+            widths: [0.4, 2.2, 0.8, 1.8, 1.4],
+            rows: arr(data.measures).map((m) => [s(m.idx), s(m.measure), s(m.status), s(m.evidence), s(m.gap)]),
+          }},
+          { heading: "3. Supply chain security", body: s(data.supplyChain) },
+          { heading: "4. Management body accountability (Art. 20)", fields: [
+            { label: "Approval by management body", value: s(data.mgmtApproval) },
+            { label: "Training completed", value: s(data.mgmtTraining) },
+            { label: "Oversight cadence", value: s(data.oversightCadence) },
+          ]},
+          { heading: "5. Action plan", body: s(data.actionPlan) },
+        ],
+      });
+
+    case "nist_csf_assessment":
+      return renderReportPdf({
+        title, subtitle: "NIST Cybersecurity Framework 2.0 — Maturity Assessment",
+        legalLine: "NIST CSF 2.0 (Feb 2024) · NIST IR 8286 (risk-cybersecurity integration)",
+        org: s(data.organization), author: s(data.assessor), accent: [37, 99, 235],
+        sections: [
+          { heading: "1. Assessment context", fields: [
+            { label: "Organization", value: s(data.organization) },
+            { label: "Sector", value: s(data.sector) },
+            { label: "Assessor", value: s(data.assessor) },
+            { label: "Date", value: s(data.assessmentDate) },
+            { label: "Profile (current → target)", value: s(data.profile) },
+          ]},
+          { heading: "2. Maturity by Function & Category", table: {
+            headers: ["Function", "Category", "Current Tier", "Target Tier", "Gap", "Notes"],
+            widths: [0.7, 1.6, 0.8, 0.8, 0.6, 1.8],
+            rows: arr(data.scores).map((r) => [s(r.function), s(r.category), s(r.current), s(r.target), s(r.gap), s(r.notes)]),
+          }},
+          { heading: "3. Strengths", body: s(data.strengths) },
+          { heading: "4. Gaps & priorities", body: s(data.gaps) },
+          { heading: "5. Roadmap (12-24 months)", table: {
+            headers: ["Initiative", "Function", "Owner", "Effort", "Due"], widths: [2, 0.8, 1.1, 0.7, 0.9],
+            rows: arr(data.roadmap).map((r) => [s(r.initiative), s(r.function), s(r.owner), s(r.effort), s(r.due)]),
+          }},
+          { heading: "6. Approval", fields: [
+            { label: "Assessor", value: s(data.assessor) },
+            { label: "Approver", value: s(data.approver) },
+          ]},
+        ],
+      });
+
+    case "internal_audit":
+      return renderReportPdf({
+        title, subtitle: "Internal Audit Report",
+        legalLine: "ISO 19011:2018 · COSO Internal Control — Integrated Framework · NIST SP 800-53A",
+        org: s(data.organization), author: s(data.leadAuditor), accent: [99, 102, 241],
+        sections: [
+          { heading: "1. Audit identification", fields: [
+            { label: "Organization / area", value: s(data.organization) },
+            { label: "Audit ID", value: s(data.auditId) },
+            { label: "Period", value: s(data.auditPeriod) },
+            { label: "Lead auditor", value: s(data.leadAuditor) },
+            { label: "Auditees", value: s(data.auditees) },
+          ]},
+          { heading: "2. Scope, objectives & criteria", fields: [
+            { label: "Scope", value: s(data.scope) },
+            { label: "Objectives", value: s(data.objectives) },
+            { label: "Criteria / standards", value: s(data.criteria) },
+            { label: "Methodology", value: s(data.methodology) },
+          ]},
+          { heading: "3. Executive summary", body: s(data.executiveSummary) },
+          { heading: "4. Findings", table: {
+            headers: ["Ref.", "Control / Process", "Severity", "Description", "Evidence", "Recommendation"],
+            widths: [0.5, 1.3, 0.7, 1.8, 1.4, 1.6],
+            rows: arr(data.findings).map((f) => [s(f.ref), s(f.control), s(f.severity), s(f.description), s(f.evidence), s(f.recommendation)]),
+          }},
+          { heading: "5. Action plan", table: {
+            headers: ["Action", "Owner", "Due", "Status"], widths: [3, 1.2, 0.9, 0.9],
+            rows: arr(data.actions).map((a) => [s(a.action), s(a.owner), s(a.due), s(a.status)]),
+          }},
+          { heading: "6. Conclusion & opinion", body: s(data.conclusion) },
+          { heading: "7. Sign-off", fields: [
+            { label: "Lead auditor", value: s(data.leadAuditor) },
+            { label: "Reviewed by", value: s(data.reviewedBy) },
+            { label: "Date", value: s(data.reportDate) },
+          ]},
+        ],
+      });
   }
 }
 
