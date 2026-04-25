@@ -7,9 +7,11 @@
 
 export type ReportTemplate =
   | "rgpd_dpia"
+  | "rgpd_dpia_lite"
   | "iso27001_soa"
   | "iso27001_internal_audit"
   | "iso27001_risk_assessment"
+  | "iso27001_management_review"
   | "nis2_incident"
   | "nis2_risk_management"
   | "nis2_supply_chain"
@@ -19,21 +21,32 @@ export type ReportTemplate =
   | "nist_800_61_ir_plan"
   | "nist_privacy_framework"
   | "internal_audit"
+  | "external_audit_followup"
   | "cis_controls_assessment"
+  | "cobit_governance_assessment"
   | "bia"
+  | "bcp_test_report"
   | "incident_response"
   | "vulnerability_assessment"
   | "siem_engineering"
   | "soc_shift_handover"
+  | "patch_management_report"
   | "iam_access_review"
+  | "asset_inventory_report"
   | "threat_hunt"
   | "dfir_forensics"
   | "purple_team_exercise"
   | "detection_engineering"
+  | "soar_playbook_report"
+  | "memory_forensics_report"
+  | "purple_team_atomic_report"
+  | "detection_coverage_report"
   | "pentest_engagement"
   | "web_app_pentest"
   | "ad_pentest"
-  | "red_team_engagement";
+  | "red_team_engagement"
+  | "cloud_pentest_report"
+  | "red_team_phishing_campaign";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
