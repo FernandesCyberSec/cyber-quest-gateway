@@ -434,6 +434,7 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Operação completa: TI, ataque, deteção/resposta blue team, lições e métricas.",
     descEn: "Full operation: TI, attack, blue-team detection/response, lessons and metrics.",
     legal: "TIBER-EU Framework (ECB) · CBEST · MITRE ATT&CK",
+    category: "OffSec", subcategory: "Red Team",
   },
 
   // ============ NEW (Apr 2026) — extra templates per category ============
