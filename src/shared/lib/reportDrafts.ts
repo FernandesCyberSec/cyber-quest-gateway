@@ -1,6 +1,8 @@
 /**
- * Report drafts — local-first persistence (browser localStorage).
- * No authentication required. All data lives 100% on the user's device.
+ * Report drafts — IN-MEMORY ONLY (no persistence).
+ * Drafts live in a runtime array; they are wiped on page reload.
+ * Users must export to PDF (or copy template) to keep their work.
+ * No localStorage, no Supabase, no cookies — privacy-first.
  */
 
 export type ReportTemplate =
@@ -42,27 +44,15 @@ export interface ReportDraft<T = Record<string, unknown>> {
   updated_at: string;
 }
 
-const STORAGE_KEY = "cyberstart.report_drafts.v1";
+// In-memory store. Cleared on every page reload — by design.
+let MEMORY: ReportDraft[] = [];
 
 function readAll(): ReportDraft[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+  return MEMORY;
 }
 
 function writeAll(rows: ReportDraft[]): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
-  } catch {
-    /* quota or privacy mode — ignore */
-  }
+  MEMORY = rows;
 }
 
 function newId(): string {
