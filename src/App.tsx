@@ -59,11 +59,23 @@ const DetectionEngineeringReportPage = lazy(() => import("./pages/reports/Detect
 const WebAppPentestReportPage = lazy(() => import("./pages/reports/WebAppPentestReportPage"));
 const AdPentestReportPage = lazy(() => import("./pages/reports/AdPentestReportPage"));
 const RedTeamReportPage = lazy(() => import("./pages/reports/RedTeamReportPage"));
+/* New report templates (Apr 2026) */
+const RgpdDpiaLiteReportPage = lazy(() => import("./pages/reports/RgpdDpiaLiteReportPage"));
+const Iso27001ManagementReviewReportPage = lazy(() => import("./pages/reports/Iso27001ManagementReviewReportPage"));
+const ExternalAuditFollowupReportPage = lazy(() => import("./pages/reports/ExternalAuditFollowupReportPage"));
+const CobitGovernanceReportPage = lazy(() => import("./pages/reports/CobitGovernanceReportPage"));
+const BcpTestReportPage = lazy(() => import("./pages/reports/BcpTestReportPage"));
+const PatchManagementReportPage = lazy(() => import("./pages/reports/PatchManagementReportPage"));
+const AssetInventoryReportPage = lazy(() => import("./pages/reports/AssetInventoryReportPage"));
+const SoarPlaybookReportPage = lazy(() => import("./pages/reports/SoarPlaybookReportPage"));
+const MemoryForensicsReportPage = lazy(() => import("./pages/reports/MemoryForensicsReportPage"));
+const PurpleTeamAtomicReportPage = lazy(() => import("./pages/reports/PurpleTeamAtomicReportPage"));
+const DetectionCoverageReportPage = lazy(() => import("./pages/reports/DetectionCoverageReportPage"));
+const CloudPentestReportPage = lazy(() => import("./pages/reports/CloudPentestReportPage"));
+const RedTeamPhishingReportPage = lazy(() => import("./pages/reports/RedTeamPhishingReportPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
-const CareerManagerPage = lazy(() => import("./pages/career/CareerManagerPage"));
-const CareerPublicPage = lazy(() => import("./pages/career/CareerPublicPage"));
 
 /* Portfolio (Security Operations) */
 const PortfolioIndex = lazy(() => import("./pages/portfolio/PortfolioIndex"));
@@ -249,11 +261,7 @@ const App = () => (
                   {/* SOC Dashboard — fully static, public */}
                   <Route path="/soc" element={<SOCDashboardPage />} />
 
-                  {/* Career Manager — auth-gated; public recruiter view */}
-                  <Route path="/carreira" element={<RequireAuth requireOwner><CareerManagerPage /></RequireAuth>} />
-                  <Route path="/carreira/publico/:slug" element={<CareerPublicPage />} />
-
-                  {/* Reports — public, drafts persisted locally */}
+                  {/* Reports — public, in-memory only (drafts wiped on reload) */}
                   <Route path="/reports" element={<ReportsHubPage />} />
                   <Route path="/reports/stats" element={<ReportsStatsPage />} />
                   <Route path="/reports/rgpd-dpia/:draftId?" element={<RgpdDpiaReportPage />} />
@@ -284,6 +292,21 @@ const App = () => (
                   <Route path="/reports/web-app-pentest/:draftId?" element={<WebAppPentestReportPage />} />
                   <Route path="/reports/ad-pentest/:draftId?" element={<AdPentestReportPage />} />
                   <Route path="/reports/red-team-engagement/:draftId?" element={<RedTeamReportPage />} />
+
+                  {/* New report routes */}
+                  <Route path="/reports/rgpd-dpia-lite/:draftId?" element={<RgpdDpiaLiteReportPage />} />
+                  <Route path="/reports/iso27001-management-review/:draftId?" element={<Iso27001ManagementReviewReportPage />} />
+                  <Route path="/reports/external-audit-followup/:draftId?" element={<ExternalAuditFollowupReportPage />} />
+                  <Route path="/reports/cobit-governance-assessment/:draftId?" element={<CobitGovernanceReportPage />} />
+                  <Route path="/reports/bcp-test-report/:draftId?" element={<BcpTestReportPage />} />
+                  <Route path="/reports/patch-management/:draftId?" element={<PatchManagementReportPage />} />
+                  <Route path="/reports/asset-inventory/:draftId?" element={<AssetInventoryReportPage />} />
+                  <Route path="/reports/soar-playbook/:draftId?" element={<SoarPlaybookReportPage />} />
+                  <Route path="/reports/memory-forensics/:draftId?" element={<MemoryForensicsReportPage />} />
+                  <Route path="/reports/purple-team-atomic/:draftId?" element={<PurpleTeamAtomicReportPage />} />
+                  <Route path="/reports/detection-coverage/:draftId?" element={<DetectionCoverageReportPage />} />
+                  <Route path="/reports/cloud-pentest/:draftId?" element={<CloudPentestReportPage />} />
+                  <Route path="/reports/red-team-phishing/:draftId?" element={<RedTeamPhishingReportPage />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
