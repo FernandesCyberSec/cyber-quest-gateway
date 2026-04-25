@@ -102,12 +102,12 @@ export default function AuthPage() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-primary" />
-            <CardTitle className="text-xl">{t("Acesso ao Career Manager", "Career Manager access")}</CardTitle>
+            <CardTitle className="text-xl">{t("Acesso de administrador", "Administrator access")}</CardTitle>
           </div>
           <CardDescription>
             {t(
-              "O Career Manager guarda dados pessoais com proteção por utilizador. Os relatórios continuam acessíveis sem login em ",
-              "The Career Manager stores personal data with per-user protection. Reports remain accessible without login at ",
+              "Esta área é apenas para administração. Os relatórios continuam acessíveis sem login em ",
+              "This area is admin-only. Reports remain accessible without login at ",
             )}
             <Link to="/reports" className="text-primary underline">/reports</Link>.
           </CardDescription>

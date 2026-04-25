@@ -5,8 +5,7 @@ import { useAuth } from "@/shared/hooks/useAuth";
 import { useLang } from "@/contexts/LanguageContext";
 
 /**
- * The Career Manager is reserved for the project's developer.
- * Only this email is allowed to access protected routes.
+ * Owner-only routes are reserved for the project's developer.
  */
 const ALLOWED_EMAIL = "jpg.fernandes@gmail.com";
 
@@ -51,8 +50,8 @@ export function RequireAuth({ children, requireAdmin = false, requireOwner = fal
         <h1 className="text-xl font-semibold">{t("Acesso restrito", "Access restricted")}</h1>
         <p className="text-sm text-muted-foreground">
           {t(
-            "O Career Manager é exclusivo do autor do projecto.",
-            "The Career Manager is reserved for the project author.",
+            "Esta área é exclusiva do autor do projecto.",
+            "This area is reserved for the project author.",
           )}
         </p>
       </div>

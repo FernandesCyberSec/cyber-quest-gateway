@@ -1,13 +1,17 @@
 /**
- * Report drafts — local-first persistence (browser localStorage).
- * No authentication required. All data lives 100% on the user's device.
+ * Report drafts — IN-MEMORY ONLY (no persistence).
+ * Drafts live in a runtime array; they are wiped on page reload.
+ * Users must export to PDF (or copy template) to keep their work.
+ * No localStorage, no Supabase, no cookies — privacy-first.
  */
 
 export type ReportTemplate =
   | "rgpd_dpia"
+  | "rgpd_dpia_lite"
   | "iso27001_soa"
   | "iso27001_internal_audit"
   | "iso27001_risk_assessment"
+  | "iso27001_management_review"
   | "nis2_incident"
   | "nis2_risk_management"
   | "nis2_supply_chain"
@@ -17,21 +21,32 @@ export type ReportTemplate =
   | "nist_800_61_ir_plan"
   | "nist_privacy_framework"
   | "internal_audit"
+  | "external_audit_followup"
   | "cis_controls_assessment"
+  | "cobit_governance_assessment"
   | "bia"
+  | "bcp_test_report"
   | "incident_response"
   | "vulnerability_assessment"
   | "siem_engineering"
   | "soc_shift_handover"
+  | "patch_management_report"
   | "iam_access_review"
+  | "asset_inventory_report"
   | "threat_hunt"
   | "dfir_forensics"
   | "purple_team_exercise"
   | "detection_engineering"
+  | "soar_playbook_report"
+  | "memory_forensics_report"
+  | "purple_team_atomic_report"
+  | "detection_coverage_report"
   | "pentest_engagement"
   | "web_app_pentest"
   | "ad_pentest"
-  | "red_team_engagement";
+  | "red_team_engagement"
+  | "cloud_pentest_report"
+  | "red_team_phishing_campaign";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
@@ -42,27 +57,15 @@ export interface ReportDraft<T = Record<string, unknown>> {
   updated_at: string;
 }
 
-const STORAGE_KEY = "cyberstart.report_drafts.v1";
+// In-memory store. Cleared on every page reload — by design.
+let MEMORY: ReportDraft[] = [];
 
 function readAll(): ReportDraft[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+  return MEMORY;
 }
 
 function writeAll(rows: ReportDraft[]): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
-  } catch {
-    /* quota or privacy mode — ignore */
-  }
+  MEMORY = rows;
 }
 
 function newId(): string {
@@ -431,6 +434,129 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Operação completa: TI, ataque, deteção/resposta blue team, lições e métricas.",
     descEn: "Full operation: TI, attack, blue-team detection/response, lessons and metrics.",
     legal: "TIBER-EU Framework (ECB) · CBEST · MITRE ATT&CK",
+    category: "OffSec", subcategory: "Red Team",
+  },
+
+  // ============ NEW (Apr 2026) — extra templates per category ============
+  // GRC
+  {
+    key: "rgpd_dpia_lite", route: "/reports/rgpd-dpia-lite",
+    titlePt: "DPIA Light — Triagem de Risco RGPD",
+    titleEn: "DPIA Light — GDPR Risk Triage",
+    descPt: "Versão curta para tratamentos de risco médio: 9 perguntas-chave do CNIL/EDPB.",
+    descEn: "Short version for medium-risk processing: 9 key questions from CNIL/EDPB.",
+    legal: "RGPD Art. 35 · CNIL PIA · EDPB Guidelines 4/2019",
+    category: "GRC", subcategory: "RGPD",
+  },
+  {
+    key: "iso27001_management_review", route: "/reports/iso27001-management-review",
+    titlePt: "ISO 27001 — Revisão pela Gestão (cláusula 9.3)",
+    titleEn: "ISO 27001 — Management Review (clause 9.3)",
+    descPt: "Inputs/outputs obrigatórios da revisão pela gestão: KPIs, NCs, mudanças, recursos, decisões.",
+    descEn: "Mandatory management review inputs/outputs: KPIs, NCs, changes, resources, decisions.",
+    legal: "ISO/IEC 27001:2022 §9.3 · ISO/IEC 27003:2017",
+    category: "GRC", subcategory: "ISO 27001",
+  },
+  {
+    key: "external_audit_followup", route: "/reports/external-audit-followup",
+    titlePt: "Auditoria Externa — Plano de Acompanhamento",
+    titleEn: "External Audit — Follow-up Plan",
+    descPt: "Resposta formal a achados de auditor externo: causa-raiz, ações, owner, prazos, evidência.",
+    descEn: "Formal response to external auditor findings: root cause, actions, owner, deadlines, evidence.",
+    legal: "ISO 19011:2018 §6.7 · IIA IPPF 2500",
+    category: "GRC", subcategory: "Auditoria",
+  },
+  {
+    key: "cobit_governance_assessment", route: "/reports/cobit-governance-assessment",
+    titlePt: "COBIT 2019 — Avaliação de Governance",
+    titleEn: "COBIT 2019 — Governance Assessment",
+    descPt: "Avaliação dos 40 objetivos de governance/gestão (EDM, APO, BAI, DSS, MEA) com níveis de capacidade.",
+    descEn: "Assessment of 40 governance/management objectives (EDM, APO, BAI, DSS, MEA) with capability levels.",
+    legal: "ISACA COBIT 2019 · CMMI 2.0",
+    category: "GRC", subcategory: "Frameworks",
+  },
+  {
+    key: "bcp_test_report", route: "/reports/bcp-test-report",
+    titlePt: "BCP — Relatório de Teste de Continuidade",
+    titleEn: "BCP — Continuity Test Report",
+    descPt: "Resultado de tabletop/walkthrough/full-test do plano de continuidade de negócio (cenário, RTO/RPO real, lições).",
+    descEn: "Tabletop/walkthrough/full-test results for the BCP (scenario, actual RTO/RPO, lessons learned).",
+    legal: "ISO 22301:2019 §8.5 · NIST SP 800-84",
+    category: "GRC", subcategory: "BCM",
+  },
+  // SecOps
+  {
+    key: "patch_management_report", route: "/reports/patch-management",
+    titlePt: "Patch Management — Relatório Mensal de Conformidade",
+    titleEn: "Patch Management — Monthly Compliance Report",
+    descPt: "Cobertura de patching por sistema, SLA por criticidade (CVSS), exceções e backlog de vulnerabilidades.",
+    descEn: "Patching coverage per system, SLA by criticality (CVSS), exceptions and vulnerability backlog.",
+    legal: "NIST SP 800-40r4 · ISO 27001 A.8.8 · CIS Control 7",
+    category: "SecOps", subcategory: "Vulnerability Mgmt",
+  },
+  {
+    key: "asset_inventory_report", route: "/reports/asset-inventory",
+    titlePt: "Inventário de Ativos (Identify) — Relatório Trimestral",
+    titleEn: "Asset Inventory (Identify) — Quarterly Report",
+    descPt: "Inventário hardware/software/dados/serviços cloud, owner, criticidade e classificação (CIS 1+2).",
+    descEn: "Hardware/software/data/cloud-service inventory, owner, criticality and classification (CIS 1+2).",
+    legal: "CIS Controls v8.1 #1+#2 · NIST CSF ID.AM · ISO 27001 A.5.9",
+    category: "SecOps", subcategory: "Identity",
+  },
+  // BlueTeam
+  {
+    key: "soar_playbook_report", route: "/reports/soar-playbook",
+    titlePt: "SOAR — Catálogo e Métricas de Playbooks",
+    titleEn: "SOAR — Playbook Catalogue & Metrics",
+    descPt: "Inventário de playbooks (triggers, ações, MTTR, taxa de automação) e mapeamento ATT&CK/D3FEND.",
+    descEn: "Playbook inventory (triggers, actions, MTTR, automation rate) with ATT&CK/D3FEND mapping.",
+    legal: "MITRE D3FEND · NIST SP 800-61r2 · Gartner SOAR MQ",
+    category: "BlueTeam", subcategory: "Hunting",
+  },
+  {
+    key: "memory_forensics_report", route: "/reports/memory-forensics",
+    titlePt: "Forense de Memória (Volatility/Velociraptor)",
+    titleEn: "Memory Forensics (Volatility/Velociraptor)",
+    descPt: "Aquisição RAM, plugins (pslist, malfind, netscan), artefactos, IOCs e linha temporal forense.",
+    descEn: "RAM acquisition, plugins (pslist, malfind, netscan), artifacts, IOCs and forensic timeline.",
+    legal: "NIST SP 800-86 · ISO/IEC 27037 · SANS FOR508",
+    category: "BlueTeam", subcategory: "Forensics",
+  },
+  {
+    key: "purple_team_atomic_report", route: "/reports/purple-team-atomic",
+    titlePt: "Purple Team — Sessão Atomic Red Team / CALDERA",
+    titleEn: "Purple Team — Atomic Red Team / CALDERA Session",
+    descPt: "Execução de testes atómicos por técnica ATT&CK, evidência, deteção/prevenção e remediação.",
+    descEn: "Atomic test execution per ATT&CK technique, evidence, detection/prevention and remediation.",
+    legal: "Atomic Red Team · MITRE CALDERA · MITRE ATT&CK Evaluations",
+    category: "BlueTeam", subcategory: "Purple",
+  },
+  {
+    key: "detection_coverage_report", route: "/reports/detection-coverage",
+    titlePt: "Cobertura de Deteções — ATT&CK Navigator",
+    titleEn: "Detection Coverage — ATT&CK Navigator",
+    descPt: "Mapa de cobertura por tática/técnica ATT&CK, lacunas críticas e plano de novas deteções.",
+    descEn: "Coverage map per ATT&CK tactic/technique, critical gaps and new-detection plan.",
+    legal: "MITRE ATT&CK Navigator · DeTT&CT · Sigma",
+    category: "BlueTeam", subcategory: "Detection",
+  },
+  // OffSec
+  {
+    key: "cloud_pentest_report", route: "/reports/cloud-pentest",
+    titlePt: "Cloud Pentest (AWS/Azure/GCP)",
+    titleEn: "Cloud Pentest (AWS/Azure/GCP)",
+    descPt: "Avaliação de IAM, exposição pública, Lambda/Functions, S3/Blob, KMS e privilege escalation cloud.",
+    descEn: "IAM, public exposure, Lambda/Functions, S3/Blob, KMS and cloud privilege-escalation assessment.",
+    legal: "OWASP Cloud-Native Top 10 · MITRE ATT&CK Cloud · CIS Cloud Benchmarks",
+    category: "OffSec", subcategory: "Pentest",
+  },
+  {
+    key: "red_team_phishing_campaign", route: "/reports/red-team-phishing",
+    titlePt: "Red Team — Campanha de Phishing Autorizada",
+    titleEn: "Red Team — Authorized Phishing Campaign",
+    descPt: "Pretexto, alvos (com autorização escrita RH/Legal), métricas (CTR, submit, report), formação subsequente.",
+    descEn: "Pretext, targets (with HR/Legal written authorization), metrics (CTR, submit, report), follow-up training.",
+    legal: "Lei 109/2009 (autorização) · ENISA Phishing GP · NIST SP 800-50",
     category: "OffSec", subcategory: "Red Team",
   },
 ];
