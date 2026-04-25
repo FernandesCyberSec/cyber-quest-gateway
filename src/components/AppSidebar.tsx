@@ -1,4 +1,4 @@
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, UserCog } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
@@ -53,49 +53,13 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarContent style={{ minHeight: 480 }}>
-        {/* Logo */}
-        <div className="p-4 border-b border-sidebar-border" style={{ minHeight: 64 }}>
-          {!collapsed ? (
-            <div className="flex items-center gap-2">
-              <img src="/icons/icon-192.webp" alt="CyberStart" width={28} height={28} className="h-7 w-7 rounded-lg" loading="lazy" decoding="async" />
-              <div>
-                <div className="text-sm font-bold text-gradient-cyber leading-tight">CyberStart</div>
-                <div className="text-[10px] text-muted-foreground font-medium tracking-wider uppercase">Student</div>
-              </div>
-            </div>
-          ) : (
-            <div className="flex justify-center">
-              <img src="/icons/icon-192.webp" alt="CyberStart" width={28} height={28} className="h-7 w-7 rounded-lg" loading="lazy" decoding="async" />
-            </div>
-          )}
-        </div>
-
-        {/* Career Manager — standalone group above Principal */}
-        <SidebarGroup>
-          {!collapsed && (
-            <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
-              {t("Carreira", "Career")}
-            </SidebarGroupLabel>
-          )}
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <NavLink
-                    to="/carreira"
-                    onMouseEnter={() => prefetchRoute("/carreira")}
-                    onFocus={() => prefetchRoute("/carreira")}
-                    className="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors duration-150"
-                    activeClassName="bg-primary/10 text-primary border-l-2 border-primary"
-                  >
-                    <UserCog className="h-4 w-4 shrink-0" />
-                    {!collapsed && <span>Career Manager</span>}
-                  </NavLink>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {/* Header (logo removed per user request) */}
+        {!collapsed && (
+          <div className="p-4 border-b border-sidebar-border" style={{ minHeight: 56 }}>
+            <div className="text-sm font-bold text-gradient-cyber leading-tight">CyberStart</div>
+            <div className="text-[10px] text-muted-foreground font-medium tracking-wider uppercase">Student</div>
+          </div>
+        )}
 
         {/* Primary navigation (always visible) */}
         <SidebarGroup>
