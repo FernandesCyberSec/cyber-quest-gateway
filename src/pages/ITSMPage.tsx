@@ -369,17 +369,18 @@ export default function ITSMPage() {
         <TabsContent value="tools" className="mt-6">
           <div className="grid gap-4 md:grid-cols-2">
             {ITSM_TOOLS.map((tool) => (
-              <Card key={tool.name}>
+              <Card key={tool.name} className="flex flex-col">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
                     <CardTitle className="text-base">{tool.name}</CardTitle>
                     <Badge variant="outline" className="text-[10px]">{tool.license}</Badge>
                   </div>
-                  <CardDescription className="text-xs">
+                  <p className="text-[10px] font-mono text-primary/80 mt-1">{tool.stack}</p>
+                  <CardDescription className="text-xs leading-relaxed pt-1">
                     {lang === "pt" ? tool.descPt : tool.descEn}
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-3 pt-0">
+                <CardContent className="space-y-3 pt-0 flex-1 flex flex-col">
                   <ul className="space-y-1.5">
                     {tool.highlights.map((h, i) => (
                       <li key={i} className="text-xs text-muted-foreground flex items-start gap-2">
@@ -388,11 +389,15 @@ export default function ITSMPage() {
                       </li>
                     ))}
                   </ul>
+                  <div className="rounded-md border border-border bg-muted/30 p-2.5 text-[11px] text-muted-foreground">
+                    <span className="font-semibold text-foreground">{t("Casos de uso típicos: ", "Typical use cases: ")}</span>
+                    {lang === "pt" ? tool.useCasesPt : tool.useCasesEn}
+                  </div>
                   <a
                     href={tool.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline mt-auto"
                   >
                     <ExternalLink className="h-3 w-3" />
                     {t("Ver site oficial", "View official site")}
