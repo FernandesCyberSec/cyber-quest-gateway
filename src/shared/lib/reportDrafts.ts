@@ -46,7 +46,78 @@ export type ReportTemplate =
   | "ad_pentest"
   | "red_team_engagement"
   | "cloud_pentest_report"
-  | "red_team_phishing_campaign";
+  | "red_team_phishing_campaign"
+  // Orphan keys (Apr 2026 batch)
+  | "audit_plan_annual"
+  | "audit_it_general_controls"
+  | "audit_supplier_thirdparty"
+  | "audit_workpapers"
+  | "bcm_crisis_communication"
+  | "bcm_drp_strategy"
+  | "bcm_supply_chain_continuity"
+  | "bcm_tabletop_exercise"
+  | "framework_dora_assessment"
+  | "forensics_cloud"
+  | "forensics_disk_image"
+  | "forensics_mobile"
+  | "forensics_network_pcap"
+  | "hunt_anomaly_baseline"
+  | "hunt_cti_pivot"
+  | "hunt_hypothesis_driven"
+  | "hunt_ttp_based"
+  | "iam_jml_audit"
+  | "iam_mfa_coverage"
+  | "iam_privileged_access_review"
+  | "iam_segregation_of_duties"
+  | "ir_business_email_compromise"
+  | "ir_data_breach"
+  | "ir_insider_threat"
+  | "ir_post_incident_review"
+  | "ir_ransomware_playbook"
+  | "iso27001_competence_awareness"
+  | "iso27001_context_leadership"
+  | "iso27001_continual_improvement"
+  | "iso27001_nonconformity_capa"
+  | "framework_iso27017_cloud"
+  | "framework_mitre_attack_navigator"
+  | "nis2_24h_early_warning"
+  | "nis2_governance_accountability"
+  | "nis2_register_essential_entities"
+  | "nis2_compliance_self_assessment"
+  | "nist_800_171_assessment"
+  | "nist_csf_profile_target"
+  | "nist_ssdf_assessment"
+  | "nist_zero_trust"
+  | "framework_pci_dss_v4"
+  | "pentest_api_owasp"
+  | "pentest_internal_network"
+  | "pentest_iot_ot"
+  | "pentest_mobile_owasp_mas"
+  | "purple_assumed_breach"
+  | "purple_detection_validation_continuous"
+  | "purple_metrics_program"
+  | "purple_post_engagement_remediation"
+  | "redteam_full_chain_executive"
+  | "redteam_data_exfiltration"
+  | "redteam_initial_access_campaign"
+  | "redteam_lateral_movement"
+  | "redteam_persistence_evasion"
+  | "redteam_physical_social"
+  | "siem_log_source_onboarding"
+  | "soc_monthly_report"
+  | "soc_alert_triage_quality"
+  | "soc_use_case_catalogue"
+  | "vm_container_image"
+  | "vm_scan_report_external"
+  | "vm_program_kpis"
+  | "vm_pen_test_retest"
+  // ITSM
+  | "itsm_incident_report"
+  | "itsm_problem_report"
+  | "itsm_change_rfc"
+  | "itsm_sla_report"
+  | "itsm_service_catalogue"
+  | "itsm_cmdb_audit";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
@@ -174,7 +245,7 @@ export const REPORT_TEMPLATES: Array<{
   titlePt: string; titleEn: string;
   descPt: string; descEn: string;
   legal: string;
-  category: "GRC" | "SecOps" | "BlueTeam" | "OffSec";
+  category: "GRC" | "SecOps" | "BlueTeam" | "OffSec" | "ITSM";
   subcategory: string;
 }> = [
   // ============ GRC ============
