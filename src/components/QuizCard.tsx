@@ -42,7 +42,7 @@ function validateQuestion(q: unknown): q is QuizQuestion {
   );
 }
 
-export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 20 }: QuizCardProps) {
+export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 40 }: QuizCardProps) {
   const { t } = useLang();
   const [allQuestions, setAllQuestions] = useState<QuizQuestion[]>(inlineQuestions || []);
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);
