@@ -1,4 +1,4 @@
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
@@ -29,6 +29,7 @@ export function AppSidebar() {
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },
     { title: "OSINT", url: "/osint-center", icon: Search },
     { title: t("Relatórios", "Reports"), url: "/reports", icon: FileText },
+    { title: t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management"), url: "/itsm", icon: Settings2 },
   ];
 
   // "Recursos" — Cursos, Certificações, Ferramentas Gratuitas

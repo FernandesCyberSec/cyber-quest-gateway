@@ -12,10 +12,11 @@ const categoryStyle = {
   SecOps: { icon: Shield, cls: "border-warning/30 bg-warning/5 text-warning" },
   BlueTeam: { icon: Search, cls: "border-accent/30 bg-accent/5 text-accent" },
   OffSec: { icon: Bug, cls: "border-destructive/30 bg-destructive/5 text-destructive" },
+  ITSM: { icon: ClipboardCheck, cls: "border-sky-500/30 bg-sky-500/5 text-sky-400" },
 } as const;
 
 type Category = keyof typeof categoryStyle;
-const CATEGORIES: Category[] = ["GRC", "SecOps", "BlueTeam", "OffSec"];
+const CATEGORIES: Category[] = ["GRC", "ITSM", "SecOps", "BlueTeam", "OffSec"];
 
 export default function ReportsHubPage() {
   const { t, lang } = useLang();
@@ -34,12 +35,8 @@ export default function ReportsHubPage() {
     });
   }, []);
 
-  // All sub-categories open by default
-  const [openKey, setOpenKey] = useState<Record<string, boolean>>(() => {
-    const init: Record<string, boolean> = {};
-    groups.forEach((g) => g.subs.forEach(([sub]) => (init[`${g.cat}::${sub}`] = true)));
-    return init;
-  });
+  // All sub-categories COLLAPSED by default (per user request)
+  const [openKey, setOpenKey] = useState<Record<string, boolean>>({});
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">

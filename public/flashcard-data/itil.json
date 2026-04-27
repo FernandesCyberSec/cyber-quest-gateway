@@ -1,0 +1,12 @@
+[
+  { "front": "O que é ITIL 4?", "back": "Framework de boas práticas para Gestão de Serviços de TI (ITSM) publicado pela AXELOS/PeopleCert. Foca-se em co-criação de valor através de Service Value System (SVS)." },
+  { "front": "O que é o Service Value System (SVS)?", "back": "Modelo central do ITIL 4 que mostra como componentes (princípios, governance, SVC, práticas, melhoria) trabalham juntos para co-criar valor." },
+  { "front": "Quais são os 7 princípios orientadores do ITIL 4?", "back": "1) Focus on value; 2) Start where you are; 3) Progress iteratively with feedback; 4) Collaborate and promote visibility; 5) Think and work holistically; 6) Keep it simple and practical; 7) Optimize and automate." },
+  { "front": "O que é o Service Value Chain (SVC)?", "back": "Modelo operacional com 6 atividades: Plan, Improve, Engage, Design & Transition, Obtain/Build, Deliver & Support." },
+  { "front": "Quantas práticas tem o ITIL 4?", "back": "34 práticas, divididas em: General Management (14), Service Management (17), Technical Management (3)." },
+  { "front": "O que é Incident Management (ITIL 4)?", "back": "Prática para minimizar o impacto negativo dos incidentes restaurando a operação normal do serviço o mais rapidamente possível." },
+  { "front": "O que é Problem Management?", "back": "Prática para reduzir a probabilidade e impacto de incidentes, identificando causas-raiz e gerindo workarounds e known errors." },
+  { "front": "O que é Change Enablement (Change Management)?", "back": "Prática para maximizar o número de alterações bem-sucedidas a serviços, garantindo avaliação adequada de risco e autorização." },
+  { "front": "O que é Service Request Management?", "back": "Prática para suportar a qualidade acordada de um serviço, tratando pedidos de serviço pré-definidos e iniciados pelo utilizador (ex: novo equipamento, reset de password)." },
+  { "front": "O que é Continual Improvement?", "back": "Prática para alinhar serviços com necessidades de negócio em mudança, identificando e melhorando oportunidades em todos os níveis." }
+]

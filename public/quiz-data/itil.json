@@ -1,0 +1,32 @@
+[
+  {
+    "question": "Quantos princípios orientadores tem o ITIL 4?",
+    "options": ["4", "5", "7", "9"],
+    "correct": 2,
+    "explanation": "O ITIL 4 define 7 princípios orientadores (guiding principles): Focus on value, Start where you are, Progress iteratively with feedback, Collaborate, Think holistically, Keep it simple, Optimize and automate."
+  },
+  {
+    "question": "Quais são as 4 dimensões da gestão de serviços no ITIL 4?",
+    "options": ["Pessoas, Processos, Tecnologia, Dados", "Organizations & People, Information & Technology, Partners & Suppliers, Value Streams & Processes", "Plan, Do, Check, Act", "Strategy, Design, Transition, Operation"],
+    "correct": 1,
+    "explanation": "ITIL 4 estrutura-se em 4 dimensões para uma abordagem holística da gestão de serviços."
+  },
+  {
+    "question": "Qual é o objetivo principal do Change Enablement?",
+    "options": ["Bloquear todas as alterações", "Maximizar o número de alterações bem-sucedidas com avaliação de risco adequada", "Implementar alterações sem aprovação", "Substituir Incident Management"],
+    "correct": 1,
+    "explanation": "Change Enablement equilibra agilidade com controlo de risco, autorizando e revendo alterações para maximizar o sucesso."
+  },
+  {
+    "question": "O que é o Service Value Chain (SVC)?",
+    "options": ["Uma ferramenta de monitorização", "Um modelo operacional com 6 atividades de criação de valor", "Um tipo de SLA", "A norma certificável do ITIL"],
+    "correct": 1,
+    "explanation": "SVC é o modelo operacional do ITIL 4 com 6 atividades: Plan, Improve, Engage, Design & Transition, Obtain/Build, Deliver & Support."
+  },
+  {
+    "question": "Quantas práticas (practices) o ITIL 4 define?",
+    "options": ["10", "26", "34", "40"],
+    "correct": 2,
+    "explanation": "ITIL 4 tem 34 práticas: 14 General Management, 17 Service Management, 3 Technical Management."
+  }
+]

@@ -74,6 +74,76 @@ const DetectionCoverageReportPage = lazy(() => import("./pages/reports/Detection
 const CloudPentestReportPage = lazy(() => import("./pages/reports/CloudPentestReportPage"));
 const RedTeamPhishingReportPage = lazy(() => import("./pages/reports/RedTeamPhishingReportPage"));
 
+const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
+const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
+const AuditSupplierReportPage = lazy(() => import("./pages/reports/AuditSupplierReportPage"));
+const AuditWorkpapersReportPage = lazy(() => import("./pages/reports/AuditWorkpapersReportPage"));
+const BcmCrisisCommsReportPage = lazy(() => import("./pages/reports/BcmCrisisCommsReportPage"));
+const BcmDrpStrategyReportPage = lazy(() => import("./pages/reports/BcmDrpStrategyReportPage"));
+const BcmSupplyChainReportPage = lazy(() => import("./pages/reports/BcmSupplyChainReportPage"));
+const BcmTabletopReportPage = lazy(() => import("./pages/reports/BcmTabletopReportPage"));
+const DoraAssessmentReportPage = lazy(() => import("./pages/reports/DoraAssessmentReportPage"));
+const ForensicsCloudReportPage = lazy(() => import("./pages/reports/ForensicsCloudReportPage"));
+const ForensicsDiskReportPage = lazy(() => import("./pages/reports/ForensicsDiskReportPage"));
+const ForensicsMobileReportPage = lazy(() => import("./pages/reports/ForensicsMobileReportPage"));
+const ForensicsNetworkReportPage = lazy(() => import("./pages/reports/ForensicsNetworkReportPage"));
+const HuntAnomalyReportPage = lazy(() => import("./pages/reports/HuntAnomalyReportPage"));
+const HuntCtiReportPage = lazy(() => import("./pages/reports/HuntCtiReportPage"));
+const HuntHypothesisReportPage = lazy(() => import("./pages/reports/HuntHypothesisReportPage"));
+const HuntTtpReportPage = lazy(() => import("./pages/reports/HuntTtpReportPage"));
+const IamJmlReportPage = lazy(() => import("./pages/reports/IamJmlReportPage"));
+const IamMfaReportPage = lazy(() => import("./pages/reports/IamMfaReportPage"));
+const IamPamReportPage = lazy(() => import("./pages/reports/IamPamReportPage"));
+const IamSodReportPage = lazy(() => import("./pages/reports/IamSodReportPage"));
+const IrBecReportPage = lazy(() => import("./pages/reports/IrBecReportPage"));
+const IrDataBreachReportPage = lazy(() => import("./pages/reports/IrDataBreachReportPage"));
+const IrInsiderReportPage = lazy(() => import("./pages/reports/IrInsiderReportPage"));
+const IrPostIncidentReviewReportPage = lazy(() => import("./pages/reports/IrPostIncidentReviewReportPage"));
+const IrRansomwareReportPage = lazy(() => import("./pages/reports/IrRansomwareReportPage"));
+const Iso27001CompetenceReportPage = lazy(() => import("./pages/reports/Iso27001CompetenceReportPage"));
+const Iso27001ContextLeadershipReportPage = lazy(() => import("./pages/reports/Iso27001ContextLeadershipReportPage"));
+const Iso27001ContinualImprovementReportPage = lazy(() => import("./pages/reports/Iso27001ContinualImprovementReportPage"));
+const Iso27001NonconformityReportPage = lazy(() => import("./pages/reports/Iso27001NonconformityReportPage"));
+const Iso27017CloudReportPage = lazy(() => import("./pages/reports/Iso27017CloudReportPage"));
+const MitreAttackCoverageReportPage = lazy(() => import("./pages/reports/MitreAttackCoverageReportPage"));
+const Nis2EarlyWarningReportPage = lazy(() => import("./pages/reports/Nis2EarlyWarningReportPage"));
+const Nis2GovernanceReportPage = lazy(() => import("./pages/reports/Nis2GovernanceReportPage"));
+const Nis2RegistrationReportPage = lazy(() => import("./pages/reports/Nis2RegistrationReportPage"));
+const Nis2SelfAssessmentReportPage = lazy(() => import("./pages/reports/Nis2SelfAssessmentReportPage"));
+const Nist800171ReportPage = lazy(() => import("./pages/reports/Nist800171ReportPage"));
+const NistCsfProfileReportPage = lazy(() => import("./pages/reports/NistCsfProfileReportPage"));
+const NistSsdfReportPage = lazy(() => import("./pages/reports/NistSsdfReportPage"));
+const NistZeroTrustReportPage = lazy(() => import("./pages/reports/NistZeroTrustReportPage"));
+const PciDssV4ReportPage = lazy(() => import("./pages/reports/PciDssV4ReportPage"));
+const PentestApiReportPage = lazy(() => import("./pages/reports/PentestApiReportPage"));
+const PentestInternalReportPage = lazy(() => import("./pages/reports/PentestInternalReportPage"));
+const PentestIotOtReportPage = lazy(() => import("./pages/reports/PentestIotOtReportPage"));
+const PentestMobileReportPage = lazy(() => import("./pages/reports/PentestMobileReportPage"));
+const PurpleAssumedBreachReportPage = lazy(() => import("./pages/reports/PurpleAssumedBreachReportPage"));
+const PurpleContinuousReportPage = lazy(() => import("./pages/reports/PurpleContinuousReportPage"));
+const PurpleMetricsReportPage = lazy(() => import("./pages/reports/PurpleMetricsReportPage"));
+const PurpleRemediationReportPage = lazy(() => import("./pages/reports/PurpleRemediationReportPage"));
+const RedExecutiveReportPage = lazy(() => import("./pages/reports/RedExecutiveReportPage"));
+const RedExfilReportPage = lazy(() => import("./pages/reports/RedExfilReportPage"));
+const RedInitialAccessReportPage = lazy(() => import("./pages/reports/RedInitialAccessReportPage"));
+const RedLateralReportPage = lazy(() => import("./pages/reports/RedLateralReportPage"));
+const RedPersistenceReportPage = lazy(() => import("./pages/reports/RedPersistenceReportPage"));
+const RedPhysicalReportPage = lazy(() => import("./pages/reports/RedPhysicalReportPage"));
+const SiemOnboardingReportPage = lazy(() => import("./pages/reports/SiemOnboardingReportPage"));
+const SocMonthlyReportPage = lazy(() => import("./pages/reports/SocMonthlyReportPage"));
+const SocTriageQualityReportPage = lazy(() => import("./pages/reports/SocTriageQualityReportPage"));
+const SocUseCaseCatalogueReportPage = lazy(() => import("./pages/reports/SocUseCaseCatalogueReportPage"));
+const VmContainerReportPage = lazy(() => import("./pages/reports/VmContainerReportPage"));
+const VmExternalScanReportPage = lazy(() => import("./pages/reports/VmExternalScanReportPage"));
+const VmProgramReportPage = lazy(() => import("./pages/reports/VmProgramReportPage"));
+const VmRetestReportPage = lazy(() => import("./pages/reports/VmRetestReportPage"));const ItsmIncidentReportPage = lazy(() => import("./pages/reports/ItsmIncidentReportPage"));
+const ItsmProblemReportPage = lazy(() => import("./pages/reports/ItsmProblemReportPage"));
+const ItsmChangeRfcReportPage = lazy(() => import("./pages/reports/ItsmChangeRfcReportPage"));
+const ItsmSlaReportPage = lazy(() => import("./pages/reports/ItsmSlaReportPage"));
+const ItsmServiceCatalogueReportPage = lazy(() => import("./pages/reports/ItsmServiceCatalogueReportPage"));
+const ItsmCmdbAuditReportPage = lazy(() => import("./pages/reports/ItsmCmdbAuditReportPage"));
+const ITSMPage = lazy(() => import("./pages/ITSMPage"));
+
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
 
@@ -307,6 +377,76 @@ const App = () => (
                   <Route path="/reports/detection-coverage/:draftId?" element={<DetectionCoverageReportPage />} />
                   <Route path="/reports/cloud-pentest/:draftId?" element={<CloudPentestReportPage />} />
                   <Route path="/reports/red-team-phishing/:draftId?" element={<RedTeamPhishingReportPage />} />
+
+                  <Route path="/reports/audit-plan-annual/:draftId?" element={<AuditAnnualPlanReportPage />} />
+                  <Route path="/reports/audit-it-general-controls/:draftId?" element={<AuditItgcReportPage />} />
+                  <Route path="/reports/audit-supplier-thirdparty/:draftId?" element={<AuditSupplierReportPage />} />
+                  <Route path="/reports/audit-workpapers/:draftId?" element={<AuditWorkpapersReportPage />} />
+                  <Route path="/reports/bcm-crisis-communication/:draftId?" element={<BcmCrisisCommsReportPage />} />
+                  <Route path="/reports/bcm-drp-strategy/:draftId?" element={<BcmDrpStrategyReportPage />} />
+                  <Route path="/reports/bcm-supply-chain-continuity/:draftId?" element={<BcmSupplyChainReportPage />} />
+                  <Route path="/reports/bcm-tabletop-exercise/:draftId?" element={<BcmTabletopReportPage />} />
+                  <Route path="/reports/dora-assessment/:draftId?" element={<DoraAssessmentReportPage />} />
+                  <Route path="/reports/forensics-cloud/:draftId?" element={<ForensicsCloudReportPage />} />
+                  <Route path="/reports/forensics-disk-image/:draftId?" element={<ForensicsDiskReportPage />} />
+                  <Route path="/reports/forensics-mobile/:draftId?" element={<ForensicsMobileReportPage />} />
+                  <Route path="/reports/forensics-network-pcap/:draftId?" element={<ForensicsNetworkReportPage />} />
+                  <Route path="/reports/hunt-anomaly-baseline/:draftId?" element={<HuntAnomalyReportPage />} />
+                  <Route path="/reports/hunt-cti-pivot/:draftId?" element={<HuntCtiReportPage />} />
+                  <Route path="/reports/hunt-hypothesis-driven/:draftId?" element={<HuntHypothesisReportPage />} />
+                  <Route path="/reports/hunt-ttp-based/:draftId?" element={<HuntTtpReportPage />} />
+                  <Route path="/reports/iam-jml-audit/:draftId?" element={<IamJmlReportPage />} />
+                  <Route path="/reports/iam-mfa-coverage/:draftId?" element={<IamMfaReportPage />} />
+                  <Route path="/reports/iam-privileged-access-review/:draftId?" element={<IamPamReportPage />} />
+                  <Route path="/reports/iam-segregation-of-duties/:draftId?" element={<IamSodReportPage />} />
+                  <Route path="/reports/ir-business-email-compromise/:draftId?" element={<IrBecReportPage />} />
+                  <Route path="/reports/ir-data-breach/:draftId?" element={<IrDataBreachReportPage />} />
+                  <Route path="/reports/ir-insider-threat/:draftId?" element={<IrInsiderReportPage />} />
+                  <Route path="/reports/ir-post-incident-review/:draftId?" element={<IrPostIncidentReviewReportPage />} />
+                  <Route path="/reports/ir-ransomware-playbook/:draftId?" element={<IrRansomwareReportPage />} />
+                  <Route path="/reports/iso27001-competence-awareness/:draftId?" element={<Iso27001CompetenceReportPage />} />
+                  <Route path="/reports/iso27001-context-leadership/:draftId?" element={<Iso27001ContextLeadershipReportPage />} />
+                  <Route path="/reports/iso27001-continual-improvement/:draftId?" element={<Iso27001ContinualImprovementReportPage />} />
+                  <Route path="/reports/iso27001-nonconformity-capa/:draftId?" element={<Iso27001NonconformityReportPage />} />
+                  <Route path="/reports/iso27017-cloud/:draftId?" element={<Iso27017CloudReportPage />} />
+                  <Route path="/reports/mitre-attack-coverage/:draftId?" element={<MitreAttackCoverageReportPage />} />
+                  <Route path="/reports/nis2-24h-early-warning/:draftId?" element={<Nis2EarlyWarningReportPage />} />
+                  <Route path="/reports/nis2-governance-accountability/:draftId?" element={<Nis2GovernanceReportPage />} />
+                  <Route path="/reports/nis2-register-essential-entities/:draftId?" element={<Nis2RegistrationReportPage />} />
+                  <Route path="/reports/nis2-compliance-self-assessment/:draftId?" element={<Nis2SelfAssessmentReportPage />} />
+                  <Route path="/reports/nist-800-171-assessment/:draftId?" element={<Nist800171ReportPage />} />
+                  <Route path="/reports/nist-csf-profile-target/:draftId?" element={<NistCsfProfileReportPage />} />
+                  <Route path="/reports/nist-ssdf-assessment/:draftId?" element={<NistSsdfReportPage />} />
+                  <Route path="/reports/nist-zero-trust/:draftId?" element={<NistZeroTrustReportPage />} />
+                  <Route path="/reports/pci-dss-v4/:draftId?" element={<PciDssV4ReportPage />} />
+                  <Route path="/reports/pentest-api-owasp/:draftId?" element={<PentestApiReportPage />} />
+                  <Route path="/reports/pentest-internal-network/:draftId?" element={<PentestInternalReportPage />} />
+                  <Route path="/reports/pentest-iot-ot/:draftId?" element={<PentestIotOtReportPage />} />
+                  <Route path="/reports/pentest-mobile-owasp-mas/:draftId?" element={<PentestMobileReportPage />} />
+                  <Route path="/reports/purple-assumed-breach/:draftId?" element={<PurpleAssumedBreachReportPage />} />
+                  <Route path="/reports/purple-detection-validation-continuous/:draftId?" element={<PurpleContinuousReportPage />} />
+                  <Route path="/reports/purple-metrics-program/:draftId?" element={<PurpleMetricsReportPage />} />
+                  <Route path="/reports/purple-post-engagement-remediation/:draftId?" element={<PurpleRemediationReportPage />} />
+                  <Route path="/reports/red-full-chain-executive/:draftId?" element={<RedExecutiveReportPage />} />
+                  <Route path="/reports/red-data-exfiltration/:draftId?" element={<RedExfilReportPage />} />
+                  <Route path="/reports/red-initial-access-campaign/:draftId?" element={<RedInitialAccessReportPage />} />
+                  <Route path="/reports/red-lateral-movement/:draftId?" element={<RedLateralReportPage />} />
+                  <Route path="/reports/red-persistence-evasion/:draftId?" element={<RedPersistenceReportPage />} />
+                  <Route path="/reports/red-physical-social/:draftId?" element={<RedPhysicalReportPage />} />
+                  <Route path="/reports/siem-log-source-onboarding/:draftId?" element={<SiemOnboardingReportPage />} />
+                  <Route path="/reports/soc-monthly-report/:draftId?" element={<SocMonthlyReportPage />} />
+                  <Route path="/reports/soc-alert-triage-quality/:draftId?" element={<SocTriageQualityReportPage />} />
+                  <Route path="/reports/soc-use-case-catalogue/:draftId?" element={<SocUseCaseCatalogueReportPage />} />
+                  <Route path="/reports/vm-container-image/:draftId?" element={<VmContainerReportPage />} />
+                  <Route path="/reports/vm-scan-report-external/:draftId?" element={<VmExternalScanReportPage />} />
+                  <Route path="/reports/vm-program-kpis/:draftId?" element={<VmProgramReportPage />} />
+                  <Route path="/reports/vm-pen-test-retest/:draftId?" element={<VmRetestReportPage />} />                  <Route path="/itsm" element={<ITSMPage />} />
+                  <Route path="/reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
+                  <Route path="/reports/itsm-problem/:draftId?" element={<ItsmProblemReportPage />} />
+                  <Route path="/reports/itsm-change/:draftId?" element={<ItsmChangeRfcReportPage />} />
+                  <Route path="/reports/itsm-sla/:draftId?" element={<ItsmSlaReportPage />} />
+                  <Route path="/reports/itsm-service-catalogue/:draftId?" element={<ItsmServiceCatalogueReportPage />} />
+                  <Route path="/reports/itsm-cmdb-audit/:draftId?" element={<ItsmCmdbAuditReportPage />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>

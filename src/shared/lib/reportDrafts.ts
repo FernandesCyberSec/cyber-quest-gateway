@@ -46,7 +46,78 @@ export type ReportTemplate =
   | "ad_pentest"
   | "red_team_engagement"
   | "cloud_pentest_report"
-  | "red_team_phishing_campaign";
+  | "red_team_phishing_campaign"
+  // Orphan keys (Apr 2026 batch)
+  | "audit_plan_annual"
+  | "audit_it_general_controls"
+  | "audit_supplier_thirdparty"
+  | "audit_workpapers"
+  | "bcm_crisis_communication"
+  | "bcm_drp_strategy"
+  | "bcm_supply_chain_continuity"
+  | "bcm_tabletop_exercise"
+  | "framework_dora_assessment"
+  | "forensics_cloud"
+  | "forensics_disk_image"
+  | "forensics_mobile"
+  | "forensics_network_pcap"
+  | "hunt_anomaly_baseline"
+  | "hunt_cti_pivot"
+  | "hunt_hypothesis_driven"
+  | "hunt_ttp_based"
+  | "iam_jml_audit"
+  | "iam_mfa_coverage"
+  | "iam_privileged_access_review"
+  | "iam_segregation_of_duties"
+  | "ir_business_email_compromise"
+  | "ir_data_breach"
+  | "ir_insider_threat"
+  | "ir_post_incident_review"
+  | "ir_ransomware_playbook"
+  | "iso27001_competence_awareness"
+  | "iso27001_context_leadership"
+  | "iso27001_continual_improvement"
+  | "iso27001_nonconformity_capa"
+  | "framework_iso27017_cloud"
+  | "framework_mitre_attack_navigator"
+  | "nis2_24h_early_warning"
+  | "nis2_governance_accountability"
+  | "nis2_register_essential_entities"
+  | "nis2_compliance_self_assessment"
+  | "nist_800_171_assessment"
+  | "nist_csf_profile_target"
+  | "nist_ssdf_assessment"
+  | "nist_zero_trust"
+  | "framework_pci_dss_v4"
+  | "pentest_api_owasp"
+  | "pentest_internal_network"
+  | "pentest_iot_ot"
+  | "pentest_mobile_owasp_mas"
+  | "purple_assumed_breach"
+  | "purple_detection_validation_continuous"
+  | "purple_metrics_program"
+  | "purple_post_engagement_remediation"
+  | "redteam_full_chain_executive"
+  | "redteam_data_exfiltration"
+  | "redteam_initial_access_campaign"
+  | "redteam_lateral_movement"
+  | "redteam_persistence_evasion"
+  | "redteam_physical_social"
+  | "siem_log_source_onboarding"
+  | "soc_monthly_report"
+  | "soc_alert_triage_quality"
+  | "soc_use_case_catalogue"
+  | "vm_container_image"
+  | "vm_scan_report_external"
+  | "vm_program_kpis"
+  | "vm_pen_test_retest"
+  // ITSM
+  | "itsm_incident_report"
+  | "itsm_problem_report"
+  | "itsm_change_rfc"
+  | "itsm_sla_report"
+  | "itsm_service_catalogue"
+  | "itsm_cmdb_audit";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
@@ -174,7 +245,7 @@ export const REPORT_TEMPLATES: Array<{
   titlePt: string; titleEn: string;
   descPt: string; descEn: string;
   legal: string;
-  category: "GRC" | "SecOps" | "BlueTeam" | "OffSec";
+  category: "GRC" | "SecOps" | "BlueTeam" | "OffSec" | "ITSM";
   subcategory: string;
 }> = [
   // ============ GRC ============
@@ -558,5 +629,626 @@ export const REPORT_TEMPLATES: Array<{
     descEn: "Pretext, targets (with HR/Legal written authorization), metrics (CTR, submit, report), follow-up training.",
     legal: "Lei 109/2009 (autorização) · ENISA Phishing GP · NIST SP 800-50",
     category: "OffSec", subcategory: "Red Team",
+  },
+  {
+    key: "audit_plan_annual", route: "/reports/audit-plan-annual",
+    titlePt: "Plano Anual de Auditoria",
+    titleEn: "Annual Audit Plan",
+    descPt: "Plano Anual de Auditoria — modelo editável com instruções.",
+    descEn: "Annual Audit Plan — editable template with guidance.",
+    legal: "ISO 19011:2018 · IIA Standards 2010-2030",
+    category: "GRC", subcategory: "Auditoria",
+  },
+  {
+    key: "audit_it_general_controls", route: "/reports/audit-it-general-controls",
+    titlePt: "Auditoria ITGC — IT General Controls",
+    titleEn: "ITGC Audit — IT General Controls",
+    descPt: "Auditoria ITGC — IT General Controls — modelo editável com instruções.",
+    descEn: "ITGC Audit — IT General Controls — editable template with guidance.",
+    legal: "COBIT 2019 · COSO 2013 · SOX 404 · PCAOB AS 5",
+    category: "GRC", subcategory: "Auditoria",
+  },
+  {
+    key: "audit_supplier_thirdparty", route: "/reports/audit-supplier-thirdparty",
+    titlePt: "Auditoria a Fornecedor / Terceiro (TPRM)",
+    titleEn: "Supplier / Third-Party Audit (TPRM)",
+    descPt: "Auditoria a Fornecedor / Terceiro (TPRM) — modelo editável com instruções.",
+    descEn: "Supplier / Third-Party Audit (TPRM) — editable template with guidance.",
+    legal: "ISO 27036:2021 · NIST SP 800-161 Rev. 1 · SOC 2 Trust Services Criteria",
+    category: "GRC", subcategory: "Auditoria",
+  },
+  {
+    key: "audit_workpapers", route: "/reports/audit-workpapers",
+    titlePt: "Audit Workpapers — Papéis de Trabalho",
+    titleEn: "Audit Workpapers",
+    descPt: "Audit Workpapers — Papéis de Trabalho — modelo editável com instruções.",
+    descEn: "Audit Workpapers — editable template with guidance.",
+    legal: "IIA Standards 2330 · ISO 19011:2018 §6.6",
+    category: "GRC", subcategory: "Auditoria",
+  },
+  {
+    key: "bcm_crisis_communication", route: "/reports/bcm-crisis-communication",
+    titlePt: "Plano de Comunicação de Crise (Crisis Communications)",
+    titleEn: "Crisis Communications Plan",
+    descPt: "Plano de Comunicação de Crise (Crisis Communications) — modelo editável com instruções.",
+    descEn: "Crisis Communications Plan — editable template with guidance.",
+    legal: "ISO 22301:2019 §8.4 · ISO 22398:2013",
+    category: "GRC", subcategory: "BCM",
+  },
+  {
+    key: "bcm_drp_strategy", route: "/reports/bcm-drp-strategy",
+    titlePt: "DRP — Estratégia de Recuperação de Desastres",
+    titleEn: "DRP — Disaster Recovery Strategy",
+    descPt: "DRP — Estratégia de Recuperação de Desastres — modelo editável com instruções.",
+    descEn: "DRP — Disaster Recovery Strategy — editable template with guidance.",
+    legal: "ISO 22301:2019 · ISO/IEC 27031:2011 · NIST SP 800-34",
+    category: "GRC", subcategory: "BCM",
+  },
+  {
+    key: "bcm_supply_chain_continuity", route: "/reports/bcm-supply-chain-continuity",
+    titlePt: "Continuidade da Cadeia de Fornecimento",
+    titleEn: "Supply Chain Continuity",
+    descPt: "Continuidade da Cadeia de Fornecimento — modelo editável com instruções.",
+    descEn: "Supply Chain Continuity — editable template with guidance.",
+    legal: "ISO 22301:2019 §8.3 · ISO 28000 · NIST SP 800-161",
+    category: "GRC", subcategory: "BCM",
+  },
+  {
+    key: "bcm_tabletop_exercise", route: "/reports/bcm-tabletop-exercise",
+    titlePt: "Exercício Tabletop — BCP/IR",
+    titleEn: "Tabletop Exercise — BCP/IR",
+    descPt: "Exercício Tabletop — BCP/IR — modelo editável com instruções.",
+    descEn: "Tabletop Exercise — BCP/IR — editable template with guidance.",
+    legal: "ISO 22398:2013 · CISA Tabletop Exercise Packages · NIST SP 800-84",
+    category: "GRC", subcategory: "BCM",
+  },
+  {
+    key: "framework_dora_assessment", route: "/reports/dora-assessment",
+    titlePt: "DORA — Avaliação de Resiliência Operacional Digital (Reg. UE 2022/2554)",
+    titleEn: "DORA — Digital Operational Resilience Assessment (Reg. EU 2022/2554)",
+    descPt: "DORA — Avaliação de Resiliência Operacional Digital (Reg. UE 2022/2554) — modelo editável com instruções.",
+    descEn: "DORA — Digital Operational Resilience Assessment (Reg. EU 2022/2554) — editable template with guidance.",
+    legal: "Reg. (UE) 2022/2554 (DORA) · RTS/ITS · EBA/ESMA/EIOPA",
+    category: "GRC", subcategory: "Frameworks",
+  },
+  {
+    key: "forensics_cloud", route: "/reports/forensics-cloud",
+    titlePt: "Forense — Cloud (AWS/Azure/GCP)",
+    titleEn: "Forensics — Cloud (AWS/Azure/GCP)",
+    descPt: "Forense — Cloud (AWS/Azure/GCP) — modelo editável com instruções.",
+    descEn: "Forensics — Cloud (AWS/Azure/GCP) — editable template with guidance.",
+    legal: "NIST SP 800-86 · CSA Cloud Forensics · ISO/IEC 27050",
+    category: "BlueTeam", subcategory: "Forensics",
+  },
+  {
+    key: "forensics_disk_image", route: "/reports/forensics-disk-image",
+    titlePt: "Forense — Análise de Imagem de Disco",
+    titleEn: "Forensics — Disk Image Analysis",
+    descPt: "Forense — Análise de Imagem de Disco — modelo editável com instruções.",
+    descEn: "Forensics — Disk Image Analysis — editable template with guidance.",
+    legal: "ISO/IEC 27037:2012 · NIST SP 800-86 · RFC 3227 · ACPO Guidelines",
+    category: "BlueTeam", subcategory: "Forensics",
+  },
+  {
+    key: "forensics_mobile", route: "/reports/forensics-mobile",
+    titlePt: "Forense — Análise Forense de Telemóvel",
+    titleEn: "Forensics — Mobile Device Forensics",
+    descPt: "Forense — Análise Forense de Telemóvel — modelo editável com instruções.",
+    descEn: "Forensics — Mobile Device Forensics — editable template with guidance.",
+    legal: "NIST SP 800-101r1 · ISO/IEC 27037:2012",
+    category: "BlueTeam", subcategory: "Forensics",
+  },
+  {
+    key: "forensics_network_pcap", route: "/reports/forensics-network-pcap",
+    titlePt: "Forense — Análise de Tráfego (PCAP)",
+    titleEn: "Forensics — Network Traffic Analysis (PCAP)",
+    descPt: "Forense — Análise de Tráfego (PCAP) — modelo editável com instruções.",
+    descEn: "Forensics — Network Traffic Analysis (PCAP) — editable template with guidance.",
+    legal: "RFC 3227 · NIST SP 800-86 · Wireshark / Zeek / Suricata",
+    category: "BlueTeam", subcategory: "Forensics",
+  },
+  {
+    key: "hunt_anomaly_baseline", route: "/reports/hunt-anomaly-baseline",
+    titlePt: "Threat Hunt — Anomalia / Baseline",
+    titleEn: "Threat Hunt — Anomaly / Baseline",
+    descPt: "Threat Hunt — Anomalia / Baseline — modelo editável com instruções.",
+    descEn: "Threat Hunt — Anomaly / Baseline — editable template with guidance.",
+    legal: "MITRE ATT&CK · NIST SP 800-94 (IDPS) · UEBA principles",
+    category: "BlueTeam", subcategory: "Hunting",
+  },
+  {
+    key: "hunt_cti_pivot", route: "/reports/hunt-cti-pivot",
+    titlePt: "Threat Hunt — CTI-Driven Pivot",
+    titleEn: "Threat Hunt — CTI-Driven Pivot",
+    descPt: "Threat Hunt — CTI-Driven Pivot — modelo editável com instruções.",
+    descEn: "Threat Hunt — CTI-Driven Pivot — editable template with guidance.",
+    legal: "MITRE ATT&CK · STIX/TAXII · Diamond Model",
+    category: "BlueTeam", subcategory: "Hunting",
+  },
+  {
+    key: "hunt_hypothesis_driven", route: "/reports/hunt-hypothesis-driven",
+    titlePt: "Threat Hunt — Hypothesis-Driven (TaHiTI)",
+    titleEn: "Threat Hunt — Hypothesis-Driven (TaHiTI)",
+    descPt: "Threat Hunt — Hypothesis-Driven (TaHiTI) — modelo editável com instruções.",
+    descEn: "Threat Hunt — Hypothesis-Driven (TaHiTI) — editable template with guidance.",
+    legal: "TaHiTI methodology · PEAK Framework · MITRE ATT&CK",
+    category: "BlueTeam", subcategory: "Hunting",
+  },
+  {
+    key: "hunt_ttp_based", route: "/reports/hunt-ttp-based",
+    titlePt: "Threat Hunt — TTP-Based (Adversary Emulation)",
+    titleEn: "Threat Hunt — TTP-Based (Adversary Emulation)",
+    descPt: "Threat Hunt — TTP-Based (Adversary Emulation) — modelo editável com instruções.",
+    descEn: "Threat Hunt — TTP-Based (Adversary Emulation) — editable template with guidance.",
+    legal: "MITRE ATT&CK · CTID Adversary Emulation Library",
+    category: "BlueTeam", subcategory: "Hunting",
+  },
+  {
+    key: "iam_jml_audit", route: "/reports/iam-jml-audit",
+    titlePt: "IAM — Auditoria do Processo Joiners/Movers/Leavers (JML)",
+    titleEn: "IAM — Joiners/Movers/Leavers (JML) Audit",
+    descPt: "IAM — Auditoria do Processo Joiners/Movers/Leavers (JML) — modelo editável com instruções.",
+    descEn: "IAM — Joiners/Movers/Leavers (JML) Audit — editable template with guidance.",
+    legal: "ISO 27001 A.5.16/A.5.18 · NIST SP 800-53 AC-2",
+    category: "SecOps", subcategory: "Identity",
+  },
+  {
+    key: "iam_mfa_coverage", route: "/reports/iam-mfa-coverage",
+    titlePt: "IAM — Cobertura MFA / Phishing-Resistant Auth",
+    titleEn: "IAM — MFA Coverage / Phishing-Resistant Auth",
+    descPt: "IAM — Cobertura MFA / Phishing-Resistant Auth — modelo editável com instruções.",
+    descEn: "IAM — MFA Coverage / Phishing-Resistant Auth — editable template with guidance.",
+    legal: "NIST SP 800-63B AAL2/AAL3 · CISA Phishing-Resistant MFA",
+    category: "SecOps", subcategory: "Identity",
+  },
+  {
+    key: "iam_privileged_access_review", route: "/reports/iam-privileged-access-review",
+    titlePt: "IAM — Revisão de Acessos Privilegiados (PAM)",
+    titleEn: "IAM — Privileged Access Review (PAM)",
+    descPt: "IAM — Revisão de Acessos Privilegiados (PAM) — modelo editável com instruções.",
+    descEn: "IAM — Privileged Access Review (PAM) — editable template with guidance.",
+    legal: "ISO 27001 A.5.18 · NIST SP 800-53 AC-6 · CIS Control 5/6",
+    category: "SecOps", subcategory: "Identity",
+  },
+  {
+    key: "iam_segregation_of_duties", route: "/reports/iam-segregation-of-duties",
+    titlePt: "IAM — Segregação de Funções (SoD)",
+    titleEn: "IAM — Segregation of Duties (SoD)",
+    descPt: "IAM — Segregação de Funções (SoD) — modelo editável com instruções.",
+    descEn: "IAM — Segregation of Duties (SoD) — editable template with guidance.",
+    legal: "COSO · ISACA SoD · ISO 27001 A.5.3 · SOX 404",
+    category: "SecOps", subcategory: "Identity",
+  },
+  {
+    key: "ir_business_email_compromise", route: "/reports/ir-business-email-compromise",
+    titlePt: "Resposta a Incidente — Business Email Compromise (BEC)",
+    titleEn: "Incident Response — Business Email Compromise (BEC)",
+    descPt: "Resposta a Incidente — Business Email Compromise (BEC) — modelo editável com instruções.",
+    descEn: "Incident Response — Business Email Compromise (BEC) — editable template with guidance.",
+    legal: "NIST SP 800-61r2 · FBI IC3 BEC Guidance · Lei 109/2009",
+    category: "SecOps", subcategory: "Incident Response",
+  },
+  {
+    key: "ir_data_breach", route: "/reports/ir-data-breach",
+    titlePt: "Notificação de Violação de Dados Pessoais (RGPD Art. 33-34)",
+    titleEn: "Personal Data Breach Notification (GDPR Art. 33-34)",
+    descPt: "Notificação de Violação de Dados Pessoais (RGPD Art. 33-34) — modelo editável com instruções.",
+    descEn: "Personal Data Breach Notification (GDPR Art. 33-34) — editable template with guidance.",
+    legal: "RGPD Art. 33-34 · Lei 58/2019 · CNPD Reg. 1/2018 · EDPB Guidelines 9/2022",
+    category: "SecOps", subcategory: "Incident Response",
+  },
+  {
+    key: "ir_insider_threat", route: "/reports/ir-insider-threat",
+    titlePt: "Resposta a Incidente — Insider Threat",
+    titleEn: "Incident Response — Insider Threat",
+    descPt: "Resposta a Incidente — Insider Threat — modelo editável com instruções.",
+    descEn: "Incident Response — Insider Threat — editable template with guidance.",
+    legal: "CERT Insider Threat Guide (CMU) · NIST SP 800-53 PM-12 · CCT/CT (PT)",
+    category: "SecOps", subcategory: "Incident Response",
+  },
+  {
+    key: "ir_post_incident_review", route: "/reports/ir-post-incident-review",
+    titlePt: "Post-Incident Review (PIR / AAR)",
+    titleEn: "Post-Incident Review (PIR / AAR)",
+    descPt: "Post-Incident Review (PIR / AAR) — modelo editável com instruções.",
+    descEn: "Post-Incident Review (PIR / AAR) — editable template with guidance.",
+    legal: "NIST SP 800-61r2 §3.4 · SANS PICERL",
+    category: "SecOps", subcategory: "Incident Response",
+  },
+  {
+    key: "ir_ransomware_playbook", route: "/reports/ir-ransomware-playbook",
+    titlePt: "Resposta a Incidente — Ransomware",
+    titleEn: "Incident Response — Ransomware",
+    descPt: "Resposta a Incidente — Ransomware — modelo editável com instruções.",
+    descEn: "Incident Response — Ransomware — editable template with guidance.",
+    legal: "NIST SP 800-61r2 · CISA #StopRansomware Guide · OFAC advisory",
+    category: "SecOps", subcategory: "Incident Response",
+  },
+  {
+    key: "iso27001_competence_awareness", route: "/reports/iso27001-competence-awareness",
+    titlePt: "ISO 27001 — Competências e Sensibilização (cl. 7.2-7.3)",
+    titleEn: "ISO 27001 — Competence & Awareness (cl. 7.2-7.3)",
+    descPt: "ISO 27001 — Competências e Sensibilização (cl. 7.2-7.3) — modelo editável com instruções.",
+    descEn: "ISO 27001 — Competence & Awareness (cl. 7.2-7.3) — editable template with guidance.",
+    legal: "ISO/IEC 27001:2022 §7.2-7.3 · ISO/IEC 27021:2017",
+    category: "GRC", subcategory: "ISO 27001",
+  },
+  {
+    key: "iso27001_context_leadership", route: "/reports/iso27001-context-leadership",
+    titlePt: "ISO 27001 — Contexto da Organização e Liderança (cl. 4-5)",
+    titleEn: "ISO 27001 — Context & Leadership (cl. 4-5)",
+    descPt: "ISO 27001 — Contexto da Organização e Liderança (cl. 4-5) — modelo editável com instruções.",
+    descEn: "ISO 27001 — Context & Leadership (cl. 4-5) — editable template with guidance.",
+    legal: "ISO/IEC 27001:2022 §4-5 · ISO/IEC 27003:2017",
+    category: "GRC", subcategory: "ISO 27001",
+  },
+  {
+    key: "iso27001_continual_improvement", route: "/reports/iso27001-continual-improvement",
+    titlePt: "ISO 27001 — Melhoria Contínua (cl. 10.1) e Métricas",
+    titleEn: "ISO 27001 — Continual Improvement (cl. 10.1) & Metrics",
+    descPt: "ISO 27001 — Melhoria Contínua (cl. 10.1) e Métricas — modelo editável com instruções.",
+    descEn: "ISO 27001 — Continual Improvement (cl. 10.1) & Metrics — editable template with guidance.",
+    legal: "ISO/IEC 27001:2022 §9.1 / §10.1 · ISO/IEC 27004:2016",
+    category: "GRC", subcategory: "ISO 27001",
+  },
+  {
+    key: "iso27001_nonconformity_capa", route: "/reports/iso27001-nonconformity-capa",
+    titlePt: "ISO 27001 — Não-Conformidades e Ações Corretivas (cl. 10.2)",
+    titleEn: "ISO 27001 — Nonconformities & Corrective Actions (cl. 10.2)",
+    descPt: "ISO 27001 — Não-Conformidades e Ações Corretivas (cl. 10.2) — modelo editável com instruções.",
+    descEn: "ISO 27001 — Nonconformities & Corrective Actions (cl. 10.2) — editable template with guidance.",
+    legal: "ISO/IEC 27001:2022 §10.2 · ISO 19011:2018",
+    category: "GRC", subcategory: "ISO 27001",
+  },
+  {
+    key: "framework_iso27017_cloud", route: "/reports/iso27017-cloud",
+    titlePt: "ISO 27017 — Controlos de Segurança em Cloud",
+    titleEn: "ISO 27017 — Cloud Security Controls",
+    descPt: "ISO 27017 — Controlos de Segurança em Cloud — modelo editável com instruções.",
+    descEn: "ISO 27017 — Cloud Security Controls — editable template with guidance.",
+    legal: "ISO/IEC 27017:2015 · ISO/IEC 27001:2022 · CSA CCM v4",
+    category: "GRC", subcategory: "Frameworks",
+  },
+  {
+    key: "framework_mitre_attack_navigator", route: "/reports/mitre-attack-coverage",
+    titlePt: "MITRE ATT&CK — Mapeamento de Cobertura (Navigator Layer)",
+    titleEn: "MITRE ATT&CK — Coverage Mapping (Navigator Layer)",
+    descPt: "MITRE ATT&CK — Mapeamento de Cobertura (Navigator Layer) — modelo editável com instruções.",
+    descEn: "MITRE ATT&CK — Coverage Mapping (Navigator Layer) — editable template with guidance.",
+    legal: "MITRE ATT&CK v15 · MITRE D3FEND · ATT&CK Navigator",
+    category: "BlueTeam", subcategory: "Detection",
+  },
+  {
+    key: "nis2_24h_early_warning", route: "/reports/nis2-24h-early-warning",
+    titlePt: "NIS2 — Aviso Preliminar 24h (Art. 23.4.a)",
+    titleEn: "NIS2 — 24h Early Warning (Art. 23.4.a)",
+    descPt: "NIS2 — Aviso Preliminar 24h (Art. 23.4.a) — modelo editável com instruções.",
+    descEn: "NIS2 — 24h Early Warning (Art. 23.4.a) — editable template with guidance.",
+    legal: "Diretiva (UE) 2022/2555 Art. 23.4(a) · CNCS (PT)",
+    category: "GRC", subcategory: "NIS2",
+  },
+  {
+    key: "nis2_governance_accountability", route: "/reports/nis2-governance-accountability",
+    titlePt: "NIS2 — Governança e Responsabilização do Órgão de Gestão (Art. 20)",
+    titleEn: "NIS2 — Governance & Management Body Accountability (Art. 20)",
+    descPt: "NIS2 — Governança e Responsabilização do Órgão de Gestão (Art. 20) — modelo editável com instruções.",
+    descEn: "NIS2 — Governance & Management Body Accountability (Art. 20) — editable template with guidance.",
+    legal: "Diretiva (UE) 2022/2555 Art. 20 · DL 65/2021",
+    category: "GRC", subcategory: "NIS2",
+  },
+  {
+    key: "nis2_register_essential_entities", route: "/reports/nis2-register-essential-entities",
+    titlePt: "NIS2 — Registo da Entidade junto da Autoridade Competente",
+    titleEn: "NIS2 — Entity Registration with Competent Authority",
+    descPt: "NIS2 — Registo da Entidade junto da Autoridade Competente — modelo editável com instruções.",
+    descEn: "NIS2 — Entity Registration with Competent Authority — editable template with guidance.",
+    legal: "Diretiva (UE) 2022/2555 Art. 27 · DL 65/2021 · CNCS",
+    category: "GRC", subcategory: "NIS2",
+  },
+  {
+    key: "nis2_compliance_self_assessment", route: "/reports/nis2-compliance-self-assessment",
+    titlePt: "NIS2 — Auto-avaliação de Conformidade (Art. 21)",
+    titleEn: "NIS2 — Self-Assessment Compliance (Art. 21)",
+    descPt: "NIS2 — Auto-avaliação de Conformidade (Art. 21) — modelo editável com instruções.",
+    descEn: "NIS2 — Self-Assessment Compliance (Art. 21) — editable template with guidance.",
+    legal: "Diretiva (UE) 2022/2555 Art. 21(2) · ENISA Implementation Guide",
+    category: "GRC", subcategory: "NIS2",
+  },
+  {
+    key: "nist_800_171_assessment", route: "/reports/nist-800-171-assessment",
+    titlePt: "NIST SP 800-171 Rev. 3 — Proteção de CUI",
+    titleEn: "NIST SP 800-171 Rev. 3 — CUI Protection Assessment",
+    descPt: "NIST SP 800-171 Rev. 3 — Proteção de CUI — modelo editável com instruções.",
+    descEn: "NIST SP 800-171 Rev. 3 — CUI Protection Assessment — editable template with guidance.",
+    legal: "NIST SP 800-171 Rev. 3 · NIST SP 800-171A Rev. 3 · DFARS 252.204-7012",
+    category: "GRC", subcategory: "NIST",
+  },
+  {
+    key: "nist_csf_profile_target", route: "/reports/nist-csf-profile-target",
+    titlePt: "NIST CSF 2.0 — Perfil Atual vs. Alvo (Profile)",
+    titleEn: "NIST CSF 2.0 — Current vs. Target Profile",
+    descPt: "NIST CSF 2.0 — Perfil Atual vs. Alvo (Profile) — modelo editável com instruções.",
+    descEn: "NIST CSF 2.0 — Current vs. Target Profile — editable template with guidance.",
+    legal: "NIST CSF 2.0 (Feb 2024) · NIST IR 8286",
+    category: "GRC", subcategory: "NIST",
+  },
+  {
+    key: "nist_ssdf_assessment", route: "/reports/nist-ssdf-assessment",
+    titlePt: "NIST SP 800-218 SSDF — Secure Software Development Framework",
+    titleEn: "NIST SP 800-218 SSDF — Secure Software Development Framework",
+    descPt: "NIST SP 800-218 SSDF — Secure Software Development Framework — modelo editável com instruções.",
+    descEn: "NIST SP 800-218 SSDF — Secure Software Development Framework — editable template with guidance.",
+    legal: "NIST SP 800-218 v1.1 · EO 14028",
+    category: "GRC", subcategory: "NIST",
+  },
+  {
+    key: "nist_zero_trust", route: "/reports/nist-zero-trust",
+    titlePt: "NIST SP 800-207 — Avaliação Zero Trust Architecture",
+    titleEn: "NIST SP 800-207 — Zero Trust Architecture Assessment",
+    descPt: "NIST SP 800-207 — Avaliação Zero Trust Architecture — modelo editável com instruções.",
+    descEn: "NIST SP 800-207 — Zero Trust Architecture Assessment — editable template with guidance.",
+    legal: "NIST SP 800-207 · CISA Zero Trust Maturity Model 2.0",
+    category: "GRC", subcategory: "NIST",
+  },
+  {
+    key: "framework_pci_dss_v4", route: "/reports/pci-dss-v4",
+    titlePt: "PCI DSS v4.0.1 — Self-Assessment",
+    titleEn: "PCI DSS v4.0.1 — Self-Assessment",
+    descPt: "PCI DSS v4.0.1 — Self-Assessment — modelo editável com instruções.",
+    descEn: "PCI DSS v4.0.1 — Self-Assessment — editable template with guidance.",
+    legal: "PCI DSS v4.0.1 (June 2024) · PCI SSC",
+    category: "GRC", subcategory: "Frameworks",
+  },
+  {
+    key: "pentest_api_owasp", route: "/reports/pentest-api-owasp",
+    titlePt: "Pentest API (OWASP API Security Top 10:2023)",
+    titleEn: "API Pentest (OWASP API Security Top 10:2023)",
+    descPt: "Pentest API (OWASP API Security Top 10:2023) — modelo editável com instruções.",
+    descEn: "API Pentest (OWASP API Security Top 10:2023) — editable template with guidance.",
+    legal: "OWASP API Top 10:2023 · OWASP ASVS · Lei 109/2009",
+    category: "OffSec", subcategory: "Pentest",
+  },
+  {
+    key: "pentest_internal_network", route: "/reports/pentest-internal-network",
+    titlePt: "Pentest de Rede Interna (Insider/Assumed Breach)",
+    titleEn: "Internal Network Pentest (Insider/Assumed Breach)",
+    descPt: "Pentest de Rede Interna (Insider/Assumed Breach) — modelo editável com instruções.",
+    descEn: "Internal Network Pentest (Insider/Assumed Breach) — editable template with guidance.",
+    legal: "PTES · NIST SP 800-115 · Lei 109/2009",
+    category: "OffSec", subcategory: "Pentest",
+  },
+  {
+    key: "pentest_iot_ot", route: "/reports/pentest-iot-ot",
+    titlePt: "Pentest IoT/OT (ICS/SCADA)",
+    titleEn: "IoT/OT Pentest (ICS/SCADA)",
+    descPt: "Pentest IoT/OT (ICS/SCADA) — modelo editável com instruções.",
+    descEn: "IoT/OT Pentest (ICS/SCADA) — editable template with guidance.",
+    legal: "OWASP IoT Top 10 · IEC 62443 · NIST SP 800-82r3 · Lei 109/2009",
+    category: "OffSec", subcategory: "Pentest",
+  },
+  {
+    key: "pentest_mobile_owasp_mas", route: "/reports/pentest-mobile-owasp-mas",
+    titlePt: "Pentest Mobile (OWASP MAS / MASVS)",
+    titleEn: "Mobile Pentest (OWASP MAS / MASVS)",
+    descPt: "Pentest Mobile (OWASP MAS / MASVS) — modelo editável com instruções.",
+    descEn: "Mobile Pentest (OWASP MAS / MASVS) — editable template with guidance.",
+    legal: "OWASP MASVS v2 · OWASP MASTG · Lei 109/2009",
+    category: "OffSec", subcategory: "Pentest",
+  },
+  {
+    key: "purple_assumed_breach", route: "/reports/purple-assumed-breach",
+    titlePt: "Purple Team — Assumed Breach",
+    titleEn: "Purple Team — Assumed Breach",
+    descPt: "Purple Team — Assumed Breach — modelo editável com instruções.",
+    descEn: "Purple Team — Assumed Breach — editable template with guidance.",
+    legal: "MITRE ATT&CK · CALDERA · TIBER-EU",
+    category: "BlueTeam", subcategory: "Purple",
+  },
+  {
+    key: "purple_detection_validation_continuous", route: "/reports/purple-detection-validation-continuous",
+    titlePt: "Purple Team — Validação Contínua de Deteções (BAS)",
+    titleEn: "Purple Team — Continuous Detection Validation (BAS)",
+    descPt: "Purple Team — Validação Contínua de Deteções (BAS) — modelo editável com instruções.",
+    descEn: "Purple Team — Continuous Detection Validation (BAS) — editable template with guidance.",
+    legal: "MITRE ATT&CK · BAS tooling (AttackIQ/SafeBreach/CymulateE/Picus)",
+    category: "BlueTeam", subcategory: "Purple",
+  },
+  {
+    key: "purple_metrics_program", route: "/reports/purple-metrics-program",
+    titlePt: "Purple Team — Programa e Métricas",
+    titleEn: "Purple Team — Programme & Metrics",
+    descPt: "Purple Team — Programa e Métricas — modelo editável com instruções.",
+    descEn: "Purple Team — Programme & Metrics — editable template with guidance.",
+    legal: "MITRE ATT&CK · Purple Team Maturity Model",
+    category: "BlueTeam", subcategory: "Purple",
+  },
+  {
+    key: "purple_post_engagement_remediation", route: "/reports/purple-post-engagement-remediation",
+    titlePt: "Purple Team — Plano de Remediação Pós-Exercício",
+    titleEn: "Purple Team — Post-Exercise Remediation Plan",
+    descPt: "Purple Team — Plano de Remediação Pós-Exercício — modelo editável com instruções.",
+    descEn: "Purple Team — Post-Exercise Remediation Plan — editable template with guidance.",
+    legal: "MITRE ATT&CK · D3FEND · NIST SP 800-53",
+    category: "BlueTeam", subcategory: "Purple",
+  },
+  {
+    key: "redteam_full_chain_executive", route: "/reports/red-full-chain-executive",
+    titlePt: "Red Team — Relatório Executivo (Full Kill Chain)",
+    titleEn: "Red Team — Executive Report (Full Kill Chain)",
+    descPt: "Red Team — Relatório Executivo (Full Kill Chain) — modelo editável com instruções.",
+    descEn: "Red Team — Executive Report (Full Kill Chain) — editable template with guidance.",
+    legal: "MITRE ATT&CK · TIBER-EU · Lei 109/2009",
+    category: "OffSec", subcategory: "Red Team",
+  },
+  {
+    key: "redteam_data_exfiltration", route: "/reports/red-data-exfiltration",
+    titlePt: "Red Team — Exfiltração de Dados (DLP Bypass)",
+    titleEn: "Red Team — Data Exfiltration (DLP Bypass)",
+    descPt: "Red Team — Exfiltração de Dados (DLP Bypass) — modelo editável com instruções.",
+    descEn: "Red Team — Data Exfiltration (DLP Bypass) — editable template with guidance.",
+    legal: "MITRE ATT&CK TA0010 · Lei 109/2009",
+    category: "OffSec", subcategory: "Red Team",
+  },
+  {
+    key: "redteam_initial_access_campaign", route: "/reports/red-initial-access-campaign",
+    titlePt: "Red Team — Campanha de Initial Access",
+    titleEn: "Red Team — Initial Access Campaign",
+    descPt: "Red Team — Campanha de Initial Access — modelo editável com instruções.",
+    descEn: "Red Team — Initial Access Campaign — editable template with guidance.",
+    legal: "MITRE ATT&CK TA0001 · TIBER-EU · Lei 109/2009",
+    category: "OffSec", subcategory: "Red Team",
+  },
+  {
+    key: "redteam_lateral_movement", route: "/reports/red-lateral-movement",
+    titlePt: "Red Team — Movimento Lateral e Escalada",
+    titleEn: "Red Team — Lateral Movement & Escalation",
+    descPt: "Red Team — Movimento Lateral e Escalada — modelo editável com instruções.",
+    descEn: "Red Team — Lateral Movement & Escalation — editable template with guidance.",
+    legal: "MITRE ATT&CK TA0008/TA0004 · Lei 109/2009",
+    category: "OffSec", subcategory: "Red Team",
+  },
+  {
+    key: "redteam_persistence_evasion", route: "/reports/red-persistence-evasion",
+    titlePt: "Red Team — Persistence & Defense Evasion",
+    titleEn: "Red Team — Persistence & Defense Evasion",
+    descPt: "Red Team — Persistence & Defense Evasion — modelo editável com instruções.",
+    descEn: "Red Team — Persistence & Defense Evasion — editable template with guidance.",
+    legal: "MITRE ATT&CK TA0003/TA0005 · Lei 109/2009",
+    category: "OffSec", subcategory: "Red Team",
+  },
+  {
+    key: "redteam_physical_social", route: "/reports/red-physical-social",
+    titlePt: "Red Team — Física e Social (Engenharia Social)",
+    titleEn: "Red Team — Physical & Social Engineering",
+    descPt: "Red Team — Física e Social (Engenharia Social) — modelo editável com instruções.",
+    descEn: "Red Team — Physical & Social Engineering — editable template with guidance.",
+    legal: "Lei 109/2009 · Cód. Penal art. 190 (devassa) · GDPR · TIBER-EU",
+    category: "OffSec", subcategory: "Red Team",
+  },
+  {
+    key: "siem_log_source_onboarding", route: "/reports/siem-log-source-onboarding",
+    titlePt: "SIEM — Onboarding de Log Source",
+    titleEn: "SIEM — Log Source Onboarding",
+    descPt: "SIEM — Onboarding de Log Source — modelo editável com instruções.",
+    descEn: "SIEM — Log Source Onboarding — editable template with guidance.",
+    legal: "NIST SP 800-92 · MITRE ATT&CK Data Sources",
+    category: "SecOps", subcategory: "SIEM/SOC",
+  },
+  {
+    key: "soc_monthly_report", route: "/reports/soc-monthly-report",
+    titlePt: "SOC — Relatório Mensal de Operações",
+    titleEn: "SOC — Monthly Operations Report",
+    descPt: "SOC — Relatório Mensal de Operações — modelo editável com instruções.",
+    descEn: "SOC — Monthly Operations Report — editable template with guidance.",
+    legal: "MITRE 11 Strategies of a World-Class SOC · ENISA SOC Reference Architecture",
+    category: "SecOps", subcategory: "SIEM/SOC",
+  },
+  {
+    key: "soc_alert_triage_quality", route: "/reports/soc-alert-triage-quality",
+    titlePt: "SOC — Qualidade do Triagem (Tier 1/2)",
+    titleEn: "SOC — Triage Quality (Tier 1/2)",
+    descPt: "SOC — Qualidade do Triagem (Tier 1/2) — modelo editável com instruções.",
+    descEn: "SOC — Triage Quality (Tier 1/2) — editable template with guidance.",
+    legal: "ISO 9001 (qualidade) · MITRE 11 Strategies",
+    category: "SecOps", subcategory: "SIEM/SOC",
+  },
+  {
+    key: "soc_use_case_catalogue", route: "/reports/soc-use-case-catalogue",
+    titlePt: "SOC — Catálogo de Use Cases",
+    titleEn: "SOC — Use Case Catalogue",
+    descPt: "SOC — Catálogo de Use Cases — modelo editável com instruções.",
+    descEn: "SOC — Use Case Catalogue — editable template with guidance.",
+    legal: "MITRE ATT&CK · Sigma · MaGMa Use Case Framework",
+    category: "SecOps", subcategory: "SIEM/SOC",
+  },
+  {
+    key: "vm_container_image", route: "/reports/vm-container-image",
+    titlePt: "Análise de Vulnerabilidades em Containers e Imagens",
+    titleEn: "Container & Image Vulnerability Analysis",
+    descPt: "Análise de Vulnerabilidades em Containers e Imagens — modelo editável com instruções.",
+    descEn: "Container & Image Vulnerability Analysis — editable template with guidance.",
+    legal: "NIST SP 800-190 · CIS Docker/Kubernetes Benchmark · OWASP Container Top 10",
+    category: "SecOps", subcategory: "Vulnerability Mgmt",
+  },
+  {
+    key: "vm_scan_report_external", route: "/reports/vm-scan-report-external",
+    titlePt: "Relatório de Scan Externo (ASM / Internet-facing)",
+    titleEn: "External Scan Report (ASM / Internet-facing)",
+    descPt: "Relatório de Scan Externo (ASM / Internet-facing) — modelo editável com instruções.",
+    descEn: "External Scan Report (ASM / Internet-facing) — editable template with guidance.",
+    legal: "OWASP ASM · NIST SP 800-115 · CIS Benchmark Network",
+    category: "SecOps", subcategory: "Vulnerability Mgmt",
+  },
+  {
+    key: "vm_program_kpis", route: "/reports/vm-program-kpis",
+    titlePt: "Programa de Gestão de Vulnerabilidades — KPIs",
+    titleEn: "Vulnerability Management Program — KPIs",
+    descPt: "Programa de Gestão de Vulnerabilidades — KPIs — modelo editável com instruções.",
+    descEn: "Vulnerability Management Program — KPIs — editable template with guidance.",
+    legal: "NIST SP 800-40r4 · ISO 27001 A.8.8 · CIS Control 7",
+    category: "SecOps", subcategory: "Vulnerability Mgmt",
+  },
+  {
+    key: "vm_pen_test_retest", route: "/reports/vm-pen-test-retest",
+    titlePt: "Retest de Vulnerabilidades / Validação de Remediação",
+    titleEn: "Vulnerability Retest / Remediation Validation",
+    descPt: "Retest de Vulnerabilidades / Validação de Remediação — modelo editável com instruções.",
+    descEn: "Vulnerability Retest / Remediation Validation — editable template with guidance.",
+    legal: "PTES · OWASP Testing Guide v4 · NIST SP 800-115 §6.5",
+    category: "SecOps", subcategory: "Vulnerability Mgmt",
+  },  // ============ ITSM ============
+  {
+    key: "itsm_incident_report", route: "/reports/itsm-incident",
+    titlePt: "ITSM — Relatório de Incidente (ITIL/ISO 20000)",
+    titleEn: "ITSM — Incident Report (ITIL/ISO 20000)",
+    descPt: "Registo formal de incidente com cronologia, contenção, resolução e lições aprendidas.",
+    descEn: "Formal incident record with timeline, containment, resolution and lessons learned.",
+    legal: "ISO/IEC 20000-1:2018 §8.6.2 · ITIL 4 — Incident Management",
+    category: "ITSM", subcategory: "Operação de Serviço",
+  },
+  {
+    key: "itsm_problem_report", route: "/reports/itsm-problem",
+    titlePt: "ITSM — Problem Management (RCA)",
+    titleEn: "ITSM — Problem Management (RCA)",
+    descPt: "Análise de causa-raiz, workaround, fix permanente e ações preventivas.",
+    descEn: "Root-cause analysis, workaround, permanent fix and preventive actions.",
+    legal: "ISO/IEC 20000-1:2018 §8.6.3 · ITIL 4 — Problem Management",
+    category: "ITSM", subcategory: "Operação de Serviço",
+  },
+  {
+    key: "itsm_change_rfc", route: "/reports/itsm-change",
+    titlePt: "ITSM — Request for Change (RFC) / Change Record",
+    titleEn: "ITSM — Request for Change (RFC) / Change Record",
+    descPt: "Pedido de alteração com risco, impacto, plano, rollback e decisão CAB.",
+    descEn: "Change request with risk, impact, plan, rollback and CAB decision.",
+    legal: "ISO/IEC 20000-1:2018 §8.5.2 · ITIL 4 — Change Enablement",
+    category: "ITSM", subcategory: "Transição de Serviço",
+  },
+  {
+    key: "itsm_sla_report", route: "/reports/itsm-sla",
+    titlePt: "ITSM — Relatório Mensal de SLA / SLM",
+    titleEn: "ITSM — Monthly SLA / SLM Report",
+    descPt: "Cumprimento de SLAs, KPIs de incidentes, breaches e melhorias (CSI).",
+    descEn: "SLA achievement, incident KPIs, breaches and continual improvement.",
+    legal: "ISO/IEC 20000-1:2018 §8.3.3 · ITIL 4 — Service Level Management",
+    category: "ITSM", subcategory: "Desenho de Serviço",
+  },
+  {
+    key: "itsm_service_catalogue", route: "/reports/itsm-service-catalogue",
+    titlePt: "ITSM — Catálogo de Serviços",
+    titleEn: "ITSM — Service Catalogue",
+    descPt: "Inventário de serviços business + technical, owners, SLAs e pedidos.",
+    descEn: "Business + technical services inventory, owners, SLAs and requests.",
+    legal: "ISO/IEC 20000-1:2018 §8.2.4 · ITIL 4 — Service Catalogue Management",
+    category: "ITSM", subcategory: "Desenho de Serviço",
+  },
+  {
+    key: "itsm_cmdb_audit", route: "/reports/itsm-cmdb-audit",
+    titlePt: "ITSM — Auditoria à CMDB / Configuration Management",
+    titleEn: "ITSM — CMDB / Configuration Management Audit",
+    descPt: "Qualidade de dados da CMDB, conformidade com baseline e plano de ação.",
+    descEn: "CMDB data quality, baseline compliance and action plan.",
+    legal: "ISO/IEC 20000-1:2018 §8.2.6 · ITIL 4 — Service Configuration Management",
+    category: "ITSM", subcategory: "Configuração",
   },
 ];
