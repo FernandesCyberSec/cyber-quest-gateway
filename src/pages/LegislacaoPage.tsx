@@ -11,6 +11,8 @@ const LEG_FLASHCARDS = [
   { file: "iso27001", labelPt: "ISO 27001", labelEn: "ISO 27001" },
   { file: "rgpd", labelPt: "RGPD", labelEn: "GDPR" },
   { file: "nist", labelPt: "NIST CSF", labelEn: "NIST CSF" },
+  { file: "iso20000", labelPt: "ISO 20000", labelEn: "ISO 20000" },
+  { file: "itil", labelPt: "ITIL 4", labelEn: "ITIL 4" },
 ];
 
 export default function LegislacaoPage() {
@@ -110,6 +112,28 @@ export default function LegislacaoPage() {
                 { pt: "Amplamente utilizado como referência global para programas de cibersegurança", en: "Widely used as a global reference for cybersecurity programs" },
                 { pt: "Inclui referências informativas que mapeiam para outros standards e guidelines", en: "Includes informative references mapping to other standards and guidelines" },
                 { pt: "Suporta gestão de risco da cadeia de fornecimento (supply chain)", en: "Supports supply chain risk management" },
+              ],
+            },
+            {
+              key: null,
+              title: "ISO/IEC 20000-1:2018 — Service Management System",
+              url: "https://www.iso.org/standard/70636.html",
+              pts: [
+                { pt: "Norma certificável para Sistema de Gestão de Serviços de TI (SMS)", en: "Certifiable standard for IT Service Management System (SMS)" },
+                { pt: "Estrutura HLS (Annex SL), harmonizada com ISO 9001 e ISO 27001", en: "HLS structure (Annex SL), harmonized with ISO 9001 and ISO 27001" },
+                { pt: "Cobre Service Level, Capacity, Continuity, Incident, Problem, Change, Release, Configuration", en: "Covers Service Level, Capacity, Continuity, Incident, Problem, Change, Release, Configuration" },
+                { pt: "Ciclo PDCA com auditorias internas obrigatórias (cláusula 9)", en: "PDCA cycle with mandatory internal audits (clause 9)" },
+              ],
+            },
+            {
+              key: null,
+              title: "ITIL 4 — IT Infrastructure Library (AXELOS / PeopleCert)",
+              url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-4-1469",
+              pts: [
+                { pt: "Framework de boas práticas de ITSM mais adotado mundialmente", en: "Most globally adopted ITSM best-practice framework" },
+                { pt: "34 práticas, 7 princípios orientadores, 4 dimensões", en: "34 practices, 7 guiding principles, 4 dimensions" },
+                { pt: "Service Value System (SVS) e Service Value Chain (SVC)", en: "Service Value System (SVS) and Service Value Chain (SVC)" },
+                { pt: "Mapeável diretamente para os processos da ISO 20000-1", en: "Directly mappable to ISO 20000-1 processes" },
               ],
             },
           ].map((leg) => (
