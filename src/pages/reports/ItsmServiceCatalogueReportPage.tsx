@@ -7,7 +7,7 @@ export default function ItsmServiceCatalogueReportPage() {
         template: "itsm_service_catalogue",
         titlePt: "ITSM — Catálogo de Serviços",
         titleEn: "ITSM — Service Catalogue",
-        legalNotice: "ISO/IEC 20000-1:2018 §8.2.4 · ITIL 4 — Service Catalogue Management",
+        legalNotice: "ISO/IEC 20000-1:2018 §8.2.4 · ITIL 5 — Service Catalogue Management",
         pdfSubtitle: "Service Catalogue (Business + Technical)",
         accent: [6, 182, 212],
         orgKey: "organization", authorKey: "author",

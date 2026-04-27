@@ -12,7 +12,7 @@ const LEG_FLASHCARDS = [
   { file: "rgpd", labelPt: "RGPD", labelEn: "GDPR" },
   { file: "nist", labelPt: "NIST CSF", labelEn: "NIST CSF" },
   { file: "iso20000", labelPt: "ISO 20000", labelEn: "ISO 20000" },
-  { file: "itil", labelPt: "ITIL 4", labelEn: "ITIL 4" },
+  { file: "itil", labelPt: "ITIL 5", labelEn: "ITIL 5" },
 ];
 
 export default function LegislacaoPage() {
@@ -127,7 +127,7 @@ export default function LegislacaoPage() {
             },
             {
               key: null,
-              title: "ITIL 4 — IT Infrastructure Library (AXELOS / PeopleCert)",
+              title: "ITIL 5 — IT Infrastructure Library (AXELOS / PeopleCert)",
               url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-4-1469",
               pts: [
                 { pt: "Framework de boas práticas de ITSM mais adotado mundialmente", en: "Most globally adopted ITSM best-practice framework" },

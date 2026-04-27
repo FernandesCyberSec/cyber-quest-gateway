@@ -7,7 +7,7 @@ export default function ItsmSlaReportPage() {
         template: "itsm_sla_report",
         titlePt: "ITSM — Relatório Mensal de SLA / SLM",
         titleEn: "ITSM — Monthly SLA / SLM Report",
-        legalNotice: "ISO/IEC 20000-1:2018 §8.3.3 · ITIL 4 — Service Level Management",
+        legalNotice: "ISO/IEC 20000-1:2018 §8.3.3 · ITIL 5 — Service Level Management",
         pdfSubtitle: "Service Level Management Monthly Report",
         accent: [16, 185, 129],
         orgKey: "organization", authorKey: "author",

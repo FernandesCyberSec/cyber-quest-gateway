@@ -7,7 +7,7 @@ export default function ItsmProblemReportPage() {
         template: "itsm_problem_report",
         titlePt: "ITSM — Problem Management (RCA)",
         titleEn: "ITSM — Problem Management (RCA)",
-        legalNotice: "ISO/IEC 20000-1:2018 §8.6.3 · ITIL 4 — Problem Management",
+        legalNotice: "ISO/IEC 20000-1:2018 §8.6.3 · ITIL 5 — Problem Management",
         pdfSubtitle: "ITIL/ISO 20000 Problem Record",
         accent: [124, 58, 237],
         orgKey: "organization", authorKey: "author",

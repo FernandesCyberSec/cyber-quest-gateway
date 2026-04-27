@@ -174,7 +174,7 @@ const STANDARDS = [
     ],
   },
   {
-    title: "ITIL 4 (AXELOS / PeopleCert)",
+    title: "ITIL 5 (AXELOS / PeopleCert)",
     url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-4-1469",
     pts: [
       { pt: "Framework de boas práticas de ITSM mais adotado mundialmente", en: "Most globally adopted ITSM best-practice framework" },
@@ -308,13 +308,13 @@ export default function ITSMPage() {
 
         <TabsContent value="quizzes" className="space-y-6 mt-6">
           <QuizCard jsonPath="/quiz-data/iso20000.json" titlePt="Quiz ISO 20000" titleEn="ISO 20000 Quiz" sessionSize={40} />
-          <QuizCard jsonPath="/quiz-data/itil.json" titlePt="Quiz ITIL 4" titleEn="ITIL 4 Quiz" sessionSize={40} />
+          <QuizCard jsonPath="/quiz-data/itil.json" titlePt="Quiz ITIL 5" titleEn="ITIL 5 Quiz" sessionSize={40} />
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6 space-y-6">
           <div className="grid gap-4 md:grid-cols-2">
             <FlashcardDeck jsonPath="/flashcard-data/iso20000.json" titlePt="Flashcards — ISO 20000" titleEn="Flashcards — ISO 20000" />
-            <FlashcardDeck jsonPath="/flashcard-data/itil.json" titlePt="Flashcards — ITIL 4" titleEn="Flashcards — ITIL 4" />
+            <FlashcardDeck jsonPath="/flashcard-data/itil.json" titlePt="Flashcards — ITIL 5" titleEn="Flashcards — ITIL 5" />
           </div>
         </TabsContent>
       </Tabs>

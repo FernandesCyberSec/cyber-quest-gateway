@@ -7,7 +7,7 @@ export default function ItsmIncidentReportPage() {
         template: "itsm_incident_report",
         titlePt: "ITSM — Relatório de Incidente (ITIL/ISO 20000)",
         titleEn: "ITSM — Incident Report (ITIL/ISO 20000)",
-        legalNotice: "ISO/IEC 20000-1:2018 §8.6.2 · ITIL 4 — Incident Management",
+        legalNotice: "ISO/IEC 20000-1:2018 §8.6.2 · ITIL 5 — Incident Management",
         pdfSubtitle: "ITIL/ISO 20000 Incident Report",
         accent: [37, 99, 235],
         orgKey: "organization", authorKey: "author",

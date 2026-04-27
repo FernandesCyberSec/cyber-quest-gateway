@@ -1203,7 +1203,7 @@ export const REPORT_TEMPLATES: Array<{
     titleEn: "ITSM — Incident Report (ITIL/ISO 20000)",
     descPt: "Registo formal de incidente com cronologia, contenção, resolução e lições aprendidas.",
     descEn: "Formal incident record with timeline, containment, resolution and lessons learned.",
-    legal: "ISO/IEC 20000-1:2018 §8.6.2 · ITIL 4 — Incident Management",
+    legal: "ISO/IEC 20000-1:2018 §8.6.2 · ITIL 5 — Incident Management",
     category: "ITSM", subcategory: "Operação de Serviço",
   },
   {
@@ -1212,7 +1212,7 @@ export const REPORT_TEMPLATES: Array<{
     titleEn: "ITSM — Problem Management (RCA)",
     descPt: "Análise de causa-raiz, workaround, fix permanente e ações preventivas.",
     descEn: "Root-cause analysis, workaround, permanent fix and preventive actions.",
-    legal: "ISO/IEC 20000-1:2018 §8.6.3 · ITIL 4 — Problem Management",
+    legal: "ISO/IEC 20000-1:2018 §8.6.3 · ITIL 5 — Problem Management",
     category: "ITSM", subcategory: "Operação de Serviço",
   },
   {
@@ -1221,7 +1221,7 @@ export const REPORT_TEMPLATES: Array<{
     titleEn: "ITSM — Request for Change (RFC) / Change Record",
     descPt: "Pedido de alteração com risco, impacto, plano, rollback e decisão CAB.",
     descEn: "Change request with risk, impact, plan, rollback and CAB decision.",
-    legal: "ISO/IEC 20000-1:2018 §8.5.2 · ITIL 4 — Change Enablement",
+    legal: "ISO/IEC 20000-1:2018 §8.5.2 · ITIL 5 — Change Enablement",
     category: "ITSM", subcategory: "Transição de Serviço",
   },
   {
@@ -1230,7 +1230,7 @@ export const REPORT_TEMPLATES: Array<{
     titleEn: "ITSM — Monthly SLA / SLM Report",
     descPt: "Cumprimento de SLAs, KPIs de incidentes, breaches e melhorias (CSI).",
     descEn: "SLA achievement, incident KPIs, breaches and continual improvement.",
-    legal: "ISO/IEC 20000-1:2018 §8.3.3 · ITIL 4 — Service Level Management",
+    legal: "ISO/IEC 20000-1:2018 §8.3.3 · ITIL 5 — Service Level Management",
     category: "ITSM", subcategory: "Desenho de Serviço",
   },
   {
@@ -1239,7 +1239,7 @@ export const REPORT_TEMPLATES: Array<{
     titleEn: "ITSM — Service Catalogue",
     descPt: "Inventário de serviços business + technical, owners, SLAs e pedidos.",
     descEn: "Business + technical services inventory, owners, SLAs and requests.",
-    legal: "ISO/IEC 20000-1:2018 §8.2.4 · ITIL 4 — Service Catalogue Management",
+    legal: "ISO/IEC 20000-1:2018 §8.2.4 · ITIL 5 — Service Catalogue Management",
     category: "ITSM", subcategory: "Desenho de Serviço",
   },
   {
@@ -1248,7 +1248,7 @@ export const REPORT_TEMPLATES: Array<{
     titleEn: "ITSM — CMDB / Configuration Management Audit",
     descPt: "Qualidade de dados da CMDB, conformidade com baseline e plano de ação.",
     descEn: "CMDB data quality, baseline compliance and action plan.",
-    legal: "ISO/IEC 20000-1:2018 §8.2.6 · ITIL 4 — Service Configuration Management",
+    legal: "ISO/IEC 20000-1:2018 §8.2.6 · ITIL 5 — Service Configuration Management",
     category: "ITSM", subcategory: "Configuração",
   },
 ];

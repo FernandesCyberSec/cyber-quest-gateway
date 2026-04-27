@@ -7,7 +7,7 @@ export default function ItsmCmdbAuditReportPage() {
         template: "itsm_cmdb_audit",
         titlePt: "ITSM — Auditoria à CMDB / Configuration Management",
         titleEn: "ITSM — CMDB / Configuration Management Audit",
-        legalNotice: "ISO/IEC 20000-1:2018 §8.2.6 · ITIL 4 — Service Configuration Management",
+        legalNotice: "ISO/IEC 20000-1:2018 §8.2.6 · ITIL 5 — Service Configuration Management",
         pdfSubtitle: "CMDB Audit & Data Quality Report",
         accent: [220, 38, 38],
         orgKey: "organization", authorKey: "author",
