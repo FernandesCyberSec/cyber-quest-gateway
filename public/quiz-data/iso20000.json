@@ -1,0 +1,32 @@
+[
+  {
+    "question": "Qual a versão atual da ISO/IEC 20000-1?",
+    "options": ["2005", "2011", "2018", "2022"],
+    "correct": 2,
+    "explanation": "A versão atual é a ISO/IEC 20000-1:2018, que alinha a estrutura com Annex SL (HLS) e harmoniza com ISO 9001 e ISO 27001."
+  },
+  {
+    "question": "Qual destes NÃO é um processo da ISO 20000-1?",
+    "options": ["Incident Management", "Capacity Management", "Penetration Testing", "Supplier Management"],
+    "correct": 2,
+    "explanation": "Penetration Testing é uma prática de segurança ofensiva, não um processo de gestão de serviço da ISO 20000."
+  },
+  {
+    "question": "O que distingue um Incident de uma Service Request?",
+    "options": ["Não há diferença", "Incident é uma interrupção não planeada; Service Request é um pedido pré-definido", "Service Request é mais urgente", "Incident envolve sempre segurança"],
+    "correct": 1,
+    "explanation": "Incident = interrupção/degradação não planeada do serviço. Service Request = pedido formal pré-aprovado (ex: reset de password, acesso a software)."
+  },
+  {
+    "question": "Para que serve um SLA?",
+    "options": ["Documentar arquitetura técnica", "Definir objetivos mensuráveis de serviço entre fornecedor e cliente", "Gerir orçamento", "Substituir auditorias"],
+    "correct": 1,
+    "explanation": "Service Level Agreement formaliza objetivos mensuráveis (disponibilidade, tempo de resposta) entre o prestador de serviços de TI e o cliente."
+  },
+  {
+    "question": "Qual destes é um output típico da Configuration Management?",
+    "options": ["CMDB com relações entre CIs", "RPO/RTO", "Relatório de pentest", "DPIA"],
+    "correct": 0,
+    "explanation": "Configuration Management mantém a CMDB com Configuration Items e respetivas relações, base para Change, Incident e Problem Management."
+  }
+]

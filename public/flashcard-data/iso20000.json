@@ -1,0 +1,12 @@
+[
+  { "front": "O que é a ISO/IEC 20000-1?", "back": "Norma internacional para Sistema de Gestão de Serviços (SMS) — define requisitos para planeamento, entrega, melhoria e controlo de serviços de TI." },
+  { "front": "Qual é a relação entre ISO 20000 e ITIL?", "back": "ISO 20000 é a norma certificável (o 'quê'). ITIL é o framework de boas práticas (o 'como'). Implementar ITIL ajuda a cumprir a ISO 20000." },
+  { "front": "Quais são os processos-chave da ISO 20000-1:2018?", "back": "Service Level, Catalog, Capacity, Continuity, Availability, Information Security, Supplier, Budgeting, Demand, Change, Configuration, Release, Incident, Service Request, Problem, Knowledge." },
+  { "front": "O que é um SLA na ISO 20000?", "back": "Service Level Agreement — acordo formal documentado entre fornecedor de serviço e cliente, com objetivos mensuráveis (RTO, disponibilidade %, tempo de resposta)." },
+  { "front": "Diferença entre Incident e Problem (ISO 20000 / ITIL)?", "back": "Incident = restaurar o serviço o mais rápido possível. Problem = identificar e eliminar a causa-raiz para evitar recorrência." },
+  { "front": "Para que serve a CMDB?", "back": "Configuration Management Database — repositório de Configuration Items (CIs) e respetivas relações; suporta Change, Incident e Problem Management." },
+  { "front": "O que é um RFC?", "back": "Request for Change — pedido formal de alteração a um CI ou serviço. Avaliado quanto a risco, impacto e CAB approval antes da implementação." },
+  { "front": "Qual a diferença entre Change Standard, Normal e Emergency?", "back": "Standard = pré-aprovado, baixo risco. Normal = passa por CAB. Emergency = aprovado por ECAB para resolver incidente crítico." },
+  { "front": "O que é o ciclo PDCA na ISO 20000?", "back": "Plan-Do-Check-Act: planear o SMS, implementar, monitorizar com KPIs e auditorias, melhorar continuamente (cláusula 10)." },
+  { "front": "Quais são as 4 dimensões do ITIL 4?", "back": "1) Organizations and People; 2) Information and Technology; 3) Partners and Suppliers; 4) Value Streams and Processes." }
+]
