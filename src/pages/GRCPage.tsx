@@ -258,7 +258,7 @@ export default function GRCPage() {
         </TabsContent>
 
         <TabsContent value="quiz" className="space-y-6 mt-6">
-          <QuizCard jsonPath="/quiz-data/grc.json" titlePt="Quiz GRC" titleEn="GRC Quiz" sessionSize={20} />
+          <QuizCard jsonPath="/quiz-data/grc.json" titlePt="Quiz GRC" titleEn="GRC Quiz" sessionSize={40} />
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">

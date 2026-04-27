@@ -363,13 +363,13 @@ export default function SIEMPage() {
             ].map((t2) => (
               <div key={t2.file} className="p-4 rounded-lg border border-border bg-card">
                 <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t2.label}</h3>
-                <QuizCard jsonPath={`/quiz-data/${t2.file}.json`} titlePt={`Quiz ${t2.label}`} titleEn={`${t2.label} Quiz`} sessionSize={20} />
+                <QuizCard jsonPath={`/quiz-data/${t2.file}.json`} titlePt={`Quiz ${t2.label}`} titleEn={`${t2.label} Quiz`} sessionSize={40} />
               </div>
             ))}
           </div>
           <div className="p-4 rounded-lg border border-border bg-card">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo SIEM", "Full SIEM Quiz")}</h3>
-            <QuizCard jsonPath="/quiz-data/siem.json" titlePt="Quiz SIEM Completo" titleEn="Full SIEM Quiz" sessionSize={20} />
+            <QuizCard jsonPath="/quiz-data/siem.json" titlePt="Quiz SIEM Completo" titleEn="Full SIEM Quiz" sessionSize={40} />
           </div>
         </TabsContent>
 
