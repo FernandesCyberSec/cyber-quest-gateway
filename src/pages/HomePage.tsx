@@ -196,7 +196,7 @@ export default function HomePage() {
             </div>
             <h2 className="text-lg md:text-xl font-bold text-foreground">{t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management")}</h2>
             <p className="text-sm text-muted-foreground">
-              {t("GLPI, OTRS/Znuny, iTop, Zammad — ISO 20000, ITIL 4, COBIT, FitSM. Quizzes e flashcards.", "GLPI, OTRS/Znuny, iTop, Zammad — ISO 20000, ITIL 4, COBIT, FitSM. Quizzes and flashcards.")}
+              {t("GLPI, OTRS/Znuny, iTop, Zammad — ISO 20000, ITIL 5, COBIT, FitSM. Quizzes e flashcards.", "GLPI, OTRS/Znuny, iTop, Zammad — ISO 20000, ITIL 5, COBIT, FitSM. Quizzes and flashcards.")}
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-cyan-400 group-hover:translate-x-1 transition-transform" />

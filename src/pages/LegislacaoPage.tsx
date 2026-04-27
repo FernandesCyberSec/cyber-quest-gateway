@@ -12,7 +12,7 @@ const LEG_FLASHCARDS = [
   { file: "rgpd", labelPt: "RGPD", labelEn: "GDPR" },
   { file: "nist", labelPt: "NIST CSF", labelEn: "NIST CSF" },
   { file: "iso20000", labelPt: "ISO 20000", labelEn: "ISO 20000" },
-  { file: "itil", labelPt: "ITIL 4", labelEn: "ITIL 4" },
+  { file: "itil", labelPt: "ITIL 5", labelEn: "ITIL 5" },
 ];
 
 export default function LegislacaoPage() {
@@ -127,13 +127,15 @@ export default function LegislacaoPage() {
             },
             {
               key: null,
-              title: "ITIL 4 — IT Infrastructure Library (AXELOS / PeopleCert)",
-              url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-4-1469",
+              title: "ITIL 5 (PeopleCert, 2026) — IT Infrastructure Library",
+              url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
               pts: [
-                { pt: "Framework de boas práticas de ITSM mais adotado mundialmente", en: "Most globally adopted ITSM best-practice framework" },
-                { pt: "34 práticas, 7 princípios orientadores, 4 dimensões", en: "34 practices, 7 guiding principles, 4 dimensions" },
-                { pt: "Service Value System (SVS) e Service Value Chain (SVC)", en: "Service Value System (SVS) and Service Value Chain (SVC)" },
-                { pt: "Mapeável diretamente para os processos da ISO 20000-1", en: "Directly mappable to ISO 20000-1 processes" },
+                { pt: "Lançado pela PeopleCert em 2026; evolução do ITIL 4 para gestão de produtos e serviços digitais", en: "Released by PeopleCert in 2026; evolution of ITIL 4 for digital products and services" },
+                { pt: "Mantém 7 princípios orientadores, 4 dimensões e Service Value System (SVS)", en: "Keeps 7 guiding principles, 4 dimensions and Service Value System (SVS)" },
+                { pt: "Foco em ambientes AI-enabled, value co-creation, resiliência e governance", en: "Focus on AI-enabled environments, value co-creation, resilience and governance" },
+                { pt: "Módulos: Foundation (v5), Service (v5), Transformation (v5)", en: "Modules: Foundation (v5), Service (v5), Transformation (v5)" },
+                { pt: "Caminho de upgrade definido para titulares ITIL 4", en: "Defined upgrade path for ITIL 4 holders" },
+                { pt: "Mapeável diretamente para os processos da ISO/IEC 20000-1:2018", en: "Directly mappable to ISO/IEC 20000-1:2018 processes" },
               ],
             },
           ].map((leg) => (

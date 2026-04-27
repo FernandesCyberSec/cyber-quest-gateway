@@ -7,7 +7,7 @@ export default function ItsmChangeRfcReportPage() {
         template: "itsm_change_rfc",
         titlePt: "ITSM — Request for Change (RFC) / Change Record",
         titleEn: "ITSM — Request for Change (RFC) / Change Record",
-        legalNotice: "ISO/IEC 20000-1:2018 §8.5.2 · ITIL 4 — Change Enablement",
+        legalNotice: "ISO/IEC 20000-1:2018 §8.5.2 · ITIL 5 — Change Enablement",
         pdfSubtitle: "ITIL Change Record (CAB)",
         accent: [217, 119, 6],
         orgKey: "organization", authorKey: "requester",
