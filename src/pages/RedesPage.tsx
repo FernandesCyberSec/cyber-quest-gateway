@@ -122,7 +122,7 @@ export default function RedesPage() {
         </TabsContent>
 
         <TabsContent value="quiz" className="mt-6">
-          <QuizCard jsonPath="/quiz-data/redes.json" titlePt="Quiz — Segurança de Redes" titleEn="Quiz — Network Security" sessionSize={20} />
+          <QuizCard jsonPath="/quiz-data/redes.json" titlePt="Quiz — Segurança de Redes" titleEn="Quiz — Network Security" sessionSize={40} />
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">

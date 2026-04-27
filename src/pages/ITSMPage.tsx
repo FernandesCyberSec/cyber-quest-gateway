@@ -88,6 +88,78 @@ const ITSM_TOOLS: ItsmTool[] = [
       { pt: "Alertas de garantia, EOL e renovação de licenças", en: "Warranty, EOL and license renewal alerts" },
     ],
   },
+  {
+    name: "Request Tracker (RT)",
+    url: "https://bestpractical.com/request-tracker",
+    license: "GPL v2",
+    descPt: "Sistema de ticketing maduro da Best Practical, usado em universidades, ISPs e equipas NOC/SOC. Extremamente flexível em workflows e SLAs.",
+    descEn: "Mature ticketing system by Best Practical, used by universities, ISPs and NOC/SOC teams. Extremely flexible workflows and SLAs.",
+    highlights: [
+      { pt: "Workflows complexos baseados em scripts", en: "Complex script-based workflows" },
+      { pt: "Suporte multi-fila com permissões granulares", en: "Multi-queue support with granular permissions" },
+      { pt: "Extensão RTIR para resposta a incidentes", en: "RTIR extension for incident response" },
+    ],
+  },
+  {
+    name: "osTicket",
+    url: "https://osticket.com/",
+    license: "GPL v2",
+    descPt: "Help desk gratuito e leve, fácil de instalar (PHP/MySQL). Boa porta de entrada para PMEs que vêm do email partilhado.",
+    descEn: "Free lightweight help desk, easy to deploy (PHP/MySQL). Great entry point for SMBs migrating from shared inboxes.",
+    highlights: [
+      { pt: "Filas, departamentos, agentes e SLAs", en: "Queues, departments, agents and SLAs" },
+      { pt: "Formulários customizados e auto-resposta", en: "Custom forms and auto-response" },
+      { pt: "Versão self-hosted gratuita + cloud paga", en: "Free self-hosted + paid cloud edition" },
+    ],
+  },
+  {
+    name: "Spiceworks Cloud Help Desk",
+    url: "https://www.spiceworks.com/free-help-desk-software/",
+    license: "Freemium (cloud gratuito)",
+    descPt: "Help desk em cloud 100% gratuito, financiado por publicidade. Ideal para equipas pequenas que querem começar sem instalar nada.",
+    descEn: "100% free ad-supported cloud help desk. Ideal for small teams that want to start without installing anything.",
+    highlights: [
+      { pt: "Setup em minutos, sem servidor próprio", en: "Setup in minutes, no self-hosting" },
+      { pt: "Portal de utilizador e app móvel", en: "End-user portal and mobile app" },
+      { pt: "Comunidade Spiceworks com milhares de admins", en: "Spiceworks community with thousands of IT admins" },
+    ],
+  },
+  {
+    name: "MantisBT",
+    url: "https://www.mantisbt.org/",
+    license: "GPL v2",
+    descPt: "Bug tracker open-source clássico, frequentemente usado como ticketing simples e gestão de problemas em equipas TI/dev.",
+    descEn: "Classic open-source bug tracker, often reused as simple ticketing and problem management for IT/dev teams.",
+    highlights: [
+      { pt: "Workflow de estados configurável", en: "Configurable state workflow" },
+      { pt: "Notificações por email e RSS", en: "Email and RSS notifications" },
+      { pt: "Plugins e integração com Git, LDAP", en: "Plugins and integration with Git, LDAP" },
+    ],
+  },
+  {
+    name: "Redmine",
+    url: "https://www.redmine.org/",
+    license: "GPL v2",
+    descPt: "Gestão de projetos e issues em Ruby on Rails. Muito usado para sustentar Service Request Management e gestão de Problems em equipas técnicas.",
+    descEn: "Ruby on Rails project and issue management. Widely used to support Service Request Management and Problem Management in technical teams.",
+    highlights: [
+      { pt: "Multi-projeto, Gantt, calendário, time tracking", en: "Multi-project, Gantt, calendar, time tracking" },
+      { pt: "Wiki e fóruns por projeto", en: "Per-project wiki and forums" },
+      { pt: "Centenas de plugins (CMDB, helpdesk, agile)", en: "Hundreds of plugins (CMDB, helpdesk, agile)" },
+    ],
+  },
+  {
+    name: "Ralph (Allegro)",
+    url: "https://ralph-ng.readthedocs.io/",
+    license: "Apache 2.0",
+    descPt: "DCIM e Asset Management open-source criado pela Allegro. Foco em datacenter (racks, redes, hardware) e ciclo de vida de ativos.",
+    descEn: "Open-source DCIM and Asset Management built by Allegro. Focus on datacenter (racks, network, hardware) and asset lifecycle.",
+    highlights: [
+      { pt: "DCIM: racks, networks, IP address management", en: "DCIM: racks, networks, IP address management" },
+      { pt: "Gestão de licenças, suportes e contratos", en: "License, support and contract management" },
+      { pt: "API REST para integração com CMDB/ITSM", en: "REST API to integrate with CMDB/ITSM" },
+    ],
+  },
 ];
 
 const STANDARDS = [
@@ -235,8 +307,8 @@ export default function ITSMPage() {
         </TabsContent>
 
         <TabsContent value="quizzes" className="space-y-6 mt-6">
-          <QuizCard jsonPath="/quiz-data/iso20000.json" titlePt="Quiz ISO 20000" titleEn="ISO 20000 Quiz" sessionSize={5} />
-          <QuizCard jsonPath="/quiz-data/itil.json" titlePt="Quiz ITIL 4" titleEn="ITIL 4 Quiz" sessionSize={5} />
+          <QuizCard jsonPath="/quiz-data/iso20000.json" titlePt="Quiz ISO 20000" titleEn="ISO 20000 Quiz" sessionSize={40} />
+          <QuizCard jsonPath="/quiz-data/itil.json" titlePt="Quiz ITIL 4" titleEn="ITIL 4 Quiz" sessionSize={40} />
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6 space-y-6">

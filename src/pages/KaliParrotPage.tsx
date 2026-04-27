@@ -214,11 +214,11 @@ export default function KaliParrotPage() {
         </TabsContent>
 
         <TabsContent value="quiz-kali" className="space-y-6 mt-6">
-          <QuizCard jsonPath="/quiz-data/kali-parrot.json" titlePt="Quiz Kali Linux" titleEn="Kali Linux Quiz" sessionSize={20} />
+          <QuizCard jsonPath="/quiz-data/kali-parrot.json" titlePt="Quiz Kali Linux" titleEn="Kali Linux Quiz" sessionSize={40} />
         </TabsContent>
 
         <TabsContent value="quiz-parrot" className="space-y-6 mt-6">
-          <QuizCard jsonPath="/quiz-data/kali-parrot.json" titlePt="Quiz Parrot OS" titleEn="Parrot OS Quiz" sessionSize={20} />
+          <QuizCard jsonPath="/quiz-data/kali-parrot.json" titlePt="Quiz Parrot OS" titleEn="Parrot OS Quiz" sessionSize={40} />
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-6">

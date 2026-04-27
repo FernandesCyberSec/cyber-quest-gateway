@@ -1,12 +1,4002 @@
 [
-  { "front": "O que é a ISO/IEC 20000-1?", "back": "Norma internacional para Sistema de Gestão de Serviços (SMS) — define requisitos para planeamento, entrega, melhoria e controlo de serviços de TI." },
-  { "front": "Qual é a relação entre ISO 20000 e ITIL?", "back": "ISO 20000 é a norma certificável (o 'quê'). ITIL é o framework de boas práticas (o 'como'). Implementar ITIL ajuda a cumprir a ISO 20000." },
-  { "front": "Quais são os processos-chave da ISO 20000-1:2018?", "back": "Service Level, Catalog, Capacity, Continuity, Availability, Information Security, Supplier, Budgeting, Demand, Change, Configuration, Release, Incident, Service Request, Problem, Knowledge." },
-  { "front": "O que é um SLA na ISO 20000?", "back": "Service Level Agreement — acordo formal documentado entre fornecedor de serviço e cliente, com objetivos mensuráveis (RTO, disponibilidade %, tempo de resposta)." },
-  { "front": "Diferença entre Incident e Problem (ISO 20000 / ITIL)?", "back": "Incident = restaurar o serviço o mais rápido possível. Problem = identificar e eliminar a causa-raiz para evitar recorrência." },
-  { "front": "Para que serve a CMDB?", "back": "Configuration Management Database — repositório de Configuration Items (CIs) e respetivas relações; suporta Change, Incident e Problem Management." },
-  { "front": "O que é um RFC?", "back": "Request for Change — pedido formal de alteração a um CI ou serviço. Avaliado quanto a risco, impacto e CAB approval antes da implementação." },
-  { "front": "Qual a diferença entre Change Standard, Normal e Emergency?", "back": "Standard = pré-aprovado, baixo risco. Normal = passa por CAB. Emergency = aprovado por ECAB para resolver incidente crítico." },
-  { "front": "O que é o ciclo PDCA na ISO 20000?", "back": "Plan-Do-Check-Act: planear o SMS, implementar, monitorizar com KPIs e auditorias, melhorar continuamente (cláusula 10)." },
-  { "front": "Quais são as 4 dimensões do ITIL 4?", "back": "1) Organizations and People; 2) Information and Technology; 3) Partners and Suppliers; 4) Value Streams and Processes." }
+  {
+    "front": "O que é a ISO/IEC 20000-1?",
+    "back": "Norma internacional certificável para Sistema de Gestão de Serviços (SMS) — define requisitos para planear, entregar, melhorar e controlar serviços de TI."
+  },
+  {
+    "front": "Versão atual da ISO 20000-1?",
+    "back": "ISO/IEC 20000-1:2018, com estrutura HLS (Annex SL), harmonizada com ISO 9001 e ISO 27001."
+  },
+  {
+    "front": "Diferença ISO 20000 vs ITIL?",
+    "back": "ISO 20000 é norma certificável (o 'quê'). ITIL é framework de boas práticas (o 'como'). ITIL ajuda a cumprir ISO 20000."
+  },
+  {
+    "front": "Processo: Incident Management",
+    "back": "Propósito: Gestão de incidentes — restaurar o serviço o mais rápido possível."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"gestão de incidentes — restaurar o serviço o mais rápido possível\"?",
+    "back": "Incident Management"
+  },
+  {
+    "front": "Processo: Problem Management",
+    "back": "Propósito: Análise de causa raiz para prevenir incidentes recorrentes."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"análise de causa raiz para prevenir incidentes recorrentes\"?",
+    "back": "Problem Management"
+  },
+  {
+    "front": "Processo: Change Management",
+    "back": "Propósito: Controlo de mudanças com avaliação de risco e CAB."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"controlo de mudanças com avaliação de risco e CAB\"?",
+    "back": "Change Management"
+  },
+  {
+    "front": "Processo: Release & Deployment Management",
+    "back": "Propósito: Planeamento e implantação controlada de releases."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"planeamento e implantação controlada de releases\"?",
+    "back": "Release & Deployment Management"
+  },
+  {
+    "front": "Processo: Configuration Management",
+    "back": "Propósito: Gestão de CIs e CMDB com baselines e auditorias."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"gestão de CIs e CMDB com baselines e auditorias\"?",
+    "back": "Configuration Management"
+  },
+  {
+    "front": "Processo: Service Level Management",
+    "back": "Propósito: Definição, monitorização e revisão de SLAs/OLAs."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"definição, monitorização e revisão de SLAs/OLAs\"?",
+    "back": "Service Level Management"
+  },
+  {
+    "front": "Processo: Capacity Management",
+    "back": "Propósito: Garantia de capacidade adequada (atual e futura)."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"garantia de capacidade adequada (atual e futura)\"?",
+    "back": "Capacity Management"
+  },
+  {
+    "front": "Processo: Availability Management",
+    "back": "Propósito: Disponibilidade dos serviços conforme acordado."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"disponibilidade dos serviços conforme acordado\"?",
+    "back": "Availability Management"
+  },
+  {
+    "front": "Processo: Service Continuity Management",
+    "back": "Propósito: Continuidade de serviço (BCP/DRP) alinhada ao negócio."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"continuidade de serviço (BCP/DRP) alinhada ao negócio\"?",
+    "back": "Service Continuity Management"
+  },
+  {
+    "front": "Processo: Information Security Management",
+    "back": "Propósito: Controlos de segurança alinhados com ISO 27001."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"controlos de segurança alinhados com ISO 27001\"?",
+    "back": "Information Security Management"
+  },
+  {
+    "front": "Processo: Supplier Management",
+    "back": "Propósito: Gestão de fornecedores e contratos (UC)."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"gestão de fornecedores e contratos (UC)\"?",
+    "back": "Supplier Management"
+  },
+  {
+    "front": "Processo: Budgeting & Accounting",
+    "back": "Propósito: Orçamento e contabilidade dos serviços de TI."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"orçamento e contabilidade dos serviços de TI\"?",
+    "back": "Budgeting & Accounting"
+  },
+  {
+    "front": "Processo: Demand Management",
+    "back": "Propósito: Previsão e gestão da procura de serviços."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"previsão e gestão da procura de serviços\"?",
+    "back": "Demand Management"
+  },
+  {
+    "front": "Processo: Service Catalogue Management",
+    "back": "Propósito: Catálogo de serviços atualizado e consultável."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"catálogo de serviços atualizado e consultável\"?",
+    "back": "Service Catalogue Management"
+  },
+  {
+    "front": "Processo: Service Reporting",
+    "back": "Propósito: Relatórios de serviço para stakeholders."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"relatórios de serviço para stakeholders\"?",
+    "back": "Service Reporting"
+  },
+  {
+    "front": "Processo: Knowledge Management",
+    "back": "Propósito: Gestão do conhecimento (KEDB, FAQs, lições aprendidas)."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"gestão do conhecimento (KEDB, FAQs, lições aprendidas)\"?",
+    "back": "Knowledge Management"
+  },
+  {
+    "front": "Processo: Service Request Management",
+    "back": "Propósito: Atendimento a pedidos de serviço (não incidentes)."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"atendimento a pedidos de serviço (não incidentes)\"?",
+    "back": "Service Request Management"
+  },
+  {
+    "front": "Processo: Business Relationship Management",
+    "back": "Propósito: Relação com o cliente e perceção de valor."
+  },
+  {
+    "front": "Que processo da ISO 20000 trata de \"relação com o cliente e perceção de valor\"?",
+    "back": "Business Relationship Management"
+  },
+  {
+    "front": "Cláusula 4 — Context of the organization — ISO 20000-1",
+    "back": "contexto, partes interessadas e âmbito do SMS"
+  },
+  {
+    "front": "Cláusula 5 — Leadership — ISO 20000-1",
+    "back": "liderança, política do SMS e papéis"
+  },
+  {
+    "front": "Cláusula 6 — Planning — ISO 20000-1",
+    "back": "planeamento, riscos e oportunidades, objetivos do SMS"
+  },
+  {
+    "front": "Cláusula 7 — Support — ISO 20000-1",
+    "back": "recursos, competência, sensibilização, comunicação, informação documentada"
+  },
+  {
+    "front": "Cláusula 8 — Operation — ISO 20000-1",
+    "back": "planeamento e controlo operacional, processos do SMS"
+  },
+  {
+    "front": "Cláusula 9 — Performance evaluation — ISO 20000-1",
+    "back": "monitorização, auditorias internas e revisão pela Direção"
+  },
+  {
+    "front": "Cláusula 10 — Improvement — ISO 20000-1",
+    "back": "não-conformidade, ação corretiva e melhoria contínua"
+  },
+  {
+    "front": "O que significa CAB?",
+    "back": "Change Advisory Board — comité que avalia e autoriza mudanças."
+  },
+  {
+    "front": "Conceito que descreve: \"Change Advisory Board — comité que avalia e autoriza mudanças.\"",
+    "back": "CAB"
+  },
+  {
+    "front": "O que significa SLA?",
+    "back": "Service Level Agreement — acordo cliente-TI."
+  },
+  {
+    "front": "Conceito que descreve: \"Service Level Agreement — acordo cliente-TI.\"",
+    "back": "SLA"
+  },
+  {
+    "front": "O que significa OLA?",
+    "back": "Operational Level Agreement — acordo entre equipas internas."
+  },
+  {
+    "front": "Conceito que descreve: \"Operational Level Agreement — acordo entre equipas internas.\"",
+    "back": "OLA"
+  },
+  {
+    "front": "O que significa UC?",
+    "back": "Underpinning Contract — contrato com fornecedor externo."
+  },
+  {
+    "front": "Conceito que descreve: \"Underpinning Contract — contrato com fornecedor externo.\"",
+    "back": "UC"
+  },
+  {
+    "front": "O que significa KEDB?",
+    "back": "Known Error Database — erros conhecidos com workaround."
+  },
+  {
+    "front": "Conceito que descreve: \"Known Error Database — erros conhecidos com workaround.\"",
+    "back": "KEDB"
+  },
+  {
+    "front": "O que significa RFC?",
+    "back": "Request For Change — pedido formal de mudança."
+  },
+  {
+    "front": "Conceito que descreve: \"Request For Change — pedido formal de mudança.\"",
+    "back": "RFC"
+  },
+  {
+    "front": "O que significa CMDB?",
+    "back": "Configuration Management Database — repositório de CIs."
+  },
+  {
+    "front": "Conceito que descreve: \"Configuration Management Database — repositório de CIs.\"",
+    "back": "CMDB"
+  },
+  {
+    "front": "O que significa MTTR?",
+    "back": "Mean Time To Restore — tempo médio para repor o serviço."
+  },
+  {
+    "front": "Conceito que descreve: \"Mean Time To Restore — tempo médio para repor o serviço.\"",
+    "back": "MTTR"
+  },
+  {
+    "front": "O que significa RTO?",
+    "back": "Recovery Time Objective — tempo máximo para recuperação."
+  },
+  {
+    "front": "Conceito que descreve: \"Recovery Time Objective — tempo máximo para recuperação.\"",
+    "back": "RTO"
+  },
+  {
+    "front": "O que significa RPO?",
+    "back": "Recovery Point Objective — perda máxima tolerável de dados."
+  },
+  {
+    "front": "Conceito que descreve: \"Recovery Point Objective — perda máxima tolerável de dados.\"",
+    "back": "RPO"
+  },
+  {
+    "front": "O que significa KPI?",
+    "back": "Key Performance Indicator."
+  },
+  {
+    "front": "Conceito que descreve: \"Key Performance Indicator.\"",
+    "back": "KPI"
+  },
+  {
+    "front": "O que significa CSI?",
+    "back": "Continual Service Improvement."
+  },
+  {
+    "front": "Conceito que descreve: \"Continual Service Improvement.\"",
+    "back": "CSI"
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Demand Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Catalogue Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Reporting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Knowledge Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Service Request Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Business Relationship Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Incident Management?",
+    "back": "MTTR e % SLA cumprido"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Problem Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Change Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Release & Deployment Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Configuration Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Level Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Capacity Management?",
+    "back": "Utilização vs threshold; previsão de saturação"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Availability Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Service Continuity Management: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  },
+  {
+    "front": "KPI típico para Information Security Management?",
+    "back": "% conformidade e nº de não-conformidades"
+  },
+  {
+    "front": "Cláusula da ISO 20000-1 que sustenta Supplier Management?",
+    "back": "Cláusula 8 — Operation (planeamento e controlo operacional)."
+  },
+  {
+    "front": "Auditoria interna ao processo Budgeting & Accounting: o que procurar?",
+    "back": "Procedimento documentado, KPIs medidos, evidências de execução, ações corretivas."
+  }
 ]
