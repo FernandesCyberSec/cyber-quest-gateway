@@ -174,13 +174,15 @@ const STANDARDS = [
     ],
   },
   {
-    title: "ITIL 5 (AXELOS / PeopleCert)",
-    url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-4-1469",
+    title: "ITIL 5 (PeopleCert, 2026) — IT Infrastructure Library",
+    url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
     pts: [
-      { pt: "Framework de boas práticas de ITSM mais adotado mundialmente", en: "Most globally adopted ITSM best-practice framework" },
-      { pt: "34 práticas, 7 princípios orientadores, 4 dimensões", en: "34 practices, 7 guiding principles, 4 dimensions" },
-      { pt: "Service Value System (SVS) e Service Value Chain (SVC)", en: "Service Value System (SVS) and Service Value Chain (SVC)" },
-      { pt: "Mapeável diretamente para os processos da ISO 20000-1", en: "Directly mappable to ISO 20000-1 processes" },
+      { pt: "Evolução do ITIL 4 para gestão de produtos e serviços digitais em ambientes AI-enabled", en: "Evolution of ITIL 4 for managing digital products and services in AI-enabled environments" },
+      { pt: "Mantém os 7 princípios orientadores, 4 dimensões e Service Value System (SVS)", en: "Keeps the 7 guiding principles, 4 dimensions and Service Value System (SVS)" },
+      { pt: "Reforça value co-creation entre cliente, fornecedores, parceiros e tecnologia (incl. IA)", en: "Reinforces value co-creation between customers, providers, partners and technology (incl. AI)" },
+      { pt: "Novos módulos: Foundation (v5), Service (v5) e Transformation (v5)", en: "New modules: Foundation (v5), Service (v5) and Transformation (v5)" },
+      { pt: "Foco em resiliência digital, governance, fluxo de valor e melhoria contínua orientada a dados", en: "Focus on digital resilience, governance, value flow and data-driven continual improvement" },
+      { pt: "Mapeável diretamente para os processos da ISO/IEC 20000-1:2018", en: "Directly mappable to ISO/IEC 20000-1:2018 processes" },
     ],
   },
   {
