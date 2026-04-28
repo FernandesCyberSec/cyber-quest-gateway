@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Wrench } from "lucide-react";
+import { LegislationSummaryDialog } from "@/components/LegislationSummaryDialog";
 
 interface ItsmTool {
   name: string;
@@ -286,8 +287,9 @@ const ITSM_TOOLS: ItsmTool[] = [
   },
 ];
 
-const STANDARDS = [
+const STANDARDS: { key: string; title: string; url: string; pts: { pt: string; en: string }[] }[] = [
   {
+    key: "iso20000",
     title: "ISO/IEC 20000-1:2018 — Service Management System",
     url: "https://www.iso.org/standard/70636.html",
     pts: [
@@ -298,6 +300,7 @@ const STANDARDS = [
     ],
   },
   {
+    key: "itil5",
     title: "ITIL 5 (PeopleCert, 2026) — IT Infrastructure Library",
     url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
     pts: [
@@ -310,6 +313,7 @@ const STANDARDS = [
     ],
   },
   {
+    key: "cobit",
     title: "COBIT 2019 — Governance & Management of Enterprise IT",
     url: "https://www.isaca.org/resources/cobit",
     pts: [
@@ -319,6 +323,7 @@ const STANDARDS = [
     ],
   },
   {
+    key: "fitsm",
     title: "FitSM — Lightweight ITSM",
     url: "https://www.fitsm.eu/",
     pts: [
@@ -328,6 +333,7 @@ const STANDARDS = [
     ],
   },
   {
+    key: "iso27013",
     title: "ISO/IEC 27013:2021 — Integração ISO 27001 + ISO 20000",
     url: "https://www.iso.org/standard/78572.html",
     pts: [
@@ -414,15 +420,18 @@ export default function ITSMPage() {
               <div key={s.title} className="rounded-lg border border-border bg-card p-5">
                 <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                   <h3 className="font-mono font-semibold text-primary">{s.title}</h3>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    {t("Ver documento", "View document")}
-                  </a>
+                  <div className="flex gap-2 flex-wrap">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      {t("Ver documento", "View document")}
+                    </a>
+                    <LegislationSummaryDialog legislationKey={s.key} title={s.title} />
+                  </div>
                 </div>
                 <ul className="space-y-1.5">
                   {s.pts.map((p, i) => (
