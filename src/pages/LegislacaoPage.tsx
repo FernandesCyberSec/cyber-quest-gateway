@@ -12,7 +12,6 @@ const LEG_FLASHCARDS = [
   { file: "rgpd", labelPt: "RGPD", labelEn: "GDPR" },
   { file: "nist", labelPt: "NIST CSF", labelEn: "NIST CSF" },
   { file: "iso20000", labelPt: "ISO 20000", labelEn: "ISO 20000" },
-  { file: "itil", labelPt: "ITIL 5", labelEn: "ITIL 5" },
 ];
 
 export default function LegislacaoPage() {
@@ -115,7 +114,7 @@ export default function LegislacaoPage() {
               ],
             },
             {
-              key: null,
+              key: "iso20000",
               title: "ISO/IEC 20000-1:2018 — Service Management System",
               url: "https://www.iso.org/standard/70636.html",
               pts: [
@@ -126,16 +125,15 @@ export default function LegislacaoPage() {
               ],
             },
             {
-              key: null,
-              title: "ITIL 5 (PeopleCert, 2026) — IT Infrastructure Library",
-              url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
+              key: "iso27013",
+              title: "ISO/IEC 27013:2021 — Integração ISO 27001 + ISO 20000",
+              url: "https://www.iso.org/standard/78572.html",
               pts: [
-                { pt: "Lançado pela PeopleCert em 2026; evolução do ITIL 4 para gestão de produtos e serviços digitais", en: "Released by PeopleCert in 2026; evolution of ITIL 4 for digital products and services" },
-                { pt: "Mantém 7 princípios orientadores, 4 dimensões e Service Value System (SVS)", en: "Keeps 7 guiding principles, 4 dimensions and Service Value System (SVS)" },
-                { pt: "Foco em ambientes AI-enabled, value co-creation, resiliência e governance", en: "Focus on AI-enabled environments, value co-creation, resilience and governance" },
-                { pt: "Módulos: Foundation (v5), Service (v5), Transformation (v5)", en: "Modules: Foundation (v5), Service (v5), Transformation (v5)" },
-                { pt: "Caminho de upgrade definido para titulares ITIL 4", en: "Defined upgrade path for ITIL 4 holders" },
-                { pt: "Mapeável diretamente para os processos da ISO/IEC 20000-1:2018", en: "Directly mappable to ISO/IEC 20000-1:2018 processes" },
+                { pt: "Guia oficial para implementar ISO/IEC 27001 e ISO/IEC 20000-1 em conjunto", en: "Official guide to implementing ISO/IEC 27001 and ISO/IEC 20000-1 together" },
+                { pt: "Reduz duplicação de processos comuns (auditoria, riscos, mudanças, fornecedores)", en: "Reduces duplication of common processes (audit, risk, change, suppliers)" },
+                { pt: "Compatível com a Harmonized Structure (Annex SL) das duas normas", en: "Compatible with the Harmonized Structure (Annex SL) of both standards" },
+                { pt: "Suporta auditorias combinadas e Sistema de Gestão Integrado (IMS)", en: "Supports combined audits and an Integrated Management System (IMS)" },
+                { pt: "Não certificável; usado em conjunto com ISO 27001 e ISO 20000-1", en: "Not certifiable; used together with ISO 27001 and ISO 20000-1" },
               ],
             },
           ].map((leg) => (
