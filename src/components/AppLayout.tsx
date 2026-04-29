@@ -17,6 +17,14 @@ import { KordelioWink } from "@/components/KordelioWink";
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
   const [updating, setUpdating] = useState(false);
+  const [winkTrigger, setWinkTrigger] = useState(0);
+
+  // Listen globally for "kordelio:correct" so any quiz can trigger the wink.
+  useEffect(() => {
+    const handler = () => setWinkTrigger((n) => n + 1);
+    window.addEventListener("kordelio:correct", handler as EventListener);
+    return () => window.removeEventListener("kordelio:correct", handler as EventListener);
+  }, []);
 
   // Background refresh of the tool-explanations catalogue, deferred until the
   // browser is idle so it never competes with LCP-critical resources on slow networks.
