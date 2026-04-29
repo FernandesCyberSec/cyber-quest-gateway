@@ -143,6 +143,9 @@ const ItsmSlaReportPage = lazy(() => import("./pages/reports/ItsmSlaReportPage")
 const ItsmServiceCatalogueReportPage = lazy(() => import("./pages/reports/ItsmServiceCatalogueReportPage"));
 const ItsmCmdbAuditReportPage = lazy(() => import("./pages/reports/ItsmCmdbAuditReportPage"));
 const ITSMPage = lazy(() => import("./pages/ITSMPage"));
+const ItsmCenterIndex = lazy(() => import("./pages/itsm-center/ItsmCenterIndex"));
+const ItsmFrameworkPage = lazy(() => import("./pages/itsm-center/ItsmFrameworkPage"));
+const ItsmStudyPage = lazy(() => import("./pages/itsm-center/ItsmStudyPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
