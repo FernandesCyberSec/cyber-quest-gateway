@@ -94,7 +94,13 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
   const handleSelect = useCallback((i: number) => {
     if (selected !== null) return;
     setSelected(i);
-    if (q && i === q.correctIndex) setScore((s) => s + 1);
+    if (q && i === q.correctIndex) {
+      setScore((s) => s + 1);
+      // Notify global UI (e.g. KordelioWink) that the user got it right.
+      try {
+        window.dispatchEvent(new CustomEvent("kordelio:correct"));
+      } catch { /* ignore */ }
+    }
   }, [selected, q]);
 
   const next = () => {

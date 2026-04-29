@@ -143,6 +143,9 @@ const ItsmSlaReportPage = lazy(() => import("./pages/reports/ItsmSlaReportPage")
 const ItsmServiceCatalogueReportPage = lazy(() => import("./pages/reports/ItsmServiceCatalogueReportPage"));
 const ItsmCmdbAuditReportPage = lazy(() => import("./pages/reports/ItsmCmdbAuditReportPage"));
 const ITSMPage = lazy(() => import("./pages/ITSMPage"));
+const ItsmCenterIndex = lazy(() => import("./pages/itsm-center/ItsmCenterIndex"));
+const ItsmFrameworkPage = lazy(() => import("./pages/itsm-center/ItsmFrameworkPage"));
+const ItsmStudyPage = lazy(() => import("./pages/itsm-center/ItsmStudyPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
@@ -440,7 +443,12 @@ const App = () => (
                   <Route path="/reports/vm-container-image/:draftId?" element={<VmContainerReportPage />} />
                   <Route path="/reports/vm-scan-report-external/:draftId?" element={<VmExternalScanReportPage />} />
                   <Route path="/reports/vm-program-kpis/:draftId?" element={<VmProgramReportPage />} />
-                  <Route path="/reports/vm-pen-test-retest/:draftId?" element={<VmRetestReportPage />} />                  <Route path="/itsm" element={<ITSMPage />} />
+                  <Route path="/reports/vm-pen-test-retest/:draftId?" element={<VmRetestReportPage />} />
+                  <Route path="/itsm" element={<ITSMPage />} />
+                  <Route path="/itsm-center" element={<ItsmCenterIndex />} />
+                  <Route path="/itsm-center/quizzes" element={<ItsmStudyPage />} />
+                  <Route path="/itsm-center/flashcards" element={<ItsmStudyPage />} />
+                  <Route path="/itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="/reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
                   <Route path="/reports/itsm-problem/:draftId?" element={<ItsmProblemReportPage />} />
                   <Route path="/reports/itsm-change/:draftId?" element={<ItsmChangeRfcReportPage />} />

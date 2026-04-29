@@ -11,10 +11,20 @@ import { Link } from "react-router-dom";
 import { DATA_FILES } from "@/shared/lib/constants";
 import { loadToolExplanations } from "@/shared/lib/toolExplanations";
 import { GlobalFooter } from "@/components/GlobalFooter";
+import { DisclaimerGate } from "@/components/DisclaimerGate";
+import { KordelioWink } from "@/components/KordelioWink";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
   const [updating, setUpdating] = useState(false);
+  const [winkTrigger, setWinkTrigger] = useState(0);
+
+  // Listen globally for "kordelio:correct" so any quiz can trigger the wink.
+  useEffect(() => {
+    const handler = () => setWinkTrigger((n) => n + 1);
+    window.addEventListener("kordelio:correct", handler as EventListener);
+    return () => window.removeEventListener("kordelio:correct", handler as EventListener);
+  }, []);
 
   // Background refresh of the tool-explanations catalogue, deferred until the
   // browser is idle so it never competes with LCP-critical resources on slow networks.
@@ -67,9 +77,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <SidebarProvider>
-      <SkipLink />
-      <div className="min-h-screen flex w-full bg-background watermark-shield">
-        <AppSidebar />
+      <DisclaimerGate>
+        <SkipLink />
+        <div className="min-h-screen flex w-full bg-background watermark-shield">
+          <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           {/* Header */}
           <header
@@ -126,8 +137,9 @@ export function AppLayout({ children }: { children: ReactNode }) {
             Designed with <span aria-label="love">💙</span> by jpg.fernandes@gmail.com
           </div>
         </div>
-      </div>
-      
+        </div>
+        <KordelioWink trigger={winkTrigger} />
+      </DisclaimerGate>
     </SidebarProvider>
   );
 }
