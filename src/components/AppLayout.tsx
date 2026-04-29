@@ -137,6 +137,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             Designed with <span aria-label="love">💙</span> by jpg.fernandes@gmail.com
           </div>
         </div>
+        </div>
         <KordelioWink trigger={winkTrigger} />
       </DisclaimerGate>
     </SidebarProvider>
