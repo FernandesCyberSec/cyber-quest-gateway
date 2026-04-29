@@ -42,7 +42,7 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
   return (
     <>
       {/* Render children behind so the layout boots */}
-      <div aria-hidden="true" inert={true as unknown as ""} style={{ filter: "blur(4px)", pointerEvents: "none" }}>
+      <div aria-hidden="true" style={{ filter: "blur(4px)", pointerEvents: "none" }}>
         {children}
       </div>
 
