@@ -11,6 +11,8 @@ import { Link } from "react-router-dom";
 import { DATA_FILES } from "@/shared/lib/constants";
 import { loadToolExplanations } from "@/shared/lib/toolExplanations";
 import { GlobalFooter } from "@/components/GlobalFooter";
+import { DisclaimerGate } from "@/components/DisclaimerGate";
+import { KordelioWink } from "@/components/KordelioWink";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
