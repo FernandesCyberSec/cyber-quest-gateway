@@ -4,8 +4,6 @@ import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 import { BookOpen, Loader2 } from "lucide-react";
 
-type Section = { titlePt?: string; titleEn?: string; title?: string; pointsPt?: string[]; pointsEn?: string[]; points?: string[] };
-
 const KEY_MAP: Record<string, { key: string; titlePt: string; titleEn: string }> = {
   iso20000: { key: "iso20000", titlePt: "ISO/IEC 20000-1:2018", titleEn: "ISO/IEC 20000-1:2018" },
   itil5:    { key: "itil5",    titlePt: "ITIL 5",                titleEn: "ITIL 5" },
@@ -13,21 +11,48 @@ const KEY_MAP: Record<string, { key: string; titlePt: string; titleEn: string }>
   fitsm:    { key: "fitsm",    titlePt: "FitSM",                 titleEn: "FitSM" },
 };
 
+/** Lightweight markdown → HTML renderer for headings, paragraphs and lists. */
+function renderMarkdown(md: string): string {
+  const lines = md.split("\n");
+  const out: string[] = [];
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (!line.trim()) { out.push(""); continue; }
+    if (line.startsWith("#### ")) out.push(`<h4 class="text-sm font-semibold text-foreground mt-4 mb-1">${escapeHtml(line.slice(5))}</h4>`);
+    else if (line.startsWith("### ")) out.push(`<h3 class="text-base font-semibold text-cyan-400 mt-5 mb-2">${escapeHtml(line.slice(4))}</h3>`);
+    else if (line.startsWith("## ")) out.push(`<h2 class="text-lg font-bold text-foreground mt-6 mb-2">${escapeHtml(line.slice(3))}</h2>`);
+    else if (line.startsWith("# ")) out.push(`<h1 class="text-xl font-bold text-foreground mt-6 mb-3">${escapeHtml(line.slice(2))}</h1>`);
+    else if (/^[-*] /.test(line)) out.push(`<li class="text-sm text-muted-foreground ml-5 list-disc">${escapeHtml(line.slice(2))}</li>`);
+    else out.push(`<p class="text-sm text-muted-foreground leading-relaxed mb-2">${escapeHtml(line)}</p>`);
+  }
+  return out.join("\n");
+}
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+}
+
 export default function ItsmFrameworkPage() {
   const { framework = "iso20000" } = useParams();
   const { t, lang } = useLang();
   const meta = KEY_MAP[framework] ?? KEY_MAP.iso20000;
-  const [data, setData] = useState<Section[] | null>(null);
+  const [md, setMd] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setLoading(true);
     fetch(`/legislation-summaries/${meta.key}.json`)
-      .then((r) => (r.ok ? r.json() : []))
-      .then((d) => setData(Array.isArray(d) ? d : (d?.sections ?? [])))
-      .catch(() => setData([]))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && typeof d === "object") {
+          const text = lang === "pt" ? (d.pt ?? d.en ?? "") : (d.en ?? d.pt ?? "");
+          setMd(typeof text === "string" ? text : "");
+        } else {
+          setMd("");
+        }
+      })
+      .catch(() => setMd(""))
       .finally(() => setLoading(false));
-  }, [meta.key]);
+  }, [meta.key, lang]);
 
   return (
     <ItsmShell>
@@ -47,29 +72,15 @@ export default function ItsmFrameworkPage() {
         </div>
       )}
 
-      {!loading && data && data.length > 0 && (
-        <div className="space-y-4">
-          {data.map((s, idx) => {
-            const title = lang === "pt" ? (s.titlePt ?? s.title ?? "") : (s.titleEn ?? s.title ?? "");
-            const points = lang === "pt" ? (s.pointsPt ?? s.points ?? []) : (s.pointsEn ?? s.points ?? []);
-            return (
-              <div key={idx} className="rounded-lg border border-border/60 bg-card/40 p-4">
-                <h2 className="font-semibold text-foreground mb-2">{title}</h2>
-                <ul className="space-y-1.5">
-                  {points.map((p, i) => (
-                    <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                      <span className="text-cyan-400 mt-1">›</span>
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
+      {!loading && md && (
+        <div
+          className="rounded-lg border border-border/60 bg-card/40 p-5 max-w-4xl"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: renderMarkdown(md) }}
+        />
       )}
 
-      {!loading && (!data || data.length === 0) && (
+      {!loading && !md && (
         <p className="text-sm text-muted-foreground">{t("Resumo em breve.", "Summary coming soon.")}</p>
       )}
     </ItsmShell>
