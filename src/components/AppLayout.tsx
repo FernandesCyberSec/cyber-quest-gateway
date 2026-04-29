@@ -77,9 +77,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <SidebarProvider>
-      <SkipLink />
-      <div className="min-h-screen flex w-full bg-background watermark-shield">
-        <AppSidebar />
+      <DisclaimerGate>
+        <SkipLink />
+        <div className="min-h-screen flex w-full bg-background watermark-shield">
+          <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           {/* Header */}
           <header
@@ -136,8 +137,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
             Designed with <span aria-label="love">💙</span> by jpg.fernandes@gmail.com
           </div>
         </div>
-      </div>
-      
+        <KordelioWink trigger={winkTrigger} />
+      </DisclaimerGate>
     </SidebarProvider>
   );
 }
