@@ -151,57 +151,83 @@ export default function HomePage() {
         </Link>
       </div>
 
-      {/* Reports — full-width featured card below OSINT */}
-      <Link
-        to="/reports"
-        className="group relative block mb-6 overflow-hidden rounded-xl border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-card to-card p-5 md:p-6 card-hover"
-        style={{ minHeight: 100 }}
-        aria-label={t("Abrir Relatórios", "Open Reports")}
-      >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-sky-500/15 to-transparent" />
-        <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-sky-500/15 p-3 ring-1 ring-sky-500/30 shrink-0">
-            <FileText className="h-6 w-6 text-sky-400" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
+      {/* Reports / ITSM Center / ITSM — 3 columns like SecOps/GRC/OSINT above */}
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4">
+        <Link
+          to="/reports"
+          className="group relative overflow-hidden rounded-xl border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir Relatórios", "Open Reports")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-sky-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-sky-500/15 p-2.5 ring-1 ring-sky-500/30">
+                <FileText className="h-5 w-5 text-sky-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-sky-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
               <span className="text-[10px] uppercase tracking-[0.18em] text-sky-400 font-mono">{t("Documentação", "Documentation")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
-            <h2 className="text-lg md:text-xl font-bold text-foreground">{t("Relatórios", "Reports")}</h2>
-            <p className="text-sm text-muted-foreground">
-              {t("DPIA RGPD, ISO 27001 SoA, NIS2 Incident, BIA, IR, Pentest e mais — exporta em PDF.", "GDPR DPIA, ISO 27001 SoA, NIS2 Incident, BIA, IR, Pentest and more — export to PDF.")}
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">{t("Relatórios", "Reports")}</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("DPIA, ISO 27001 SoA, NIS2, BIA, IR, Pentest e mais — exporta em PDF.", "DPIA, ISO 27001 SoA, NIS2, BIA, IR, Pentest and more — export to PDF.")}
             </p>
           </div>
-          <ArrowRight className="h-5 w-5 text-sky-400 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
+        </Link>
 
-      {/* ITSM — full-width featured card BELOW Reports */}
-      <Link
-        to="/itsm"
-        className="group relative block mb-6 overflow-hidden rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-card to-card p-5 md:p-6 card-hover"
-        style={{ minHeight: 100 }}
-        aria-label={t("Abrir ITSM", "Open ITSM")}
-      >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-cyan-500/15 to-transparent" />
-        <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-cyan-500/15 p-3 ring-1 ring-cyan-500/30 shrink-0">
-            <Settings2 className="h-6 w-6 text-cyan-400" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-cyan-400 font-mono">{t("Serviços de TI", "IT Services")}</span>
+        <Link
+          to="/itsm-center"
+          className="group relative overflow-hidden rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir ITSM Center", "Open ITSM Center")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-cyan-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-cyan-500/15 p-2.5 ring-1 ring-cyan-500/30">
+                <Settings2 className="h-5 w-5 text-cyan-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-cyan-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-cyan-400 font-mono">ITSM</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
-            <h2 className="text-lg md:text-xl font-bold text-foreground">{t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management")}</h2>
-            <p className="text-sm text-muted-foreground">
-              {t("GLPI, OTRS/Znuny, iTop, Zammad — ISO 20000, ITIL 5, COBIT, FitSM. Quizzes e flashcards.", "GLPI, OTRS/Znuny, iTop, Zammad — ISO 20000, ITIL 5, COBIT, FitSM. Quizzes and flashcards.")}
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">ITSM Center</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("Hub ITSM: ISO 20000, ITIL 5, COBIT, FitSM, quizzes, flashcards e relatórios.", "ITSM hub: ISO 20000, ITIL 5, COBIT, FitSM, quizzes, flashcards and reports.")}
             </p>
           </div>
-          <ArrowRight className="h-5 w-5 text-cyan-400 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
+        </Link>
+
+        <Link
+          to="/itsm"
+          className="group relative overflow-hidden rounded-xl border border-teal-500/30 bg-gradient-to-br from-teal-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir Ferramentas ITSM", "Open ITSM Tools")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-teal-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-teal-500/15 p-2.5 ring-1 ring-teal-500/30">
+                <Settings2 className="h-5 w-5 text-teal-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-teal-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-teal-400 font-mono">{t("Serviços de TI", "IT Services")}</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">{t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management")}</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("GLPI, OTRS/Znuny, iTop, Zammad — 12 ferramentas open-source.", "GLPI, OTRS/Znuny, iTop, Zammad — 12 open-source tools.")}
+            </p>
+          </div>
+        </Link>
+      </div>
 
       {/* Section Grid — Ferramentas & Referências (3 colunas) */}
       <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
