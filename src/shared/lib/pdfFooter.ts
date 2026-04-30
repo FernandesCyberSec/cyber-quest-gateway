@@ -52,7 +52,7 @@ interface FooterOpts {
   /** Optional document title used inside the footer (left side). */
   title?: string;
   /** Language for disclaimer text. */
-  lang?: "pt" | "en";
+  lang?: "pt" | "en" | "fr";
   /** Bottom margin reserved by the report renderer. Must match. */
   bottomReserved?: number;
 }

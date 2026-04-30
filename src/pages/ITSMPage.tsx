@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ExternalLink, Wrench, Info, ShieldCheck, Lightbulb } from "lucide-react";
+import { ExternalLink, Wrench, Info, ShieldCheck, Lightbulb, BookOpen } from "lucide-react";
 import { LegislationSummaryDialog } from "@/components/LegislationSummaryDialog";
 
 interface ItsmTool {
@@ -20,6 +20,373 @@ interface ItsmTool {
   useCasesPt: string;
   useCasesEn: string;
 }
+
+/**
+ * Detailed usage instructions per tool (install → configure → operate).
+ * Keyed by tool name; resolved at render time. Bilingual (FR falls back to EN).
+ */
+const TOOL_INSTRUCTIONS: Record<string, { pt: string[]; en: string[] }> = {
+  "GLPI": {
+    pt: [
+      "1. Pré-requisitos: servidor Linux (Debian/Ubuntu/RHEL), PHP ≥ 8.1, MariaDB/MySQL ≥ 10.5 e Apache/Nginx com HTTPS (Let's Encrypt).",
+      "2. Instalar via Docker oficial (mais simples): `docker run -d -p 80:80 -v glpi_data:/var/www/html diouxx/glpi`. Em alternativa, descarregar o tarball oficial e descompactar em `/var/www/glpi`.",
+      "3. Aceder a `https://<servidor>/glpi`, escolher idioma (PT-PT), aceitar licença, configurar a base de dados e criar a primeira conta de administrador.",
+      "4. Imediatamente após a instalação: alterar todas as palavras-passe por defeito (glpi/glpi, tech/tech, normal/normal, post-only/postonly) e remover o ficheiro `install/install.php`.",
+      "5. Configurar autenticação federada: Configuração → Autenticação → LDAP/Active Directory ou SSO SAML, e ativar 2FA para perfis administrativos.",
+      "6. Criar Entidades (multi-tenant), Grupos, Perfis e Categorias de tickets antes de abrir o Service Desk a utilizadores.",
+      "7. Configurar SLAs e calendários de negócio (Configuração → Níveis de serviço) e ativar a Knowledge Base interna.",
+      "8. Instalar plugins úteis a partir do Marketplace: GLPI Inventory (descoberta), Formcreator (formulários), Behaviors, More Reporting, Fields.",
+      "9. Implementar inventário automático: instalar o agente GLPI nos endpoints (Windows MSI / Linux deb-rpm / macOS pkg) apontando para `https://<servidor>/glpi/front/inventory.php`.",
+      "10. Operação diária: abrir tickets via portal self-service ou email-to-ticket, aplicar regras de atribuição, consultar dashboards e exportar relatórios em PDF/CSV.",
+      "11. Backups diários da BD (`mysqldump`) e da pasta `files/`, com retenção alinhada com RGPD; testar restauro mensalmente.",
+      "12. Atualizações: subscrever security advisories no glpi-project.org e aplicar minor releases mensalmente.",
+    ],
+    en: [
+      "1. Prerequisites: Linux server (Debian/Ubuntu/RHEL), PHP ≥ 8.1, MariaDB/MySQL ≥ 10.5 and Apache/Nginx with HTTPS (Let's Encrypt).",
+      "2. Install via official Docker (simplest): `docker run -d -p 80:80 -v glpi_data:/var/www/html diouxx/glpi`. Alternatively, download the official tarball and extract under `/var/www/glpi`.",
+      "3. Open `https://<server>/glpi`, pick language, accept the licence, configure the database and create the first admin account.",
+      "4. Right after install: change all default passwords (glpi/glpi, tech/tech, normal/normal, post-only/postonly) and delete `install/install.php`.",
+      "5. Configure federated auth: Setup → Authentication → LDAP/Active Directory or SAML SSO, and enable 2FA for admin profiles.",
+      "6. Create Entities (multi-tenant), Groups, Profiles and Ticket Categories before opening the Service Desk to users.",
+      "7. Configure SLAs and business calendars (Setup → Service levels) and enable the internal Knowledge Base.",
+      "8. Install helpful plugins from the Marketplace: GLPI Inventory (discovery), Formcreator, Behaviors, More Reporting, Fields.",
+      "9. Roll out automated inventory: install the GLPI agent on endpoints (Windows MSI / Linux deb-rpm / macOS pkg) pointing to `https://<server>/glpi/front/inventory.php`.",
+      "10. Day-to-day: open tickets via self-service portal or email-to-ticket, apply assignment rules, review dashboards and export PDF/CSV reports.",
+      "11. Daily DB backups (`mysqldump`) plus `files/` folder, GDPR-aligned retention; test restore monthly.",
+      "12. Updates: subscribe to security advisories on glpi-project.org and apply minor releases monthly.",
+    ],
+  },
+  "OTRS Community / Znuny": {
+    pt: [
+      "1. Usar o fork Znuny (mantido) — esquecer o instalador legacy da OTRS AG.",
+      "2. Instalar via repositório oficial Znuny para Debian/Ubuntu (`apt install znuny`) ou via Docker `znuny/znuny:latest`.",
+      "3. Configurar PostgreSQL como base de dados (recomendado) e Apache + mod_perl como web server.",
+      "4. Aceder ao web installer em `http://<servidor>/otrs/installer.pl` e completar wizard (BD, mail, root@localhost).",
+      "5. Pós-instalação: alterar a password do utilizador `root@localhost`, criar agentes reais e desativar root.",
+      "6. Configurar Filas (Queues), Serviços, SLAs, Tipos e Estados via System Configuration.",
+      "7. Ativar módulos ITSM oficiais: Change Management, Configuration Management (CMDB), Service Catalogue, Knowledge Base.",
+      "8. Integrar email (PostMaster + IMAP/POP3) e LDAP/AD em `Customer User → Backend`.",
+      "9. Modelar workflows com o Process Management gráfico (BPMN-like) para fluxos de aprovação.",
+      "10. Operação: triagem de tickets em filas, escalonamento por SLA, KB pública para deflexão.",
+      "11. Hardening: HTTPS obrigatório, cookies SameSite=Strict, limitar `AdminURL`, ativar logs de auditoria e enviar para SIEM.",
+      "12. Backups: `pg_dump` + `/opt/otrs/var/article/` (anexos); aplicar patches Znuny LTS.",
+    ],
+    en: [
+      "1. Use the maintained Znuny fork — drop the legacy OTRS AG installer.",
+      "2. Install via official Znuny repo for Debian/Ubuntu (`apt install znuny`) or Docker `znuny/znuny:latest`.",
+      "3. Use PostgreSQL as the database (recommended) and Apache + mod_perl as the web server.",
+      "4. Open the web installer at `http://<server>/otrs/installer.pl` and complete the wizard (DB, mail, root@localhost).",
+      "5. Post-install: change the `root@localhost` password, create real agents and disable root.",
+      "6. Configure Queues, Services, SLAs, Types and States via System Configuration.",
+      "7. Enable official ITSM modules: Change Management, Configuration Management (CMDB), Service Catalogue, Knowledge Base.",
+      "8. Integrate email (PostMaster + IMAP/POP3) and LDAP/AD via `Customer User → Backend`.",
+      "9. Model workflows with the graphical Process Management (BPMN-like) for approval flows.",
+      "10. Operation: triage tickets in queues, SLA-based escalation, public KB for deflection.",
+      "11. Hardening: enforce HTTPS, SameSite=Strict cookies, restrict `AdminURL`, enable audit logs and ship to SIEM.",
+      "12. Backups: `pg_dump` + `/opt/otrs/var/article/` (attachments); apply Znuny LTS patches.",
+    ],
+  },
+  "iTop (Combodo)": {
+    pt: [
+      "1. Instalar via Docker oficial: `docker compose up -d` com a imagem `combodo/itop:latest` + MariaDB.",
+      "2. Aceder a `http://<servidor>/setup` para correr o wizard: escolher idioma (PT), licença, BD e módulos a ativar (Service Management for Service Providers / Enterprise / Customers).",
+      "3. Criar a Organização raiz, definir tipos de Configuration Items relevantes (Server, VirtualMachine, Application Solution, Person, Location, Network device).",
+      "4. Importar CIs em massa via CSV (Data Administration → CSV Import) ou via Data Synchronization (vCenter, AD, Discovery).",
+      "5. Modelar relações de impacto entre CIs — base do diferencial do iTop face a outras CMDBs.",
+      "6. Configurar processos ITIL: Incident, Service Request, Change (normal/standard/emergency), Problem, com workflows e estados.",
+      "7. Ativar Portal self-service (`/portal`) para utilizadores finais abrirem pedidos de serviço.",
+      "8. Integrar autenticação LDAP/AD (`config-itop.php` → `allowed_login_types`).",
+      "9. Antes de aprovar Changes, usar o ecrã de Impact Analysis para visualizar serviços/clientes afetados.",
+      "10. Expor a API REST (`/webservices/rest.php`) para integrar com monitorização e ITSM externo.",
+      "11. Hardening: HTTPS obrigatório, desativar `setup` após instalação, restringir `/webservices/` por IP, MFA via reverse proxy.",
+      "12. Backups: dump MySQL + pasta `data/` (anexos); aplicar releases trimestrais.",
+    ],
+    en: [
+      "1. Install via official Docker: `docker compose up -d` with image `combodo/itop:latest` + MariaDB.",
+      "2. Open `http://<server>/setup` to run the wizard: pick language, accept licence, configure DB and select modules (Service Management for Service Providers / Enterprise / Customers).",
+      "3. Create the root Organization, define relevant CI types (Server, VirtualMachine, Application Solution, Person, Location, Network device).",
+      "4. Bulk-import CIs via CSV (Data Administration → CSV Import) or Data Synchronization (vCenter, AD, Discovery).",
+      "5. Model impact relationships between CIs — this is iTop's main differentiator over other CMDBs.",
+      "6. Configure ITIL processes: Incident, Service Request, Change (normal/standard/emergency), Problem, with workflows and states.",
+      "7. Enable the self-service Portal (`/portal`) for end users to raise service requests.",
+      "8. Integrate LDAP/AD authentication (`config-itop.php` → `allowed_login_types`).",
+      "9. Before approving Changes, use the Impact Analysis screen to view affected services/customers.",
+      "10. Expose the REST API (`/webservices/rest.php`) to integrate with monitoring and external ITSM.",
+      "11. Hardening: enforce HTTPS, disable `setup` after install, restrict `/webservices/` by IP, MFA via reverse proxy.",
+      "12. Backups: MySQL dump + `data/` folder (attachments); apply quarterly releases.",
+    ],
+  },
+  "Zammad": {
+    pt: [
+      "1. Instalar via Docker Compose oficial (`zammad/zammad-docker-compose`) com PostgreSQL, Elasticsearch, Memcached, Redis.",
+      "2. Aceder a `http://<servidor>:8080`, criar a primeira conta admin, definir nome da organização e fuso horário.",
+      "3. Configurar canais: Email (IMAP/SMTP), Web Chat, Telegram, WhatsApp Business, X/Twitter, Facebook, Telefone (CTI).",
+      "4. Criar Grupos (≈ filas), Roles, Macros, Triggers e Schedulers para automatizar atribuição e respostas.",
+      "5. Definir SLAs com calendários de negócio (Admin → Manage → SLAs).",
+      "6. Ativar a Knowledge Base interna multilingue (Admin → Knowledge Base) e publicar artigos PT/EN.",
+      "7. Integrar com GitHub/GitLab/Jira via webhooks para tickets ligados a issues técnicas.",
+      "8. Habilitar SSO (SAML, OAuth) e 2FA para todos os agentes.",
+      "9. Operação: pesquisa instantânea full-text via Elasticsearch, gestão omnichannel num único timeline por cliente.",
+      "10. Auditoria RGPD: cada ticket regista alterações, ativar Time Accounting e Data Privacy (anonimização ao pedido).",
+      "11. Backups via `zammad backup` (dump BD + ficheiros + Elasticsearch index).",
+      "12. Updates: seguir releases mensais no GitHub `zammad/zammad`; sempre testar em staging antes de produção.",
+    ],
+    en: [
+      "1. Install via the official Docker Compose stack (`zammad/zammad-docker-compose`) with PostgreSQL, Elasticsearch, Memcached, Redis.",
+      "2. Open `http://<server>:8080`, create the first admin account, set organization name and time zone.",
+      "3. Configure channels: Email (IMAP/SMTP), Web Chat, Telegram, WhatsApp Business, X/Twitter, Facebook, Phone (CTI).",
+      "4. Create Groups (≈ queues), Roles, Macros, Triggers and Schedulers to automate routing and replies.",
+      "5. Define SLAs with business calendars (Admin → Manage → SLAs).",
+      "6. Enable the internal multilingual Knowledge Base (Admin → Knowledge Base) and publish EN/PT articles.",
+      "7. Integrate with GitHub/GitLab/Jira via webhooks for tickets linked to technical issues.",
+      "8. Enable SSO (SAML, OAuth) and 2FA for every agent.",
+      "9. Operation: instant full-text search via Elasticsearch, single omnichannel timeline per customer.",
+      "10. GDPR audit: every ticket logs changes; enable Time Accounting and Data Privacy (anonymization on request).",
+      "11. Backups via `zammad backup` (DB dump + files + Elasticsearch index).",
+      "12. Updates: follow monthly releases at GitHub `zammad/zammad`; always test in staging before production.",
+    ],
+  },
+  "OpenProject": {
+    pt: [
+      "1. Instalar via pacote oficial (`apt install openproject`) ou Docker `openproject/community:latest`.",
+      "2. Configurar PostgreSQL ≥ 13 e reverse-proxy Nginx com HTTPS.",
+      "3. No primeiro acesso, criar o utilizador admin (`admin/admin`) e mudar a password imediatamente.",
+      "4. Definir Tipos de Trabalho (Work Package Types) alinhados com ITIL: Change, Release, Incident, Task, Milestone.",
+      "5. Criar Estados, Workflows e Roles por tipo de projeto (Waterfall vs. Agile).",
+      "6. Ativar módulos: Gantt, Boards (Kanban/Scrum), Time tracking, Cost reporting, Wiki, Meetings.",
+      "7. Importar utilizadores via LDAP/AD; ativar SSO SAML/OAuth (Microsoft Entra, Google, Keycloak).",
+      "8. Para Release Management ITIL: criar projetos pai (Release vN) com sub-projetos por componente; usar baselines para snapshots aprovados.",
+      "9. Integrar com GitHub/GitLab para criar Work Packages a partir de issues e PRs.",
+      "10. Backups via `openproject run backup` (BD + anexos + repositórios).",
+      "11. Hardening: forçar HTTPS, ativar `force_ssl`, configurar CSP estrita e 2FA obrigatório.",
+      "12. Updates: seguir releases trimestrais; comunidade ativa no community.openproject.org.",
+    ],
+    en: [
+      "1. Install via the official package (`apt install openproject`) or Docker `openproject/community:latest`.",
+      "2. Set up PostgreSQL ≥ 13 and an Nginx reverse-proxy with HTTPS.",
+      "3. On first login, create the admin user (`admin/admin`) and change the password immediately.",
+      "4. Define Work Package Types aligned with ITIL: Change, Release, Incident, Task, Milestone.",
+      "5. Create States, Workflows and Roles per project type (Waterfall vs. Agile).",
+      "6. Enable modules: Gantt, Boards (Kanban/Scrum), Time tracking, Cost reporting, Wiki, Meetings.",
+      "7. Import users via LDAP/AD; enable SAML/OAuth SSO (Microsoft Entra, Google, Keycloak).",
+      "8. For ITIL Release Management: create parent projects (Release vN) with sub-projects per component; use baselines for approved snapshots.",
+      "9. Integrate with GitHub/GitLab to create Work Packages from issues and PRs.",
+      "10. Backups via `openproject run backup` (DB + attachments + repositories).",
+      "11. Hardening: force HTTPS, enable `force_ssl`, set a strict CSP and mandatory 2FA.",
+      "12. Updates: follow quarterly releases; active community at community.openproject.org.",
+    ],
+  },
+  "Snipe-IT": {
+    pt: [
+      "1. Instalar via Docker oficial: `docker run -d -p 80:80 snipe/snipe-it` com base de dados MariaDB/MySQL.",
+      "2. Configurar `.env`: `APP_URL`, `APP_KEY` (gerar com `php artisan key:generate`), credenciais BD e SMTP.",
+      "3. Aceder à URL pública para correr migrations e criar a primeira conta admin.",
+      "4. Modelar Categorias, Fabricantes (Manufacturers), Modelos, Status Labels e Localizações antes de importar ativos.",
+      "5. Importar ativos em massa via CSV (Admin → Importar) — modelo descarregável na própria interface.",
+      "6. Configurar QR/Barcode labels (Admin → Settings → Labels) para inventário físico com scanner móvel.",
+      "7. Ativar alertas de garantia (warranty), EOL e expiração de licenças por email.",
+      "8. Operação: check-out de equipamento por utilizador, registo de aceitação digital, histórico completo por ativo.",
+      "9. Integrar autenticação LDAP/AD ou SAML SSO (Admin → LDAP/SAML).",
+      "10. Ativar 2FA TOTP para todos os admins (Settings → Security).",
+      "11. Backups via `php artisan snipeit:backup` (BD + uploads + .env); replicar para storage off-site.",
+      "12. Updates: seguir GitHub `snipe/snipe-it` e aplicar releases LTS.",
+    ],
+    en: [
+      "1. Install via official Docker: `docker run -d -p 80:80 snipe/snipe-it` with a MariaDB/MySQL database.",
+      "2. Configure `.env`: `APP_URL`, `APP_KEY` (`php artisan key:generate`), DB and SMTP credentials.",
+      "3. Open the public URL to run migrations and create the first admin account.",
+      "4. Model Categories, Manufacturers, Models, Status Labels and Locations before importing assets.",
+      "5. Bulk-import assets via CSV (Admin → Import) — downloadable template in the UI.",
+      "6. Configure QR/Barcode labels (Admin → Settings → Labels) for physical inventory with a mobile scanner.",
+      "7. Enable warranty, EOL and license expiry email alerts.",
+      "8. Operation: check-out gear per user, digital acceptance, full per-asset history.",
+      "9. Integrate LDAP/AD or SAML SSO authentication (Admin → LDAP/SAML).",
+      "10. Enable TOTP 2FA for every admin (Settings → Security).",
+      "11. Backups via `php artisan snipeit:backup` (DB + uploads + .env); replicate to off-site storage.",
+      "12. Updates: follow GitHub `snipe/snipe-it` and apply LTS releases.",
+    ],
+  },
+  "Request Tracker (RT)": {
+    pt: [
+      "1. Instalar via repositório (Debian: `apt install request-tracker5`) ou Docker `bestpractical/rt:5`.",
+      "2. Configurar PostgreSQL como BD (recomendado) e Apache + mod_perl ou nginx + PSGI/Plack.",
+      "3. Editar `RT_SiteConfig.pm`: `$WebDomain`, `$WebPort`, `$DatabaseHost`, `$Organization`, `$rtname`.",
+      "4. Correr `rt-setup-database --action init` para criar schema; depois aceder e mudar a password de `root`.",
+      "5. Criar Filas (Queues), Custom Fields, Lifecycles e Scrips em Perl para automações.",
+      "6. Para CSIRTs: instalar a extensão RTIR (`RT-Extension-RTIR`) — adiciona Incident Reports, Incidents, Investigations, Blocks.",
+      "7. Configurar `rt-mailgate` no postfix para email-to-ticket multi-fila.",
+      "8. Integrar autenticação via `RT::Authen::ExternalAuth` (LDAP/AD) ou `RT::Authen::OAuth2`.",
+      "9. Operação: tickets multi-fila com Custom Fields, dashboards com SQL queries (TicketSQL).",
+      "10. Hardening: HTTPS obrigatório, segregar `/REST/2.0/` por IP, ativar logs de auditoria.",
+      "11. Backups: `pg_dump rt5` + `/opt/rt5/local/`; testar restauro mensalmente.",
+      "12. Subscrever rt-announce@lists.bestpractical.com para advisories de segurança.",
+    ],
+    en: [
+      "1. Install via repo (Debian: `apt install request-tracker5`) or Docker `bestpractical/rt:5`.",
+      "2. Configure PostgreSQL as DB (recommended) and Apache + mod_perl or nginx + PSGI/Plack.",
+      "3. Edit `RT_SiteConfig.pm`: `$WebDomain`, `$WebPort`, `$DatabaseHost`, `$Organization`, `$rtname`.",
+      "4. Run `rt-setup-database --action init` to create the schema; then log in and change the `root` password.",
+      "5. Create Queues, Custom Fields, Lifecycles and Perl Scrips for automations.",
+      "6. For CSIRTs: install the RTIR extension (`RT-Extension-RTIR`) — adds Incident Reports, Incidents, Investigations, Blocks.",
+      "7. Configure `rt-mailgate` in postfix for multi-queue email-to-ticket.",
+      "8. Integrate auth via `RT::Authen::ExternalAuth` (LDAP/AD) or `RT::Authen::OAuth2`.",
+      "9. Operation: multi-queue tickets with Custom Fields, dashboards using TicketSQL queries.",
+      "10. Hardening: enforce HTTPS, segregate `/REST/2.0/` by IP, enable audit logs.",
+      "11. Backups: `pg_dump rt5` + `/opt/rt5/local/`; test restore monthly.",
+      "12. Subscribe to rt-announce@lists.bestpractical.com for security advisories.",
+    ],
+  },
+  "osTicket": {
+    pt: [
+      "1. Descarregar o ZIP oficial em osticket.com/download e extrair em `/var/www/osticket`. Alternativa: Docker `osticket/osticket`.",
+      "2. Pré-requisitos: PHP ≥ 7.4, MySQL/MariaDB, Apache/Nginx com HTTPS.",
+      "3. Aceder a `http://<servidor>/setup/install.php` e completar o wizard (BD, primeiro admin, URL).",
+      "4. Após instalação: apagar a pasta `setup/`, mudar permissões de `include/ost-config.php` para 0644.",
+      "5. Configurar Departamentos, SLAs, Help Topics, Filtros e Auto-Responders.",
+      "6. Adicionar contas de email (POP3/IMAP) para email-to-ticket.",
+      "7. Personalizar formulários por Help Topic com Custom Fields.",
+      "8. Ativar a Knowledge Base interna e FAQs públicas.",
+      "9. Instalar a tradução PT-PT a partir de osticket.com/download (módulo de idioma).",
+      "10. Operação: triagem em filas, escalonamento por SLA, portal self-service para clientes.",
+      "11. Hardening: HTTPS obrigatório, restringir `scp/` por IP, ativar reCAPTCHA, ativar 2FA via plugin.",
+      "12. Backups: `mysqldump` + pasta `attachments/`; aplicar releases de segurança imediatamente.",
+    ],
+    en: [
+      "1. Download the official ZIP from osticket.com/download and extract under `/var/www/osticket`. Alternative: Docker `osticket/osticket`.",
+      "2. Prerequisites: PHP ≥ 7.4, MySQL/MariaDB, Apache/Nginx with HTTPS.",
+      "3. Open `http://<server>/setup/install.php` and complete the wizard (DB, first admin, URL).",
+      "4. After install: delete the `setup/` folder, set `include/ost-config.php` permissions to 0644.",
+      "5. Configure Departments, SLAs, Help Topics, Filters and Auto-Responders.",
+      "6. Add email accounts (POP3/IMAP) for email-to-ticket.",
+      "7. Customize forms per Help Topic with Custom Fields.",
+      "8. Enable the internal Knowledge Base and public FAQs.",
+      "9. Install the EN/PT translation from osticket.com/download (language module).",
+      "10. Operation: triage in queues, SLA-based escalation, self-service portal for customers.",
+      "11. Hardening: enforce HTTPS, restrict `scp/` by IP, enable reCAPTCHA, enable 2FA via plugin.",
+      "12. Backups: `mysqldump` + `attachments/` folder; apply security releases immediately.",
+    ],
+  },
+  "Spiceworks Cloud Help Desk": {
+    pt: [
+      "1. Criar conta gratuita em spiceworks.com/free-help-desk-software (não há instalação local — é SaaS).",
+      "2. Verificar o domínio de email da organização e configurar reencaminhamento (forward) para o endereço fornecido pela Spiceworks.",
+      "3. Convidar agentes (técnicos) por email — número ilimitado, sem custo.",
+      "4. Definir Categorias, Prioridades e regras de atribuição automática.",
+      "5. Configurar respostas rápidas (canned responses) e templates para issues recorrentes.",
+      "6. Personalizar o portal self-service e a app móvel (iOS/Android) para os técnicos.",
+      "7. Ligar à comunidade Spiceworks para aceder a scripts, scripts e revisões de produtos.",
+      "8. Operação: tickets criados via email forward ou portal; aceitar publicidade contextual a profissionais TI (modelo de financiamento).",
+      "9. ⚠️ Avaliar bem antes de adotar: dados ficam alojados pela Spiceworks (EUA) — verificar adequação RGPD e fazer DPIA.",
+      "10. Não usar para dados sensíveis ou clínicos sem cláusulas contratuais adequadas.",
+      "11. Não há backup local — exportar dados periodicamente via portal (CSV).",
+      "12. Alternativa europeia self-hosted para os mesmos casos: Zammad ou GLPI.",
+    ],
+    en: [
+      "1. Create a free account at spiceworks.com/free-help-desk-software (no local install — it's SaaS).",
+      "2. Verify the organization's email domain and configure forwarding to the address provided by Spiceworks.",
+      "3. Invite agents by email — unlimited, free.",
+      "4. Define Categories, Priorities and auto-assignment rules.",
+      "5. Configure canned responses and templates for recurring issues.",
+      "6. Customize the self-service portal and the mobile app (iOS/Android) for agents.",
+      "7. Link to the Spiceworks community to access scripts and product reviews.",
+      "8. Operation: tickets created via email forward or portal; accept contextual ads targeting IT professionals (funding model).",
+      "9. ⚠️ Evaluate carefully before adopting: data is hosted by Spiceworks (USA) — check GDPR adequacy and run a DPIA.",
+      "10. Do not use for sensitive or clinical data without appropriate contractual clauses.",
+      "11. No local backup — export data periodically via the portal (CSV).",
+      "12. Self-hosted European alternative for the same use cases: Zammad or GLPI.",
+    ],
+  },
+  "MantisBT": {
+    pt: [
+      "1. Descarregar o ZIP oficial em mantisbt.org e extrair em `/var/www/mantis`. Alternativa: Docker `vimagick/mantisbt`.",
+      "2. Pré-requisitos: PHP ≥ 7.4, MySQL/MariaDB/PostgreSQL, Apache/Nginx com HTTPS.",
+      "3. Aceder a `http://<servidor>/mantis/admin/install.php` e completar o wizard (BD, admin).",
+      "4. Após instalação: apagar a pasta `admin/`, definir `$g_administrator_email` em `config_inc.php`.",
+      "5. Criar Projetos, Categorias, Versões e Custom Fields.",
+      "6. Configurar Workflow de estados (status) por projeto: novo → atribuído → resolvido → fechado.",
+      "7. Definir notificações por email, RSS e webhooks.",
+      "8. Integrar autenticação LDAP via `$g_login_method = LDAP` em `config_inc.php`.",
+      "9. Operação: gestão de bugs e Problems, roadmap e changelog gerados automaticamente.",
+      "10. Hardening: HTTPS obrigatório, ativar reCAPTCHA, restringir `admin/` por IP, ativar logs.",
+      "11. Backups: `mysqldump` + pasta de anexos.",
+      "12. Updates: seguir mantisbt.org/blog/ para advisories e aplicar patches.",
+    ],
+    en: [
+      "1. Download the official ZIP at mantisbt.org and extract under `/var/www/mantis`. Alternative: Docker `vimagick/mantisbt`.",
+      "2. Prerequisites: PHP ≥ 7.4, MySQL/MariaDB/PostgreSQL, Apache/Nginx with HTTPS.",
+      "3. Open `http://<server>/mantis/admin/install.php` and run the wizard (DB, admin).",
+      "4. After install: delete the `admin/` folder, set `$g_administrator_email` in `config_inc.php`.",
+      "5. Create Projects, Categories, Versions and Custom Fields.",
+      "6. Configure the per-project status workflow: new → assigned → resolved → closed.",
+      "7. Set notifications via email, RSS and webhooks.",
+      "8. Integrate LDAP auth via `$g_login_method = LDAP` in `config_inc.php`.",
+      "9. Operation: bug and Problem management, roadmap and changelog auto-generated.",
+      "10. Hardening: enforce HTTPS, enable reCAPTCHA, restrict `admin/` by IP, enable logs.",
+      "11. Backups: `mysqldump` + attachments folder.",
+      "12. Updates: follow mantisbt.org/blog/ for advisories and apply patches.",
+    ],
+  },
+  "Redmine": {
+    pt: [
+      "1. Instalar via pacote bitnami, Docker oficial (`redmine:latest`) ou via Bundler com Ruby ≥ 3.1.",
+      "2. Configurar PostgreSQL ou MySQL e reverse-proxy Nginx com HTTPS.",
+      "3. No primeiro acesso (`admin/admin`), mudar a password e configurar idioma PT-PT.",
+      "4. Criar Projetos com Trackers (Bug, Feature, Support, Change), Estados de Workflow e Roles.",
+      "5. Ativar módulos por projeto: Issues, Time tracking, Gantt, Calendar, News, Wiki, Repository.",
+      "6. Integrar repositórios Git/SVN por projeto (`Settings → Repositories`).",
+      "7. Configurar autenticação LDAP/AD em `Administração → LDAP authentication`.",
+      "8. Instalar plugins úteis: Redmine Agile (Kanban/Scrum), CMDB, Helpdesk, Checklists.",
+      "9. Operação: gestão de issues, time tracking por utilizador, roadmap automático.",
+      "10. Hardening: HTTPS obrigatório, `force_default_language_for_anonymous = true`, ativar reCAPTCHA.",
+      "11. Backups: dump BD + pasta `files/`; testar restauro.",
+      "12. Updates: seguir redmine.org/news para advisories.",
+    ],
+    en: [
+      "1. Install via Bitnami package, official Docker (`redmine:latest`) or Bundler with Ruby ≥ 3.1.",
+      "2. Configure PostgreSQL or MySQL and an Nginx reverse-proxy with HTTPS.",
+      "3. On first login (`admin/admin`), change the password and set language.",
+      "4. Create Projects with Trackers (Bug, Feature, Support, Change), Workflow States and Roles.",
+      "5. Enable per-project modules: Issues, Time tracking, Gantt, Calendar, News, Wiki, Repository.",
+      "6. Integrate Git/SVN repositories per project (`Settings → Repositories`).",
+      "7. Configure LDAP/AD auth in `Administration → LDAP authentication`.",
+      "8. Install helpful plugins: Redmine Agile (Kanban/Scrum), CMDB, Helpdesk, Checklists.",
+      "9. Operation: issue management, per-user time tracking, automatic roadmap.",
+      "10. Hardening: enforce HTTPS, `force_default_language_for_anonymous = true`, enable reCAPTCHA.",
+      "11. Backups: DB dump + `files/` folder; test restore.",
+      "12. Updates: follow redmine.org/news for advisories.",
+    ],
+  },
+  "Ralph (Allegro)": {
+    pt: [
+      "1. Instalar via Docker oficial: `docker run -d -p 8000:8000 allegro/ralph` com MySQL, Elasticsearch e Redis.",
+      "2. Aceder a `http://<servidor>:8000` (`ralph/ralph`) e mudar a password imediatamente.",
+      "3. Modelar a hierarquia DCIM: Data Centers → Server Rooms → Racks → Asset Position (U).",
+      "4. Configurar IPAM: Networks, IP Addresses, VLANs com gestão de DHCP integrada.",
+      "5. Modelar Manufacturers, Categories e Asset Models antes de importar ativos.",
+      "6. Importar ativos via CSV (`/data_importer/`) ou via API REST (Django REST Framework).",
+      "7. Ativar discovery automático SCAN (SSH/SNMP/IPMI) para enriquecer CMDB com dados de hardware reais.",
+      "8. Registar Purchase Orders, Suppliers, Support Contracts para gestão de ciclo de vida completo.",
+      "9. Integrar autenticação LDAP/AD em `settings.py` (`AUTH_LDAP_SERVER_URI`).",
+      "10. Operação: gestão de datacenter, transferências entre racks, retirada (decommission) de ativos.",
+      "11. Hardening: HTTPS obrigatório, segregar API por IP, MFA via reverse proxy.",
+      "12. Backups: dump MySQL + Elasticsearch snapshot; aplicar releases major anuais.",
+    ],
+    en: [
+      "1. Install via official Docker: `docker run -d -p 8000:8000 allegro/ralph` with MySQL, Elasticsearch and Redis.",
+      "2. Open `http://<server>:8000` (`ralph/ralph`) and change the password immediately.",
+      "3. Model the DCIM hierarchy: Data Centers → Server Rooms → Racks → Asset Position (U).",
+      "4. Configure IPAM: Networks, IP Addresses, VLANs with integrated DHCP management.",
+      "5. Model Manufacturers, Categories and Asset Models before importing assets.",
+      "6. Import assets via CSV (`/data_importer/`) or REST API (Django REST Framework).",
+      "7. Enable automated SCAN discovery (SSH/SNMP/IPMI) to enrich CMDB with real hardware data.",
+      "8. Register Purchase Orders, Suppliers, Support Contracts for full lifecycle management.",
+      "9. Integrate LDAP/AD auth in `settings.py` (`AUTH_LDAP_SERVER_URI`).",
+      "10. Operation: datacenter management, rack-to-rack transfers, asset decommission.",
+      "11. Hardening: enforce HTTPS, segregate API by IP, MFA via reverse proxy.",
+      "12. Backups: MySQL dump + Elasticsearch snapshot; apply major annual releases.",
+    ],
+  },
+};
 
 const ITSM_TOOLS: ItsmTool[] = [
   {
@@ -401,81 +768,128 @@ export default function ITSMPage() {
                     <span className="font-semibold text-foreground">{t("Casos de uso típicos: ", "Typical use cases: ")}</span>
                     {lang === "pt" ? tool.useCasesPt : tool.useCasesEn}
                   </div>
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+                  <div className="mt-auto flex items-start justify-between gap-2 pt-2">
                     <a
                       href={tool.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline mt-1"
                     >
                       <ExternalLink className="h-3 w-3" />
                       {t("Ver site oficial", "View official site")}
                     </a>
-                    <Dialog>
-                      <DialogTrigger asChild>
-                        <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5">
-                          <Info className="h-3 w-3" />
-                          {t("Sobre esta ferramenta", "About this tool")}
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
-                        <DialogHeader>
-                          <DialogTitle className="flex items-center gap-2">
-                            <Wrench className="h-4 w-4 text-primary" />
-                            {tool.name}
-                          </DialogTitle>
-                          <DialogDescription className="text-xs font-mono text-primary/80">
-                            {tool.stack} · {tool.license}
-                          </DialogDescription>
-                        </DialogHeader>
-                        <div className="space-y-4 mt-2">
-                          <section>
-                            <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
-                              <Info className="h-3.5 w-3.5 text-primary" />
-                              {t("O que faz", "What it does")}
-                            </h4>
-                            <p className="text-sm text-muted-foreground leading-relaxed">
-                              {lang === "pt" ? tool.descPt : tool.descEn}
-                            </p>
-                          </section>
-                          <section>
-                            <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
-                              <ShieldCheck className="h-3.5 w-3.5 text-success" />
-                              {t("Capacidades principais", "Key capabilities")}
-                            </h4>
-                            <ul className="space-y-1.5">
-                              {tool.highlights.map((h, i) => (
-                                <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                                  <span className="text-primary mt-0.5">›</span>
-                                  {t(h.pt, h.en)}
+                    <div className="flex flex-col items-end gap-1.5">
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5">
+                            <Info className="h-3 w-3" />
+                            {t("Sobre esta ferramenta", "About this tool", "À propos de l'outil")}
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+                          <DialogHeader>
+                            <DialogTitle className="flex items-center gap-2">
+                              <Wrench className="h-4 w-4 text-primary" />
+                              {tool.name}
+                            </DialogTitle>
+                            <DialogDescription className="text-xs font-mono text-primary/80">
+                              {tool.stack} · {tool.license}
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-4 mt-2">
+                            <section>
+                              <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
+                                <Info className="h-3.5 w-3.5 text-primary" />
+                                {t("O que faz", "What it does", "Ce qu'il fait")}
+                              </h4>
+                              <p className="text-sm text-muted-foreground leading-relaxed">
+                                {lang === "pt" ? tool.descPt : tool.descEn}
+                              </p>
+                            </section>
+                            <section>
+                              <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
+                                <ShieldCheck className="h-3.5 w-3.5 text-success" />
+                                {t("Capacidades principais", "Key capabilities", "Capacités principales")}
+                              </h4>
+                              <ul className="space-y-1.5">
+                                {tool.highlights.map((h, i) => (
+                                  <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                                    <span className="text-primary mt-0.5">›</span>
+                                    {t(h.pt, h.en)}
+                                  </li>
+                                ))}
+                              </ul>
+                            </section>
+                            <section>
+                              <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
+                                <Lightbulb className="h-3.5 w-3.5 text-warning" />
+                                {t("Casos de uso típicos", "Typical use cases", "Cas d'usage typiques")}
+                              </h4>
+                              <p className="text-sm text-muted-foreground leading-relaxed">
+                                {lang === "pt" ? tool.useCasesPt : tool.useCasesEn}
+                              </p>
+                            </section>
+                            <section className="rounded-md border border-border bg-muted/30 p-3">
+                              <h4 className="text-xs font-semibold text-foreground mb-1">
+                                {t("Como adotar com segurança", "How to adopt securely", "Comment l'adopter en sécurité")}
+                              </h4>
+                              <ul className="text-xs text-muted-foreground space-y-1 list-disc ml-4">
+                                <li>{t("Instalar a versão LTS mais recente e aplicar patches mensais.", "Install the latest LTS and apply monthly patches.")}</li>
+                                <li>{t("Configurar autenticação federada (LDAP/AD/SAML) e MFA para administradores.", "Configure federated auth (LDAP/AD/SAML) and MFA for admins.")}</li>
+                                <li>{t("Ativar logs de auditoria e enviar para SIEM/SOC.", "Enable audit logs and ship them to SIEM/SOC.")}</li>
+                                <li>{t("Restringir acesso por VPN/Zero-Trust e cifrar dados em repouso e em trânsito (TLS).", "Restrict access via VPN/Zero-Trust and encrypt data at rest and in transit (TLS).")}</li>
+                                <li>{t("Backups testados, retenção alinhada com RGPD e plano DR documentado.", "Tested backups, GDPR-aligned retention and documented DR plan.")}</li>
+                              </ul>
+                            </section>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+
+                      {TOOL_INSTRUCTIONS[tool.name] && (
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5 border-accent/40 text-accent-foreground bg-accent/5 hover:bg-accent/10">
+                              <BookOpen className="h-3 w-3" />
+                              {t("Instruções para utilização", "Usage instructions", "Instructions d'utilisation")}
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+                            <DialogHeader>
+                              <DialogTitle className="flex items-center gap-2">
+                                <BookOpen className="h-4 w-4 text-primary" />
+                                {tool.name} — {t("Instruções para utilização", "Usage instructions", "Instructions d'utilisation")}
+                              </DialogTitle>
+                              <DialogDescription className="text-xs">
+                                {t(
+                                  "Passo-a-passo de instalação, configuração e operação diária — alinhado com boas práticas de segurança.",
+                                  "Step-by-step install, configuration and day-to-day operation — aligned with security best practices.",
+                                  "Pas-à-pas installation, configuration et exploitation quotidienne — aligné aux bonnes pratiques de sécurité.",
+                                )}
+                              </DialogDescription>
+                            </DialogHeader>
+                            <ol className="mt-3 space-y-2.5 text-sm text-muted-foreground leading-relaxed list-none">
+                              {(lang === "pt"
+                                ? TOOL_INSTRUCTIONS[tool.name].pt
+                                : TOOL_INSTRUCTIONS[tool.name].en
+                              ).map((step, i) => (
+                                <li key={i} className="flex gap-2">
+                                  <span className="text-primary font-mono text-xs mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                                  <span>{step.replace(/^\d+\.\s*/, "")}</span>
                                 </li>
                               ))}
-                            </ul>
-                          </section>
-                          <section>
-                            <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
-                              <Lightbulb className="h-3.5 w-3.5 text-warning" />
-                              {t("Casos de uso típicos", "Typical use cases")}
-                            </h4>
-                            <p className="text-sm text-muted-foreground leading-relaxed">
-                              {lang === "pt" ? tool.useCasesPt : tool.useCasesEn}
-                            </p>
-                          </section>
-                          <section className="rounded-md border border-border bg-muted/30 p-3">
-                            <h4 className="text-xs font-semibold text-foreground mb-1">
-                              {t("Como adotar com segurança", "How to adopt securely")}
-                            </h4>
-                            <ul className="text-xs text-muted-foreground space-y-1 list-disc ml-4">
-                              <li>{t("Instalar a versão LTS mais recente e aplicar patches mensais.", "Install the latest LTS and apply monthly patches.")}</li>
-                              <li>{t("Configurar autenticação federada (LDAP/AD/SAML) e MFA para administradores.", "Configure federated auth (LDAP/AD/SAML) and MFA for admins.")}</li>
-                              <li>{t("Ativar logs de auditoria e enviar para SIEM/SOC.", "Enable audit logs and ship them to SIEM/SOC.")}</li>
-                              <li>{t("Restringir acesso por VPN/Zero-Trust e cifrar dados em repouso e em trânsito (TLS).", "Restrict access via VPN/Zero-Trust and encrypt data at rest and in transit (TLS).")}</li>
-                              <li>{t("Backups testados, retenção alinhada com RGPD e plano DR documentado.", "Tested backups, GDPR-aligned retention and documented DR plan.")}</li>
-                            </ul>
-                          </section>
-                        </div>
-                      </DialogContent>
-                    </Dialog>
+                            </ol>
+                            <div className="mt-4 rounded-md border border-warning/30 bg-warning/5 p-3 text-[11px] text-muted-foreground">
+                              <strong className="text-foreground">{t("Aviso: ", "Notice: ", "Avertissement : ")}</strong>
+                              {t(
+                                "Estas instruções são meramente educativas. Adapte sempre à sua infraestrutura, requisitos legais e políticas de segurança internas.",
+                                "These instructions are educational only. Always adapt them to your infrastructure, legal requirements and internal security policies.",
+                                "Ces instructions sont à but pédagogique. Adaptez-les toujours à votre infrastructure, exigences légales et politiques de sécurité internes.",
+                              )}
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                      )}
+                    </div>
                   </div>
                 </CardContent>
               </Card>

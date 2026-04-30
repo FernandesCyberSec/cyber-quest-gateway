@@ -14,7 +14,7 @@ export interface ConfigPdfData {
   commands: { cmd: string; descPt: string; descEn: string }[];
 }
 
-function generateConfigPdfHtml(data: ConfigPdfData, lang: "pt" | "en"): string {
+function generateConfigPdfHtml(data: ConfigPdfData, lang: "pt" | "en" | "fr"): string {
   const configHtml = data.configSections
     .map(
       (section) => `
