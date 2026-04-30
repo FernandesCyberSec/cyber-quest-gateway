@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ExternalLink, Wrench, Info, ShieldCheck, Lightbulb } from "lucide-react";
+import { ExternalLink, Wrench, Info, ShieldCheck, Lightbulb, BookOpen } from "lucide-react";
 import { LegislationSummaryDialog } from "@/components/LegislationSummaryDialog";
 
 interface ItsmTool {
@@ -19,6 +19,8 @@ interface ItsmTool {
   highlights: { pt: string; en: string }[];
   useCasesPt: string;
   useCasesEn: string;
+  /** Step-by-step usage instructions (install, configure, day-to-day) — bilingual. */
+  instructions: { pt: string[]; en: string[] };
 }
 
 const ITSM_TOOLS: ItsmTool[] = [
