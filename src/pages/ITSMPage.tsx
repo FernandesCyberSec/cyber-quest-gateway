@@ -768,81 +768,128 @@ export default function ITSMPage() {
                     <span className="font-semibold text-foreground">{t("Casos de uso típicos: ", "Typical use cases: ")}</span>
                     {lang === "pt" ? tool.useCasesPt : tool.useCasesEn}
                   </div>
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+                  <div className="mt-auto flex items-start justify-between gap-2 pt-2">
                     <a
                       href={tool.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline mt-1"
                     >
                       <ExternalLink className="h-3 w-3" />
                       {t("Ver site oficial", "View official site")}
                     </a>
-                    <Dialog>
-                      <DialogTrigger asChild>
-                        <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5">
-                          <Info className="h-3 w-3" />
-                          {t("Sobre esta ferramenta", "About this tool")}
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
-                        <DialogHeader>
-                          <DialogTitle className="flex items-center gap-2">
-                            <Wrench className="h-4 w-4 text-primary" />
-                            {tool.name}
-                          </DialogTitle>
-                          <DialogDescription className="text-xs font-mono text-primary/80">
-                            {tool.stack} · {tool.license}
-                          </DialogDescription>
-                        </DialogHeader>
-                        <div className="space-y-4 mt-2">
-                          <section>
-                            <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
-                              <Info className="h-3.5 w-3.5 text-primary" />
-                              {t("O que faz", "What it does")}
-                            </h4>
-                            <p className="text-sm text-muted-foreground leading-relaxed">
-                              {lang === "pt" ? tool.descPt : tool.descEn}
-                            </p>
-                          </section>
-                          <section>
-                            <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
-                              <ShieldCheck className="h-3.5 w-3.5 text-success" />
-                              {t("Capacidades principais", "Key capabilities")}
-                            </h4>
-                            <ul className="space-y-1.5">
-                              {tool.highlights.map((h, i) => (
-                                <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                                  <span className="text-primary mt-0.5">›</span>
-                                  {t(h.pt, h.en)}
+                    <div className="flex flex-col items-end gap-1.5">
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5">
+                            <Info className="h-3 w-3" />
+                            {t("Sobre esta ferramenta", "About this tool", "À propos de l'outil")}
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+                          <DialogHeader>
+                            <DialogTitle className="flex items-center gap-2">
+                              <Wrench className="h-4 w-4 text-primary" />
+                              {tool.name}
+                            </DialogTitle>
+                            <DialogDescription className="text-xs font-mono text-primary/80">
+                              {tool.stack} · {tool.license}
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-4 mt-2">
+                            <section>
+                              <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
+                                <Info className="h-3.5 w-3.5 text-primary" />
+                                {t("O que faz", "What it does", "Ce qu'il fait")}
+                              </h4>
+                              <p className="text-sm text-muted-foreground leading-relaxed">
+                                {lang === "pt" ? tool.descPt : tool.descEn}
+                              </p>
+                            </section>
+                            <section>
+                              <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
+                                <ShieldCheck className="h-3.5 w-3.5 text-success" />
+                                {t("Capacidades principais", "Key capabilities", "Capacités principales")}
+                              </h4>
+                              <ul className="space-y-1.5">
+                                {tool.highlights.map((h, i) => (
+                                  <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                                    <span className="text-primary mt-0.5">›</span>
+                                    {t(h.pt, h.en)}
+                                  </li>
+                                ))}
+                              </ul>
+                            </section>
+                            <section>
+                              <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
+                                <Lightbulb className="h-3.5 w-3.5 text-warning" />
+                                {t("Casos de uso típicos", "Typical use cases", "Cas d'usage typiques")}
+                              </h4>
+                              <p className="text-sm text-muted-foreground leading-relaxed">
+                                {lang === "pt" ? tool.useCasesPt : tool.useCasesEn}
+                              </p>
+                            </section>
+                            <section className="rounded-md border border-border bg-muted/30 p-3">
+                              <h4 className="text-xs font-semibold text-foreground mb-1">
+                                {t("Como adotar com segurança", "How to adopt securely", "Comment l'adopter en sécurité")}
+                              </h4>
+                              <ul className="text-xs text-muted-foreground space-y-1 list-disc ml-4">
+                                <li>{t("Instalar a versão LTS mais recente e aplicar patches mensais.", "Install the latest LTS and apply monthly patches.")}</li>
+                                <li>{t("Configurar autenticação federada (LDAP/AD/SAML) e MFA para administradores.", "Configure federated auth (LDAP/AD/SAML) and MFA for admins.")}</li>
+                                <li>{t("Ativar logs de auditoria e enviar para SIEM/SOC.", "Enable audit logs and ship them to SIEM/SOC.")}</li>
+                                <li>{t("Restringir acesso por VPN/Zero-Trust e cifrar dados em repouso e em trânsito (TLS).", "Restrict access via VPN/Zero-Trust and encrypt data at rest and in transit (TLS).")}</li>
+                                <li>{t("Backups testados, retenção alinhada com RGPD e plano DR documentado.", "Tested backups, GDPR-aligned retention and documented DR plan.")}</li>
+                              </ul>
+                            </section>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+
+                      {TOOL_INSTRUCTIONS[tool.name] && (
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5 border-accent/40 text-accent-foreground bg-accent/5 hover:bg-accent/10">
+                              <BookOpen className="h-3 w-3" />
+                              {t("Instruções para utilização", "Usage instructions", "Instructions d'utilisation")}
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+                            <DialogHeader>
+                              <DialogTitle className="flex items-center gap-2">
+                                <BookOpen className="h-4 w-4 text-primary" />
+                                {tool.name} — {t("Instruções para utilização", "Usage instructions", "Instructions d'utilisation")}
+                              </DialogTitle>
+                              <DialogDescription className="text-xs">
+                                {t(
+                                  "Passo-a-passo de instalação, configuração e operação diária — alinhado com boas práticas de segurança.",
+                                  "Step-by-step install, configuration and day-to-day operation — aligned with security best practices.",
+                                  "Pas-à-pas installation, configuration et exploitation quotidienne — aligné aux bonnes pratiques de sécurité.",
+                                )}
+                              </DialogDescription>
+                            </DialogHeader>
+                            <ol className="mt-3 space-y-2.5 text-sm text-muted-foreground leading-relaxed list-none">
+                              {(lang === "pt"
+                                ? TOOL_INSTRUCTIONS[tool.name].pt
+                                : TOOL_INSTRUCTIONS[tool.name].en
+                              ).map((step, i) => (
+                                <li key={i} className="flex gap-2">
+                                  <span className="text-primary font-mono text-xs mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                                  <span>{step.replace(/^\d+\.\s*/, "")}</span>
                                 </li>
                               ))}
-                            </ul>
-                          </section>
-                          <section>
-                            <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1.5">
-                              <Lightbulb className="h-3.5 w-3.5 text-warning" />
-                              {t("Casos de uso típicos", "Typical use cases")}
-                            </h4>
-                            <p className="text-sm text-muted-foreground leading-relaxed">
-                              {lang === "pt" ? tool.useCasesPt : tool.useCasesEn}
-                            </p>
-                          </section>
-                          <section className="rounded-md border border-border bg-muted/30 p-3">
-                            <h4 className="text-xs font-semibold text-foreground mb-1">
-                              {t("Como adotar com segurança", "How to adopt securely")}
-                            </h4>
-                            <ul className="text-xs text-muted-foreground space-y-1 list-disc ml-4">
-                              <li>{t("Instalar a versão LTS mais recente e aplicar patches mensais.", "Install the latest LTS and apply monthly patches.")}</li>
-                              <li>{t("Configurar autenticação federada (LDAP/AD/SAML) e MFA para administradores.", "Configure federated auth (LDAP/AD/SAML) and MFA for admins.")}</li>
-                              <li>{t("Ativar logs de auditoria e enviar para SIEM/SOC.", "Enable audit logs and ship them to SIEM/SOC.")}</li>
-                              <li>{t("Restringir acesso por VPN/Zero-Trust e cifrar dados em repouso e em trânsito (TLS).", "Restrict access via VPN/Zero-Trust and encrypt data at rest and in transit (TLS).")}</li>
-                              <li>{t("Backups testados, retenção alinhada com RGPD e plano DR documentado.", "Tested backups, GDPR-aligned retention and documented DR plan.")}</li>
-                            </ul>
-                          </section>
-                        </div>
-                      </DialogContent>
-                    </Dialog>
+                            </ol>
+                            <div className="mt-4 rounded-md border border-warning/30 bg-warning/5 p-3 text-[11px] text-muted-foreground">
+                              <strong className="text-foreground">{t("Aviso: ", "Notice: ", "Avertissement : ")}</strong>
+                              {t(
+                                "Estas instruções são meramente educativas. Adapte sempre à sua infraestrutura, requisitos legais e políticas de segurança internas.",
+                                "These instructions are educational only. Always adapt them to your infrastructure, legal requirements and internal security policies.",
+                                "Ces instructions sont à but pédagogique. Adaptez-les toujours à votre infrastructure, exigences légales et politiques de sécurité internes.",
+                              )}
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                      )}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
