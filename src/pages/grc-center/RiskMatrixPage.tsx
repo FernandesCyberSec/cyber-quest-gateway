@@ -23,7 +23,7 @@ const IMPACT = [
   { v: 5, pt: "Catastrófico", en: "Catastrophic" },
 ];
 
-function sevLabel(score: number, lang: "pt" | "en") {
+function sevLabel(score: number, lang: "pt" | "en" | "fr") {
   if (score >= 17) return lang === "pt" ? "Crítico" : "Critical";
   if (score >= 11) return lang === "pt" ? "Alto" : "High";
   if (score >= 6) return lang === "pt" ? "Médio" : "Medium";

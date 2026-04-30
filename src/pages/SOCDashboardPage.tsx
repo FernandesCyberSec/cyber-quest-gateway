@@ -173,7 +173,7 @@ function TermCard({ title, children, accent = "emerald" }: { title: string; chil
 }
 
 /* --------- Column 1 --------- */
-function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
+function ThreatIntelCard({ lang }: { lang: "pt" | "en" | "fr" }) {
   return (
     <TermCard title="> THREAT_INTELLIGENCE.exe">
       <div className="text-[11px] text-term-text-strong">↑ 247 {lang === "pt" ? "novas ameaças nas últimas 24h" : "new threats in the last 24h"}</div>
@@ -205,7 +205,7 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" }) {
 }
 
 /* --------- Column 2 --------- */
-function InvestigationToolsCard({ lang }: { lang: "pt" | "en" }) {
+function InvestigationToolsCard({ lang }: { lang: "pt" | "en" | "fr" }) {
   const labels: Record<string, string> = lang === "pt"
     ? { files: "Ficheiros / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" }
     : { files: "Files / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" };
@@ -236,7 +236,7 @@ function InvestigationToolsCard({ lang }: { lang: "pt" | "en" }) {
 }
 
 /* --------- Column 3 --------- */
-function NetworkDefenseCard({ lang }: { lang: "pt" | "en" }) {
+function NetworkDefenseCard({ lang }: { lang: "pt" | "en" | "fr" }) {
   const [open, setOpen] = useState<string | null>(null);
   const riskBadge: Record<Risk, string> = {
     critical: "border-destructive/40 text-destructive",
@@ -321,7 +321,7 @@ function QuickScriptsCard() {
 }
 
 /* --------- Live activity log --------- */
-function LiveActivityLog({ lang }: { lang: "pt" | "en" }) {
+function LiveActivityLog({ lang }: { lang: "pt" | "en" | "fr" }) {
   const [logs, setLogs] = useState<LogLine[]>([
     { id: 0, ts: fmtTs(), level: "INFO", msg: lang === "pt" ? "Sistema iniciado. Monitorização ativa." : "System started. Monitoring active." },
   ]);

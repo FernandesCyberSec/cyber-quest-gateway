@@ -21,7 +21,7 @@ function escapeHtml(str: string): string {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function generatePdfHtml(title: string, commands: Command[], lang: "pt" | "en"): string {
+function generatePdfHtml(title: string, commands: Command[], lang: "pt" | "en" | "fr"): string {
   const rows = commands
     .map(
       (c, i) =>
