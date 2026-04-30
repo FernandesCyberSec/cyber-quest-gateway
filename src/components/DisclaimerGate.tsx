@@ -60,10 +60,10 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
             </div>
             <div className="flex-1 min-w-0">
               <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-warning font-mono">
-                {t("Aviso Legal", "Legal Notice")}
+                {t("Aviso Legal", "Legal Notice", "Avis Légal")}
               </div>
               <h2 id="disclaimer-title" className="text-base sm:text-lg font-bold text-foreground leading-tight">
-                {t("Termos de Utilização — CyberStart Student", "Terms of Use — CyberStart Student")}
+                {t("Termos de Utilização — CyberStart Student", "Terms of Use — CyberStart Student", "Conditions d'Utilisation — CyberStart Student")}
               </h2>
             </div>
             {/* Language flags top-right */}
