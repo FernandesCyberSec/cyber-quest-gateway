@@ -140,13 +140,14 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
                 {t(
                   "Li, compreendi e aceito integralmente os termos acima. Comprometo-me a usar a plataforma apenas para fins educativos e legais.",
                   "I have read, understood and fully accept the terms above. I commit to using the platform only for educational and lawful purposes.",
+                  "J'ai lu, compris et j'accepte pleinement les conditions ci-dessus. Je m'engage à utiliser la plateforme uniquement à des fins éducatives et légales.",
                 )}
               </span>
             </label>
             <div className="flex items-center justify-between gap-2 sm:gap-3 flex-wrap">
               <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-muted-foreground">
                 <Shield className="h-3.5 w-3.5 text-primary shrink-0" />
-                <span>{t("Conformidade RGPD · ISO 27001 · NIS2", "GDPR · ISO 27001 · NIS2 compliant")}</span>
+                <span>{t("Conformidade RGPD · ISO 27001 · NIS2", "GDPR · ISO 27001 · NIS2 compliant", "Conforme RGPD · ISO 27001 · NIS2")}</span>
               </div>
               <button
                 type="button"
@@ -155,7 +156,7 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 sm:px-4 py-2 text-[13px] sm:text-sm font-semibold text-primary-foreground hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed w-full sm:w-auto justify-center"
               >
                 <Check className="h-4 w-4" />
-                {t("Concordo e Continuar", "Agree and Continue")}
+                {t("Concordo e Continuar", "Agree and Continue", "J'accepte et continue")}
               </button>
             </div>
           </div>
