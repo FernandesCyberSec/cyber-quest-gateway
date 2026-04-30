@@ -24,6 +24,12 @@ const CERTS: Cert[] = [
     pt: "Junior Penetration Tester — exame prático.", en: "Junior Penetration Tester — practical exam." },
   { name: "ISO 27001 Lead Implementer", issuer: "PECB", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-implementer", level: "Professional",
     pt: "GRC: implementação de SGSI segundo ISO 27001:2022.", en: "GRC: ISMS implementation per ISO 27001:2022." },
+  { name: "ISO 27001 Lead Auditor", issuer: "PECB", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-auditor", level: "Professional",
+    pt: "Auditoria de SGSI segundo ISO 27001:2022 e ISO 19011.", en: "ISMS auditing per ISO 27001:2022 and ISO 19011." },
+  { name: "ITIL 5 Foundation", issuer: "PeopleCert", url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-3060", level: "Foundational",
+    pt: "Fundamentos de ITSM em ambientes habilitados por IA (ITIL 5).", en: "ITSM fundamentals in AI-enabled environments (ITIL 5)." },
+  { name: "Microsoft SC-900", issuer: "Microsoft", url: "https://learn.microsoft.com/credentials/certifications/security-compliance-and-identity-fundamentals/", level: "Foundational",
+    pt: "Fundamentos de segurança, compliance e identidade Microsoft.", en: "Microsoft security, compliance and identity fundamentals." },
 ];
 
 const LEVEL_COLOR: Record<Cert["level"], string> = {
