@@ -67,7 +67,7 @@ export function AppSidebar() {
         <SidebarGroup>
           {!collapsed && (
             <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
-              {t("Principal", "Main")}
+              {t("Principal", "Main", "Principal")}
             </SidebarGroupLabel>
           )}
           <SidebarGroupContent>
@@ -110,7 +110,7 @@ export function AppSidebar() {
         <SidebarGroup>
           {!collapsed && (
             <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
-              {t("Recursos", "Resources")}
+              {t("Recursos", "Resources", "Ressources")}
             </SidebarGroupLabel>
           )}
           <SidebarGroupContent>
@@ -140,7 +140,7 @@ export function AppSidebar() {
         <SidebarGroup>
           {!collapsed && (
             <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
-              {t("Ferramentas & Referências", "Tools & References")}
+              {t("Ferramentas & Referências", "Tools & References", "Outils & Références")}
             </SidebarGroupLabel>
           )}
           <SidebarGroupContent>
