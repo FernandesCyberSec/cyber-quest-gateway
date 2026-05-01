@@ -47,10 +47,10 @@ export default function ThreatHuntReportPage() {
             empty={{ name: "", engine: "Sigma", query: "", result: "" }}
             onChange={(queries) => set({ queries })}
             fields={[
-              { key: "name", label: t("Nome", "Name"), placeholder: t("Ex: PS encoded outbound", "e.g. PS encoded outbound"), width: "1.2fr" },
+              { key: "name", label: t("Nome", "Name", "Nom"), placeholder: t("Ex: PS encoded outbound", "e.g. PS encoded outbound"), width: "1.2fr" },
               { key: "engine", label: t("Motor", "Engine"), placeholder: "Sigma / KQL / SPL", width: "1fr" },
               { key: "query", label: "Query", placeholder: "process.cmd contains '-enc'", width: "2.5fr" },
-              { key: "result", label: t("Resultado", "Result"), placeholder: t("Ex: 12 hits / 3 TP", "e.g. 12 hits / 3 TP"), width: "1fr" },
+              { key: "result", label: t("Resultado", "Result", "Résultat"), placeholder: t("Ex: 12 hits / 3 TP", "e.g. 12 hits / 3 TP"), width: "1fr" },
             ]}
           />
 

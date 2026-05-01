@@ -41,7 +41,7 @@ export default function EmailHarvestingPage() {
                 <tr key={e.email} className="hover:bg-secondary/30">
                   <td className="py-1.5 pr-3 font-mono text-foreground/90">{e.email}</td>
                   <td className="py-1.5 pr-3 text-muted-foreground">{e.source}</td>
-                  <td className="py-1.5"><Pill text={e.breach === "yes" ? t("Sim", "Yes") : t("Não", "No")} level={e.breach === "yes" ? "crit" : "ok"} /></td>
+                  <td className="py-1.5"><Pill text={e.breach === "yes" ? t("Sim", "Yes", "Oui") : t("Não", "No", "Non")} level={e.breach === "yes" ? "crit" : "ok"} /></td>
                 </tr>
               ))}
             </tbody>

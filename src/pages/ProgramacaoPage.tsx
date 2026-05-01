@@ -95,10 +95,10 @@ export default function ProgramacaoPage() {
 
       <Tabs defaultValue="recursos" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
-          <TabsTrigger value="recursos">{t("Recursos", "Resources")}</TabsTrigger>
+          <TabsTrigger value="recursos">{t("Recursos", "Resources", "Ressources")}</TabsTrigger>
           <TabsTrigger value="overview">{t("Comandos", "Commands")}</TabsTrigger>
           <TabsTrigger value="quiz">{t("Quiz", "Quiz")}</TabsTrigger>
-          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
         {/* Resources Tab (now first) */}

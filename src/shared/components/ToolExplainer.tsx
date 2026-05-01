@@ -96,7 +96,7 @@ export const ToolExplainer = memo(function ToolExplainer({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Info className="h-5 w-5 text-primary" aria-hidden="true" />
-            {t("Sobre esta ferramenta", "About this tool")}
+            {t("Sobre esta ferramenta", "About this tool", "À propos de cet outil")}
           </DialogTitle>
           <DialogDescription className="sr-only">
             {t(

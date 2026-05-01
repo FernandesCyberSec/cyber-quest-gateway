@@ -312,8 +312,8 @@ export default function SIEMPage() {
           <TabsTrigger value="soar">{t("SOAR", "SOAR")}</TabsTrigger>
           <TabsTrigger value="xdr">{t("Plataformas XDR", "XDR Platforms")}</TabsTrigger>
           <TabsTrigger value="commands">{t("Comandos", "Commands")}</TabsTrigger>
-          <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes")}</TabsTrigger>
-          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
+          <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes", "Quiz")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="siem" className="space-y-6 mt-6">

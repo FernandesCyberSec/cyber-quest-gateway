@@ -294,7 +294,7 @@ export default function AdminToolExplanationsPage() {
             ))}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDiffOpen(false)}>{t("Cancelar", "Cancel")}</Button>
+            <Button variant="outline" onClick={() => setDiffOpen(false)}>{t("Cancelar", "Cancel", "Annuler")}</Button>
             <Button onClick={publish} disabled={publishing || diff.length === 0}>
               {publishing ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <UploadCloud className="h-4 w-4 mr-1.5" />}
               {t("Publicar snapshot", "Publish snapshot")}

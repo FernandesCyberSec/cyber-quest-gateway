@@ -60,7 +60,7 @@ export default function InternalAuditReportPage() {
               { key: "ref", label: "Ref.", placeholder: "F-01", width: "70px" },
               { key: "control", label: t("Controlo / processo", "Control / process") },
               { key: "severity", label: t("Sev.", "Sev."), placeholder: "Alta/Média/Baixa", width: "110px" },
-              { key: "description", label: t("Descrição", "Description") },
+              { key: "description", label: t("Descrição", "Description", "Description") },
               { key: "evidence", label: t("Evidência", "Evidence") },
               { key: "recommendation", label: t("Recomendação", "Recommendation") },
             ]}
@@ -74,14 +74,14 @@ export default function InternalAuditReportPage() {
               { key: "action", label: t("Ação", "Action") },
               { key: "owner", label: t("Responsável", "Owner"), width: "160px" },
               { key: "due", label: t("Prazo", "Due"), width: "120px" },
-              { key: "status", label: t("Estado", "Status"), placeholder: "Aberta/Em curso/Concluída", width: "150px" },
+              { key: "status", label: t("Estado", "Status", "Statut"), placeholder: "Aberta/Em curso/Concluída", width: "150px" },
             ]}
           />
 
           <div className="grid md:grid-cols-3 gap-3">
             <div className="md:col-span-3"><Label className="text-xs">{t("Conclusão / opinião", "Conclusion / opinion")}</Label><Textarea rows={3} value={d.conclusion} onChange={(e) => set({ conclusion: e.target.value })} /></div>
             <div><Label className="text-xs">{t("Revisto por", "Reviewed by")}</Label><Input value={d.reviewedBy} onChange={(e) => set({ reviewedBy: e.target.value })} /></div>
-            <div><Label className="text-xs">{t("Data", "Date")}</Label><Input type="date" value={d.reportDate} onChange={(e) => set({ reportDate: e.target.value })} /></div>
+            <div><Label className="text-xs">{t("Data", "Date", "Date")}</Label><Input type="date" value={d.reportDate} onChange={(e) => set({ reportDate: e.target.value })} /></div>
           </div>
         </div>
       )}

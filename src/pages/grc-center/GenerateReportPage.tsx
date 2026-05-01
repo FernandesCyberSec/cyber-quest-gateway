@@ -58,7 +58,7 @@ export default function GenerateReportPage() {
       doc.setTextColor(110, 110, 120);
       doc.text(`${t("Organização", "Organization")}: ${org}`, margin, y + 52);
       doc.text(`${t("Autor", "Author")}: ${author}`, margin, y + 68);
-      doc.text(`${t("Data", "Date")}: ${new Date().toISOString().slice(0, 10)}`, margin, y + 84);
+      doc.text(`${t("Data", "Date", "Date")}: ${new Date().toISOString().slice(0, 10)}`, margin, y + 84);
       y += 120;
 
       // Reserve bottom for global disclaimer + signature footer.
@@ -234,7 +234,7 @@ export default function GenerateReportPage() {
           </ul>
         </Panel>
 
-        <Panel title={t("Exportar", "Export")} className="md:col-span-3" accent="accent">
+        <Panel title={t("Exportar", "Export", "Exporter")} className="md:col-span-3" accent="accent">
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={generate} disabled={busy} className="font-mono">
               {busy ? (

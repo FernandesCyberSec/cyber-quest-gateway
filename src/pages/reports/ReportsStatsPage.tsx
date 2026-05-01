@@ -331,7 +331,7 @@ export default function ReportsStatsPage() {
                 onClick={() => setConfirmDelete(true)}
               >
                 {bulkAction === "delete" ? <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" /> : <Trash2 className="h-3.5 w-3.5 mr-1" />}
-                {t("Apagar", "Delete")}
+                {t("Apagar", "Delete", "Supprimer")}
               </Button>
             </div>
           </div>
@@ -388,7 +388,7 @@ export default function ReportsStatsPage() {
                         <TableCell className="text-right space-x-1">
                           {tpl && (
                             <Button asChild size="sm" variant="ghost">
-                              <Link to={`${tpl.route}/${d.id}`} aria-label={t("Editar", "Edit")}>
+                              <Link to={`${tpl.route}/${d.id}`} aria-label={t("Editar", "Edit", "Modifier")}>
                                 <Pencil className="h-3.5 w-3.5" />
                               </Link>
                             </Button>
@@ -433,12 +433,12 @@ export default function ReportsStatsPage() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("Cancelar", "Cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>{t("Cancelar", "Cancel", "Annuler")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => void runBulkDelete()}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {t("Apagar", "Delete")}
+              {t("Apagar", "Delete", "Supprimer")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

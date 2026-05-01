@@ -62,13 +62,13 @@ export default function VulnAssessmentReportPage() {
                 { key: "severity", label: t("Sev.", "Sev."), placeholder: "Critical", width: "0.8fr" },
                 { key: "remediation", label: t("Remediação", "Fix"), placeholder: t("Ex: aplicar patch KB5031356 ou WAF rule", "e.g. apply KB5031356 patch or WAF rule"), width: "1.5fr" },
               ]}
-              addLabel={t("Adicionar", "Add")}
+              addLabel={t("Adicionar", "Add", "Ajouter")}
             />
           </div>
           <div className="md:col-span-2"><Label className="text-xs">{t("Plano de remediação geral", "Overall remediation plan")}</Label><Textarea rows={4} value={d.remediationPlan} onChange={(e) => set({ remediationPlan: e.target.value })} placeholder={t("Prioriza por risco e prazo. Ex:\n• Críticos: corrigir em 7 dias (patch, isolamento)\n• Altos: 30 dias\n• Médios/Baixos: incluir no próximo ciclo trimestral", "Prioritize by risk + timeline. e.g.\n• Critical: fix in 7 days (patch, isolate)\n• High: 30 days\n• Medium/Low: next quarterly cycle")} /></div>
           <div><Label className="text-xs">{t("Responsável pela avaliação", "Assessor")}</Label><Input value={d.assessor} onChange={(e) => set({ assessor: e.target.value })} placeholder={t("Nome + cert. Ex: J. Silva, OSCP", "Name + cert. e.g. J. Smith, OSCP")} /></div>
           <div><Label className="text-xs">{t("Revisto por", "Reviewed by")}</Label><Input value={d.reviewedBy} onChange={(e) => set({ reviewedBy: e.target.value })} placeholder={t("CISO ou Security Lead", "CISO or Security Lead")} /></div>
-          <div><Label className="text-xs">{t("Data", "Date")}</Label><Input type="date" value={d.reportDate} onChange={(e) => set({ reportDate: e.target.value })} /></div>
+          <div><Label className="text-xs">{t("Data", "Date", "Date")}</Label><Input type="date" value={d.reportDate} onChange={(e) => set({ reportDate: e.target.value })} /></div>
         </div>
       )}
       generatePdf={async (d, title) => {

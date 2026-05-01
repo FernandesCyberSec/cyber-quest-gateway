@@ -143,7 +143,7 @@ export default function KaliParrotPage() {
           <TabsTrigger value="linux-cli">{t("Comandos Linux", "Linux Commands")}</TabsTrigger>
           <TabsTrigger value="quiz-kali">{t("Quiz Kali", "Kali Quiz")}</TabsTrigger>
           <TabsTrigger value="quiz-parrot">{t("Quiz Parrot", "Parrot Quiz")}</TabsTrigger>
-          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
         {distros.map((d) => (

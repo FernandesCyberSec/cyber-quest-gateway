@@ -39,7 +39,7 @@ export default function GdprCenterPage() {
             <div className="grid grid-cols-3 gap-2 text-muted-foreground border-b border-border/40 pb-1">
               <span>{t("Processo", "Process")}</span>
               <span>{t("Base legal", "Legal basis")}</span>
-              <span>{t("Estado", "Status")}</span>
+              <span>{t("Estado", "Status", "Statut")}</span>
             </div>
             {[
               { p: "Recrutamento", b: "Art. 6(1)(b)", s: "✅" },

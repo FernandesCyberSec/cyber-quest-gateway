@@ -735,10 +735,10 @@ export default function ITSMPage() {
 
       <Tabs defaultValue="tools" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
-          <TabsTrigger value="tools">{t("Ferramentas Open-Source", "Open-Source Tools")}</TabsTrigger>
+          <TabsTrigger value="tools">{t("Ferramentas Open-Source", "Open-Source Tools", "Outils Open-Source")}</TabsTrigger>
           <TabsTrigger value="standards">{t("Normas & Frameworks", "Standards & Frameworks")}</TabsTrigger>
-          <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes")}</TabsTrigger>
-          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
+          <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes", "Quiz")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="tools" className="mt-6">

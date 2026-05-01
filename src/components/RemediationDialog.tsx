@@ -118,7 +118,7 @@ export function RemediationDialog({ trigger, toolName, actionPt, actionEn, comma
         </div>
 
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={reset}>{t("Cancelar", "Cancel")}</AlertDialogCancel>
+          <AlertDialogCancel onClick={reset}>{t("Cancelar", "Cancel", "Annuler")}</AlertDialogCancel>
           <AlertDialogAction
             onClick={(e) => {
               e.preventDefault();

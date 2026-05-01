@@ -49,7 +49,7 @@ export default function Iso27001SoaReportPage() {
             onChange={(controls) => set({ controls })}
             fields={[
               { key: "control", label: t("Controlo", "Control"), placeholder: "A.5.7", width: "0.8fr" },
-              { key: "status", label: t("Estado", "Status"), placeholder: "Included / Excluded / N/A", width: "1fr" },
+              { key: "status", label: t("Estado", "Status", "Statut"), placeholder: "Included / Excluded / N/A", width: "1fr" },
               { key: "justification", label: t("Justificação", "Justification"), placeholder: t("Porquê incluído/excluído. Ex: Aplicável — risco MITRE T1190", "Why included/excluded. e.g. Applicable — MITRE T1190 risk"), width: "2fr" },
               { key: "reference", label: t("Doc. ref.", "Doc. ref."), placeholder: "POL-001", width: "0.9fr" },
             ]}

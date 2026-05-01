@@ -61,7 +61,7 @@ export default function Nis2RiskManagementReportPage() {
             fields={[
               { key: "idx", label: "#", width: "50px" },
               { key: "measure", label: t("Medida", "Measure") },
-              { key: "status", label: t("Estado", "Status"), placeholder: "Implementado / Parcial / Em curso / Lacuna", width: "150px" },
+              { key: "status", label: t("Estado", "Status", "Statut"), placeholder: "Implementado / Parcial / Em curso / Lacuna", width: "150px" },
               { key: "evidence", label: t("Evidência / controlo", "Evidence / control") },
               { key: "gap", label: t("Lacuna", "Gap") },
             ]}

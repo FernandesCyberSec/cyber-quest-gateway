@@ -132,10 +132,10 @@ export default function FerramentasPage() {
 
       <Tabs defaultValue="tools" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
-          <TabsTrigger value="tools">{t("Ferramentas", "Tools")}</TabsTrigger>
+          <TabsTrigger value="tools">{t("Ferramentas", "Tools", "Outils")}</TabsTrigger>
           <TabsTrigger value="commands">{t("Comandos", "Commands")}</TabsTrigger>
           <TabsTrigger value="quiz">{t("Quiz", "Quiz")}</TabsTrigger>
-          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="tools" className="space-y-6 mt-6">

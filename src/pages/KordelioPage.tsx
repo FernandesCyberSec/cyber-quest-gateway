@@ -366,7 +366,7 @@ export default function KordelioPage() {
                   <button onClick={() => void handleAdminAuth()} disabled={isAuthenticatingAdmin} className="rounded-lg border border-border px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors disabled:opacity-50" aria-label={t("Validar", "Validate")}>
                     {isAuthenticatingAdmin ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Shield className="h-3.5 w-3.5" />}
                   </button>
-                  <button onClick={() => { setShowPasswordPrompt(false); setPasswordInput(""); }} className="rounded-lg border border-border px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" aria-label={t("Cancelar", "Cancel")}>
+                  <button onClick={() => { setShowPasswordPrompt(false); setPasswordInput(""); }} className="rounded-lg border border-border px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" aria-label={t("Cancelar", "Cancel", "Annuler")}>
                     <X className="h-3.5 w-3.5" />
                   </button>
                 </div>
