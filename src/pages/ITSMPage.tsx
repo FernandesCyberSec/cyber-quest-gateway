@@ -848,7 +848,7 @@ export default function ITSMPage() {
                       {TOOL_INSTRUCTIONS[tool.name] && (
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5 border-accent/40 text-accent-foreground bg-accent/5 hover:bg-accent/10">
+                            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5 border-primary/40 text-primary bg-primary/5 hover:bg-primary/10">
                               <BookOpen className="h-3 w-3" />
                               {t("Instruções para utilização", "Usage instructions", "Instructions d'utilisation")}
                             </Button>
