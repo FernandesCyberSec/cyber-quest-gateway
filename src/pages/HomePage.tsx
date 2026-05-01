@@ -25,7 +25,7 @@ export default function HomePage() {
             <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
               <Lock className="h-3 w-3 text-primary" />
               <span className="text-xs font-medium text-primary">
-                {t("Plataforma Educativa", "Educational Platform")}
+                {t("Plataforma Educativa", "Educational Platform", "Plateforme Éducative")}
               </span>
             </div>
           </div>
@@ -52,7 +52,7 @@ export default function HomePage() {
         to="/soc"
         className="group relative block mb-4 overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-card to-card p-5 md:p-6 card-hover"
         style={{ minHeight: 100 }}
-        aria-label={t("Abrir SOC Dashboard", "Open SOC Dashboard")}
+        aria-label={t("Abrir SOC Dashboard", "Open SOC Dashboard", "Ouvrir SOC Dashboard")}
       >
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-emerald-500/15 to-transparent" />
         <div className="relative flex items-center gap-4">
@@ -61,12 +61,12 @@ export default function HomePage() {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-emerald-400 font-mono">{t("Operações", "Operations")}</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-emerald-400 font-mono">{t("Operações", "Operations", "Opérations")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
             <h2 className="text-lg md:text-xl font-bold text-foreground">SOC Dashboard</h2>
             <p className="text-sm text-muted-foreground">
-              {t("Threat intel, ferramentas de investigação, protocolos de defesa e scripts rápidos.", "Threat intel, investigation tools, defense protocols and quick scripts.")}
+              {t("Threat intel, ferramentas de investigação, protocolos de defesa e scripts rápidos.", "Threat intel, investigation tools, defense protocols and quick scripts.", "Threat intel, outils d'investigation, protocoles de défense et scripts rapides.")}
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-emerald-400 group-hover:translate-x-1 transition-transform" />
@@ -79,7 +79,7 @@ export default function HomePage() {
           to="/portfolio"
           className="group relative overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card p-5 md:p-6 card-hover"
           style={{ minHeight: 168 }}
-          aria-label={t("Abrir SecOps Center", "Open SecOps Center")}
+          aria-label={t("Abrir SecOps Center", "Open SecOps Center", "Ouvrir SecOps Center")}
         >
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-primary/15 to-transparent" />
           <div className="relative">
@@ -90,12 +90,12 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4 text-primary group-hover:translate-x-1 transition-transform" />
             </div>
             <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-primary font-mono">{t("Projetos", "Projects")}</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-primary font-mono">{t("Projetos", "Projects", "Projets")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
             <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">SecOps Center</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              {t("Dashboard SOC: EDR/XDR, SIEM, IR Timeline, OSINT, GRC.", "SOC dashboard: EDR/XDR, SIEM, IR Timeline, OSINT, GRC.")}
+              {t("Dashboard SOC: EDR/XDR, SIEM, IR Timeline, OSINT, GRC.", "SOC dashboard: EDR/XDR, SIEM, IR Timeline, OSINT, GRC.", "Tableau de bord SOC : EDR/XDR, SIEM, IR Timeline, OSINT, GRC.")}
             </p>
           </div>
         </Link>
@@ -104,7 +104,7 @@ export default function HomePage() {
           to="/grc-center"
           className="group relative overflow-hidden rounded-xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 via-card to-card p-5 md:p-6 card-hover"
           style={{ minHeight: 168 }}
-          aria-label={t("Abrir GRC Center", "Open GRC Center")}
+          aria-label={t("Abrir GRC Center", "Open GRC Center", "Ouvrir GRC Center")}
         >
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-violet-500/15 to-transparent" />
           <div className="relative">
@@ -115,12 +115,12 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4 text-violet-400 group-hover:translate-x-1 transition-transform" />
             </div>
             <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-violet-400 font-mono">{t("Compliance", "Compliance")}</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-violet-400 font-mono">{t("Compliance", "Compliance", "Conformité")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
             <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">GRC Center</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              {t("ISO 27001, NIST CSF 2.0, RGPD, Risk Register, BIA.", "ISO 27001, NIST CSF 2.0, GDPR, Risk Register, BIA.")}
+              {t("ISO 27001, NIST CSF 2.0, RGPD, Risk Register, BIA.", "ISO 27001, NIST CSF 2.0, GDPR, Risk Register, BIA.", "ISO 27001, NIST CSF 2.0, RGPD, Risk Register, BIA.")}
             </p>
           </div>
         </Link>
@@ -129,7 +129,7 @@ export default function HomePage() {
           to="/osint-center"
           className="group relative overflow-hidden rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card p-5 md:p-6 card-hover"
           style={{ minHeight: 168 }}
-          aria-label={t("Abrir OSINT Center", "Open OSINT Center")}
+          aria-label={t("Abrir OSINT Center", "Open OSINT Center", "Ouvrir OSINT Center")}
         >
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-amber-500/15 to-transparent" />
           <div className="relative">
@@ -140,12 +140,12 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
             </div>
             <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-amber-400 font-mono">{t("Reconhecimento", "Reconnaissance")}</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-amber-400 font-mono">{t("Reconhecimento", "Reconnaissance", "Reconnaissance")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
             <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">OSINT Center</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              {t("Domínios, metadados, dorks — fontes públicas, ambiente de laboratório.", "Domains, metadata, dorks — public sources, lab environment.")}
+              {t("Domínios, metadados, dorks — fontes públicas, ambiente de laboratório.", "Domains, metadata, dorks — public sources, lab environment.", "Domaines, métadonnées, dorks — sources publiques, environnement de laboratoire.")}
             </p>
           </div>
         </Link>
@@ -157,7 +157,7 @@ export default function HomePage() {
           to="/reports"
           className="group relative overflow-hidden rounded-xl border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-card to-card p-5 md:p-6 card-hover"
           style={{ minHeight: 168 }}
-          aria-label={t("Abrir Relatórios", "Open Reports")}
+          aria-label={t("Abrir Relatórios", "Open Reports", "Ouvrir Rapports")}
         >
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-sky-500/15 to-transparent" />
           <div className="relative">
@@ -168,12 +168,12 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4 text-sky-400 group-hover:translate-x-1 transition-transform" />
             </div>
             <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-sky-400 font-mono">{t("Documentação", "Documentation")}</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-sky-400 font-mono">{t("Documentação", "Documentation", "Documentation")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
-            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">{t("Relatórios", "Reports")}</h2>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">{t("Relatórios", "Reports", "Rapports")}</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              {t("DPIA, ISO 27001 SoA, NIS2, BIA, IR, Pentest e mais — exporta em PDF.", "DPIA, ISO 27001 SoA, NIS2, BIA, IR, Pentest and more — export to PDF.")}
+              {t("DPIA, ISO 27001 SoA, NIS2, BIA, IR, Pentest e mais — exporta em PDF.", "DPIA, ISO 27001 SoA, NIS2, BIA, IR, Pentest and more — export to PDF.", "DPIA, ISO 27001 SoA, NIS2, BIA, IR, Pentest et plus — export PDF.")}
             </p>
           </div>
         </Link>
@@ -182,7 +182,7 @@ export default function HomePage() {
           to="/itsm-center"
           className="group relative overflow-hidden rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-card to-card p-5 md:p-6 card-hover"
           style={{ minHeight: 168 }}
-          aria-label={t("Abrir ITSM Center", "Open ITSM Center")}
+          aria-label={t("Abrir ITSM Center", "Open ITSM Center", "Ouvrir ITSM Center")}
         >
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-cyan-500/15 to-transparent" />
           <div className="relative">
@@ -198,7 +198,7 @@ export default function HomePage() {
             </div>
             <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">ITSM Center</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              {t("Hub ITSM: ISO 20000, ITIL 5, COBIT, FitSM, quizzes, flashcards e relatórios.", "ITSM hub: ISO 20000, ITIL 5, COBIT, FitSM, quizzes, flashcards and reports.")}
+              {t("Hub ITSM: ISO 20000, ITIL 5, COBIT, FitSM, quizzes, flashcards e relatórios.", "ITSM hub: ISO 20000, ITIL 5, COBIT, FitSM, quizzes, flashcards and reports.", "Hub ITSM : ISO 20000, ITIL 5, COBIT, FitSM, quiz, flashcards et rapports.")}
             </p>
           </div>
         </Link>
@@ -207,7 +207,7 @@ export default function HomePage() {
           to="/itsm"
           className="group relative overflow-hidden rounded-xl border border-teal-500/30 bg-gradient-to-br from-teal-500/10 via-card to-card p-5 md:p-6 card-hover"
           style={{ minHeight: 168 }}
-          aria-label={t("Abrir Ferramentas ITSM", "Open ITSM Tools")}
+          aria-label={t("Abrir Ferramentas ITSM", "Open ITSM Tools", "Ouvrir Outils ITSM")}
         >
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-teal-500/15 to-transparent" />
           <div className="relative">
@@ -218,12 +218,12 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4 text-teal-400 group-hover:translate-x-1 transition-transform" />
             </div>
             <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-teal-400 font-mono">{t("Serviços de TI", "IT Services")}</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-teal-400 font-mono">{t("Serviços de TI", "IT Services", "Services IT")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
-            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">{t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management")}</h2>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">{t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management", "ITSM - Gestion des Services IT")}</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              {t("GLPI, OTRS/Znuny, iTop, Zammad — 12 ferramentas open-source.", "GLPI, OTRS/Znuny, iTop, Zammad — 12 open-source tools.")}
+              {t("GLPI, OTRS/Znuny, iTop, Zammad — 12 ferramentas open-source.", "GLPI, OTRS/Znuny, iTop, Zammad — 12 open-source tools.", "GLPI, OTRS/Znuny, iTop, Zammad — 12 outils open-source.")}
             </p>
           </div>
         </Link>
@@ -262,7 +262,7 @@ export default function HomePage() {
         to="/kordelio"
         className="group relative block mt-6 overflow-hidden rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 via-card to-card p-5 md:p-6 card-hover"
         style={{ minHeight: 100 }}
-        aria-label={t("Abrir IA Kordelio", "Open AI Kordelio")}
+        aria-label={t("Abrir IA Kordelio", "Open AI Kordelio", "Ouvrir IA Kordelio")}
       >
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-accent/15 to-transparent" />
         <div className="relative flex items-center gap-4">
@@ -272,7 +272,7 @@ export default function HomePage() {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
               <span className="text-[10px] uppercase tracking-[0.18em] text-accent font-mono">
-                {t("Assistente IA", "AI Assistant")}
+                {t("Assistente IA", "AI Assistant", "Assistant IA")}
               </span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
                 <Activity className="h-2.5 w-2.5" /> ONLINE
