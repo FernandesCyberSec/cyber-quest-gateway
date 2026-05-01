@@ -23,33 +23,33 @@ export function AppSidebar() {
 
   // Primary nav: Home | SecOps | SOC | GRC | OSINT | Reports
   const primary = [
-    { title: t("Início", "Home"), url: "/", icon: Home, end: true },
+    { title: t("Início", "Home", "Accueil"), url: "/", icon: Home, end: true },
     { title: "SecOps", url: "/portfolio", icon: ShieldCheck },
     { title: "SOC Dashboard", url: "/soc", icon: Activity },
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },
     { title: "OSINT", url: "/osint-center", icon: Search },
-    { title: t("Relatórios", "Reports"), url: "/reports", icon: FileText },
+    { title: t("Relatórios", "Reports", "Rapports"), url: "/reports", icon: FileText },
     { title: "ITSM Center", url: "/itsm-center", icon: LayoutGrid },
-    { title: t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management"), url: "/itsm", icon: Settings2 },
+    { title: t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management", "ITSM - Gestion des Services IT"), url: "/itsm", icon: Settings2 },
   ];
 
   // "Recursos" — Cursos, Certificações, Ferramentas Gratuitas
   const recursos = [
-    { title: t("Cursos Gratuitos", "Free Courses"), url: "/cursos", icon: GraduationCap },
-    { title: t("Certificações", "Certifications"), url: "/certificacoes", icon: Award },
-    { title: t("Ferramentas Gratuitas", "Free Tools"), url: "/ferramentas-gratuitas", icon: Wrench },
+    { title: t("Cursos Gratuitos", "Free Courses", "Cours Gratuits"), url: "/cursos", icon: GraduationCap },
+    { title: t("Certificações", "Certifications", "Certifications"), url: "/certificacoes", icon: Award },
+    { title: t("Ferramentas Gratuitas", "Free Tools", "Outils Gratuits"), url: "/ferramentas-gratuitas", icon: Wrench },
   ];
 
   // Ferramentas e referências
   const tools = [
-    { title: t("Legislação", "Legislation"), url: "/legislacao", icon: BookOpen },
+    { title: t("Legislação", "Legislation", "Législation"), url: "/legislacao", icon: BookOpen },
     { title: "EDR/XDR/SIEM", url: "/siem", icon: Shield },
-    { title: t("Programação", "Programming"), url: "/programacao", icon: Code },
-    { title: t("Ferramentas", "Tools"), url: "/ferramentas", icon: Terminal },
+    { title: t("Programação", "Programming", "Programmation"), url: "/programacao", icon: Code },
+    { title: t("Ferramentas", "Tools", "Outils"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },
-    { title: t("Redes", "Networks"), url: "/redes", icon: Wifi },
-    { title: t("OSINT Ferramentas", "OSINT Tools"), url: "/osint", icon: Search },
-    { title: t("GRC Ferramentas", "GRC Tools"), url: "/grc", icon: ClipboardCheck },
+    { title: t("Redes", "Networks", "Réseaux"), url: "/redes", icon: Wifi },
+    { title: t("OSINT Ferramentas", "OSINT Tools", "Outils OSINT"), url: "/osint", icon: Search },
+    { title: t("GRC Ferramentas", "GRC Tools", "Outils GRC"), url: "/grc", icon: ClipboardCheck },
   ];
 
   return (
