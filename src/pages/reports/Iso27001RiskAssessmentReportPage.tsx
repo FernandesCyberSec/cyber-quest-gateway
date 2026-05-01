@@ -80,7 +80,7 @@ export default function Iso27001RiskAssessmentReportPage() {
           <div className="grid md:grid-cols-3 gap-3">
             <div><Label className="text-xs">{t("Risk owner", "Risk owner")}</Label><Input value={d.riskOwner} onChange={(e) => set({ riskOwner: e.target.value })} /></div>
             <div><Label className="text-xs">{t("Aprovador (Direção)", "Approver (top mgmt)")}</Label><Input value={d.approver} onChange={(e) => set({ approver: e.target.value })} /></div>
-            <div><Label className="text-xs">{t("Data", "Date")}</Label><Input type="date" value={d.reportDate} onChange={(e) => set({ reportDate: e.target.value })} /></div>
+            <div><Label className="text-xs">{t("Data", "Date", "Date")}</Label><Input type="date" value={d.reportDate} onChange={(e) => set({ reportDate: e.target.value })} /></div>
           </div>
         </div>
       )}

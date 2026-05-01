@@ -93,7 +93,7 @@ export default function IncidentResponseReportPage() {
             empty={{ name: "", ip: "", role: "", impact: "" }}
             onChange={(assets) => set({ assets })}
             fields={[
-              { key: "name", label: t("Nome", "Name"), placeholder: "WS-FIN-01", width: "1.2fr" },
+              { key: "name", label: t("Nome", "Name", "Nom"), placeholder: "WS-FIN-01", width: "1.2fr" },
               { key: "ip", label: "IP", placeholder: "10.0.5.42", width: "1fr" },
               { key: "role", label: t("Função", "Role"), placeholder: t("Ex: Workstation Finanças", "e.g. Finance workstation"), width: "1.2fr" },
               { key: "impact", label: t("Impacto", "Impact"), placeholder: t("C / I / D — Ex: Confidencialidade", "C / I / A — e.g. Confidentiality"), width: "1.4fr" },

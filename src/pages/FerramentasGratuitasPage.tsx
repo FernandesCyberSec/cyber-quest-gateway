@@ -43,8 +43,8 @@ export default function FerramentasGratuitasPage() {
   return (
     <div className="max-w-5xl mx-auto">
       <header className="mb-6">
-        <div className="text-[10px] uppercase tracking-[0.2em] text-primary mb-2">{t("Recursos", "Resources")}</div>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{t("Ferramentas Gratuitas", "Free Tools")}</h1>
+        <div className="text-[10px] uppercase tracking-[0.2em] text-primary mb-2">{t("Recursos", "Resources", "Ressources")}</div>
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{t("Ferramentas Gratuitas", "Free Tools", "Outils Gratuits")}</h1>
         <p className="mt-2 text-sm text-muted-foreground max-w-3xl">
           {t(
             "Catálogo curado de ferramentas open-source ou gratuitas usadas em SOC, pentest, OSINT e forense.",

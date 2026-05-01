@@ -59,7 +59,7 @@ export default function Iso27001InternalAuditReportPage() {
               { key: "clause", label: t("Cláusula / A.x", "Clause / A.x"), placeholder: "A.5.15", width: "110px" },
               { key: "type", label: t("Tipo", "Type"), placeholder: "NC / OFI / Obs.", width: "110px" },
               { key: "severity", label: t("Sev.", "Sev."), placeholder: "Major", width: "90px" },
-              { key: "description", label: t("Descrição", "Description") },
+              { key: "description", label: t("Descrição", "Description", "Description") },
               { key: "evidence", label: t("Evidência", "Evidence") },
             ]}
           />
@@ -80,7 +80,7 @@ export default function Iso27001InternalAuditReportPage() {
             <div><Label className="text-xs">{t("Oportunidades de melhoria (OFI)", "Opportunities for improvement (OFI)")}</Label><Textarea rows={3} value={d.opportunities} onChange={(e) => set({ opportunities: e.target.value })} /></div>
             <div><Label className="text-xs">{t("Conclusão", "Conclusion")}</Label><Textarea rows={3} value={d.conclusion} onChange={(e) => set({ conclusion: e.target.value })} /></div>
             <div><Label className="text-xs">{t("Revisto por", "Reviewed by")}</Label><Input value={d.reviewedBy} onChange={(e) => set({ reviewedBy: e.target.value })} /></div>
-            <div><Label className="text-xs">{t("Data", "Date")}</Label><Input type="date" value={d.reportDate} onChange={(e) => set({ reportDate: e.target.value })} /></div>
+            <div><Label className="text-xs">{t("Data", "Date", "Date")}</Label><Input type="date" value={d.reportDate} onChange={(e) => set({ reportDate: e.target.value })} /></div>
           </div>
         </div>
       )}

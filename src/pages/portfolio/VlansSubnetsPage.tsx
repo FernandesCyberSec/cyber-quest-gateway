@@ -70,7 +70,7 @@ export default function VlansSubnetsPage() {
               <thead className="text-[10px] uppercase tracking-wider text-muted-foreground">
                 <tr className="text-left border-b border-border/50">
                   <th className="py-2 pr-3">VLAN</th>
-                  <th className="py-2 pr-3">{t("Nome", "Name")}</th>
+                  <th className="py-2 pr-3">{t("Nome", "Name", "Nom")}</th>
                   <th className="py-2 pr-3">Subnet</th>
                   <th className="py-2">{t("Finalidade", "Purpose")}</th>
                 </tr>

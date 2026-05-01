@@ -30,8 +30,8 @@ export default function LegislacaoPage() {
       <Tabs defaultValue="overview" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="overview">{t("Resumo", "Overview")}</TabsTrigger>
-          <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes")}</TabsTrigger>
-          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
+          <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes", "Quiz")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="mt-6">

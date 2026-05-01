@@ -215,7 +215,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
       )}
       {selected !== null && (
         <button onClick={next} className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:brightness-110 transition-all">
-          {current + 1 < questions.length ? t("Próxima", "Next") : t("Ver Resultado", "See Result")}
+          {current + 1 < questions.length ? t("Próxima", "Next", "Suivant") : t("Ver Resultado", "See Result")}
         </button>
       )}
     </div>

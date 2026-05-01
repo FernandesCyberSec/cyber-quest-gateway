@@ -157,7 +157,7 @@ export default function CursosPage() {
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
         <h1 className="text-2xl md:text-3xl font-mono font-bold text-foreground mb-2">
-          {t("Cursos Gratuitos", "Free Courses")}
+          {t("Cursos Gratuitos", "Free Courses", "Cours Gratuits")}
         </h1>
         <p className="text-muted-foreground">
           {t(

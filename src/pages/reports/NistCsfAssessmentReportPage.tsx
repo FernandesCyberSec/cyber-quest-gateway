@@ -50,7 +50,7 @@ export default function NistCsfAssessmentReportPage() {
             <div><Label className="text-xs">{t("Organização", "Organization")}</Label><Input value={d.organization} onChange={(e) => set({ organization: e.target.value })} /></div>
             <div><Label className="text-xs">{t("Setor", "Sector")}</Label><Input value={d.sector} onChange={(e) => set({ sector: e.target.value })} /></div>
             <div><Label className="text-xs">{t("Avaliador", "Assessor")}</Label><Input value={d.assessor} onChange={(e) => set({ assessor: e.target.value })} /></div>
-            <div><Label className="text-xs">{t("Data", "Date")}</Label><Input type="date" value={d.assessmentDate} onChange={(e) => set({ assessmentDate: e.target.value })} /></div>
+            <div><Label className="text-xs">{t("Data", "Date", "Date")}</Label><Input type="date" value={d.assessmentDate} onChange={(e) => set({ assessmentDate: e.target.value })} /></div>
             <div className="md:col-span-2"><Label className="text-xs">{t("Perfil (atual → alvo)", "Profile (current → target)")}</Label><Input value={d.profile} onChange={(e) => set({ profile: e.target.value })} /></div>
           </div>
 
@@ -62,7 +62,7 @@ export default function NistCsfAssessmentReportPage() {
             addLabel={t("Adicionar categoria", "Add category")}
             fields={[
               { key: "function", label: t("Função", "Function"), placeholder: "GV / ID / PR / DE / RS / RC", width: "130px" },
-              { key: "category", label: t("Categoria", "Category"), placeholder: "GV.OC / ID.AM / PR.AC ..." },
+              { key: "category", label: t("Categoria", "Category", "Catégorie"), placeholder: "GV.OC / ID.AM / PR.AC ..." },
               { key: "current", label: t("Atual", "Current"), placeholder: "1-4", width: "70px" },
               { key: "target", label: t("Alvo", "Target"), placeholder: "1-4", width: "70px" },
               { key: "gap", label: "Δ", width: "60px" },

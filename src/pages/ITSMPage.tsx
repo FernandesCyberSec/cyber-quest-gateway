@@ -735,10 +735,10 @@ export default function ITSMPage() {
 
       <Tabs defaultValue="tools" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
-          <TabsTrigger value="tools">{t("Ferramentas Open-Source", "Open-Source Tools")}</TabsTrigger>
+          <TabsTrigger value="tools">{t("Ferramentas Open-Source", "Open-Source Tools", "Outils Open-Source")}</TabsTrigger>
           <TabsTrigger value="standards">{t("Normas & Frameworks", "Standards & Frameworks")}</TabsTrigger>
-          <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes")}</TabsTrigger>
-          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
+          <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes", "Quiz")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="tools" className="mt-6">
@@ -848,7 +848,7 @@ export default function ITSMPage() {
                       {TOOL_INSTRUCTIONS[tool.name] && (
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5 border-accent/40 text-accent-foreground bg-accent/5 hover:bg-accent/10">
+                            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px] gap-1.5 border-primary/40 text-primary bg-primary/5 hover:bg-primary/10">
                               <BookOpen className="h-3 w-3" />
                               {t("Instruções para utilização", "Usage instructions", "Instructions d'utilisation")}
                             </Button>

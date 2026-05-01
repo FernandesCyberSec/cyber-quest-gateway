@@ -34,7 +34,7 @@ export function LegislationSummaryDialog({ legislationKey, title }: Props) {
       <DialogTrigger asChild>
         <button className="flex items-center gap-1.5 rounded-md bg-primary/15 border border-primary/25 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/25 transition-colors">
           <FileText className="h-3.5 w-3.5" />
-          {t("Resumo do Documento", "Document Summary")}
+          {t("Resumo do Documento", "Document Summary", "Résumé du Document")}
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">

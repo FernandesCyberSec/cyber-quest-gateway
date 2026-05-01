@@ -80,10 +80,10 @@ export default function RedesPage() {
 
       <Tabs defaultValue="docs" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
-          <TabsTrigger value="docs">{t("Documentação", "Documentation")}</TabsTrigger>
+          <TabsTrigger value="docs">{t("Documentação", "Documentation", "Documentation")}</TabsTrigger>
           <TabsTrigger value="commands">{t("Comandos", "Commands")}</TabsTrigger>
           <TabsTrigger value="quiz">Quiz</TabsTrigger>
-          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards")}</TabsTrigger>
+          <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards", "Flashcards")}</TabsTrigger>
           <TabsTrigger value="recursos">{t("Recursos Cisco", "Cisco Resources")}</TabsTrigger>
           <TabsTrigger value="microsoft">{t("Recursos Microsoft", "Microsoft Resources")}</TabsTrigger>
         </TabsList>

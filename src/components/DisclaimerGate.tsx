@@ -50,24 +50,48 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="disclaimer-title"
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-background/85 backdrop-blur-sm p-2 sm:p-4"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-background/85 backdrop-blur-sm p-1 sm:p-4"
       >
-        <div className="w-full max-w-2xl max-h-[95vh] flex flex-col rounded-xl sm:rounded-2xl border border-warning/40 bg-card shadow-2xl overflow-hidden">
-          {/* Header with language switcher in top-right */}
-          <div className="flex items-start gap-2 sm:gap-3 border-b border-warning/30 bg-warning/5 px-3 sm:px-5 py-3 sm:py-4">
-            <div className="rounded-lg bg-warning/15 p-1.5 sm:p-2 ring-1 ring-warning/30 shrink-0">
-              <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 text-warning" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-warning font-mono">
-                {t("Aviso Legal", "Legal Notice", "Avis Légal")}
+        <div className="w-full max-w-2xl max-h-[100dvh] sm:max-h-[95vh] flex flex-col rounded-none sm:rounded-2xl border border-warning/40 bg-card shadow-2xl overflow-hidden">
+          {/* Header — flags wrap to a 2nd row on small screens */}
+          <div className="border-b border-warning/30 bg-warning/5 px-3 sm:px-5 py-2.5 sm:py-4">
+            <div className="flex items-start gap-2 sm:gap-3">
+              <div className="rounded-lg bg-warning/15 p-1.5 sm:p-2 ring-1 ring-warning/30 shrink-0">
+                <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 text-warning" />
               </div>
-              <h2 id="disclaimer-title" className="text-base sm:text-lg font-bold text-foreground leading-tight">
-                {t("Termos de Utilização — CyberStart Student", "Terms of Use — CyberStart Student", "Conditions d'Utilisation — CyberStart Student")}
-              </h2>
+              <div className="flex-1 min-w-0">
+                <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-warning font-mono">
+                  {t("Aviso Legal", "Legal Notice", "Avis Légal")}
+                </div>
+                <h2 id="disclaimer-title" className="text-sm sm:text-lg font-bold text-foreground leading-tight">
+                  {t("Termos de Utilização — CyberStart Student", "Terms of Use — CyberStart Student", "Conditions d'Utilisation — CyberStart Student")}
+                </h2>
+              </div>
+              {/* Language flags — visible on sm+ inline; on mobile shown below */}
+              <div className="hidden sm:flex items-center gap-0.5 rounded-lg bg-muted/50 p-0.5 shrink-0">
+                {([
+                  { code: "pt", flag: "🇵🇹", label: "Português" },
+                  { code: "en", flag: "🇬🇧", label: "English" },
+                  { code: "fr", flag: "🇫🇷", label: "Français" },
+                ] as const).map((opt) => (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => setLang(opt.code)}
+                    className={`rounded-md px-2 py-1 text-lg leading-none transition-all ${
+                      lang === opt.code ? "bg-primary/10 ring-1 ring-primary/30" : "opacity-60 hover:opacity-100"
+                    }`}
+                    title={opt.label}
+                    aria-label={opt.label}
+                    aria-pressed={lang === opt.code}
+                  >
+                    {opt.flag}
+                  </button>
+                ))}
+              </div>
             </div>
-            {/* Language flags top-right */}
-            <div className="flex items-center gap-0.5 rounded-lg bg-muted/50 p-0.5 shrink-0">
+            {/* Mobile-only flag row */}
+            <div className="flex sm:hidden items-center justify-center gap-1 mt-2 rounded-lg bg-muted/50 p-0.5">
               {([
                 { code: "pt", flag: "🇵🇹", label: "Português" },
                 { code: "en", flag: "🇬🇧", label: "English" },
@@ -77,8 +101,8 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
                   key={opt.code}
                   type="button"
                   onClick={() => setLang(opt.code)}
-                  className={`rounded-md px-1.5 sm:px-2 py-1 text-base sm:text-lg leading-none transition-all ${
-                    lang === opt.code ? "bg-primary/10 ring-1 ring-primary/30" : "opacity-60 hover:opacity-100"
+                  className={`flex-1 rounded-md px-2 py-1.5 text-xl leading-none transition-all ${
+                    lang === opt.code ? "bg-primary/10 ring-1 ring-primary/30" : "opacity-60"
                   }`}
                   title={opt.label}
                   aria-label={opt.label}

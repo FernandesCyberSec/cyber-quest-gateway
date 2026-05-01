@@ -54,7 +54,7 @@ export function ProjectDetail(p: ProjectDetailProps) {
           </ul>
         </Panel>
 
-        <Panel title={t("Ferramentas", "Tools")} icon={<GitBranch className="h-4 w-4" />}>
+        <Panel title={t("Ferramentas", "Tools", "Outils")} icon={<GitBranch className="h-4 w-4" />}>
           <ul className="space-y-1.5">
             {p.tools.map((tool) => (
               <li key={tool.name}>

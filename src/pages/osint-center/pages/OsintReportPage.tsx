@@ -54,7 +54,7 @@ export default function OsintReportPage() {
       doc.setTextColor(110, 110, 120);
       doc.text(`${t("Alvo", "Target")}: ${target}`, margin, y + 52);
       doc.text(`${t("Analista", "Analyst")}: ${analyst}`, margin, y + 68);
-      doc.text(`${t("Data", "Date")}: ${new Date().toISOString().slice(0, 10)}`, margin, y + 84);
+      doc.text(`${t("Data", "Date", "Date")}: ${new Date().toISOString().slice(0, 10)}`, margin, y + 84);
       doc.text(`${t("Metodologia", "Methodology")}: ${t("Reconhecimento passivo (PASSIVE-ONLY)", "Passive reconnaissance (PASSIVE-ONLY)")}`, margin, y + 100);
       y += 140;
 
@@ -235,7 +235,7 @@ export default function OsintReportPage() {
           </ul>
         </Panel>
 
-        <Panel title={t("Exportar", "Export")} className="md:col-span-3">
+        <Panel title={t("Exportar", "Export", "Exporter")} className="md:col-span-3">
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={generate} disabled={busy} className="font-mono">
               {busy ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : done ? <CheckCircle2 className="h-4 w-4 mr-2 text-accent" /> : <Download className="h-4 w-4 mr-2" />}
