@@ -321,7 +321,8 @@ function QuickScriptsCard() {
 }
 
 /* --------- Live activity log --------- */
-function LiveActivityLog({ lang }: { lang: "pt" | "en" | "fr" }) {
+function LiveActivityLog(_props: { lang: "pt" | "en" | "fr" }) {
+  const { pick } = useLang();
   const [logs, setLogs] = useState<LogLine[]>([
     { id: 0, ts: fmtTs(), level: "INFO", msg: pick("Sistema iniciado. Monitorização ativa.", "System started. Monitoring active.")},
   ]);
