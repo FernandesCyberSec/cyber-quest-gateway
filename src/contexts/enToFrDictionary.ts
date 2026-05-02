@@ -1,10 +1,13 @@
-// Auto-translation dictionary EN → FR.
+// Auto-translation dictionary EN → FR (and PT → FR fallback).
 // Used by the t() helper when a French translation is not explicitly provided.
 // Covers full phrases first (priority), then individual words as fallback.
 //
-// Add new entries here whenever you spot an English string surfacing
-// in the French UI. Keep keys lowercase for matching; original casing
-// is reapplied heuristically.
+// We also accept Portuguese keys here so report templates that only define
+// PT/EN labels (labelPt/labelEn) still surface French strings to the user.
+//
+// Add new entries here whenever you spot an English/Portuguese string
+// surfacing in the French UI. Keep keys lowercase for matching; original
+// casing is reapplied heuristically.
 
 // 1) Full-phrase / sentence dictionary (case-insensitive lookup).
 export const PHRASES_EN_FR: Record<string, string> = {
