@@ -426,6 +426,366 @@ export const WORDS_EN_FR: Record<string, string> = {
   "details": "détails",
 };
 
+// 3) Portuguese → French phrase dictionary.
+//    Used as a fallback when only PT/EN labels exist (e.g. report templates).
+export const PHRASES_PT_FR: Record<string, string> = {
+  // Generic / actions
+  "início": "Accueil",
+  "principal": "Principal",
+  "recursos": "Ressources",
+  "ferramentas": "Outils",
+  "ferramentas & referências": "Outils & Références",
+  "ferramentas gratuitas": "Outils Gratuits",
+  "cursos gratuitos": "Cours Gratuits",
+  "certificações": "Certifications",
+  "legislação": "Législation",
+  "programação": "Programmation",
+  "redes": "Réseaux",
+  "relatórios": "Rapports",
+  "todos os relatórios": "Tous les rapports",
+  "guardar": "Enregistrer",
+  "cancelar": "Annuler",
+  "fechar": "Fermer",
+  "abrir": "Ouvrir",
+  "editar": "Modifier",
+  "apagar": "Supprimer",
+  "eliminar": "Supprimer",
+  "remover": "Retirer",
+  "adicionar": "Ajouter",
+  "pesquisar": "Rechercher",
+  "procurar": "Rechercher",
+  "filtrar": "Filtrer",
+  "filtros": "Filtres",
+  "limpar": "Effacer",
+  "exportar": "Exporter",
+  "exportar pdf": "Exporter PDF",
+  "importar": "Importer",
+  "descarregar": "Télécharger",
+  "carregar": "Téléverser",
+  "copiar": "Copier",
+  "copiado": "Copié",
+  "enviar": "Envoyer",
+  "voltar": "Retour",
+  "seguinte": "Suivant",
+  "próximo": "Suivant",
+  "anterior": "Précédent",
+  "continuar": "Continuer",
+  "começar": "Commencer",
+  "iniciar": "Commencer",
+  "reiniciar": "Recommencer",
+  "terminar": "Terminer",
+  "confirmar": "Confirmer",
+  "ver": "Voir",
+  "ver mais": "Voir plus",
+  "ver menos": "Voir moins",
+  "mostrar": "Afficher",
+  "esconder": "Masquer",
+  "detalhes": "Détails",
+  "mais": "Plus",
+  "menos": "Moins",
+  "sim": "Oui",
+  "não": "Non",
+  "todos": "Tous",
+  "nenhum": "Aucun",
+  "selecionar": "Sélectionner",
+  "selecionar todos": "Tout sélectionner",
+  "opções": "Options",
+  "definições": "Paramètres",
+  "configurações": "Paramètres",
+  "idioma": "Langue",
+  "tema": "Thème",
+  "escuro": "Sombre",
+  "claro": "Clair",
+  "ajuda": "Aide",
+  "sobre": "À propos",
+  "sobre esta ferramenta": "À propos de cet outil",
+  "instruções para utilização": "Instructions d'utilisation",
+  "instruções": "Instructions",
+  "comandos": "Commandes",
+  "documentação": "Documentation",
+  "resumo": "Résumé",
+  "resumo do documento": "Résumé du document",
+  "descrição": "Description",
+  "nome": "Nom",
+  "data": "Date",
+  "hora": "Heure",
+  "estado": "Statut",
+  "prioridade": "Priorité",
+  "tipo": "Type",
+  "versão": "Version",
+  "autor": "Auteur",
+  "página": "Page",
+  "secção": "Section",
+  "seção": "Section",
+  "valor": "Valeur",
+  "campo": "Champ",
+  "obrigatório": "Obligatoire",
+  "opcional": "Facultatif",
+  "pré-visualização": "Aperçu",
+  "contactar autor": "Contacter l'auteur",
+  "contacto": "Contact",
+  "mensagem": "Message",
+  "assunto": "Sujet",
+  "o seu nome": "Votre nom",
+  "o seu email": "Votre e-mail",
+  "a sua mensagem": "Votre message",
+
+  // Status / feedback
+  "sucesso": "Succès",
+  "erro": "Erreur",
+  "aviso": "Avertissement",
+  "ativo": "Actif",
+  "inativo": "Inactif",
+  "ativado": "Activé",
+  "desativado": "Désactivé",
+  "online": "En ligne",
+  "offline": "Hors ligne",
+  "disponível": "Disponible",
+  "indisponível": "Indisponible",
+  "pendente": "En attente",
+  "concluído": "Terminé",
+  "concluída": "Terminée",
+  "falhou": "Échoué",
+  "em curso": "En cours",
+  "em progresso": "En cours",
+  "sem dados": "Aucune donnée",
+  "sem resultados": "Aucun résultat",
+  "em breve": "Bientôt disponible",
+  "página não encontrada": "Page introuvable",
+  "ocorreu um erro": "Une erreur est survenue",
+  "tentar novamente": "Réessayer",
+  "tente novamente": "Réessayer",
+  "erro a gerar pdf": "Erreur lors de la génération du PDF",
+  "título do relatório": "Titre du rapport",
+
+  // Cybersecurity / GRC
+  "segurança": "Sécurité",
+  "cibersegurança": "Cybersécurité",
+  "risco": "Risque",
+  "riscos": "Risques",
+  "avaliação de riscos": "Évaluation des risques",
+  "gestão de riscos": "Gestion des risques",
+  "registo de riscos": "Registre des risques",
+  "matriz de riscos": "Matrice des risques",
+  "tratamento de riscos": "Traitement des risques",
+  "ameaça": "Menace",
+  "ameaças": "Menaces",
+  "caça a ameaças": "Chasse aux menaces",
+  "vulnerabilidade": "Vulnérabilité",
+  "vulnerabilidades": "Vulnérabilités",
+  "gestão de vulnerabilidades": "Gestion des vulnérabilités",
+  "incidente": "Incident",
+  "incidentes": "Incidents",
+  "resposta a incidentes": "Réponse aux incidents",
+  "ativo (asset)": "Actif",
+  "ativos": "Actifs",
+  "controlo": "Contrôle",
+  "controlos": "Contrôles",
+  "política": "Politique",
+  "políticas": "Politiques",
+  "auditoria": "Audit",
+  "auditorias": "Audits",
+  "auditoria interna": "Audit interne",
+  "conformidade": "Conformité",
+  "governança": "Gouvernance",
+  "governação": "Gouvernance",
+  "norma": "Norme",
+  "normas": "Normes",
+  "regulamento": "Réglementation",
+  "relatório": "Rapport",
+  "gerar relatório": "Générer le rapport",
+  "cifragem": "Chiffrement",
+  "encriptação": "Chiffrement",
+  "autenticação": "Authentification",
+  "autorização": "Autorisation",
+  "controlo de acessos": "Contrôle d'accès",
+  "rede": "Réseau",
+  "firewall": "Pare-feu",
+  "cópia de segurança": "Sauvegarde",
+  "cópias de segurança": "Sauvegardes",
+  "recuperação": "Récupération",
+  "recuperação de desastres": "Reprise après sinistre",
+  "continuidade de negócio": "Continuité d'activité",
+  "proteção de dados": "Protection des données",
+  "privacidade dos dados": "Confidentialité des données",
+  "dados pessoais": "Données personnelles",
+  "utilizador": "Utilisateur",
+  "utilizadores": "Utilisateurs",
+  "função": "Rôle",
+  "funções": "Rôles",
+  "permissão": "Permission",
+  "permissões": "Permissions",
+  "registo": "Journal",
+  "registos": "Journaux",
+  "evento": "Événement",
+  "eventos": "Événements",
+  "alerta": "Alerte",
+  "alertas": "Alertes",
+  "organização": "Organisation",
+  "âmbito": "Périmètre",
+  "objetivo": "Objectif",
+  "objetivos": "Objectifs",
+  "achados": "Constatations",
+  "achados principais": "Principales constatations",
+  "conclusões": "Conclusions",
+  "recomendações": "Recommandations",
+  "ações corretivas": "Actions correctives",
+  "plano de ação": "Plan d'action",
+  "responsável": "Responsable",
+  "prazo": "Délai",
+  "criticidade": "Criticité",
+  "alta": "Élevée",
+  "média": "Moyenne",
+  "baixa": "Faible",
+  "evidência": "Preuve",
+  "evidências": "Preuves",
+  "id evidência": "ID de la preuve",
+  "nº caso": "N° de dossier",
+  "cadeia de custódia": "Chaîne de possession",
+  "cadeia de posse": "Chaîne de possession",
+  "ferramentas de análise": "Outils d'analyse",
+  "limitações da análise": "Limites de l'analyse",
+  "conclusões periciais": "Conclusions médico-légales",
+  "artefactos chave": "Artéfacts clés",
+  "interpretação": "Interprétation",
+  "caminho": "Chemin",
+  "finalidade": "Finalité",
+  "assinatura": "Signature",
+  "de": "De",
+  "para": "Pour",
+
+  // ITSM
+  "serviço": "Service",
+  "serviços": "Services",
+  "gestão de serviços": "Gestion des services",
+  "centro de serviços": "Centre de services",
+  "catálogo de serviços": "Catalogue de services",
+  "nível de serviço": "Niveau de service",
+  "acordo de nível de serviço": "Accord de niveau de service",
+  "mudança": "Changement",
+  "mudanças": "Changements",
+  "gestão da mudança": "Gestion des changements",
+  "problema": "Problème",
+  "problemas": "Problèmes",
+  "gestão de problemas": "Gestion des problèmes",
+  "pedido": "Demande",
+  "pedidos": "Demandes",
+  "bilhete": "Ticket",
+  "bilhetes": "Tickets",
+  "base de conhecimento": "Base de connaissances",
+  "configuração": "Configuration",
+  "gestão de configurações": "Gestion des configurations",
+  "lançamento": "Version",
+  "gestão de lançamentos": "Gestion des versions",
+
+  // Quizzes / aprendizagem
+  "pergunta": "Question",
+  "perguntas": "Questions",
+  "resposta": "Réponse",
+  "respostas": "Réponses",
+  "correto": "Correct",
+  "incorreto": "Incorrect",
+  "pontuação": "Score",
+  "resultado": "Résultat",
+  "resultados": "Résultats",
+  "próxima pergunta": "Question suivante",
+  "pergunta anterior": "Question précédente",
+  "mostrar resposta": "Afficher la réponse",
+  "mostrar explicação": "Afficher l'explication",
+  "explicação": "Explication",
+  "cartão": "Carte",
+  "cartões": "Cartes",
+  "estudar": "Étudier",
+  "modo estudo": "Mode étude",
+  "aprender": "Apprendre",
+  "aprendizagem": "Apprentissage",
+  "formação": "Formation",
+  "prática": "Pratique",
+  "exame": "Examen",
+  "exames": "Examens",
+  "curso": "Cours",
+  "cursos": "Cours",
+  "lição": "Leçon",
+  "lições": "Leçons",
+  "módulo": "Module",
+  "módulos": "Modules",
+  "capítulo": "Chapitre",
+  "capítulos": "Chapitres",
+  "tópico": "Sujet",
+  "tópicos": "Sujets",
+  "categoria": "Catégorie",
+  "categorias": "Catégories",
+  "nível": "Niveau",
+  "iniciante": "Débutant",
+  "intermédio": "Intermédiaire",
+  "avançado": "Avancé",
+  "dificuldade": "Difficulté",
+  "fácil": "Facile",
+  "médio": "Moyen",
+  "difícil": "Difficile",
+  "duração": "Durée",
+};
+
+export const WORDS_PT_FR: Record<string, string> = {
+  "e": "et",
+  "ou": "ou",
+  "o": "le",
+  "a": "la",
+  "os": "les",
+  "as": "les",
+  "de": "de",
+  "do": "du",
+  "da": "de la",
+  "dos": "des",
+  "das": "des",
+  "para": "pour",
+  "com": "avec",
+  "sem": "sans",
+  "por": "par",
+  "em": "dans",
+  "no": "dans le",
+  "na": "dans la",
+  "seu": "votre",
+  "sua": "votre",
+  "novo": "nouveau",
+  "nova": "nouvelle",
+  "antigo": "ancien",
+  "todos": "tous",
+  "este": "ce",
+  "esta": "cette",
+  "estes": "ces",
+  "estas": "ces",
+  "página": "page",
+  "ferramenta": "outil",
+  "ferramentas": "outils",
+  "relatório": "rapport",
+  "relatórios": "rapports",
+  "utilizador": "utilisateur",
+  "utilizadores": "utilisateurs",
+  "guardar": "enregistrer",
+  "cancelar": "annuler",
+  "fechar": "fermer",
+  "abrir": "ouvrir",
+  "editar": "modifier",
+  "apagar": "supprimer",
+  "adicionar": "ajouter",
+  "pesquisar": "rechercher",
+  "carregamento": "chargement",
+  "erro": "erreur",
+  "sucesso": "succès",
+  "aviso": "avertissement",
+  "sim": "oui",
+  "não": "non",
+  "voltar": "retour",
+  "seguinte": "suivant",
+  "anterior": "précédent",
+  "enviar": "envoyer",
+  "ver": "voir",
+  "mostrar": "afficher",
+  "esconder": "masquer",
+  "detalhes": "détails",
+};
+
 /**
  * Translate an English string into French using the dictionaries above.
  * - Tries full-phrase match first (case-insensitive), preserving original case.
@@ -433,27 +793,54 @@ export const WORDS_EN_FR: Record<string, string> = {
  * - If nothing matches, returns the original English string unchanged.
  */
 export function translateEnToFr(en: string): string {
-  if (!en) return en;
-  const trimmed = en.trim();
-  if (!trimmed) return en;
+  return translateWith(en, PHRASES_EN_FR, WORDS_EN_FR);
+}
 
-  // 1) Direct phrase match (case-insensitive)
+/** Same algorithm but using the PT→FR dictionaries. */
+export function translatePtToFr(pt: string): string {
+  return translateWith(pt, PHRASES_PT_FR, WORDS_PT_FR);
+}
+
+/**
+ * Translate either an EN or PT string into French. Tries EN first; if no
+ * match, tries PT. Returns the original input untouched if neither dict
+ * yields any translation, so users always see *something* readable.
+ */
+export function translateAnyToFr(input: string, preferPt = false): string {
+  if (!input) return input;
+  if (preferPt) {
+    const pt = translatePtToFr(input);
+    if (pt !== input) return pt;
+    return translateEnToFr(input);
+  }
+  const en = translateEnToFr(input);
+  if (en !== input) return en;
+  return translatePtToFr(input);
+}
+
+function translateWith(
+  src: string,
+  phrases: Record<string, string>,
+  words: Record<string, string>,
+): string {
+  if (!src) return src;
+  const trimmed = src.trim();
+  if (!trimmed) return src;
+
   const lower = trimmed.toLowerCase();
-  const phrase = PHRASES_EN_FR[lower];
+  const phrase = phrases[lower];
   if (phrase) return preserveCase(trimmed, phrase);
 
-  // 2) Phrase match ignoring trailing punctuation
   const stripped = lower.replace(/[.!?…:;,]+$/u, "");
   const tail = lower.slice(stripped.length);
-  const phrase2 = PHRASES_EN_FR[stripped];
+  const phrase2 = phrases[stripped];
   if (phrase2) return preserveCase(trimmed, phrase2) + tail;
 
-  // 3) Per-word fallback — only translate if at least one word matches.
   const tokens = trimmed.split(/(\s+|[.,;:!?…()/]+)/u);
   let anyMatch = false;
   const translated = tokens.map((tok) => {
     const key = tok.toLowerCase();
-    const w = WORDS_EN_FR[key];
+    const w = words[key];
     if (w) {
       anyMatch = true;
       return preserveCase(tok, w);
@@ -461,7 +848,7 @@ export function translateEnToFr(en: string): string {
     return tok;
   });
 
-  return anyMatch ? translated.join("") : en;
+  return anyMatch ? translated.join("") : src;
 }
 
 function preserveCase(source: string, target: string): string {
