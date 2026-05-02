@@ -14,7 +14,7 @@ export interface ConfigPdfData {
   commands: { cmd: string; descPt: string; descEn: string }[];
 }
 
-function generateConfigPdfHtml(data: ConfigPdfData, lang: "pt" | "en" | "fr"): string {
+function generateConfigPdfHtml(data: ConfigPdfData, pick: (pt: string, en: string) => string): string {
   const configHtml = data.configSections
     .map(
       (section) => `
@@ -65,7 +65,7 @@ export const ConfigPdfButton = forwardRef<HTMLButtonElement, { data: ConfigPdfDa
     const { t, lang, pick } = useLang();
 
     const download = () => {
-      const html = generateConfigPdfHtml(data, lang);
+      const html = generateConfigPdfHtml(data, pick);
       const blob = new Blob([html], { type: "text/html" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
