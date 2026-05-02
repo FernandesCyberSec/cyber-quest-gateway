@@ -66,7 +66,7 @@ function MatrixGrid() {
                   <td key={i.v} className="p-1">
                     <div className={`rounded-md border px-2 py-3 text-center font-mono ${sevClass(score)}`}>
                       {score}
-                      <div className="text-[10px] mt-0.5 opacity-80">{sevLabel(score, lang)}</div>
+                      <div className="text-[10px] mt-0.5 opacity-80">{sevLabel(score, pick)}</div>
                     </div>
                   </td>
                 );
