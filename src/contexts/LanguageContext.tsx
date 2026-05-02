@@ -20,6 +20,12 @@ interface LanguageContextType {
    * EN→FR then PT→FR auto-translation.
    */
   pick: (pt: string, en: string) => string;
+  /**
+   * Generic variant of `pick` that works with arrays/objects too.
+   * For non-string values, returns PT or EN by language; FR falls back to EN
+   * (auto EN→FR translation only applies to plain strings).
+   */
+  pickAny: <T>(pt: T, en: T) => T;
 }
 
 const STORAGE_KEY = "cyberstart:lang";
@@ -64,7 +70,22 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return en;
   }, [lang]);
 
-  const value = useMemo(() => ({ lang, setLang, t, pick }), [lang, setLang, t, pick]);
+  const pickAny = useCallback(<T,>(pt: T, en: T): T => {
+    if (lang === "pt") return pt;
+    if (lang === "fr") {
+      // For strings only, try auto-translation; otherwise fall back to EN.
+      if (typeof en === "string") {
+        const tr = translateAnyToFr(en);
+        return (tr === en && typeof pt === "string"
+          ? translateAnyToFr(pt as unknown as string, true)
+          : tr) as unknown as T;
+      }
+      return en;
+    }
+    return en;
+  }, [lang]);
+
+  const value = useMemo(() => ({ lang, setLang, t, pick, pickAny }), [lang, setLang, t, pick, pickAny]);
 
   return (
     <LanguageContext.Provider value={value}>
