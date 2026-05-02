@@ -236,7 +236,8 @@ function InvestigationToolsCard(_props: { lang: "pt" | "en" | "fr" }) {
 }
 
 /* --------- Column 3 --------- */
-function NetworkDefenseCard({ lang }: { lang: "pt" | "en" | "fr" }) {
+function NetworkDefenseCard(_props: { lang: "pt" | "en" | "fr" }) {
+  const { pick } = useLang();
   const [open, setOpen] = useState<string | null>(null);
   const riskBadge: Record<Risk, string> = {
     critical: "border-destructive/40 text-destructive",
