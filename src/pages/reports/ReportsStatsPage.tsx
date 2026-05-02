@@ -31,13 +31,13 @@ interface DraftRow {
 }
 
 const fmt = (iso: string, lang: string) =>
-  new Date(iso).toLocaleString(lang === "pt" ? "pt-PT" : "en-GB", {
+  new Date(iso).toLocaleString(pick("pt-PT", "en-GB"), {
     dateStyle: "short",
     timeStyle: "short",
   });
 
 export default function ReportsStatsPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const { user } = useAuth();
   const [drafts, setDrafts] = useState<DraftRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -280,7 +280,7 @@ export default function ReportsStatsPage() {
                   className="rounded-lg border border-border/60 bg-card/40 p-3 hover:border-primary/50 transition-colors"
                 >
                   <div className="text-xs text-muted-foreground">{tpl.category}</div>
-                  <div className="text-sm font-medium mt-0.5 line-clamp-2">{lang === "pt" ? tpl.titlePt : tpl.titleEn}</div>
+                  <div className="text-sm font-medium mt-0.5 line-clamp-2">{pick(tpl.titlePt, tpl.titleEn)}</div>
                   <div className="mt-2 flex items-center justify-between">
                     <span className="text-2xl font-bold text-primary tabular-nums">{stats?.count ?? 0}</span>
                     <span className="text-[10px] font-mono text-muted-foreground">
@@ -380,7 +380,7 @@ export default function ReportsStatsPage() {
                         <TableCell className="font-medium max-w-[280px] truncate">{d.title}</TableCell>
                         <TableCell>
                           <Badge variant="outline" className="text-[10px]">
-                            {tpl ? (lang === "pt" ? tpl.titlePt : tpl.titleEn) : d.template}
+                            {tpl ? (pick(tpl.titlePt, tpl.titleEn)) : d.template}
                           </Badge>
                         </TableCell>
                         <TableCell className="hidden md:table-cell text-xs font-mono text-muted-foreground">{fmt(d.created_at, lang)}</TableCell>

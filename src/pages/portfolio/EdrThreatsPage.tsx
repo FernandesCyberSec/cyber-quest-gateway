@@ -13,7 +13,7 @@ const TECHNIQUES = [
 ];
 
 export default function EdrThreatsPage() {
-  const { lang, t } = useLang();
+  const { lang, t, pick } = useLang();
   return (
     <PortfolioShell>
       <PageHeader toolKey="edr-threats"
@@ -31,7 +31,7 @@ export default function EdrThreatsPage() {
             {TECHNIQUES.map(tk => (
               <li key={tk.id} className="flex items-center gap-3 rounded-lg border border-border/50 bg-card/30 p-3">
                 <span className="font-mono text-[11px] text-accent w-20 shrink-0">{tk.id}</span>
-                <span className="flex-1 text-sm text-foreground">{lang === "pt" ? tk.pt : tk.en}</span>
+                <span className="flex-1 text-sm text-foreground">{pick(tk.pt, tk.en)}</span>
                 <span className="text-[10px] uppercase tracking-wider text-muted-foreground border border-border/60 rounded px-1.5 py-0.5">
                   {tk.surface}
                 </span>

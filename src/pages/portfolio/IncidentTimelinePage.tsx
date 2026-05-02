@@ -24,7 +24,7 @@ const sevDot: Record<Step["severity"], string> = {
 };
 
 export default function IncidentTimelinePage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <PortfolioShell>
       <LiveHeader centerName="Incident Response Timeline" />
@@ -59,7 +59,7 @@ export default function IncidentTimelinePage() {
                 <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{s.tool}</span>
                 {i === TIMELINE.length - 1 && <CheckCircle2 className="h-3.5 w-3.5 text-accent" />}
               </div>
-              <p className="mt-0.5 text-sm text-foreground/85">{lang === "pt" ? s.pt : s.en}</p>
+              <p className="mt-0.5 text-sm text-foreground/85">{pick(s.pt, s.en)}</p>
             </li>
           ))}
         </ol>
@@ -104,7 +104,7 @@ function KPI({ labelPt, labelEn, value, color }: { labelPt: string; labelEn: str
   return (
     <div className="rounded-xl border border-border/60 bg-card/60 px-4 py-3 flex flex-col justify-center" style={{ minHeight: 84 }}>
       <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">
-        {lang === "pt" ? labelPt : labelEn}
+        {pick(labelPt, labelEn)}
       </div>
       <div className={`mt-1 text-2xl font-bold font-mono tabular-nums ${color}`}>{value}</div>
     </div>

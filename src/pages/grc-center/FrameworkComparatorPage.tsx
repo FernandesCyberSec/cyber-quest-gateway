@@ -35,7 +35,7 @@ const cellClass = (s: Status) =>
     : "bg-destructive/10 text-destructive border-destructive/30";
 
 export default function FrameworkComparatorPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const [framework, setFramework] = useState<"all" | "iso" | "nist" | "cis">("all");
 
   const stats = useMemo(() => {
@@ -110,7 +110,7 @@ export default function FrameworkComparatorPage() {
               downloadCsv(
                 "framework-comparator.csv",
                 visibleRows.map((r) => ({
-                  domain: lang === "pt" ? r.domainPt : r.domainEn,
+                  domain: pick(r.domainPt, r.domainEn),
                   iso: r.iso,
                   nist: r.nist,
                   cis: r.cis,
@@ -135,11 +135,11 @@ export default function FrameworkComparatorPage() {
             <tbody className="divide-y divide-border/30">
               {visibleRows.map((r) => (
                 <tr key={r.domainEn} className="hover:bg-secondary/30">
-                  <td className="py-1.5 pr-3 text-foreground/90">{lang === "pt" ? r.domainPt : r.domainEn}</td>
+                  <td className="py-1.5 pr-3 text-foreground/90">{pick(r.domainPt, r.domainEn)}</td>
                   {(["iso", "nist", "cis"] as const).map((k) => (
                     <td key={k} className="py-1.5 pr-3 text-center">
                       <span className={`inline-flex items-center justify-center rounded border px-2 py-0.5 text-[10px] uppercase tracking-wider ${cellClass(r[k])}`}>
-                        {lang === "pt" ? STATUS_LABEL[r[k]] : STATUS_LABEL_EN[r[k]]}
+                        {pick(STATUS_LABEL[r[k]], STATUS_LABEL_EN[r[k]])}
                       </span>
                     </td>
                   ))}

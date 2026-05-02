@@ -38,7 +38,7 @@ const sevBar: Record<Incident["severity"], string> = {
 };
 
 export default function EdrWorkflowPage() {
-  const { lang, t } = useLang();
+  const { lang, t, pick } = useLang();
   const [stage, setStage] = useState<Stage>("detect");
   const [selected, setSelected] = useState(INCIDENTS[0].id);
 
@@ -123,7 +123,7 @@ export default function EdrWorkflowPage() {
                       <span className="text-[10px] uppercase tracking-widest text-muted-foreground">0{idx + 1}</span>
                     </div>
                     <div className="mt-1 text-sm font-semibold text-foreground">
-                      {lang === "pt" ? s.pt : s.en}
+                      {pick(s.pt, s.en)}
                     </div>
                   </button>
                 </li>

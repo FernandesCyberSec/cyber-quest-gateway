@@ -55,7 +55,7 @@ const GROUPS: Group[] = [
 const GroupItem = memo(function GroupItem({
   group, isOpen, onToggle,
 }: { group: Group; isOpen: boolean; onToggle: () => void }) {
-  const { lang } = useLang();
+  const { lang, pick } = useLang();
   const Icon = group.icon;
   return (
     <div className="select-none">
@@ -66,7 +66,7 @@ const GroupItem = memo(function GroupItem({
         aria-expanded={isOpen}
       >
         <Icon className="h-4 w-4 text-violet-400" aria-hidden="true" />
-        <span className="flex-1 text-left">{lang === "pt" ? group.labelPt : group.labelEn}</span>
+        <span className="flex-1 text-left">{pick(group.labelPt, group.labelEn)}</span>
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       {isOpen && (
@@ -86,7 +86,7 @@ const GroupItem = memo(function GroupItem({
                 }
               >
                 <SI className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{lang === "pt" ? s.labelPt : s.labelEn}</span>
+                <span>{pick(s.labelPt, s.labelEn)}</span>
               </NavLink>
             );
           })}

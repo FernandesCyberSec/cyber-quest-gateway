@@ -18,7 +18,7 @@ const ROWS = [
 ];
 
 export default function BiaCenterPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="Business Impact Analysis" />
@@ -47,7 +47,7 @@ export default function BiaCenterPage() {
                   <td className="py-1 text-foreground/85">{r.p}</td>
                   <td className="py-1 text-violet-300">{r.rto}</td>
                   <td className="py-1 text-violet-300">{r.rpo}</td>
-                  <td className="py-1 text-warning">{lang === "pt" ? r.crit : r.critEn}</td>
+                  <td className="py-1 text-warning">{pick(r.crit, r.critEn)}</td>
                 </tr>
               ))}
             </tbody>

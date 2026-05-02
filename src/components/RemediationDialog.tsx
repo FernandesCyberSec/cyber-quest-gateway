@@ -20,7 +20,7 @@ export type RemediationProps = {
  * NEVER executes anything — this is a safe lab simulation.
  */
 export function RemediationDialog({ trigger, toolName, actionPt, actionEn, command, simulatedOutput, references }: RemediationProps) {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [lines, setLines] = useState<string[]>([]);
@@ -69,7 +69,7 @@ export function RemediationDialog({ trigger, toolName, actionPt, actionEn, comma
           <AlertDialogDescription className="text-foreground/90">
             <span className="block mb-2">
               <span className="text-[11px] uppercase tracking-wider text-muted-foreground">{t("Ação", "Action")}: </span>
-              {lang === "pt" ? actionPt : actionEn}
+              {pick(actionPt, actionEn)}
             </span>
           </AlertDialogDescription>
         </AlertDialogHeader>

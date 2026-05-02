@@ -22,7 +22,7 @@ const PDCA = [
 ];
 
 export default function Iso22301Page() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -40,7 +40,7 @@ export default function Iso22301Page() {
             {CLAUSES.map((c) => (
               <li key={c.c} className="py-2 flex gap-3">
                 <span className="font-mono text-xs text-violet-300 w-6">{c.c}</span>
-                <span>{lang === "pt" ? c.pt : c.en}</span>
+                <span>{pick(c.pt, c.en)}</span>
               </li>
             ))}
           </ul>
@@ -50,7 +50,7 @@ export default function Iso22301Page() {
             {PDCA.map((p) => (
               <div key={p.k} className="rounded-lg border border-border/60 bg-secondary/30 p-3">
                 <div className="text-xs uppercase tracking-wider text-violet-300">{p.k}</div>
-                <p className="text-xs text-muted-foreground mt-1">{lang === "pt" ? p.pt : p.en}</p>
+                <p className="text-xs text-muted-foreground mt-1">{pick(p.pt, p.en)}</p>
               </div>
             ))}
           </div>

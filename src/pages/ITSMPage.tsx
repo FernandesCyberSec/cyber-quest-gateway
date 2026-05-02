@@ -713,7 +713,7 @@ const STANDARDS: { key: string; title: string; url: string; pts: { pt: string; e
 ];
 
 export default function ITSMPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick, pickAny } = useLang();
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       <header className="space-y-2">
@@ -752,7 +752,7 @@ export default function ITSMPage() {
                   </div>
                   <p className="text-[10px] font-mono text-primary/80 mt-1">{tool.stack}</p>
                   <CardDescription className="text-xs leading-relaxed pt-1">
-                    {lang === "pt" ? tool.descPt : tool.descEn}
+                    {pick(tool.descPt, tool.descEn)}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3 pt-0 flex-1 flex flex-col">
@@ -766,7 +766,7 @@ export default function ITSMPage() {
                   </ul>
                   <div className="rounded-md border border-border bg-muted/30 p-2.5 text-[11px] text-muted-foreground">
                     <span className="font-semibold text-foreground">{t("Casos de uso típicos: ", "Typical use cases: ")}</span>
-                    {lang === "pt" ? tool.useCasesPt : tool.useCasesEn}
+                    {pick(tool.useCasesPt, tool.useCasesEn)}
                   </div>
                   <div className="mt-auto flex items-start justify-between gap-2 pt-2">
                     <a
@@ -803,7 +803,7 @@ export default function ITSMPage() {
                                 {t("O que faz", "What it does", "Ce qu'il fait")}
                               </h4>
                               <p className="text-sm text-muted-foreground leading-relaxed">
-                                {lang === "pt" ? tool.descPt : tool.descEn}
+                                {pick(tool.descPt, tool.descEn)}
                               </p>
                             </section>
                             <section>
@@ -826,7 +826,7 @@ export default function ITSMPage() {
                                 {t("Casos de uso típicos", "Typical use cases", "Cas d'usage typiques")}
                               </h4>
                               <p className="text-sm text-muted-foreground leading-relaxed">
-                                {lang === "pt" ? tool.useCasesPt : tool.useCasesEn}
+                                {pick(tool.useCasesPt, tool.useCasesEn)}
                               </p>
                             </section>
                             <section className="rounded-md border border-border bg-muted/30 p-3">
@@ -868,9 +868,7 @@ export default function ITSMPage() {
                               </DialogDescription>
                             </DialogHeader>
                             <ol className="mt-3 space-y-2.5 text-sm text-muted-foreground leading-relaxed list-none">
-                              {(lang === "pt"
-                                ? TOOL_INSTRUCTIONS[tool.name].pt
-                                : TOOL_INSTRUCTIONS[tool.name].en
+                              {(pickAny(TOOL_INSTRUCTIONS[tool.name].pt, TOOL_INSTRUCTIONS[tool.name].en)
                               ).map((step, i) => (
                                 <li key={i} className="flex gap-2">
                                   <span className="text-primary font-mono text-xs mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>

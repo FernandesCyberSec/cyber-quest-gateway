@@ -25,7 +25,7 @@ const SECTIONS: { key: SectionKey; pt: string; en: string }[] = [
 ];
 
 export default function GenerateReportPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const { toast } = useToast();
   const [org, setOrg] = useState("Demo Organization");
   const [author, setAuthor] = useState("GRC Office");
@@ -164,7 +164,7 @@ export default function GenerateReportPage() {
       for (const sec of SECTIONS) {
         if (!selected[sec.key]) continue;
         const d = data[sec.key];
-        writeSection(lang === "pt" ? d.titlePt : d.titleEn, d.lines);
+        writeSection(pick(d.titlePt, d.titleEn), d.lines);
       }
 
       // Centralised disclaimer + signature + page numbers footer.
@@ -227,7 +227,7 @@ export default function GenerateReportPage() {
                   onCheckedChange={() => toggle(s.key)}
                 />
                 <label htmlFor={`sec-${s.key}`} className="text-sm font-mono cursor-pointer">
-                  {lang === "pt" ? s.pt : s.en}
+                  {pick(s.pt, s.en)}
                 </label>
               </li>
             ))}

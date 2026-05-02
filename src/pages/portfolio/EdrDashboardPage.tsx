@@ -33,7 +33,7 @@ const statusBadge: Record<string, string> = {
 };
 
 export default function EdrDashboardPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <PortfolioShell>
       <LiveHeader centerName="EDR / XDR Dashboard" />
@@ -56,7 +56,7 @@ export default function EdrDashboardPage() {
           >
             <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">
               <k.icon className="h-3 w-3" aria-hidden="true" />
-              {lang === "pt" ? k.labelPt : k.labelEn}
+              {pick(k.labelPt, k.labelEn)}
             </div>
             <div className={`mt-1 text-2xl font-bold font-mono tabular-nums ${k.color}`}>
               <CountUp value={k.value} />

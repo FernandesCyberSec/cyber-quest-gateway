@@ -23,11 +23,11 @@ const IMPACT = [
   { v: 5, pt: "Catastrófico", en: "Catastrophic" },
 ];
 
-function sevLabel(score: number, lang: "pt" | "en" | "fr") {
-  if (score >= 17) return lang === "pt" ? "Crítico" : "Critical";
-  if (score >= 11) return lang === "pt" ? "Alto" : "High";
-  if (score >= 6) return lang === "pt" ? "Médio" : "Medium";
-  return lang === "pt" ? "Baixo" : "Low";
+function sevLabel(score: number, pick: (pt: string, en: string) => string) {
+  if (score >= 17) return pick("Crítico", "Critical");
+  if (score >= 11) return pick("Alto", "High");
+  if (score >= 6) return pick("Médio", "Medium");
+  return pick("Baixo", "Low");
 }
 
 function sevClass(score: number) {
@@ -38,18 +38,18 @@ function sevClass(score: number) {
 }
 
 function MatrixGrid() {
-  const { lang } = useLang();
+  const { lang, pick } = useLang();
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-xs border-collapse">
         <thead>
           <tr>
             <th className="p-2 text-left text-muted-foreground">
-              {lang === "pt" ? "Probabilidade ↓ / Impacto →" : "Likelihood ↓ / Impact →"}
+              {pick("Probabilidade ↓ / Impacto →", "Likelihood ↓ / Impact →")}
             </th>
             {IMPACT.map((i) => (
               <th key={i.v} className="p-2 text-center text-muted-foreground">
-                {i.v} · {lang === "pt" ? i.pt : i.en}
+                {i.v} · {pick(i.pt, i.en)}
               </th>
             ))}
           </tr>
@@ -58,7 +58,7 @@ function MatrixGrid() {
           {LIKELIHOOD.slice().reverse().map((l) => (
             <tr key={l.v}>
               <td className="p-2 text-muted-foreground whitespace-nowrap">
-                {l.v} · {lang === "pt" ? l.pt : l.en}
+                {l.v} · {pick(l.pt, l.en)}
               </td>
               {IMPACT.map((i) => {
                 const score = l.v * i.v;
@@ -66,7 +66,7 @@ function MatrixGrid() {
                   <td key={i.v} className="p-1">
                     <div className={`rounded-md border px-2 py-3 text-center font-mono ${sevClass(score)}`}>
                       {score}
-                      <div className="text-[10px] mt-0.5 opacity-80">{sevLabel(score, lang)}</div>
+                      <div className="text-[10px] mt-0.5 opacity-80">{sevLabel(score, pick)}</div>
                     </div>
                   </td>
                 );

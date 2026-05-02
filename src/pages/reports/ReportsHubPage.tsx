@@ -19,7 +19,7 @@ type Category = keyof typeof categoryStyle;
 const CATEGORIES: Category[] = ["GRC", "ITSM", "SecOps", "BlueTeam", "OffSec"];
 
 export default function ReportsHubPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
 
   // Group templates: category → subcategory → items
   const groups = useMemo(() => {
@@ -103,13 +103,13 @@ export default function ReportsHubPage() {
                           <Card key={r.key} className="hover:border-primary/40 transition">
                             <CardHeader className="pb-2">
                               <div className="flex items-start justify-between gap-2">
-                                <CardTitle className="text-sm">{lang === "pt" ? r.titlePt : r.titleEn}</CardTitle>
+                                <CardTitle className="text-sm">{pick(r.titlePt, r.titleEn)}</CardTitle>
                                 <Badge variant="outline" className={`text-[10px] shrink-0 ${categoryStyle[cat].cls}`}>
                                   {cat}
                                 </Badge>
                               </div>
                               <CardDescription className="text-xs">
-                                {lang === "pt" ? r.descPt : r.descEn}
+                                {pick(r.descPt, r.descEn)}
                               </CardDescription>
                             </CardHeader>
                             <CardContent className="flex items-center justify-between gap-2 pt-0">

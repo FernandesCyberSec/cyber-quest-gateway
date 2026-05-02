@@ -39,7 +39,7 @@ const TOOLS: Tool[] = [
 ];
 
 export default function FerramentasGratuitasPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <div className="max-w-5xl mx-auto">
       <header className="mb-6">
@@ -73,7 +73,7 @@ export default function FerramentasGratuitasPage() {
               <Wrench className="h-4 w-4 text-primary shrink-0" />
               <h2 className="text-sm font-semibold text-foreground">{tool.name}</h2>
             </div>
-            <p className="text-[12px] text-muted-foreground leading-relaxed">{lang === "pt" ? tool.pt : tool.en}</p>
+            <p className="text-[12px] text-muted-foreground leading-relaxed">{pick(tool.pt, tool.en)}</p>
           </a>
         ))}
       </div>

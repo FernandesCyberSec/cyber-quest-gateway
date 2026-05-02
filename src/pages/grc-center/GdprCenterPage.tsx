@@ -18,7 +18,7 @@ const PRINCIPLES = [
 ];
 
 export default function GdprCenterPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="RGPD / GDPR" />
@@ -28,7 +28,7 @@ export default function GdprCenterPage() {
           <ul className="space-y-1 font-mono text-[12px]" style={{ minHeight: 220 }}>
             {PRINCIPLES.map((p) => (
               <li key={p.en} className="flex items-center justify-between border-b border-border/30 pb-1">
-                <span>{lang === "pt" ? p.pt : p.en}</span>
+                <span>{pick(p.pt, p.en)}</span>
                 <span>{p.ok === true ? "✅" : p.ok === false ? "❌" : "⚠️"}</span>
               </li>
             ))}

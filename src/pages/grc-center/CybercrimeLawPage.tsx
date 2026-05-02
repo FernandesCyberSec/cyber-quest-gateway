@@ -15,7 +15,7 @@ const ARTICLES = [
 ];
 
 export default function CybercrimeLawPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -41,8 +41,8 @@ export default function CybercrimeLawPage() {
               {ARTICLES.map((a) => (
                 <tr key={a.art} className="border-b border-border/30">
                   <td className="py-2 px-2 font-mono text-xs text-violet-300">{a.art}</td>
-                  <td className="py-2 px-2">{lang === "pt" ? a.pt : a.en}</td>
-                  <td className="py-2 px-2 text-muted-foreground">{lang === "pt" ? a.penPt : a.penEn}</td>
+                  <td className="py-2 px-2">{pick(a.pt, a.en)}</td>
+                  <td className="py-2 px-2 text-muted-foreground">{pick(a.penPt, a.penEn)}</td>
                 </tr>
               ))}
             </tbody>

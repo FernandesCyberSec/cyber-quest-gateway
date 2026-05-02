@@ -113,7 +113,7 @@ const CATEGORY_STYLES: Record<string, string> = {
 };
 
 export default function KordelioPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick, pickAny } = useLang();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -316,7 +316,7 @@ export default function KordelioPage() {
     doc.save("kordelio-conversa.pdf");
   }, [messages, t, lang]);
 
-  const suggestions = lang === "pt" ? currentCategory.questionsPt : currentCategory.questionsEn;
+  const suggestions = pickAny(currentCategory.questionsPt, currentCategory.questionsEn);
 
   return (
     <div className="max-w-4xl mx-auto flex flex-col" style={{ height: "calc(100vh - 8rem)" }}>
@@ -468,7 +468,7 @@ export default function KordelioPage() {
                         : "border-border/60 bg-background/40 text-muted-foreground hover:text-foreground hover:bg-muted/50"
                     }`}
                   >
-                    {lang === "pt" ? c.labelPt : c.labelEn}
+                    {pick(c.labelPt, c.labelEn)}
                   </button>
                 );
               })}

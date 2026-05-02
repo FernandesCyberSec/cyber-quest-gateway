@@ -57,7 +57,7 @@ export default function ToolPhasesPage({
   toolKey, eyebrow, titlePt, titleEn, descriptionPt, descriptionEn, phases,
   ethicalNoticePt, ethicalNoticeEn,
 }: Props) {
-  const { lang, t } = useLang();
+  const { lang, t, pick } = useLang();
 
   const labelLevel = useCallback(
     (l: Difficulty) =>
@@ -92,7 +92,7 @@ export default function ToolPhasesPage({
           return (
             <Panel
               key={p.id}
-              title={lang === "pt" ? p.pt : p.en}
+              title={pick(p.pt, p.en)}
               icon={<Icon className="h-4 w-4" />}
               accent={p.accent}
             >
@@ -135,7 +135,7 @@ const ItemRow = memo(function ItemRow({
         <CopyBtn text={item.cmd} />
       </div>
       <pre className="rounded-md border border-border/60 bg-background/80 p-2.5 text-[12px] font-mono text-foreground/90 overflow-x-auto whitespace-pre-wrap"><code>{item.cmd}</code></pre>
-      <p className="mt-1 text-[11px] text-muted-foreground">{lang === "pt" ? item.pt : item.en}</p>
+      <p className="mt-1 text-[11px] text-muted-foreground">{pick(item.pt, item.en)}</p>
     </li>
   );
 });

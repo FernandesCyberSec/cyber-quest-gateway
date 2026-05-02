@@ -47,7 +47,7 @@ const VLAN_PLAN = [
 ];
 
 export default function VlansSubnetsPage() {
-  const { lang, t } = useLang();
+  const { lang, t, pick } = useLang();
   const [ip, setIp] = useState("192.168.10.0");
   const [prefix, setPrefix] = useState(26);
   const r = useMemo(() => calc(ip, prefix), [ip, prefix]);
@@ -81,7 +81,7 @@ export default function VlansSubnetsPage() {
                     <td className="py-2 pr-3 text-accent">{v.id}</td>
                     <td className="py-2 pr-3 text-foreground">{v.name}</td>
                     <td className="py-2 pr-3 text-primary">{v.subnet}</td>
-                    <td className="py-2 text-muted-foreground font-sans">{lang === "pt" ? v.purpose.pt : v.purpose.en}</td>
+                    <td className="py-2 text-muted-foreground font-sans">{pick(v.purpose.pt, v.purpose.en)}</td>
                   </tr>
                 ))}
               </tbody>

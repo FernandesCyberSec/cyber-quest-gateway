@@ -109,7 +109,7 @@ const MiniChart = memo(function MiniChart({ kind }: { kind: Card["chart"] }) {
 });
 
 export default function GrcCenterIndex() {
-  const { t, lang } = useLang();
+  const { t, lang, pick, pickAny } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -129,7 +129,7 @@ export default function GrcCenterIndex() {
         {STATS.map((s) => (
           <div key={s.labelEn} className="rounded-xl border border-border/60 bg-card/60 backdrop-blur px-4 py-3 flex flex-col justify-center" style={{ minHeight: 88 }}>
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">
-              {lang === "pt" ? s.labelPt : s.labelEn}
+              {pick(s.labelPt, s.labelEn)}
             </div>
             <div className="mt-1 text-2xl font-bold font-mono text-violet-400 tabular-nums">
               <CountUp value={s.value} suffix={s.suffix} />
@@ -141,7 +141,7 @@ export default function GrcCenterIndex() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {CARDS.map((c) => {
           const I = c.icon;
-          const text = lang === "pt" ? c.pt : c.en;
+          const text = pickAny(c.pt, c.en);
           return (
             <Link
               key={c.to}

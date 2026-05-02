@@ -25,7 +25,7 @@ const OBLIGATIONS = [
 ];
 
 export default function Nis2CenterPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -42,7 +42,7 @@ export default function Nis2CenterPage() {
           <div className="flex flex-wrap gap-2">
             {SECTORS.map((s) => (
               <span key={s.en} className="text-xs px-2 py-1 rounded border border-border/50 bg-secondary/40">
-                {lang === "pt" ? s.pt : s.en}
+                {pick(s.pt, s.en)}
               </span>
             ))}
           </div>
@@ -75,7 +75,7 @@ export default function Nis2CenterPage() {
           {OBLIGATIONS.map((o) => (
             <li key={o.en} className="flex gap-2">
               <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-              <span>{lang === "pt" ? o.pt : o.en}</span>
+              <span>{pick(o.pt, o.en)}</span>
             </li>
           ))}
         </ul>

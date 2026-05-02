@@ -115,7 +115,7 @@ function fmtTs(d = new Date()) {
 
 /* --------- Page --------- */
 export default function SOCDashboardPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const [now, setNow] = useState<string>(fmtTs());
   useEffect(() => {
     document.title = "SOC Analyst Dashboard — CyberStart";
@@ -173,10 +173,11 @@ function TermCard({ title, children, accent = "emerald" }: { title: string; chil
 }
 
 /* --------- Column 1 --------- */
-function ThreatIntelCard({ lang }: { lang: "pt" | "en" | "fr" }) {
+function ThreatIntelCard(_props: { lang: "pt" | "en" | "fr" }) {
+  const { pick } = useLang();
   return (
     <TermCard title="> THREAT_INTELLIGENCE.exe">
-      <div className="text-[11px] text-term-text-strong">↑ 247 {lang === "pt" ? "novas ameaças nas últimas 24h" : "new threats in the last 24h"}</div>
+      <div className="text-[11px] text-term-text-strong">↑ 247 {pick("novas ameaças nas últimas 24h", "new threats in the last 24h")}</div>
       <ul className="space-y-1.5">
         {FEEDS.map((f) => (
           <li key={f.url} className="flex items-start gap-1.5">
@@ -191,7 +192,7 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" | "fr" }) {
                   }`}>{f.live ? "LIVE FEED" : "DATABASE"}</span>
                   <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />
                 </div>
-                <div className="text-[11px] text-muted-foreground truncate">{lang === "pt" ? f.descPt : f.descEn}</div>
+                <div className="text-[11px] text-muted-foreground truncate">{pick(f.descPt, f.descEn)}</div>
               </div>
             </a>
             {FEED_EXPLANATIONS[f.name] && (
@@ -205,10 +206,9 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" | "fr" }) {
 }
 
 /* --------- Column 2 --------- */
-function InvestigationToolsCard({ lang }: { lang: "pt" | "en" | "fr" }) {
-  const labels: Record<string, string> = lang === "pt"
-    ? { files: "Ficheiros / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" }
-    : { files: "Files / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" };
+function InvestigationToolsCard(_props: { lang: "pt" | "en" | "fr" }) {
+  const { pickAny } = useLang();
+  const labels: Record<string, string> = pickAny({ files: "Ficheiros / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" }, { files: "Files / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" });
 
   return (
     <TermCard title="> INVESTIGATION_TOOLS.exe" accent="cyan">
@@ -236,7 +236,8 @@ function InvestigationToolsCard({ lang }: { lang: "pt" | "en" | "fr" }) {
 }
 
 /* --------- Column 3 --------- */
-function NetworkDefenseCard({ lang }: { lang: "pt" | "en" | "fr" }) {
+function NetworkDefenseCard(_props: { lang: "pt" | "en" | "fr" }) {
+  const { pick } = useLang();
   const [open, setOpen] = useState<string | null>(null);
   const riskBadge: Record<Risk, string> = {
     critical: "border-destructive/40 text-destructive",
@@ -256,7 +257,7 @@ function NetworkDefenseCard({ lang }: { lang: "pt" | "en" | "fr" }) {
                   aria-expanded={isOpen}>
                   <span className="text-term-title flex-1 truncate">{p.name}</span>
                   <span className={`text-[9px] px-1.5 py-0.5 rounded border ${riskBadge[p.risk]}`}>{p.risk.toUpperCase()}</span>
-                  <span className="text-[10px] text-term-text-strong">{lang === "pt" ? "MONITORIZADO ✅" : "MONITORED ✅"}</span>
+                  <span className="text-[10px] text-term-text-strong">{pick("MONITORIZADO ✅", "MONITORED ✅")}</span>
                   <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 {PROTOCOL_EXPLANATIONS[p.name] && (
@@ -321,9 +322,10 @@ function QuickScriptsCard() {
 }
 
 /* --------- Live activity log --------- */
-function LiveActivityLog({ lang }: { lang: "pt" | "en" | "fr" }) {
+function LiveActivityLog(_props: { lang: "pt" | "en" | "fr" }) {
+  const { pick } = useLang();
   const [logs, setLogs] = useState<LogLine[]>([
-    { id: 0, ts: fmtTs(), level: "INFO", msg: lang === "pt" ? "Sistema iniciado. Monitorização ativa." : "System started. Monitoring active." },
+    { id: 0, ts: fmtTs(), level: "INFO", msg: pick("Sistema iniciado. Monitorização ativa.", "System started. Monitoring active.")},
   ]);
   const [paused, setPaused] = useState(false);
   const counter = useRef(1);
@@ -363,11 +365,11 @@ function LiveActivityLog({ lang }: { lang: "pt" | "en" | "fr" }) {
             className="text-[11px] px-2 py-1 rounded border border-border/60 hover:border-term-border-alt/70 inline-flex items-center gap-1"
             aria-pressed={paused}>
             {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-            {paused ? (lang === "pt" ? "Retomar" : "Resume") : (lang === "pt" ? "Pausar" : "Pause")}
+            {paused ? (pick("Retomar", "Resume")) : (pick("Pausar", "Pause"))}
           </button>
           <button type="button" onClick={() => setLogs([])}
             className="text-[11px] px-2 py-1 rounded border border-border/60 hover:border-destructive/70 inline-flex items-center gap-1">
-            <Trash2 className="h-3 w-3" />{lang === "pt" ? "Limpar" : "Clear"}
+            <Trash2 className="h-3 w-3" />{pick("Limpar", "Clear")}
           </button>
         </div>
       </header>
@@ -381,9 +383,7 @@ function LiveActivityLog({ lang }: { lang: "pt" | "en" | "fr" }) {
         ))}
       </div>
       <p className="mt-2 text-[10px] text-warning inline-flex items-center gap-1">
-        <Activity className="h-3 w-3" /> {lang === "pt"
-          ? "⚠️ Simulação educativa — dados gerados localmente"
-          : "⚠️ Educational simulation — data generated locally"}
+        <Activity className="h-3 w-3" /> {pick("⚠️ Simulação educativa — dados gerados localmente", "⚠️ Educational simulation — data generated locally")}
       </p>
     </section>
   );

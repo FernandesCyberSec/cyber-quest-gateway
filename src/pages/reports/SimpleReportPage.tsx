@@ -68,7 +68,7 @@ function buildEmpty(cfg: SimpleReportConfig): Data {
 }
 
 export default function SimpleReportPage({ config }: { config: SimpleReportConfig }) {
-  const { t, lang } = useLang();
+  const { t, pick } = useLang();
   const empty = buildEmpty(config);
 
   return (
@@ -83,7 +83,7 @@ export default function SimpleReportPage({ config }: { config: SimpleReportConfi
           <div className="grid md:grid-cols-2 gap-3">
             {config.fields.map((f) => {
               const value = (d[f.key] as string) ?? "";
-              const label = lang === "pt" ? f.labelPt : f.labelEn;
+              const label = pick(f.labelPt, f.labelEn);
               const wrap = f.full ? "md:col-span-2" : "";
               if (f.type === "textarea") {
                 return (
@@ -118,14 +118,14 @@ export default function SimpleReportPage({ config }: { config: SimpleReportConfi
             return (
               <DynamicRows<Row>
                 key={tbl.key}
-                label={lang === "pt" ? tbl.labelPt : tbl.labelEn}
+                label={pick(tbl.labelPt, tbl.labelEn)}
                 rows={rows}
                 empty={emptyRow}
                 onChange={(r) => set({ [tbl.key]: r } as Partial<Data>)}
-                addLabel={lang === "pt" ? tbl.addLabelPt : tbl.addLabelEn}
+                addLabel={pick(tbl.addLabelPt, tbl.addLabelEn)}
                 fields={tbl.columns.map((c) => ({
                   key: c.key,
-                  label: lang === "pt" ? c.labelPt : c.labelEn,
+                  label: pick(c.labelPt, c.labelEn),
                   placeholder: c.placeholder,
                   width: c.width,
                 }))}
