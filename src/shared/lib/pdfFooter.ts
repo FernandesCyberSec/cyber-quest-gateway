@@ -9,6 +9,8 @@ export const PDF_DISCLAIMER_PT =
   "Conteúdo exclusivamente para fins educativos. Verifica sempre informação crítica em fontes oficiais (CNCS, CNPD, ENISA). Em conformidade com os direitos de autor e legislação em vigor (RGPD, NIS2, Lei do Cibercrime).";
 export const PDF_DISCLAIMER_EN =
   "Content exclusively for educational purposes. Always verify critical information with official sources (CNCS, CNPD, ENISA). Compliant with applicable copyright and legislation (GDPR, NIS2, Cybercrime Law).";
+export const PDF_DISCLAIMER_FR =
+  "Contenu exclusivement à des fins éducatives. Vérifiez toujours les informations critiques auprès de sources officielles (CNCS, CNPD, ENISA). Conforme aux droits d'auteur et à la législation en vigueur (RGPD, NIS2, Loi sur la cybercriminalité).";
 export const PDF_SIGNATURE_TEXT_LEFT = "Designed with ";
 export const PDF_SIGNATURE_HEART = "\u{1F499}";
 export const PDF_SIGNATURE_TEXT_RIGHT = " by jpg.fernandes@gmail.com";
@@ -76,7 +78,8 @@ export function addPdfFooter(doc: jsPDF, opts: FooterOpts = {}): void {
   // Heuristic: pt or mm? jsPDF default is mm; reports use pt. Detect.
   const isPt = pageH > 500; // A4 in pt = 841.89, in mm = 297
 
-  const disclaimer = lang === "pt" ? PDF_DISCLAIMER_PT : PDF_DISCLAIMER_EN;
+  const disclaimer =
+    lang === "pt" ? PDF_DISCLAIMER_PT : lang === "fr" ? PDF_DISCLAIMER_FR : PDF_DISCLAIMER_EN;
 
   // Pre-render signature once (image with emoji preserved).
   const sigImgPt = isPt
