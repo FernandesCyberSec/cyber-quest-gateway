@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { translateEnToFr } from "./enToFrDictionary";
 
 export type Lang = "pt" | "en" | "fr";
 
@@ -37,7 +38,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const t = (pt: string, en: string, fr?: string) => {
     if (lang === "pt") return pt;
-    if (lang === "fr") return fr && fr.length > 0 ? fr : en;
+    if (lang === "fr") {
+      if (fr && fr.length > 0) return fr;
+      // No explicit French translation provided — try auto-translation
+      // from English using the bundled EN→FR dictionary. Falls back to EN
+      // if no match is found, so users never see broken strings.
+      return translateEnToFr(en);
+    }
     return en;
   };
 
