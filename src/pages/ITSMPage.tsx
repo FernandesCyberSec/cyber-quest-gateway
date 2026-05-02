@@ -713,7 +713,7 @@ const STANDARDS: { key: string; title: string; url: string; pts: { pt: string; e
 ];
 
 export default function ITSMPage() {
-  const { t, lang, pick } = useLang();
+  const { t, lang, pick, pickAny } = useLang();
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       <header className="space-y-2">
@@ -868,7 +868,7 @@ export default function ITSMPage() {
                               </DialogDescription>
                             </DialogHeader>
                             <ol className="mt-3 space-y-2.5 text-sm text-muted-foreground leading-relaxed list-none">
-                              {(pick(TOOL_INSTRUCTIONS[tool.name].pt, TOOL_INSTRUCTIONS[tool.name].en)
+                              {(pickAny(TOOL_INSTRUCTIONS[tool.name].pt, TOOL_INSTRUCTIONS[tool.name].en)
                               ).map((step, i) => (
                                 <li key={i} className="flex gap-2">
                                   <span className="text-primary font-mono text-xs mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>

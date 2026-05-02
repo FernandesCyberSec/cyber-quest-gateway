@@ -85,7 +85,7 @@ const STATS: Stat[] = [
 ];
 
 export default function PortfolioIndex() {
-  const { lang, t, pick } = useLang();
+  const { lang, t, pick, pickAny } = useLang();
   return (
     <PortfolioShell>
       <LiveHeader centerName="SecOps Center" />
@@ -118,7 +118,7 @@ export default function PortfolioIndex() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {CARDS.map((c) => {
           const I = c.icon;
-          const text = pick(c.pt, c.en);
+          const text = pickAny(c.pt, c.en);
           return (
             <Link
               key={c.to}

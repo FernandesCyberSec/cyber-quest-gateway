@@ -109,7 +109,7 @@ const MiniChart = memo(function MiniChart({ kind }: { kind: Card["chart"] }) {
 });
 
 export default function GrcCenterIndex() {
-  const { t, lang, pick } = useLang();
+  const { t, lang, pick, pickAny } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -141,7 +141,7 @@ export default function GrcCenterIndex() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {CARDS.map((c) => {
           const I = c.icon;
-          const text = pick(c.pt, c.en);
+          const text = pickAny(c.pt, c.en);
           return (
             <Link
               key={c.to}

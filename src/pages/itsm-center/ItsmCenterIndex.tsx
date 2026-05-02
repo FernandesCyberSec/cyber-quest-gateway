@@ -78,7 +78,7 @@ const STATS = [
 ];
 
 export default function ItsmCenterIndex() {
-  const { t, lang, pick } = useLang();
+  const { t, lang, pick, pickAny } = useLang();
   return (
     <ItsmShell>
       <header className="mb-6">
@@ -108,7 +108,7 @@ export default function ItsmCenterIndex() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {CARDS.map((c) => {
           const I = c.icon;
-          const text = pick(c.pt, c.en);
+          const text = pickAny(c.pt, c.en);
           return (
             <Link
               key={c.to + text.title}
