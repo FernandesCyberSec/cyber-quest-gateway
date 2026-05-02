@@ -73,7 +73,7 @@ export function ReportShell<T extends Record<string, unknown>>({
           <div className="flex items-start gap-3">
             <FileText className="h-5 w-5 text-primary mt-1" />
             <div className="flex-1">
-              <CardTitle className="text-lg">{lang === "pt" ? titlePt : titleEn}</CardTitle>
+              <CardTitle className="text-lg">{pick(titlePt, titleEn)}</CardTitle>
               <p className="text-[11px] text-muted-foreground font-mono mt-1">{legalNotice}</p>
             </div>
           </div>
