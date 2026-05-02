@@ -58,7 +58,7 @@ const languages = [
   },
 ];
 export default function ProgramacaoPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const [commandsData, setCommandsData] = useState<Record<string, Command[]>>({});
   const [expandedCmds, setExpandedCmds] = useState<string | null>(null);
   const [resources, setResources] = useState<Record<string, ResourceData> | null>(null);
@@ -131,7 +131,7 @@ export default function ProgramacaoPage() {
                   </h3>
                 </div>
                 <ol className="space-y-2">
-                  {(lang === "pt" ? currentRes.roadmap.pt : currentRes.roadmap.en).map((step, i) => (
+                  {(pick(currentRes.roadmap.pt, currentRes.roadmap.en)).map((step, i) => (
                     <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
                       <span className="text-primary font-mono text-xs mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
                       <span>{step.replace(/^\d+\.\s*/, "")}</span>

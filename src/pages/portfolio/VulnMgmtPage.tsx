@@ -34,7 +34,7 @@ const sevColor: Record<string, string> = {
 };
 
 export default function VulnMgmtPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <PortfolioShell>
       <LiveHeader centerName="Vulnerability Management" />
@@ -51,7 +51,7 @@ export default function VulnMgmtPage() {
         {STATS.map((s) => (
           <div key={s.labelEn} className="rounded-xl border border-border/60 bg-card/60 px-4 py-3 flex flex-col justify-center" style={{ minHeight: 84 }}>
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">
-              {lang === "pt" ? s.labelPt : s.labelEn}
+              {pick(s.labelPt, s.labelEn)}
             </div>
             <div className={`mt-1 text-2xl font-bold font-mono tabular-nums ${s.color}`}>{s.value}</div>
           </div>

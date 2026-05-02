@@ -15,7 +15,7 @@ const CHECKS = [
 ];
 
 export default function PortHardeningPage() {
-  const { lang, t } = useLang();
+  const { lang, t, pick } = useLang();
   return (
     <PortfolioShell>
       <PageHeader toolKey="port-hardening"
@@ -33,7 +33,7 @@ export default function PortHardeningPage() {
             {CHECKS.map((c, i) => (
               <li key={i} className="flex items-start gap-3 rounded-md border border-border/50 bg-card/30 p-3 text-sm">
                 <span className="mt-0.5 h-2 w-2 rounded-full bg-primary shrink-0" />
-                <span className="text-foreground/90">{lang === "pt" ? c.pt : c.en}</span>
+                <span className="text-foreground/90">{pick(c.pt, c.en)}</span>
               </li>
             ))}
           </ul>

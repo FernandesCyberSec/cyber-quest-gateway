@@ -30,7 +30,7 @@ const DOMAINS = [
 const ICON: Record<string, string> = { ok: "✅", warn: "⚠️", fail: "❌" };
 
 export default function Iso27001CenterPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="ISO 27001 Assessment" />
@@ -51,7 +51,7 @@ export default function Iso27001CenterPage() {
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-mono text-[12px]" style={{ minHeight: 240 }}>
             {DOMAINS.map((d) => (
               <li key={d.code} className="flex items-center justify-between border-b border-border/30 pb-1">
-                <span><span className="text-violet-300">{d.code}</span> · {lang === "pt" ? d.pt : d.en}</span>
+                <span><span className="text-violet-300">{d.code}</span> · {pick(d.pt, d.en)}</span>
                 <span>{ICON[d.status]}</span>
               </li>
             ))}

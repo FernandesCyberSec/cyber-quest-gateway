@@ -85,7 +85,7 @@ const STATS: Stat[] = [
 ];
 
 export default function PortfolioIndex() {
-  const { lang, t } = useLang();
+  const { lang, t, pick } = useLang();
   return (
     <PortfolioShell>
       <LiveHeader centerName="SecOps Center" />
@@ -106,7 +106,7 @@ export default function PortfolioIndex() {
         {STATS.map((s) => (
           <div key={s.labelEn} className="rounded-xl border border-border/60 bg-card/60 backdrop-blur px-4 py-3 flex flex-col justify-center" style={{ minHeight: 88 }}>
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">
-              {lang === "pt" ? s.labelPt : s.labelEn}
+              {pick(s.labelPt, s.labelEn)}
             </div>
             <div className="mt-1 text-2xl font-bold font-mono text-primary tabular-nums">
               <CountUp value={s.value} suffix={s.suffix} decimals={s.decimals ?? 0} />
@@ -118,7 +118,7 @@ export default function PortfolioIndex() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {CARDS.map((c) => {
           const I = c.icon;
-          const text = lang === "pt" ? c.pt : c.en;
+          const text = pick(c.pt, c.en);
           return (
             <Link
               key={c.to}

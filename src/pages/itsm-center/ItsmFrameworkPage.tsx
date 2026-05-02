@@ -33,7 +33,7 @@ function escapeHtml(s: string): string {
 
 export default function ItsmFrameworkPage() {
   const { framework = "iso20000" } = useParams();
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const meta = KEY_MAP[framework] ?? KEY_MAP.iso20000;
   const [md, setMd] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -44,7 +44,7 @@ export default function ItsmFrameworkPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d && typeof d === "object") {
-          const text = lang === "pt" ? (d.pt ?? d.en ?? "") : (d.en ?? d.pt ?? "");
+          const text = pick((d.pt ?? d.en ?? ""), (d.en ?? d.pt ?? ""));
           setMd(typeof text === "string" ? text : "");
         } else {
           setMd("");
@@ -62,7 +62,7 @@ export default function ItsmFrameworkPage() {
         </div>
         <div>
           <div className="text-[10px] uppercase tracking-[0.18em] text-cyan-400 font-mono">ITSM Center</div>
-          <h1 className="text-2xl font-bold">{lang === "pt" ? meta.titlePt : meta.titleEn}</h1>
+          <h1 className="text-2xl font-bold">{pick(meta.titlePt, meta.titleEn)}</h1>
         </div>
       </header>
 

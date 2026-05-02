@@ -18,7 +18,7 @@ const QUICK_WINS = [
 ];
 
 export default function ExecutiveSummaryPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const score = 58;
   const r = 70;
   const c = Math.PI * r;
@@ -63,7 +63,7 @@ export default function ExecutiveSummaryPage() {
             {KEY_FINDINGS.map((f, i) => (
               <li key={i} className="flex items-start gap-2 border-b border-border/30 pb-2">
                 <Pill text={f.level === "crit" ? t("crítico", "critical") : t("alto", "high")} level={f.level} />
-                <span className="text-foreground/85">{lang === "pt" ? f.ptText : f.enText}</span>
+                <span className="text-foreground/85">{pick(f.ptText, f.enText)}</span>
               </li>
             ))}
           </ul>
@@ -74,7 +74,7 @@ export default function ExecutiveSummaryPage() {
             {QUICK_WINS.map((q, i) => (
               <li key={i} className="flex gap-2">
                 <span className="font-mono text-amber-300">{i + 1}.</span>
-                <span className="text-foreground/85">{lang === "pt" ? q.ptText : q.enText}</span>
+                <span className="text-foreground/85">{pick(q.ptText, q.enText)}</span>
               </li>
             ))}
           </ol>

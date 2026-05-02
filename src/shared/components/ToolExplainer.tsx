@@ -40,7 +40,7 @@ export const ToolExplainer = memo(function ToolExplainer({
   triggerLabelEn,
   compact = false,
 }: Props) {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const [open, setOpen] = useState(false);
   const onOpenChange = useCallback((v: boolean) => setOpen(v), []);
 
@@ -60,12 +60,12 @@ export const ToolExplainer = memo(function ToolExplainer({
     return null;
   }
 
-  const what = lang === "pt" ? data.whatPt : data.whatEn;
-  const whatBullets = lang === "pt" ? data.whatBulletsPt : data.whatBulletsEn;
-  const prevents = lang === "pt" ? data.preventsPt : data.preventsEn;
-  const preventsBullets = lang === "pt" ? data.preventsBulletsPt : data.preventsBulletsEn;
-  const howTo = lang === "pt" ? data.howToPt : data.howToEn;
-  const howToBullets = lang === "pt" ? data.howToBulletsPt : data.howToBulletsEn;
+  const what = pick(data.whatPt, data.whatEn);
+  const whatBullets = pick(data.whatBulletsPt, data.whatBulletsEn);
+  const prevents = pick(data.preventsPt, data.preventsEn);
+  const preventsBullets = pick(data.preventsBulletsPt, data.preventsBulletsEn);
+  const howTo = pick(data.howToPt, data.howToEn);
+  const howToBullets = pick(data.howToBulletsPt, data.howToBulletsEn);
 
   const label = t(triggerLabelPt ?? "Sobre esta ferramenta", triggerLabelEn ?? "About this tool");
 

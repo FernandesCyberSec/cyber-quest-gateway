@@ -20,7 +20,7 @@ const STRATEGIES = [
 ];
 
 export default function DrpCenterPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -38,8 +38,8 @@ export default function DrpCenterPage() {
           return (
             <div key={s.en} className="rounded-lg border border-border/60 bg-card/40 p-4">
               <Icon className="h-5 w-5 text-violet-400 mb-2" />
-              <div className="text-sm font-semibold">{lang === "pt" ? s.pt : s.en}</div>
-              <p className="text-xs text-muted-foreground mt-1">{lang === "pt" ? s.descPt : s.descEn}</p>
+              <div className="text-sm font-semibold">{pick(s.pt, s.en)}</div>
+              <p className="text-xs text-muted-foreground mt-1">{pick(s.descPt, s.descEn)}</p>
             </div>
           );
         })}
@@ -52,8 +52,8 @@ export default function DrpCenterPage() {
                 {i + 1}
               </div>
               <div>
-                <div className="text-sm font-semibold">{lang === "pt" ? p.pt : p.en}</div>
-                <p className="text-xs text-muted-foreground">{lang === "pt" ? p.descPt : p.descEn}</p>
+                <div className="text-sm font-semibold">{pick(p.pt, p.en)}</div>
+                <p className="text-xs text-muted-foreground">{pick(p.descPt, p.descEn)}</p>
               </div>
             </li>
           ))}

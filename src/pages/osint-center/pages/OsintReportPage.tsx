@@ -22,7 +22,7 @@ const SECTIONS: { key: Section; pt: string; en: string }[] = [
 ];
 
 export default function OsintReportPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const { toast } = useToast();
   const [target, setTarget] = useState("example.com");
   const [analyst, setAnalyst] = useState("OSINT Analyst");
@@ -173,7 +173,7 @@ export default function OsintReportPage() {
       for (const sec of SECTIONS) {
         if (!selected[sec.key]) continue;
         const d = data[sec.key];
-        writeSection(lang === "pt" ? d.titlePt : d.titleEn, d.lines);
+        writeSection(pick(d.titlePt, d.titleEn), d.lines);
       }
 
       const pages = doc.getNumberOfPages();
@@ -228,7 +228,7 @@ export default function OsintReportPage() {
               <li key={s.key} className="flex items-center gap-2">
                 <Checkbox id={`sec-${s.key}`} checked={selected[s.key]} onCheckedChange={() => toggle(s.key)} />
                 <label htmlFor={`sec-${s.key}`} className="text-sm font-mono cursor-pointer">
-                  {lang === "pt" ? s.pt : s.en}
+                  {pick(s.pt, s.en)}
                 </label>
               </li>
             ))}

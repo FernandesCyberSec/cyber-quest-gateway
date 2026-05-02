@@ -28,7 +28,7 @@ function generatePdfHtml(title: string, commands: Command[], lang: "pt" | "en" |
         `<tr style="border-bottom:1px solid #e2e8f0;">
           <td style="padding:6px 10px;font-family:monospace;font-size:12px;white-space:nowrap;color:#0f172a;background:#f8fafc;">${i + 1}</td>
           <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#1e40af;min-width:220px;">${escapeHtml(c.cmd)}</td>
-          <td style="padding:6px 10px;font-size:12px;color:#334155;">${escapeHtml(lang === "pt" ? c.descPt : c.descEn)}</td>
+          <td style="padding:6px 10px;font-size:12px;color:#334155;">${escapeHtml(pick(c.descPt, c.descEn))}</td>
         </tr>`
     )
     .join("");
@@ -44,22 +44,22 @@ function generatePdfHtml(title: string, commands: Command[], lang: "pt" | "en" |
   .footer{margin-top:24px;font-size:10px;color:#94a3b8;text-align:center;}
 </style></head><body>
 <h1>${escapeHtml(title)}</h1>
-<table><thead><tr><th>#</th><th>${lang === "pt" ? "Comando" : "Command"}</th><th>${lang === "pt" ? "Descrição" : "Description"}</th></tr></thead>
+<table><thead><tr><th>#</th><th>${pick("Comando", "Command")}</th><th>${pick("Descrição", "Description")}</th></tr></thead>
 <tbody>${rows}</tbody></table>
-<p class="footer">CyberStart Student — ${lang === "pt" ? "Gerado automaticamente" : "Auto-generated"}</p>
+<p class="footer">CyberStart Student — ${pick("Gerado automaticamente", "Auto-generated")}</p>
 <p style="text-align:right;font-size:9px;color:#94a3b8;margin-top:4px;">Designed with 💙 by jpg.fernandes@gmail.com</p>
 </body></html>`;
 }
 
 export function CommandList({ commands, titlePt, titleEn, showCount = 50, pdfTitlePt, pdfTitleEn }: CommandListProps) {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const [expanded, setExpanded] = useState(false);
 
   if (!commands || commands.length === 0) return null;
   const visible = expanded ? commands : commands.slice(0, showCount);
 
   const downloadPdf = () => {
-    const title = lang === "pt" ? (pdfTitlePt || titlePt) : (pdfTitleEn || titleEn);
+    const title = pick((pdfTitlePt || titlePt), (pdfTitleEn || titleEn));
     const html = generatePdfHtml(title, commands, lang);
     const blob = new Blob([html], { type: "text/html" });
     const url = URL.createObjectURL(blob);

@@ -36,7 +36,7 @@ const lvlColor: Record<string, string> = {
 };
 
 export default function SiemDashboardPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <PortfolioShell>
       <LiveHeader centerName="SIEM Dashboard" />
@@ -58,7 +58,7 @@ export default function SiemDashboardPage() {
             style={{ minHeight: 84 }}
           >
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">
-              {lang === "pt" ? s.labelPt : s.labelEn}
+              {pick(s.labelPt, s.labelEn)}
             </div>
             <div className={`mt-1 text-2xl font-bold font-mono tabular-nums ${s.color}`}>{s.value}</div>
           </div>

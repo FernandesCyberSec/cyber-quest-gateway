@@ -52,7 +52,7 @@ const PLANS = [
 ];
 
 export default function RiskTreatmentPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -70,8 +70,8 @@ export default function RiskTreatmentPage() {
           return (
             <div key={s.id} className={`rounded-lg border p-4 ${s.color}`}>
               <Icon className="h-5 w-5 mb-2" />
-              <div className="text-sm font-semibold">{lang === "pt" ? s.pt : s.en}</div>
-              <p className="text-xs mt-1 opacity-90">{lang === "pt" ? s.descPt : s.descEn}</p>
+              <div className="text-sm font-semibold">{pick(s.pt, s.en)}</div>
+              <p className="text-xs mt-1 opacity-90">{pick(s.descPt, s.descEn)}</p>
             </div>
           );
         })}
@@ -94,13 +94,13 @@ export default function RiskTreatmentPage() {
                 return (
                   <tr key={p.id} className="border-b border-border/30">
                     <td className="py-2 px-2 font-mono text-xs">{p.id}</td>
-                    <td className="py-2 px-2">{lang === "pt" ? p.riskPt : p.riskEn}</td>
+                    <td className="py-2 px-2">{pick(p.riskPt, p.riskEn)}</td>
                     <td className="py-2 px-2">
                       <span className={`px-2 py-0.5 text-xs rounded border ${s.color}`}>
-                        {lang === "pt" ? s.pt : s.en}
+                        {pick(s.pt, s.en)}
                       </span>
                     </td>
-                    <td className="py-2 px-2 text-muted-foreground">{lang === "pt" ? p.ownerPt : p.ownerEn}</td>
+                    <td className="py-2 px-2 text-muted-foreground">{pick(p.ownerPt, p.ownerEn)}</td>
                     <td className="py-2 px-2 text-muted-foreground font-mono text-xs">{p.due}</td>
                   </tr>
                 );

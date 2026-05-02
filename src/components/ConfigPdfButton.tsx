@@ -19,10 +19,10 @@ function generateConfigPdfHtml(data: ConfigPdfData, lang: "pt" | "en" | "fr"): s
     .map(
       (section) => `
       <h2 style="font-size:16px;color:#1e40af;margin-top:24px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;">
-        ${lang === "pt" ? section.titlePt : section.titleEn}
+        ${pick(section.titlePt, section.titleEn)}
       </h2>
       <ul style="margin:8px 0;padding-left:20px;">
-        ${section.items.map((item) => `<li style="font-size:12px;color:#334155;margin-bottom:4px;">${lang === "pt" ? item.pt : item.en}</li>`).join("")}
+        ${section.items.map((item) => `<li style="font-size:12px;color:#334155;margin-bottom:4px;">${pick(item.pt, item.en)}</li>`).join("")}
       </ul>`
     )
     .join("");
@@ -33,13 +33,13 @@ function generateConfigPdfHtml(data: ConfigPdfData, lang: "pt" | "en" | "fr"): s
       (c, i) => `<tr style="border-bottom:1px solid #e2e8f0;">
         <td style="padding:5px 8px;font-family:monospace;font-size:11px;color:#0f172a;background:#f8fafc;">${i + 1}</td>
         <td style="padding:5px 8px;font-family:monospace;font-size:11px;color:#1e40af;min-width:200px;">${c.cmd}</td>
-        <td style="padding:5px 8px;font-size:11px;color:#334155;">${lang === "pt" ? c.descPt : c.descEn}</td>
+        <td style="padding:5px 8px;font-size:11px;color:#334155;">${pick(c.descPt, c.descEn)}</td>
       </tr>`
     )
     .join("");
 
   return `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>${data.toolName} — ${lang === "pt" ? "Configuração e Comandos" : "Configuration & Commands"}</title>
+<html><head><meta charset="utf-8"><title>${data.toolName} — ${pick("Configuração e Comandos", "Configuration & Commands")}</title>
 <style>
   body{font-family:Arial,sans-serif;margin:40px;color:#0f172a;}
   h1{font-size:22px;color:#1e40af;border-bottom:2px solid #1e40af;padding-bottom:8px;}
@@ -48,21 +48,21 @@ function generateConfigPdfHtml(data: ConfigPdfData, lang: "pt" | "en" | "fr"): s
   tr:nth-child(even){background:#f8fafc;}
   .footer{margin-top:24px;font-size:10px;color:#94a3b8;text-align:center;}
 </style></head><body>
-<h1>${data.toolName} — ${lang === "pt" ? "Guia de Configuração e Comandos" : "Configuration & Commands Guide"}</h1>
+<h1>${data.toolName} — ${pick("Guia de Configuração e Comandos", "Configuration & Commands Guide")}</h1>
 ${configHtml}
 <h2 style="font-size:16px;color:#1e40af;margin-top:28px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;">
-  ${lang === "pt" ? "50 Comandos Mais Usados" : "50 Most Used Commands"}
+  ${pick("50 Comandos Mais Usados", "50 Most Used Commands")}
 </h2>
-<table><thead><tr><th>#</th><th>${lang === "pt" ? "Comando" : "Command"}</th><th>${lang === "pt" ? "Descrição" : "Description"}</th></tr></thead>
+<table><thead><tr><th>#</th><th>${pick("Comando", "Command")}</th><th>${pick("Descrição", "Description")}</th></tr></thead>
 <tbody>${cmdRows}</tbody></table>
-<p class="footer">CyberStart Student — ${lang === "pt" ? "Gerado automaticamente" : "Auto-generated"}</p>
+<p class="footer">CyberStart Student — ${pick("Gerado automaticamente", "Auto-generated")}</p>
 <p style="text-align:right;font-size:9px;color:#94a3b8;margin-top:4px;">Designed with 💙 by jpg.fernandes@gmail.com</p>
 </body></html>`;
 }
 
 export const ConfigPdfButton = forwardRef<HTMLButtonElement, { data: ConfigPdfData }>(
   function ConfigPdfButton({ data }, ref) {
-    const { t, lang } = useLang();
+    const { t, lang, pick } = useLang();
 
     const download = () => {
       const html = generateConfigPdfHtml(data, lang);

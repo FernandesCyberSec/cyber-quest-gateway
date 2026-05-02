@@ -81,7 +81,7 @@ const lvlBadge = (lvl: string) => {
 };
 
 export default function OsintCenterIndex() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <OsintShell>
       <LiveHeader centerName="OSINT Operations Center" />
@@ -107,7 +107,7 @@ export default function OsintCenterIndex() {
             style={{ minHeight: 84 }}
           >
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">
-              {lang === "pt" ? m.labelPt : m.labelEn}
+              {pick(m.labelPt, m.labelEn)}
             </div>
             <div className={`mt-1 text-2xl font-bold font-mono tabular-nums ${m.color}`}>
               <CountUp value={m.value} />

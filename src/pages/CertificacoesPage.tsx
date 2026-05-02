@@ -40,7 +40,7 @@ const LEVEL_COLOR: Record<Cert["level"], string> = {
 };
 
 export default function CertificacoesPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <div className="max-w-5xl mx-auto">
       <header className="mb-6">
@@ -75,7 +75,7 @@ export default function CertificacoesPage() {
               <h2 className="text-sm font-semibold text-foreground">{c.name}</h2>
             </div>
             <div className="text-[11px] font-mono text-muted-foreground mb-2">{c.issuer}</div>
-            <p className="text-[12px] text-muted-foreground leading-relaxed">{lang === "pt" ? c.pt : c.en}</p>
+            <p className="text-[12px] text-muted-foreground leading-relaxed">{pick(c.pt, c.en)}</p>
           </a>
         ))}
       </div>

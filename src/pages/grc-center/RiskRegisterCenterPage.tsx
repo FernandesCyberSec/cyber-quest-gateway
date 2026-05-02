@@ -25,7 +25,7 @@ const sevC: Record<string, string> = {
 };
 
 export default function RiskRegisterCenterPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="Risk Register" />
@@ -43,9 +43,9 @@ export default function RiskRegisterCenterPage() {
             {RISKS.map((r) => (
               <li key={r.id} className="flex items-center gap-2 border-b border-border/30 pb-1.5">
                 <span className="text-violet-300 shrink-0 w-10">{r.id}</span>
-                <span className="flex-1 text-foreground/85 truncate">{lang === "pt" ? r.pt : r.en}</span>
+                <span className="flex-1 text-foreground/85 truncate">{pick(r.pt, r.en)}</span>
                 <span className={`inline-flex items-center rounded border px-1.5 ${sevC[r.sev]}`} style={{ height: 18 }}>{r.sev}</span>
-                <span className="text-muted-foreground shrink-0">{lang === "pt" ? r.treat : r.treatEn}</span>
+                <span className="text-muted-foreground shrink-0">{pick(r.treat, r.treatEn)}</span>
               </li>
             ))}
           </ul>

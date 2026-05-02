@@ -20,7 +20,7 @@ const FUNCS = [
 ];
 
 export default function NistCenterPage() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="NIST CSF 2.0" />
@@ -41,7 +41,7 @@ export default function NistCenterPage() {
                   <span className="text-violet-300">{f.fn}</span>
                   <span className="text-muted-foreground">{f.v.toFixed(1)} / 5</span>
                 </div>
-                <p className="text-foreground/80 mt-0.5">{lang === "pt" ? f.gapPt : f.gapEn}</p>
+                <p className="text-foreground/80 mt-0.5">{pick(f.gapPt, f.gapEn)}</p>
               </li>
             ))}
           </ul>
