@@ -173,7 +173,8 @@ function TermCard({ title, children, accent = "emerald" }: { title: string; chil
 }
 
 /* --------- Column 1 --------- */
-function ThreatIntelCard({ lang }: { lang: "pt" | "en" | "fr" }) {
+function ThreatIntelCard(_props: { lang: "pt" | "en" | "fr" }) {
+  const { pick } = useLang();
   return (
     <TermCard title="> THREAT_INTELLIGENCE.exe">
       <div className="text-[11px] text-term-text-strong">↑ 247 {pick("novas ameaças nas últimas 24h", "new threats in the last 24h")}</div>
@@ -205,8 +206,9 @@ function ThreatIntelCard({ lang }: { lang: "pt" | "en" | "fr" }) {
 }
 
 /* --------- Column 2 --------- */
-function InvestigationToolsCard({ lang }: { lang: "pt" | "en" | "fr" }) {
-  const labels: Record<string, string> = pick({ files: "Ficheiros / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" }, { files: "Files / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" });
+function InvestigationToolsCard(_props: { lang: "pt" | "en" | "fr" }) {
+  const { pickAny } = useLang();
+  const labels: Record<string, string> = pickAny({ files: "Ficheiros / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" }, { files: "Files / URLs / IPs", dns: "Email & DNS", ssl: "SSL & Web", breach: "Breach & OSINT" });
 
   return (
     <TermCard title="> INVESTIGATION_TOOLS.exe" accent="cyan">
