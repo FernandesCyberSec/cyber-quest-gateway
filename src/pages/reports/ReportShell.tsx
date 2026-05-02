@@ -29,17 +29,17 @@ interface Props<T extends Record<string, unknown>> {
 export function ReportShell<T extends Record<string, unknown>>({
   template: _template, titlePt, titleEn, legalNotice, emptyData, renderForm, generatePdf,
 }: Props<T>) {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const { toast } = useToast();
   const { draftId: _draftId } = useParams<{ draftId?: string }>();
 
-  const [title, setTitle] = useState(t(titlePt, titleEn));
+  const [title, setTitle] = useState(pick(titlePt, titleEn));
   const [data, setData] = useState<T>(emptyData);
   const [exporting, setExporting] = useState(false);
 
   // Reset title when language changes
   useEffect(() => {
-    setTitle(lang === "pt" ? titlePt : titleEn);
+    setTitle(pick(titlePt, titleEn));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
