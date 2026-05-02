@@ -60,7 +60,7 @@ export function CommandList({ commands, titlePt, titleEn, showCount = 50, pdfTit
 
   const downloadPdf = () => {
     const title = pick((pdfTitlePt || titlePt), (pdfTitleEn || titleEn));
-    const html = generatePdfHtml(title, commands, lang);
+    const html = generatePdfHtml(title, commands, pick);
     const blob = new Blob([html], { type: "text/html" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
