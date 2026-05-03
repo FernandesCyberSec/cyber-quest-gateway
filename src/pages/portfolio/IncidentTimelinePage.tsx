@@ -100,7 +100,7 @@ export default function IncidentTimelinePage() {
 }
 
 function KPI({ labelPt, labelEn, value, color }: { labelPt: string; labelEn: string; value: string; color: string }) {
-  const { lang } = useLang();
+  const { pick } = useLang();
   return (
     <div className="rounded-xl border border-border/60 bg-card/60 px-4 py-3 flex flex-col justify-center" style={{ minHeight: 84 }}>
       <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">

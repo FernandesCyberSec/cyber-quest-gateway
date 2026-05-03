@@ -19,6 +19,19 @@ interface QuizCardProps {
   sessionSize?: number;
 }
 
+const quizDataCache = new Map<string, Promise<QuizQuestion[]>>();
+
+function loadQuestions(jsonPath: string) {
+  const cached = quizDataCache.get(jsonPath);
+  if (cached) return cached;
+  const request = fetch(jsonPath).then(async (r) => {
+    if (!r.ok) throw new Error("Failed to load");
+    return r.json() as Promise<QuizQuestion[]>;
+  });
+  quizDataCache.set(jsonPath, request);
+  return request;
+}
+
 function shuffleArray<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -43,7 +56,7 @@ function validateQuestion(q: unknown): q is QuizQuestion {
 }
 
 export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 40 }: QuizCardProps) {
-  const { t } = useLang();
+  const { t, pick } = useLang();
   const [allQuestions, setAllQuestions] = useState<QuizQuestion[]>(inlineQuestions || []);
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);
   const [loading, setLoading] = useState(false);
@@ -55,11 +68,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
   useEffect(() => {
     if (jsonPath && (!inlineQuestions || inlineQuestions.length === 0)) {
       setLoading(true);
-      fetch(jsonPath)
-        .then(r => {
-          if (!r.ok) throw new Error("Failed to load");
-          return r.json();
-        })
+      loadQuestions(jsonPath)
         .then((data: unknown[]) => {
           const valid = data.filter(validateQuestion) as QuizQuestion[];
           setAllQuestions(valid);
@@ -179,7 +188,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
         </div>
       </div>
 
-      <p className="text-foreground font-medium mb-5 leading-relaxed">{t(q.questionPt, q.questionEn)}</p>
+      <p className="text-foreground font-medium mb-5 leading-relaxed">{pick(q.questionPt, q.questionEn)}</p>
 
       <div className="space-y-2 mb-5">
         {q.options.map((opt, i) => {
@@ -201,7 +210,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
                 </span>
                 {selected !== null && i === q.correctIndex && <CheckCircle className="h-4 w-4 flex-shrink-0" />}
                 {selected !== null && i === selected && i !== q.correctIndex && <XCircle className="h-4 w-4 flex-shrink-0" />}
-                <span>{t(opt.pt, opt.en)}</span>
+                <span>{pick(opt.pt, opt.en)}</span>
               </span>
             </button>
           );
@@ -210,7 +219,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
 
       {selected !== null && (
         <div className="mb-5 rounded-lg bg-muted/50 border border-border/30 p-4 text-sm text-muted-foreground leading-relaxed">
-          {t(q.explanationPt, q.explanationEn)}
+          {pick(q.explanationPt, q.explanationEn)}
         </div>
       )}
       {selected !== null && (
