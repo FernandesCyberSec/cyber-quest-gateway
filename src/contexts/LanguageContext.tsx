@@ -54,33 +54,41 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (lang === "pt") return pt;
     if (lang === "fr") {
       if (fr && fr.length > 0) return fr;
-      // Try EN→FR first; fall back to PT→FR if EN dictionary has no match.
-      const tryEn = translateEnToFr(en);
-      if (tryEn !== en) return tryEn;
       const tryPt = translatePtToFr(pt);
       if (tryPt !== pt) return tryPt;
-      return en;
+      const tryEn = translateEnToFr(en);
+      if (tryEn !== en) return tryEn;
+      return pt || en;
     }
     return en;
   }, [lang]);
 
   const pick = useCallback((pt: string, en: string) => {
     if (lang === "pt") return pt;
-    if (lang === "fr") return translateAnyToFr(en) !== en ? translateAnyToFr(en) : translateAnyToFr(pt, true);
+    if (lang === "fr") {
+      const ptTranslated = translateAnyToFr(pt, true);
+      if (ptTranslated !== pt) return ptTranslated;
+      const enTranslated = translateAnyToFr(en);
+      if (enTranslated !== en) return enTranslated;
+      return pt || en;
+    }
     return en;
   }, [lang]);
 
   const pickAny = useCallback(<T,>(pt: T, en: T): T => {
     if (lang === "pt") return pt;
     if (lang === "fr") {
-      // For strings only, try auto-translation; otherwise fall back to EN.
+      // For strings only, prefer PT→FR, then EN→FR, then PT fallback.
       if (typeof en === "string") {
-        const tr = translateAnyToFr(en);
-        return (tr === en && typeof pt === "string"
-          ? translateAnyToFr(pt as unknown as string, true)
-          : tr) as unknown as T;
+        if (typeof pt === "string") {
+          const ptTranslated = translateAnyToFr(pt as unknown as string, true);
+          if (ptTranslated !== pt) return ptTranslated as unknown as T;
+        }
+        const enTranslated = translateAnyToFr(en);
+        if (enTranslated !== en) return enTranslated as unknown as T;
+        return (pt ?? en) as T;
       }
-      return en;
+      return pt;
     }
     return en;
   }, [lang]);
