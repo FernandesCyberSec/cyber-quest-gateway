@@ -31,7 +31,7 @@ interface DraftRow {
 }
 
 const fmt = (iso: string, lang: string) =>
-  new Date(iso).toLocaleString(pick("pt-PT", "en-GB"), {
+  new Date(iso).toLocaleString(lang === "pt" ? "pt-PT" : lang === "fr" ? "fr-FR" : "en-GB", {
     dateStyle: "short",
     timeStyle: "short",
   });
