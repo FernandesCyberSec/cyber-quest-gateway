@@ -837,7 +837,6 @@ export const WORDS_PT_FR: Record<string, string> = {
   "ferramenta": "outil",
   "ferramentas": "outils",
   "relatório": "rapport",
-  "relatórios": "rapports",
   "utilizador": "utilisateur",
   "utilizadores": "utilisateurs",
   "guardar": "enregistrer",
