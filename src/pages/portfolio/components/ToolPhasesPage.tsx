@@ -116,6 +116,7 @@ export default function ToolPhasesPage({
 const ItemRow = memo(function ItemRow({
   item, lang, levelLabel,
 }: { item: PhaseItem; lang: "pt" | "en" | "fr"; levelLabel: string }) {
+  const { pick } = useLang();
   return (
     <li>
       <div className="flex items-center justify-between mb-1 gap-2">
