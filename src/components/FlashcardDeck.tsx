@@ -16,6 +16,16 @@ interface FlashcardDeckProps {
   titleEn: string;
 }
 
+const flashcardDataCache = new Map<string, Promise<Flashcard[]>>();
+
+function loadFlashcards(jsonPath: string) {
+  const cached = flashcardDataCache.get(jsonPath);
+  if (cached) return cached;
+  const request = fetch(jsonPath).then((r) => r.json() as Promise<Flashcard[]>);
+  flashcardDataCache.set(jsonPath, request);
+  return request;
+}
+
 function shuffleArray<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -26,7 +36,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn }: FlashcardDeckProps) {
-  const { t } = useLang();
+  const { t, pick } = useLang();
   const [allCards, setAllCards] = useState<Flashcard[]>(propCards || []);
   const [cards, setCards] = useState<Flashcard[]>([]);
   const [index, setIndex] = useState(0);
@@ -34,8 +44,7 @@ export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn }: 
 
   useEffect(() => {
     if (jsonPath) {
-      fetch(jsonPath)
-        .then((r) => r.json())
+      loadFlashcards(jsonPath)
         .then((data: Flashcard[]) => {
           setAllCards(data);
           setCards(shuffleArray(data).slice(0, 20));
@@ -60,7 +69,7 @@ export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn }: 
   return (
     <div className="rounded-xl border border-border/50 bg-card p-5 md:p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-foreground">{t(titlePt, titleEn)}</h3>
+        <h3 className="text-sm font-semibold text-foreground">{pick(titlePt, titleEn)}</h3>
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium text-muted-foreground tabular-nums bg-muted rounded-md px-2 py-0.5">
             {index + 1}/{cards.length}
@@ -78,7 +87,7 @@ export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn }: 
         className="w-full min-h-[180px] rounded-xl border border-border/40 bg-gradient-to-br from-muted/50 to-secondary/50 flex flex-col items-center justify-center p-6 cursor-pointer hover:border-accent/40 transition-all duration-300 group"
       >
         <p className="text-center text-foreground font-medium leading-relaxed">
-          {flipped ? t(card.backPt, card.backEn) : t(card.frontPt, card.frontEn)}
+          {flipped ? pick(card.backPt, card.backEn) : pick(card.frontPt, card.frontEn)}
         </p>
         <div className="mt-3 flex items-center gap-1 text-[11px] text-muted-foreground group-hover:text-foreground transition-colors">
           <FlipVertical className="h-3 w-3" />
