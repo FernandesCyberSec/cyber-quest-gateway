@@ -127,7 +127,7 @@ export default function SimpleReportPage({ config }: { config: SimpleReportConfi
                 fields={tbl.columns.map((c) => ({
                   key: c.key,
                   label: pick(c.labelPt, c.labelEn),
-                  placeholder: c.placeholder,
+                  placeholder: c.placeholder ? pick(c.placeholder, c.placeholder) : undefined,
                   width: c.width,
                 }))}
               />
