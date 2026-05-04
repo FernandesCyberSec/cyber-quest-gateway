@@ -442,8 +442,7 @@ export const WORDS_EN_FR: Record<string, string> = {
   "across": "à travers",
   "europe": "Europe",
   "covers": "couvre",
-  "service": "service",
-  "services": "services",
+  // (service/services already in PHRASES_EN_FR)
   "desk": "desk",
   "asset": "actif",
   "assets": "actifs",
@@ -495,7 +494,7 @@ export const WORDS_EN_FR: Record<string, string> = {
   "detailed": "détaillé",
   "audit": "audit",
   "audits": "audits",
-  "ticket": "ticket",
+  // (ticket already in PHRASES_EN_FR)
   "official site": "site officiel",
   "view official site": "Voir le site officiel",
   "about the tool": "À propos de l'outil",
@@ -516,7 +515,7 @@ export const WORDS_EN_FR: Record<string, string> = {
   "fixes": "correctifs",
   "modules": "modules",
   "known": "connu",
-  "for": "pour",
+  // (for already mapped)
   "robustness": "robustesse",
   "environments": "environnements",
   "high": "élevé",
@@ -547,7 +546,7 @@ export const WORDS_EN_FR: Record<string, string> = {
   "modern": "moderne",
   "fast": "rapide",
   "ux": "UX",
-  "search": "recherche",
+  // (search already mapped)
   "instant": "instantanée",
   "multilingual": "multilingue",
   "self-service": "self-service",
@@ -575,7 +574,7 @@ export const WORDS_EN_FR: Record<string, string> = {
   "approve": "approuver",
   "approval": "approbation",
   "before": "avant",
-  "view": "voir",
+  // (view already mapped)
   "see": "voir",
   "affected": "affectés",
   "customers": "clients",
