@@ -1001,9 +1001,7 @@ export const PHRASES_PT_FR: Record<string, string> = {
   "suplente": "Suppléant",
   "grupo": "Groupe",
   "canal": "Canal",
-  "sobre esta ferramenta": "À propos de cet outil",
-  "instruções para utilização": "Instructions d'utilisation",
-  "instruções de utilização": "Instructions d'utilisation",
+  // (sobre esta ferramenta / instruções para utilização already mapped above)
   "instruções de uso": "Instructions d'utilisation",
   "voltar a todos os relatórios": "Retour à tous les rapports",
   "outils open-source": "Outils Open-Source",
