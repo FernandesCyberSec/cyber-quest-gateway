@@ -85,6 +85,7 @@ export default function SimpleReportPage({ config }: { config: SimpleReportConfi
               const value = (d[f.key] as string) ?? "";
               const label = pick(f.labelPt, f.labelEn);
               const wrap = f.full ? "md:col-span-2" : "";
+              const ph = f.placeholder ? pick(f.placeholder, f.placeholder) : undefined;
               if (f.type === "textarea") {
                 return (
                   <div key={f.key} className={wrap}>
@@ -93,7 +94,7 @@ export default function SimpleReportPage({ config }: { config: SimpleReportConfi
                       rows={f.rows ?? 3}
                       value={value}
                       onChange={(e) => set({ [f.key]: e.target.value } as Partial<Data>)}
-                      placeholder={f.placeholder}
+                      placeholder={ph}
                     />
                   </div>
                 );
@@ -105,7 +106,7 @@ export default function SimpleReportPage({ config }: { config: SimpleReportConfi
                     type={f.type ?? "text"}
                     value={value}
                     onChange={(e) => set({ [f.key]: e.target.value } as Partial<Data>)}
-                    placeholder={f.placeholder}
+                    placeholder={ph}
                   />
                 </div>
               );
@@ -126,7 +127,7 @@ export default function SimpleReportPage({ config }: { config: SimpleReportConfi
                 fields={tbl.columns.map((c) => ({
                   key: c.key,
                   label: pick(c.labelPt, c.labelEn),
-                  placeholder: c.placeholder,
+                  placeholder: c.placeholder ? pick(c.placeholder, c.placeholder) : undefined,
                   width: c.width,
                 }))}
               />
