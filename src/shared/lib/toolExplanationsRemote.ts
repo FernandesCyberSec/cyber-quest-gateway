@@ -3,6 +3,7 @@ import type { ToolExplanation, ToolExplanationCatalog } from "./toolExplanations
 
 const STORAGE_BUCKET = "tool-explanations";
 const STORAGE_FILE = "catalog.json";
+let storageSnapshotMissing = false;
 
 type Row = {
   tool_key: string;
@@ -55,21 +56,28 @@ export async function loadCatalogFromDb(): Promise<ToolExplanationCatalog | null
  * request a short-lived signed URL. On failure, fall back to the DB.
  */
 export async function loadCatalogFromStorageOrDb(version?: number | string): Promise<ToolExplanationCatalog | null> {
-  try {
-    const { data: signed } = await supabase.storage
-      .from(STORAGE_BUCKET)
-      .createSignedUrl(STORAGE_FILE, 60);
-    if (signed?.signedUrl) {
-      const v = version ?? Date.now();
-      const sep = signed.signedUrl.includes("?") ? "&" : "?";
-      const res = await fetch(`${signed.signedUrl}${sep}v=${v}`, { cache: "no-store" });
-      if (res.ok) {
-        const json = (await res.json()) as ToolExplanationCatalog;
-        if (json && typeof json === "object") return json;
+  if (!storageSnapshotMissing) {
+    try {
+      const { data: signed, error } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .createSignedUrl(STORAGE_FILE, 60);
+
+      if (error) {
+        storageSnapshotMissing = true;
+      } else if (signed?.signedUrl) {
+        const v = version ?? Date.now();
+        const sep = signed.signedUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${signed.signedUrl}${sep}v=${v}`, { cache: "no-store" });
+        if (res.ok) {
+          const json = (await res.json()) as ToolExplanationCatalog;
+          if (json && typeof json === "object") return json;
+        } else if (res.status === 404) {
+          storageSnapshotMissing = true;
+        }
       }
+    } catch {
+      storageSnapshotMissing = true;
     }
-  } catch {
-    /* fall through */
   }
   return loadCatalogFromDb();
 }
