@@ -26,7 +26,7 @@ const empty: Data = {
 };
 
 export default function Iso27001SoaReportPage() {
-  const { t } = useLang();
+  const { t, pick } = useLang();
   return (
     <ReportShell<Data>
       template="iso27001_soa"
@@ -37,9 +37,9 @@ export default function Iso27001SoaReportPage() {
       renderForm={(d, set) => (
         <div className="space-y-3">
           <div className="grid md:grid-cols-2 gap-3">
-            <div><Label className="text-xs">{t("Organização", "Organization")}</Label><Input value={d.organization} onChange={(e) => set({ organization: e.target.value })} placeholder={t("Ex: Acme Tech, S.A.", "e.g. Acme Tech, Inc.")} /></div>
-            <div><Label className="text-xs">{t("Versão do SGSI", "ISMS version")}</Label><Input value={d.isms_version} onChange={(e) => set({ isms_version: e.target.value })} placeholder={t("Ex: v2.1 (2026-04-15)", "e.g. v2.1 (2026-04-15)")} /></div>
-            <div className="md:col-span-2"><Label className="text-xs">{t("Âmbito do SGSI", "ISMS scope")}</Label><Textarea rows={2} value={d.scope} onChange={(e) => set({ scope: e.target.value })} placeholder={t("Define limites: unidades, sistemas, localizações, tipos de dados. Ex: Datacenter Lisboa + serviços SaaS de e-commerce; exclui marketing e RH", "Define boundaries: units, systems, locations, data types. e.g. Lisbon DC + SaaS e-commerce services; excludes marketing & HR")} /></div>
+              <div><Label className="text-xs">{t("Organização", "Organization")}</Label><Input value={d.organization} onChange={(e) => set({ organization: e.target.value })} placeholder={pick("Ex: Acme Tech, S.A.", "e.g. Acme Tech, Inc.")} /></div>
+              <div><Label className="text-xs">{t("Versão do SGSI", "ISMS version")}</Label><Input value={d.isms_version} onChange={(e) => set({ isms_version: e.target.value })} placeholder={pick("Ex: v2.1 (2026-04-15)", "e.g. v2.1 (2026-04-15)")} /></div>
+              <div className="md:col-span-2"><Label className="text-xs">{t("Âmbito do SGSI", "ISMS scope")}</Label><Textarea rows={2} value={d.scope} onChange={(e) => set({ scope: e.target.value })} placeholder={pick("Define limites: unidades, sistemas, localizações, tipos de dados. Ex: Datacenter Lisboa + serviços SaaS de e-commerce; exclui marketing e RH", "Define boundaries: units, systems, locations, data types. e.g. Lisbon DC + SaaS e-commerce services; excludes marketing & HR")} /></div>
           </div>
 
           <DynamicRows<ControlRow>
@@ -48,16 +48,16 @@ export default function Iso27001SoaReportPage() {
             empty={{ control: "", status: "Included", justification: "", reference: "" }}
             onChange={(controls) => set({ controls })}
             fields={[
-              { key: "control", label: t("Controlo", "Control"), placeholder: "A.5.7", width: "0.8fr" },
-              { key: "status", label: t("Estado", "Status", "Statut"), placeholder: "Included / Excluded / N/A", width: "1fr" },
-              { key: "justification", label: t("Justificação", "Justification"), placeholder: t("Porquê incluído/excluído. Ex: Aplicável — risco MITRE T1190", "Why included/excluded. e.g. Applicable — MITRE T1190 risk"), width: "2fr" },
-              { key: "reference", label: t("Doc. ref.", "Doc. ref."), placeholder: "POL-001", width: "0.9fr" },
+                { key: "control", label: t("Controlo", "Control"), placeholder: "A.5.7", width: "0.8fr" },
+                { key: "status", label: t("Estado", "Status", "Statut"), placeholder: pick("Incluído / Excluído / N/A", "Included / Excluded / N/A"), width: "1fr" },
+                { key: "justification", label: t("Justificação", "Justification"), placeholder: pick("Porquê incluído/excluído. Ex: Aplicável — risco MITRE T1190", "Why included/excluded. e.g. Applicable — MITRE T1190 risk"), width: "2fr" },
+                { key: "reference", label: t("Doc. ref.", "Doc. ref."), placeholder: "POL-001", width: "0.9fr" },
             ]}
           />
 
           <div className="grid md:grid-cols-2 gap-3">
-            <div className="md:col-span-2"><Label className="text-xs">{t("Justificação geral de aplicabilidade", "Overall applicability justification")}</Label><Textarea rows={3} value={d.justification} onChange={(e) => set({ justification: e.target.value })} placeholder={t("Resume os critérios usados para incluir/excluir controlos. Ex: avaliação de risco ISO 27005 com aceitação se risco residual ≤ Médio", "Summarize criteria used. e.g. ISO 27005 risk assessment, acceptance if residual ≤ Medium")} /></div>
-            <div><Label className="text-xs">{t("Revisto por", "Reviewed by")}</Label><Input value={d.reviewedBy} onChange={(e) => set({ reviewedBy: e.target.value })} placeholder={t("CISO ou equivalente", "CISO or equivalent")} /></div>
+            <div className="md:col-span-2"><Label className="text-xs">{t("Justificação geral de aplicabilidade", "Overall applicability justification")}</Label><Textarea rows={3} value={d.justification} onChange={(e) => set({ justification: e.target.value })} placeholder={pick("Resume os critérios usados para incluir/excluir controlos. Ex: avaliação de risco ISO 27005 com aceitação se risco residual ≤ Médio", "Summarize criteria used. e.g. ISO 27005 risk assessment, acceptance if residual ≤ Medium")} /></div>
+            <div><Label className="text-xs">{t("Revisto por", "Reviewed by")}</Label><Input value={d.reviewedBy} onChange={(e) => set({ reviewedBy: e.target.value })} placeholder={pick("CISO ou equivalente", "CISO or equivalent")} /></div>
             <div><Label className="text-xs">{t("Data de aprovação", "Approval date")}</Label><Input type="date" value={d.approvalDate} onChange={(e) => set({ approvalDate: e.target.value })} /></div>
           </div>
         </div>
