@@ -722,7 +722,7 @@ export default function ITSMPage() {
             <Wrench className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{t("ITSM — Gestão de Serviços de TI", "ITSM — IT Service Management")}</h1>
+            <h1 className="text-2xl font-bold">{t("ITSM — Gestão de Serviços de TI", "ITSM — IT Service Management", "ITSM — Gestion des Services de TI")}</h1>
             <p className="text-sm text-muted-foreground">
               {t(
                 "Ferramentas open-source, normas (ISO 20000), frameworks (ITIL, COBIT, FitSM) e materiais de estudo.",
@@ -736,7 +736,7 @@ export default function ITSMPage() {
       <Tabs defaultValue="tools" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="tools">{t("Ferramentas Open-Source", "Open-Source Tools", "Outils Open-Source")}</TabsTrigger>
-          <TabsTrigger value="standards">{t("Normas & Frameworks", "Standards & Frameworks")}</TabsTrigger>
+          <TabsTrigger value="standards">{t("Normas & Frameworks", "Standards & Frameworks", "Normes & Cadres")}</TabsTrigger>
           <TabsTrigger value="quizzes">{t("Quizzes", "Quizzes", "Quiz")}</TabsTrigger>
           <TabsTrigger value="flashcards">{t("Flashcards", "Flashcards", "Flashcards")}</TabsTrigger>
         </TabsList>
@@ -765,7 +765,7 @@ export default function ITSMPage() {
                     ))}
                   </ul>
                   <div className="rounded-md border border-border bg-muted/30 p-2.5 text-[11px] text-muted-foreground">
-                    <span className="font-semibold text-foreground">{t("Casos de uso típicos: ", "Typical use cases: ")}</span>
+                    <span className="font-semibold text-foreground">{t("Casos de uso típicos: ", "Typical use cases: ", "Cas d'usage typiques : ")}</span>
                     {pick(tool.useCasesPt, tool.useCasesEn)}
                   </div>
                   <div className="mt-auto flex items-start justify-between gap-2 pt-2">
@@ -776,7 +776,7 @@ export default function ITSMPage() {
                       className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline mt-1"
                     >
                       <ExternalLink className="h-3 w-3" />
-                      {t("Ver site oficial", "View official site")}
+                      {t("Ver site oficial", "View official site", "Voir le site officiel")}
                     </a>
                     <div className="flex flex-col items-end gap-1.5">
                       <Dialog>
@@ -834,11 +834,11 @@ export default function ITSMPage() {
                                 {t("Como adotar com segurança", "How to adopt securely", "Comment l'adopter en sécurité")}
                               </h4>
                               <ul className="text-xs text-muted-foreground space-y-1 list-disc ml-4">
-                                <li>{t("Instalar a versão LTS mais recente e aplicar patches mensais.", "Install the latest LTS and apply monthly patches.")}</li>
-                                <li>{t("Configurar autenticação federada (LDAP/AD/SAML) e MFA para administradores.", "Configure federated auth (LDAP/AD/SAML) and MFA for admins.")}</li>
-                                <li>{t("Ativar logs de auditoria e enviar para SIEM/SOC.", "Enable audit logs and ship them to SIEM/SOC.")}</li>
-                                <li>{t("Restringir acesso por VPN/Zero-Trust e cifrar dados em repouso e em trânsito (TLS).", "Restrict access via VPN/Zero-Trust and encrypt data at rest and in transit (TLS).")}</li>
-                                <li>{t("Backups testados, retenção alinhada com RGPD e plano DR documentado.", "Tested backups, GDPR-aligned retention and documented DR plan.")}</li>
+                                <li>{t("Instalar a versão LTS mais recente e aplicar patches mensais.", "Install the latest LTS and apply monthly patches.", "Installer la dernière version LTS et appliquer des correctifs mensuels.")}</li>
+                                <li>{t("Configurar autenticação federada (LDAP/AD/SAML) e MFA para administradores.", "Configure federated auth (LDAP/AD/SAML) and MFA for admins.", "Configurer l'authentification fédérée (LDAP/AD/SAML) et le MFA pour les administrateurs.")}</li>
+                                <li>{t("Ativar logs de auditoria e enviar para SIEM/SOC.", "Enable audit logs and ship them to SIEM/SOC.", "Activer les journaux d'audit et les envoyer au SIEM/SOC.")}</li>
+                                <li>{t("Restringir acesso por VPN/Zero-Trust e cifrar dados em repouso e em trânsito (TLS).", "Restrict access via VPN/Zero-Trust and encrypt data at rest and in transit (TLS).", "Restreindre l'accès via VPN/Zero-Trust et chiffrer les données au repos et en transit (TLS).")}</li>
+                                <li>{t("Backups testados, retenção alinhada com RGPD e plano DR documentado.", "Tested backups, GDPR-aligned retention and documented DR plan.", "Sauvegardes testées, rétention alignée sur le RGPD et plan de reprise documenté.")}</li>
                               </ul>
                             </section>
                           </div>
@@ -909,7 +909,7 @@ export default function ITSMPage() {
                       className="flex items-center gap-1.5 rounded-md bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1.5 text-xs font-medium text-cyber-blue hover:bg-cyber-blue/30 transition-colors"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
-                      {t("Ver documento", "View document")}
+                      {t("Ver documento", "View document", "Voir le document")}
                     </a>
                     <LegislationSummaryDialog legislationKey={s.key} title={s.title} />
                   </div>
