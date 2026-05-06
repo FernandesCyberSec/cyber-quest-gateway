@@ -37,7 +37,9 @@ export const PHRASES_EN_FR: Record<string, string> = {
   "restrict access via vpn/zero-trust and encrypt data at rest and in transit (tls).": "Restreindre l'accès via VPN/Zero-Trust et chiffrer les données au repos et en transit (TLS).",
   "tested backups, gdpr-aligned retention and documented dr plan.": "Sauvegardes testées, rétention alignée sur le RGPD et plan de reprise documenté.",
   "view document": "Voir le document",
+  "iso 27001 — statement of applicability (soa)": "ISO 27001 — Déclaration d'applicabilité (SoA)",
   "statement of applicability (soa)": "Déclaration d'applicabilité (SoA)",
+  "statement of applicability (iso 27001:2022)": "Déclaration d'applicabilité (ISO 27001:2022)",
   "isms version": "Version du SMSI",
   "isms scope": "Périmètre du SMSI",
   "overall applicability justification": "Justification générale d'applicabilité",
@@ -1502,6 +1504,9 @@ export const WORDS_PT_FR: Record<string, string> = {
   "rgpd": "RGPD",
 };
 
+const SORTED_PHRASES_EN_FR = Object.entries(PHRASES_EN_FR).sort((a, b) => b[0].length - a[0].length);
+const SORTED_PHRASES_PT_FR = Object.entries(PHRASES_PT_FR).sort((a, b) => b[0].length - a[0].length);
+
 /**
  * Translate an English string into French using the dictionaries above.
  * - Tries full-phrase match first (case-insensitive), preserving original case.
@@ -1509,12 +1514,12 @@ export const WORDS_PT_FR: Record<string, string> = {
  * - If nothing matches, returns the original English string unchanged.
  */
 export function translateEnToFr(en: string): string {
-  return translateWith(en, PHRASES_EN_FR, WORDS_EN_FR);
+  return translateWith(en, PHRASES_EN_FR, WORDS_EN_FR, SORTED_PHRASES_EN_FR);
 }
 
 /** Same algorithm but using the PT→FR dictionaries. */
 export function translatePtToFr(pt: string): string {
-  return translateWith(pt, PHRASES_PT_FR, WORDS_PT_FR);
+  return translateWith(pt, PHRASES_PT_FR, WORDS_PT_FR, SORTED_PHRASES_PT_FR);
 }
 
 /**
@@ -1538,6 +1543,7 @@ function translateWith(
   src: string,
   phrases: Record<string, string>,
   words: Record<string, string>,
+  sortedPhraseEntries: Array<[string, string]>,
 ): string {
   if (!src) return src;
   const trimmed = src.trim();
@@ -1551,6 +1557,20 @@ function translateWith(
   const tail = lower.slice(stripped.length);
   const phrase2 = phrases[stripped];
   if (phrase2) return preserveCase(trimmed, phrase2) + tail;
+
+  let phraseMatched = false;
+  let phraseExpanded = trimmed;
+  for (const [key, value] of sortedPhraseEntries) {
+    if (key.length < 4) continue;
+    if (!phraseExpanded.toLowerCase().includes(key)) continue;
+
+    const pattern = new RegExp(escapeRegExp(key), "giu");
+    phraseExpanded = phraseExpanded.replace(pattern, (match) => {
+      phraseMatched = true;
+      return preserveCase(match, value);
+    });
+  }
+  if (phraseMatched) return phraseExpanded;
 
   const tokens = trimmed.split(/(\s+|[.,;:!?…()/]+)/u);
   let anyMatch = false;
@@ -1574,4 +1594,8 @@ function preserveCase(source: string, target: string): string {
     return target.charAt(0).toUpperCase() + target.slice(1);
   }
   return target;
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
