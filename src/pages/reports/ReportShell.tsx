@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { useLang } from "@/contexts/LanguageContext";
+import { translateAnyToFr } from "@/contexts/enToFrDictionary";
 import type { ReportTemplate } from "@/shared/lib/reportDrafts";
 
 interface Props<T extends Record<string, unknown>> {
@@ -32,6 +33,7 @@ export function ReportShell<T extends Record<string, unknown>>({
   const { t, lang, pick } = useLang();
   const { toast } = useToast();
   const { draftId: _draftId } = useParams<{ draftId?: string }>();
+  const localizedLegalNotice = lang === "fr" ? translateAnyToFr(legalNotice) : legalNotice;
 
   const [title, setTitle] = useState(pick(titlePt, titleEn));
   const [data, setData] = useState<T>(emptyData);
@@ -74,7 +76,7 @@ export function ReportShell<T extends Record<string, unknown>>({
             <FileText className="h-5 w-5 text-primary mt-1" />
             <div className="flex-1">
               <CardTitle className="text-lg">{pick(titlePt, titleEn)}</CardTitle>
-              <p className="text-[11px] text-muted-foreground font-mono mt-1">{legalNotice}</p>
+              <p className="text-[11px] text-muted-foreground font-mono mt-1">{localizedLegalNotice}</p>
             </div>
           </div>
         </CardHeader>
