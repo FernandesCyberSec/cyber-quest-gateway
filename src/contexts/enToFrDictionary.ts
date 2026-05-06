@@ -333,7 +333,6 @@ export const PHRASES_EN_FR: Record<string, string> = {
   "subtitle": "Sous-titre",
   "date": "Date",
   "time": "Heure",
-  "status": "Statut",
   "priority": "Priorité",
   "type": "Type",
   "version": "Version",
