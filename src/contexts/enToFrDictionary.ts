@@ -52,6 +52,15 @@ export const PHRASES_EN_FR: Record<string, string> = {
   "e.g. acme tech, inc.": "Ex. : Acme Tech, S.A.",
   "e.g. v2.1 (2026-04-15)": "Ex. : v2.1 (2026-04-15)",
   "define boundaries: units, systems, locations, data types. e.g. lisbon dc + saas e-commerce services; excludes marketing & hr": "Définir les limites : unités, systèmes, localisations, types de données. Ex. : datacenter de Lisbonne + services SaaS e-commerce ; exclut marketing et RH",
+  "iso/iec 27001:2022 §6.1.3 d) · annex a controls": "ISO/IEC 27001:2022 §6.1.3 d) · contrôles de l'annexe A",
+  "1. scope & isms version": "1. Périmètre et version du SMSI",
+  "2. controls (annex a)": "2. Contrôles (annexe A)",
+  "3. overall justification": "3. Justification générale",
+  "4. approval": "4. Approbation",
+  "scope": "Périmètre",
+  "doc. ref.": "Réf. doc.",
+  "status": "Statut",
+  "justification": "Justification",
 
   // Buttons / actions
   "save": "Enregistrer",
