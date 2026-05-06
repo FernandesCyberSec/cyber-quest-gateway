@@ -718,6 +718,19 @@ export const WORDS_EN_FR: Record<string, string> = {
 // 3) Portuguese → French phrase dictionary.
 //    Used as a fallback when only PT/EN labels exist (e.g. report templates).
 export const PHRASES_PT_FR: Record<string, string> = {
+  "iso 27001 — statement of applicability (soa)": "ISO 27001 — Déclaration d'applicabilité (SoA)",
+  "versão do sgsi": "Version du SMSI",
+  "âmbito do sgsi": "Périmètre du SMSI",
+  "controlos do anexo a (93 controlos: a.5 organizacionais, a.6 pessoas, a.7 físicos, a.8 tecnológicos)": "Contrôles de l'annexe A (93 contrôles : A.5 organisationnels, A.6 personnes, A.7 physiques, A.8 technologiques)",
+  "ex: acme tech, s.a.": "Ex. : Acme Tech, S.A.",
+  "define limites: unidades, sistemas, localizações, tipos de dados. ex: datacenter lisboa + serviços saas de e-commerce; exclui marketing e rh": "Définir les limites : unités, systèmes, localisations, types de données. Ex. : datacenter de Lisbonne + services SaaS e-commerce ; exclut marketing et RH",
+  "incluído / excluído / n/a": "Inclus / Exclu / N/A",
+  "porquê incluído/excluído. ex: aplicável — risco mitre t1190": "Pourquoi inclus/exclu. Ex. : applicable — risque MITRE T1190",
+  "justificação geral de aplicabilidade": "Justification générale d'applicabilité",
+  "resume os critérios usados para incluir/excluir controlos. ex: avaliação de risco iso 27005 com aceitação se risco residual ≤ médio": "Résume les critères utilisés pour inclure/exclure les contrôles. Ex. : évaluation des risques ISO 27005 avec acceptation si le risque résiduel ≤ moyen",
+  "revisto por": "Révisé par",
+  "data de aprovação": "Date d'approbation",
+  "ciso ou equivalente": "CISO ou équivalent",
   // Generic / actions
   "início": "Accueil",
   "principal": "Principal",
