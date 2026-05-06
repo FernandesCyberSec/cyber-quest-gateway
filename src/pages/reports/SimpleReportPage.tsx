@@ -13,6 +13,7 @@ type PdfSection = {
   table?: { headers: string[]; rows: string[][]; widths?: number[] };
 };
 import { useLang } from "@/contexts/LanguageContext";
+import { translateAnyToFr } from "@/contexts/enToFrDictionary";
 import type { ReportTemplate } from "@/shared/lib/reportDrafts";
 
 export interface SimpleField {
@@ -68,7 +69,7 @@ function buildEmpty(cfg: SimpleReportConfig): Data {
 }
 
 export default function SimpleReportPage({ config }: { config: SimpleReportConfig }) {
-  const { t, pick } = useLang();
+  const { t, pick, lang } = useLang();
   const empty = buildEmpty(config);
 
   return (
@@ -137,33 +138,35 @@ export default function SimpleReportPage({ config }: { config: SimpleReportConfi
       )}
       generatePdf={async (d, title) => {
         const sections: PdfSection[] = config.pdfSections.map((s) => {
+          const localizedHeading = lang === "fr" ? translateAnyToFr(s.heading) : s.heading;
           if (s.tableKey) {
             const tbl = config.tables?.find((tt) => tt.key === s.tableKey);
-            if (!tbl) return { heading: s.heading, body: "" };
+            if (!tbl) return { heading: localizedHeading, body: "" };
             return {
-              heading: s.heading,
+              heading: localizedHeading,
               table: {
-                headers: tbl.columns.map((c) => c.labelEn),
+                headers: tbl.columns.map((c) => lang === "fr" ? translateAnyToFr(c.labelEn) : c.labelEn),
                 widths: tbl.pdfWidths,
                 rows: ((d[tbl.key] as Row[]) ?? []).map((r) => tbl.columns.map((c) => r[c.key] ?? "")),
               },
             };
           }
           if (s.bodyKey) {
-            return { heading: s.heading, body: (d[s.bodyKey] as string) ?? "" };
+            return { heading: localizedHeading, body: (d[s.bodyKey] as string) ?? "" };
           }
           return {
-            heading: s.heading,
+            heading: localizedHeading,
             fields: (s.fieldKeys ?? []).map((k) => {
               const f = config.fields.find((ff) => ff.key === k);
-              return { label: f?.labelEn ?? k, value: (d[k] as string) ?? "" };
+              const label = f?.labelEn ?? k;
+              return { label: lang === "fr" ? translateAnyToFr(label) : label, value: (d[k] as string) ?? "" };
             }),
           };
         });
         const doc = renderReportPdf({
           title,
-          subtitle: config.pdfSubtitle,
-          legalLine: config.legalNotice,
+          subtitle: lang === "fr" ? translateAnyToFr(config.pdfSubtitle) : config.pdfSubtitle,
+          legalLine: lang === "fr" ? translateAnyToFr(config.legalNotice) : config.legalNotice,
           org: config.orgKey ? ((d[config.orgKey] as string) ?? "") : undefined,
           author: config.authorKey ? ((d[config.authorKey] as string) ?? "") : undefined,
           accent: config.accent,

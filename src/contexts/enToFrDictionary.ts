@@ -37,7 +37,9 @@ export const PHRASES_EN_FR: Record<string, string> = {
   "restrict access via vpn/zero-trust and encrypt data at rest and in transit (tls).": "Restreindre l'accès via VPN/Zero-Trust et chiffrer les données au repos et en transit (TLS).",
   "tested backups, gdpr-aligned retention and documented dr plan.": "Sauvegardes testées, rétention alignée sur le RGPD et plan de reprise documenté.",
   "view document": "Voir le document",
+  "iso 27001 — statement of applicability (soa)": "ISO 27001 — Déclaration d'applicabilité (SoA)",
   "statement of applicability (soa)": "Déclaration d'applicabilité (SoA)",
+  "statement of applicability (iso 27001:2022)": "Déclaration d'applicabilité (ISO 27001:2022)",
   "isms version": "Version du SMSI",
   "isms scope": "Périmètre du SMSI",
   "overall applicability justification": "Justification générale d'applicabilité",
@@ -50,6 +52,15 @@ export const PHRASES_EN_FR: Record<string, string> = {
   "e.g. acme tech, inc.": "Ex. : Acme Tech, S.A.",
   "e.g. v2.1 (2026-04-15)": "Ex. : v2.1 (2026-04-15)",
   "define boundaries: units, systems, locations, data types. e.g. lisbon dc + saas e-commerce services; excludes marketing & hr": "Définir les limites : unités, systèmes, localisations, types de données. Ex. : datacenter de Lisbonne + services SaaS e-commerce ; exclut marketing et RH",
+  "iso/iec 27001:2022 §6.1.3 d) · annex a controls": "ISO/IEC 27001:2022 §6.1.3 d) · contrôles de l'annexe A",
+  "1. scope & isms version": "1. Périmètre et version du SMSI",
+  "2. controls (annex a)": "2. Contrôles (annexe A)",
+  "3. overall justification": "3. Justification générale",
+  "4. approval": "4. Approbation",
+  "scope": "Périmètre",
+  "doc. ref.": "Réf. doc.",
+  "status": "Statut",
+  "justification": "Justification",
 
   // Buttons / actions
   "save": "Enregistrer",
@@ -322,7 +333,6 @@ export const PHRASES_EN_FR: Record<string, string> = {
   "subtitle": "Sous-titre",
   "date": "Date",
   "time": "Heure",
-  "status": "Statut",
   "priority": "Priorité",
   "type": "Type",
   "version": "Version",
@@ -708,6 +718,19 @@ export const WORDS_EN_FR: Record<string, string> = {
 // 3) Portuguese → French phrase dictionary.
 //    Used as a fallback when only PT/EN labels exist (e.g. report templates).
 export const PHRASES_PT_FR: Record<string, string> = {
+  "iso 27001 — statement of applicability (soa)": "ISO 27001 — Déclaration d'applicabilité (SoA)",
+  "versão do sgsi": "Version du SMSI",
+  "âmbito do sgsi": "Périmètre du SMSI",
+  "controlos do anexo a (93 controlos: a.5 organizacionais, a.6 pessoas, a.7 físicos, a.8 tecnológicos)": "Contrôles de l'annexe A (93 contrôles : A.5 organisationnels, A.6 personnes, A.7 physiques, A.8 technologiques)",
+  "ex: acme tech, s.a.": "Ex. : Acme Tech, S.A.",
+  "define limites: unidades, sistemas, localizações, tipos de dados. ex: datacenter lisboa + serviços saas de e-commerce; exclui marketing e rh": "Définir les limites : unités, systèmes, localisations, types de données. Ex. : datacenter de Lisbonne + services SaaS e-commerce ; exclut marketing et RH",
+  "incluído / excluído / n/a": "Inclus / Exclu / N/A",
+  "porquê incluído/excluído. ex: aplicável — risco mitre t1190": "Pourquoi inclus/exclu. Ex. : applicable — risque MITRE T1190",
+  "justificação geral de aplicabilidade": "Justification générale d'applicabilité",
+  "resume os critérios usados para incluir/excluir controlos. ex: avaliação de risco iso 27005 com aceitação se risco residual ≤ médio": "Résume les critères utilisés pour inclure/exclure les contrôles. Ex. : évaluation des risques ISO 27005 avec acceptation si le risque résiduel ≤ moyen",
+  "revisto por": "Révisé par",
+  "data de aprovação": "Date d'approbation",
+  "ciso ou equivalente": "CISO ou équivalent",
   // Generic / actions
   "início": "Accueil",
   "principal": "Principal",
@@ -1141,7 +1164,6 @@ export const WORDS_PT_FR: Record<string, string> = {
   "ações": "actions",
   "documentados": "documentés",
   "o": "le",
-  "a": "la",
   "os": "les",
   "as": "les",
   "de": "de",
@@ -1502,6 +1524,9 @@ export const WORDS_PT_FR: Record<string, string> = {
   "rgpd": "RGPD",
 };
 
+const SORTED_PHRASES_EN_FR = Object.entries(PHRASES_EN_FR).sort((a, b) => b[0].length - a[0].length);
+const SORTED_PHRASES_PT_FR = Object.entries(PHRASES_PT_FR).sort((a, b) => b[0].length - a[0].length);
+
 /**
  * Translate an English string into French using the dictionaries above.
  * - Tries full-phrase match first (case-insensitive), preserving original case.
@@ -1509,12 +1534,12 @@ export const WORDS_PT_FR: Record<string, string> = {
  * - If nothing matches, returns the original English string unchanged.
  */
 export function translateEnToFr(en: string): string {
-  return translateWith(en, PHRASES_EN_FR, WORDS_EN_FR);
+  return translateWith(en, PHRASES_EN_FR, WORDS_EN_FR, SORTED_PHRASES_EN_FR);
 }
 
 /** Same algorithm but using the PT→FR dictionaries. */
 export function translatePtToFr(pt: string): string {
-  return translateWith(pt, PHRASES_PT_FR, WORDS_PT_FR);
+  return translateWith(pt, PHRASES_PT_FR, WORDS_PT_FR, SORTED_PHRASES_PT_FR);
 }
 
 /**
@@ -1538,6 +1563,7 @@ function translateWith(
   src: string,
   phrases: Record<string, string>,
   words: Record<string, string>,
+  sortedPhraseEntries: Array<[string, string]>,
 ): string {
   if (!src) return src;
   const trimmed = src.trim();
@@ -1551,6 +1577,20 @@ function translateWith(
   const tail = lower.slice(stripped.length);
   const phrase2 = phrases[stripped];
   if (phrase2) return preserveCase(trimmed, phrase2) + tail;
+
+  let phraseMatched = false;
+  let phraseExpanded = trimmed;
+  for (const [key, value] of sortedPhraseEntries) {
+    if (key.length < 4) continue;
+    if (!phraseExpanded.toLowerCase().includes(key)) continue;
+
+    const pattern = new RegExp(escapeRegExp(key), "giu");
+    phraseExpanded = phraseExpanded.replace(pattern, (match) => {
+      phraseMatched = true;
+      return preserveCase(match, value);
+    });
+  }
+  if (phraseMatched) return phraseExpanded;
 
   const tokens = trimmed.split(/(\s+|[.,;:!?…()/]+)/u);
   let anyMatch = false;
@@ -1574,4 +1614,8 @@ function preserveCase(source: string, target: string): string {
     return target.charAt(0).toUpperCase() + target.slice(1);
   }
   return target;
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
