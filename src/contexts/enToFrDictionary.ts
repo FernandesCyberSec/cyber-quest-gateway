@@ -1164,7 +1164,6 @@ export const WORDS_PT_FR: Record<string, string> = {
   "ações": "actions",
   "documentados": "documentés",
   "o": "le",
-  "a": "la",
   "os": "les",
   "as": "les",
   "de": "de",
