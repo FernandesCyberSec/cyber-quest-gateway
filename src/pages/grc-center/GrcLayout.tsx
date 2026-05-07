@@ -2,7 +2,7 @@ import { ReactNode, memo, useCallback, useEffect, useMemo, useState } from "reac
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   ChevronDown, ShieldCheck, ClipboardCheck, FileBarChart, Grid3x3,
-  Workflow, Scale, Building2, Recycle, BookOpen, FileText, Activity,
+  Workflow, Scale, Building2, Recycle, BookOpen, FileText, Activity, Sparkles,
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -48,6 +48,12 @@ const GROUPS: Group[] = [
       { to: "/grc-center/executive", labelPt: "Executive Dashboard", labelEn: "Executive Dashboard", icon: Activity },
       { to: "/grc-center/audit",     labelPt: "Audit Trail",         labelEn: "Audit Trail",         icon: FileText },
       { to: "/grc-center/report",    labelPt: "Gerar Relatório PDF", labelEn: "Generate PDF Report", icon: FileText },
+    ],
+  },
+  {
+    id: "master-auditor", labelPt: "Master Auditor", labelEn: "Master Auditor", icon: Sparkles,
+    subs: [
+      { to: "/grc-center/master-auditor", labelPt: "10 Ferramentas GRC", labelEn: "10 GRC Tools", icon: Sparkles },
     ],
   },
 ];

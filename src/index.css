@@ -64,6 +64,10 @@
     --term-text: 152 60% 70%;
     --term-text-strong: 152 80% 60%;
     --term-muted: 215 12% 62%;
+
+    /* Master Auditor — gold accent for interview mode */
+    --gold: 43 96% 56%;
+    --gold-foreground: 240 9% 3.5%;
   }
 
   /* Light theme */
@@ -210,6 +214,20 @@
   }
   .watermark-shield {
     position: relative;
+  }
+
+  /* Master Auditor — interview mode gold frame */
+  .interview-mode-frame {
+    border-color: hsl(var(--gold) / 0.6) !important;
+    box-shadow:
+      0 0 0 1px hsl(var(--gold) / 0.3),
+      0 0 30px -5px hsl(var(--gold) / 0.45),
+      0 0 60px -10px hsl(var(--gold) / 0.25);
+    animation: interviewGlow 3s ease-in-out infinite;
+  }
+  @keyframes interviewGlow {
+    0%, 100% { box-shadow: 0 0 0 1px hsl(var(--gold) / 0.3), 0 0 30px -5px hsl(var(--gold) / 0.45), 0 0 60px -10px hsl(var(--gold) / 0.25); }
+    50%      { box-shadow: 0 0 0 1px hsl(var(--gold) / 0.5), 0 0 45px -5px hsl(var(--gold) / 0.65), 0 0 90px -10px hsl(var(--gold) / 0.35); }
   }
 }
 

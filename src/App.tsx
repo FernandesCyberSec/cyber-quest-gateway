@@ -200,6 +200,7 @@ const Nis2CenterPage = lazy(() => import("./pages/grc-center/Nis2CenterPage"));
 const CybercrimeLawPage = lazy(() => import("./pages/grc-center/CybercrimeLawPage"));
 const DrpCenterPage = lazy(() => import("./pages/grc-center/DrpCenterPage"));
 const Iso22301Page = lazy(() => import("./pages/grc-center/Iso22301Page"));
+const MasterAuditorToolsPage = lazy(() => import("./pages/grc-center/MasterAuditorToolsPage"));
 
 /* OSINT Center */
 const OsintCenterIndex = lazy(() => import("./pages/osint-center/OsintCenterIndex"));
@@ -312,6 +313,7 @@ const App = () => (
                   <Route path="/grc-center/audit" element={<AuditTrailPage />} />
                   <Route path="/grc-center/report" element={<GenerateReportPage />} />
                   <Route path="/grc-center/comparator" element={<FrameworkComparatorPage />} />
+                  <Route path="/grc-center/master-auditor" element={<MasterAuditorToolsPage />} />
                   <Route path="/osint-center" element={<OsintCenterIndex />} />
                   <Route path="/osint-center/dns" element={<DnsWhoisPage />} />
                   <Route path="/osint-center/subdomains" element={<SubdomainsPage />} />
