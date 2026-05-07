@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useMemo, lazy, Suspense } from "react";
 import { useLang } from "@/contexts/LanguageContext";
-import { Send, Download, Trash2, Loader2, Shield, ShieldCheck, Sparkles, AlertTriangle, X } from "lucide-react";
+import { Send, Download, Trash2, Loader2, Shield, ShieldCheck, Sparkles, AlertTriangle, X, GraduationCap, Briefcase, BookOpen } from "lucide-react";
 import { toast } from "sonner";
 
 const ReactMarkdown = lazy(() => import("react-markdown"));
@@ -112,6 +112,11 @@ const CATEGORY_STYLES: Record<string, string> = {
   rose: "border-rose-400/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20",
 };
 
+type ActiveMode =
+  | { kind: "default" }
+  | { kind: "study"; topic: "iso27001" | "nis2" | "itil5" | "rgpd"; label: string }
+  | { kind: "interview" };
+
 export default function KordelioPage() {
   const { t, lang, pick, pickAny } = useLang();
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -123,6 +128,7 @@ export default function KordelioPage() {
   const [passwordInput, setPasswordInput] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>(CATEGORIES[0].id);
   const [disclaimerAccepted, setDisclaimerAccepted] = useState(true);
+  const [mode, setMode] = useState<ActiveMode>({ kind: "default" });
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
