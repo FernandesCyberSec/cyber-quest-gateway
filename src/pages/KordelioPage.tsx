@@ -480,9 +480,83 @@ export default function KordelioPage() {
         </div>
       )}
 
+      {/* Master Auditor — Quick action bar */}
+      <div className="mb-3 rounded-2xl border border-border/60 bg-card/50 backdrop-blur p-3 flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1.5 mr-1 text-xs font-mono uppercase tracking-wider text-muted-foreground">
+          <GraduationCap className="h-3.5 w-3.5" />
+          {t("Modo Explicador", "Study Mode")}:
+        </div>
+        {([
+          { id: "iso27001", pt: "Estudar ISO 27001", en: "Study ISO 27001" },
+          { id: "nis2",     pt: "Estudar NIS2",      en: "Study NIS2" },
+          { id: "itil5",    pt: "Estudar ITIL 5",    en: "Study ITIL 5" },
+          { id: "rgpd",     pt: "Estudar RGPD",      en: "Study GDPR" },
+        ] as const).map((s) => {
+          const active = mode.kind === "study" && mode.topic === s.id;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              disabled={isLoading}
+              onClick={() => startStudy(s.id, s.pt, s.en)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all disabled:opacity-50 ${
+                active
+                  ? "border-violet-400/60 bg-violet-500/15 text-violet-200"
+                  : "border-violet-400/30 bg-violet-500/5 text-violet-300 hover:bg-violet-500/15"
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              {pick(s.pt, s.en)}
+            </button>
+          );
+        })}
+        <div className="ml-auto flex items-center gap-2">
+          <button
+            type="button"
+            disabled={isLoading}
+            onClick={startInterview}
+            className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 text-xs font-bold transition-all disabled:opacity-50 ${
+              mode.kind === "interview"
+                ? "border-amber-400/80 bg-gradient-to-r from-amber-500/30 to-amber-400/20 text-amber-100 shadow-[0_0_20px_-3px_hsl(var(--gold)/0.5)]"
+                : "border-amber-400/50 bg-gradient-to-r from-amber-500/15 to-amber-400/10 text-amber-200 hover:from-amber-500/25 hover:to-amber-400/20"
+            }`}
+            title={t("Simular entrevista de emprego em GRC/Auditoria", "Simulate a GRC/Audit job interview")}
+          >
+            <Briefcase className="h-3.5 w-3.5" />
+            {t("Simular Entrevista GRC/Auditoria", "Simulate GRC/Audit Interview")}
+          </button>
+          {mode.kind !== "default" && (
+            <button
+              type="button"
+              onClick={exitMode}
+              disabled={isLoading}
+              aria-label={t("Sair do modo", "Exit mode")}
+              className="rounded-full border border-border bg-background/60 p-1.5 text-muted-foreground hover:text-foreground"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {mode.kind !== "default" && (
+        <div className={`mb-2 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-mono uppercase tracking-wider ${
+          mode.kind === "interview"
+            ? "border border-amber-400/50 bg-amber-500/10 text-amber-200"
+            : "border border-violet-400/40 bg-violet-500/10 text-violet-200"
+        }`}>
+          {mode.kind === "interview" ? <Briefcase className="h-3.5 w-3.5" /> : <GraduationCap className="h-3.5 w-3.5" />}
+          {mode.kind === "interview"
+            ? t("Modo Entrevista — Master Auditor Kordelio (CISO/RH)", "Interview Mode — Master Auditor Kordelio (CISO/HR)")
+            : `${t("Modo Estudo", "Study Mode")} · ${mode.label}`}
+        </div>
+      )}
+
       {/* Messages */}
       <div
-        className="flex-1 overflow-y-auto rounded-2xl border border-border/60 bg-card/40 backdrop-blur p-4 mb-4"
+        className={`flex-1 overflow-y-auto rounded-2xl border border-border/60 bg-card/40 backdrop-blur p-4 mb-4 ${
+          mode.kind === "interview" ? "interview-mode-frame" : ""
+        }`}
         role="log"
         aria-live="polite"
         aria-relevant="additions"
