@@ -154,7 +154,7 @@ export default function KordelioPage() {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  const sendMessage = useCallback(async (override?: string) => {
+  const sendMessage = useCallback(async (override?: string, overrideMode?: ActiveMode, replaceHistory?: Msg[]) => {
     const text = (override ?? input).trim();
     if (!text || isLoading) return;
     if (!disclaimerAccepted) {
@@ -162,21 +162,33 @@ export default function KordelioPage() {
       return;
     }
 
+    const activeMode = overrideMode ?? mode;
+    const baseHistory = replaceHistory ?? messages;
     const userMsg: Msg = { role: "user", content: text };
-    setMessages((prev) => [...prev, userMsg]);
+    const nextMessages = [...baseHistory, userMsg];
+    setMessages(nextMessages);
     setInput("");
     setIsLoading(true);
 
     let assistantSoFar = "";
 
     try {
+      const body: Record<string, unknown> = { messages: nextMessages };
+      if (adminPassword) body.adminPassword = adminPassword;
+      if (activeMode.kind === "study") {
+        body.mode = "study";
+        body.topic = activeMode.topic;
+      } else if (activeMode.kind === "interview") {
+        body.mode = "interview";
+      }
+
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
         },
-        body: JSON.stringify({ messages: [...messages, userMsg], ...(adminPassword ? { adminPassword } : {}) }),
+        body: JSON.stringify(body),
       });
 
       if (!resp.ok) {
@@ -235,7 +247,35 @@ export default function KordelioPage() {
     } finally {
       setIsLoading(false);
     }
-  }, [input, isLoading, messages, t, adminPassword, disclaimerAccepted]);
+  }, [input, isLoading, messages, t, adminPassword, disclaimerAccepted, mode]);
+
+  const startStudy = useCallback((topic: "iso27001" | "nis2" | "itil5" | "rgpd", labelPt: string, labelEn: string) => {
+    if (isLoading) return;
+    const label = pick(labelPt, labelEn);
+    setMode({ kind: "study", topic, label });
+    const kickoff = pick(
+      `Inicia agora o ciclo pedagógico sobre ${labelPt}, no estilo de exame oficial.`,
+      `Start the pedagogical cycle on ${labelEn}, in official-exam style.`,
+    );
+    void sendMessage(kickoff, { kind: "study", topic, label }, []);
+  }, [isLoading, pick, sendMessage]);
+
+  const startInterview = useCallback(() => {
+    if (isLoading) return;
+    setMode({ kind: "interview" });
+    const kickoff = pick(
+      "Inicia a simulação de entrevista para uma vaga sénior em GRC / Auditoria de Cibersegurança.",
+      "Start the interview simulation for a senior GRC / Cybersecurity Audit role.",
+    );
+    void sendMessage(kickoff, { kind: "interview" }, []);
+  }, [isLoading, pick, sendMessage]);
+
+  const exitMode = useCallback(() => {
+    setMode({ kind: "default" });
+    setMessages([]);
+    toast.info(t("Modo terminado.", "Mode ended."));
+  }, [t]);
+
 
   const handleAdminAuth = useCallback(async () => {
     if (!passwordInput || isAuthenticatingAdmin) return;
