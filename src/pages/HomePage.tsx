@@ -20,30 +20,36 @@ export default function HomePage() {
     <div className="max-w-6xl mx-auto">
       {/* Hero — fixed min-height to lock LCP */}
       <div className="relative mb-12 md:mb-16" style={{ minHeight: 200 }}>
-        <div className="relative">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
+        <div className="relative flex items-center gap-6 flex-wrap">
+          <img
+            src="/cyberprostudent-logo.png"
+            alt="CyberPro Student logo"
+            width={160}
+            height={160}
+            className="h-32 w-32 md:h-40 md:w-40 object-contain shrink-0 drop-shadow-[0_4px_18px_rgba(56,130,255,0.35)]"
+            loading="eager"
+            decoding="async"
+          />
+          <div className="flex-1 min-w-[260px]">
+            <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 mb-4 w-fit">
               <Lock className="h-3 w-3 text-primary" />
               <span className="text-xs font-medium text-primary">
                 {t("Plataforma Educativa", "Educational Platform", "Plateforme Éducative")}
               </span>
             </div>
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+              <span className="text-foreground">Cyber</span>
+              <span className="text-gradient-cyber">Pro</span>
+              <span className="block text-2xl sm:text-3xl md:text-4xl font-semibold text-muted-foreground mt-1">
+                Student
+              </span>
+            </h1>
+
+            <p className="text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
+              {t("A tua plataforma de cibersegurança.", "Your cybersecurity platform.", "Ta plateforme de cybersécurité.")}
+            </p>
           </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
-            <span className="text-gradient-cyber">Cyber</span>
-            <span className="text-foreground">Start</span>
-            <span className="block text-2xl sm:text-3xl md:text-4xl font-semibold text-muted-foreground mt-1">
-              Student
-            </span>
-          </h1>
-
-          <p className="text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
-            {t(
-              "A tua plataforma de cibersegurança.",
-              "Your cybersecurity platform.",
-            )}
-          </p>
         </div>
       </div>
 
