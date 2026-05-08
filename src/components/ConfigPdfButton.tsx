@@ -55,7 +55,7 @@ ${configHtml}
 </h2>
 <table><thead><tr><th>#</th><th>${pick("Comando", "Command")}</th><th>${pick("Descrição", "Description")}</th></tr></thead>
 <tbody>${cmdRows}</tbody></table>
-<p class="footer">CyberStart Student — ${pick("Gerado automaticamente", "Auto-generated")}</p>
+<p class="footer">CyberPro Student — ${pick("Gerado automaticamente", "Auto-generated")}</p>
 <p style="text-align:right;font-size:9px;color:#94a3b8;margin-top:4px;">Designed with 💙 by jpg.fernandes@gmail.com</p>
 </body></html>`;
 }

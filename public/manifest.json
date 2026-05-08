@@ -1,6 +1,6 @@
 {
-  "name": "CyberStart Student",
-  "short_name": "CyberStart",
+  "name": "CyberPro Student",
+  "short_name": "CyberPro",
   "description": "Plataforma de cibersegurança para estudantes",
   "start_url": "/",
   "display": "standalone",

@@ -332,7 +332,7 @@ export default function KordelioPage() {
 
     doc.setFontSize(16);
     doc.setFont("helvetica", "bold");
-    doc.text("Kordelio — CyberStart Student", margin, y);
+    doc.text("Kordelio — CyberPro Student", margin, y);
     y += 10;
     doc.setFontSize(8);
     doc.setFont("helvetica", "normal");

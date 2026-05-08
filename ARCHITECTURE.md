@@ -1,4 +1,4 @@
-# CyberStart Student — Architecture
+# CyberPro Student — Architecture
 
 ## Project Structure
 

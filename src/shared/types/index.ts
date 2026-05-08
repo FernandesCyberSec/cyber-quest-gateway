@@ -1,5 +1,5 @@
 /**
- * Core application types for CyberStart Student
+ * Core application types for CyberPro Student
  * @module types
  */
 

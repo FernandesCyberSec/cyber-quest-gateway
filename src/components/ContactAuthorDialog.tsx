@@ -21,7 +21,7 @@ export function ContactAuthorDialog({ collapsed }: { collapsed: boolean }) {
       toast.error(t("Escreve uma mensagem.", "Please write a message."));
       return;
     }
-    const subject = encodeURIComponent("CyberStart Student — Contacto");
+    const subject = encodeURIComponent("CyberPro Student — Contacto");
     const body = encodeURIComponent(
       `${message}\n\n---\nContacto para resposta: ${contact || "não indicado"}`
     );
