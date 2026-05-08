@@ -291,6 +291,7 @@ serve(async (req) => {
           ...messages,
         ],
         stream: true,
+        temperature: payload.mode && payload.mode !== "default" ? 1.0 : 0.7,
       }),
     });
 
