@@ -389,7 +389,6 @@ export const PHRASES_EN_FR: Record<string, string> = {
   "limitations and responsibility": "Limites et responsabilité",
 
   // Kordelio / Master Auditor / modes
-  "study mode": "Mode étude",
   "interview mode": "Mode entretien",
   "exit mode": "Quitter le mode",
   "study iso 27001": "Étudier ISO 27001",
