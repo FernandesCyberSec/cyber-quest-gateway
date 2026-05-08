@@ -112,9 +112,10 @@ const CATEGORY_STYLES: Record<string, string> = {
   rose: "border-rose-400/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20",
 };
 
+type StudyTopic = "iso27001" | "nis2" | "itil5" | "rgpd" | "comptia-secplus";
 type ActiveMode =
   | { kind: "default" }
-  | { kind: "study"; topic: "iso27001" | "nis2" | "itil5" | "rgpd"; label: string }
+  | { kind: "study"; topic: StudyTopic; label: string }
   | { kind: "interview" };
 
 export default function KordelioPage() {
@@ -173,7 +174,12 @@ export default function KordelioPage() {
     let assistantSoFar = "";
 
     try {
-      const body: Record<string, unknown> = { messages: nextMessages };
+      const body: Record<string, unknown> = {
+        messages: nextMessages,
+        nonce: (typeof crypto !== "undefined" && "randomUUID" in crypto)
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+      };
       if (adminPassword) body.adminPassword = adminPassword;
       if (activeMode.kind === "study") {
         body.mode = "study";
@@ -249,13 +255,13 @@ export default function KordelioPage() {
     }
   }, [input, isLoading, messages, t, adminPassword, disclaimerAccepted, mode]);
 
-  const startStudy = useCallback((topic: "iso27001" | "nis2" | "itil5" | "rgpd", labelPt: string, labelEn: string) => {
+  const startStudy = useCallback((topic: StudyTopic, labelPt: string, labelEn: string) => {
     if (isLoading) return;
     const label = pick(labelPt, labelEn);
     setMode({ kind: "study", topic, label });
     const kickoff = pick(
-      `Inicia agora o ciclo pedagógico sobre ${labelPt}, no estilo de exame oficial.`,
-      `Start the pedagogical cycle on ${labelEn}, in official-exam style.`,
+      `Inicia agora um NOVO ciclo pedagógico sobre ${labelPt}, no estilo de exame oficial. Gera perguntas inéditas e diferentes de qualquer sessão anterior.`,
+      `Start a NEW pedagogical cycle on ${labelEn}, in official-exam style. Generate fresh questions, different from any previous session.`,
     );
     void sendMessage(kickoff, { kind: "study", topic, label }, []);
   }, [isLoading, pick, sendMessage]);
@@ -264,8 +270,8 @@ export default function KordelioPage() {
     if (isLoading) return;
     setMode({ kind: "interview" });
     const kickoff = pick(
-      "Inicia a simulação de entrevista para uma vaga sénior em GRC / Auditoria de Cibersegurança.",
-      "Start the interview simulation for a senior GRC / Cybersecurity Audit role.",
+      "Inicia uma NOVA simulação de entrevista para uma vaga sénior em GRC / Auditoria de Cibersegurança. As perguntas devem ser inéditas e diferentes de qualquer simulação anterior.",
+      "Start a NEW interview simulation for a senior GRC / Cybersecurity Audit role. Questions must be fresh and different from any previous simulation.",
     );
     void sendMessage(kickoff, { kind: "interview" }, []);
   }, [isLoading, pick, sendMessage]);
@@ -332,7 +338,7 @@ export default function KordelioPage() {
 
     doc.setFontSize(16);
     doc.setFont("helvetica", "bold");
-    doc.text("Kordelio — CyberStart Student", margin, y);
+    doc.text("Kordelio — CyberPro Student", margin, y);
     y += 10;
     doc.setFontSize(8);
     doc.setFont("helvetica", "normal");
@@ -487,10 +493,11 @@ export default function KordelioPage() {
           {t("Modo Explicador", "Study Mode")}:
         </div>
         {([
-          { id: "iso27001", pt: "Estudar ISO 27001", en: "Study ISO 27001" },
-          { id: "nis2",     pt: "Estudar NIS2",      en: "Study NIS2" },
-          { id: "itil5",    pt: "Estudar ITIL 5",    en: "Study ITIL 5" },
-          { id: "rgpd",     pt: "Estudar RGPD",      en: "Study GDPR" },
+          { id: "iso27001",         pt: "Estudar ISO 27001",        en: "Study ISO 27001" },
+          { id: "nis2",             pt: "Estudar NIS2",             en: "Study NIS2" },
+          { id: "itil5",            pt: "Estudar ITIL 5",           en: "Study ITIL 5" },
+          { id: "rgpd",             pt: "Estudar RGPD",             en: "Study GDPR" },
+          { id: "comptia-secplus",  pt: "Estudar CompTIA Security+", en: "Study CompTIA Security+" },
         ] as const).map((s) => {
           const active = mode.kind === "study" && mode.topic === s.id;
           return (

@@ -83,7 +83,7 @@ export default function InstallPage() {
         t("Abre a app no Google Chrome ou Microsoft Edge no computador", "Open the app in Google Chrome or Microsoft Edge on your computer"),
         t("Procura o ícone de instalação (⊕) na barra de endereço à direita", "Look for the install icon (⊕) in the address bar on the right"),
         t("Clica no ícone e seleciona 'Instalar'", "Click the icon and select 'Install'"),
-        t("Em alternativa: Menu ⋮ → 'Instalar CyberStart Student…'", "Alternatively: Menu ⋮ → 'Install CyberStart Student…'"),
+        t("Em alternativa: Menu ⋮ → 'Instalar CyberPro Student…'", "Alternatively: Menu ⋮ → 'Install CyberPro Student…'"),
         t("A app abre numa janela dedicada como um programa nativo", "The app opens in a dedicated window like a native program"),
         t("Podes criar atalho no ambiente de trabalho durante a instalação", "You can create a desktop shortcut during installation"),
       ],
@@ -106,7 +106,7 @@ export default function InstallPage() {
         t("Abre a app no Brave Browser no computador", "Open the app in Brave Browser on your computer"),
         t("Procura o ícone de instalação (⊕) na barra de endereço", "Look for the install icon (⊕) in the address bar"),
         t("Clica no ícone e confirma 'Instalar'", "Click the icon and confirm 'Install'"),
-        t("Em alternativa: Menu → 'Mais ferramentas' → 'Instalar CyberStart Student…'", "Alternatively: Menu → 'More tools' → 'Install CyberStart Student…'"),
+        t("Em alternativa: Menu → 'Mais ferramentas' → 'Instalar CyberPro Student…'", "Alternatively: Menu → 'More tools' → 'Install CyberPro Student…'"),
         t("A app instala-se como programa independente com janela própria", "The app installs as an independent program with its own window"),
       ],
     },
@@ -119,7 +119,7 @@ export default function InstallPage() {
           <Download className="h-8 w-8 text-primary" />
         </div>
         <h1 className="text-3xl font-bold text-foreground mb-2">
-          {t("Instalar CyberStart Student", "Install CyberStart Student")}
+          {t("Instalar CyberPro Student", "Install CyberPro Student")}
         </h1>
         <p className="text-muted-foreground">
           {t(

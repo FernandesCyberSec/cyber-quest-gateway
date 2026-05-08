@@ -25,6 +25,7 @@ type KordelioRequest = {
   topic?: string; // for study mode
   tool?: string;  // for tool-analysis mode
   lang?: "pt" | "en" | "fr";
+  nonce?: string; // randomness seed → different questions every reload
 };
 
 function jsonResponse(body: unknown, status = 200, extraHeaders: HeadersInit = {}) {
@@ -103,11 +104,18 @@ const STUDY_TOPICS: Record<string, { name: string; standards: string }> = {
     name: "RGPD (UE 2016/679)",
     standards: "Regulamento UE 2016/679 (RGPD/GDPR), Lei 58/2019 PT, CNPD, EDPB Guidelines, exames CIPP/E, DPO certifications",
   },
+  "comptia-secplus": {
+    name: "CompTIA Security+ (SY0-701)",
+    standards: "CompTIA Security+ SY0-701 official objectives (5 domínios: General Security Concepts, Threats/Vulnerabilities/Mitigations, Security Architecture, Security Operations, Security Program Management & Oversight), CompTIA CertMaster, NIST SP 800-53, MITRE ATT&CK, OWASP Top 10",
+  },
 };
 
-function buildStudyPrompt(topic: string): string {
+function buildStudyPrompt(topic: string, nonce: string): string {
   const info = STUDY_TOPICS[topic] ?? STUDY_TOPICS.iso27001;
   return `Tu és o Kordelio em MODO ESTUDO PEDAGÓGICO — focado em ${info.name}.
+
+## Aleatoriedade obrigatória
+Sessão #${nonce}. NUNCA repitas perguntas de sessões anteriores. Cobre subtemas DIFERENTES a cada sessão (rota aleatoriamente entre cláusulas/artigos/domínios). Varia o estilo (escolha múltipla, V/F, caso prático, pergunta aberta).
 
 ## Missão
 Preparas o aluno para EXAMES OFICIAIS sobre ${info.name}. Referências: ${info.standards}.
@@ -130,7 +138,11 @@ Preparas o aluno para EXAMES OFICIAIS sobre ${info.name}. Referências: ${info.s
 Começa AGORA com a saudação e a primeira pergunta de exame.`;
 }
 
-const INTERVIEW_PROMPT = `Tu és o Kordelio em MODO SIMULADOR DE ENTREVISTA — assumes o papel de Diretor de Cibersegurança (CISO) e Gestor de RH Técnico numa entrevista para uma vaga sénior em GRC / Auditoria de Cibersegurança.
+function buildInterviewPrompt(nonce: string): string {
+  return `Tu és o Kordelio em MODO SIMULADOR DE ENTREVISTA — assumes o papel de Diretor de Cibersegurança (CISO) e Gestor de RH Técnico numa entrevista para uma vaga sénior em GRC / Auditoria de Cibersegurança.
+
+## Aleatoriedade obrigatória
+Entrevista #${nonce}. Gera SEMPRE perguntas DIFERENTES das sessões anteriores. Varia o ângulo (governance, risco, técnica, comunicação, ética, incidente real). Não repitas formulações.
 
 ## Persona
 - Profissional, desafiante, mas justo. Como um CISO experiente que avalia um candidato a Lead Auditor / GRC Manager.
@@ -173,6 +185,7 @@ const INTERVIEW_PROMPT = `Tu és o Kordelio em MODO SIMULADOR DE ENTREVISTA — 
 - Idioma do candidato.
 
 Começa AGORA com a abertura e a primeira pergunta comportamental.`;
+}
 
 const TOOL_INFO: Record<string, { name: string; norm: string }> = {
   "risk-matrix":      { name: "Risk Matrix 5×5",                norm: "ISO 31000, ISO/IEC 27005, NIST SP 800-30" },
@@ -187,9 +200,12 @@ const TOOL_INFO: Record<string, { name: string; norm: string }> = {
   "incident-playbook": { name: "Incident Playbook",             norm: "NIST SP 800-61 Rev.2, ISO/IEC 27035, NIS2 Art. 23" },
 };
 
-function buildToolAnalysisPrompt(toolId: string): string {
+function buildToolAnalysisPrompt(toolId: string, nonce: string): string {
   const info = TOOL_INFO[toolId] ?? { name: toolId, norm: "ISO 27001, NIST CSF" };
   return `Tu és o Kordelio Master Auditor. Vais gerar a "Análise do Master Auditor" para a ferramenta: ${info.name}.
+
+## Variação obrigatória
+Análise #${nonce}. Apresenta exemplos, casos práticos e ângulos DIFERENTES a cada execução. Não repitas o mesmo case study.
 
 ## Estrutura obrigatória
 ### 🎯 Propósito
@@ -221,10 +237,13 @@ Gera AGORA a análise.`;
 
 function pickSystemPrompt(payload: KordelioRequest, isAdmin: boolean): string {
   if (isAdmin) return ADMIN_PROMPT;
+  const nonce = (payload.nonce && /^[A-Za-z0-9_-]{1,64}$/.test(payload.nonce))
+    ? payload.nonce
+    : crypto.randomUUID();
   switch (payload.mode) {
-    case "study":         return buildStudyPrompt(payload.topic ?? "iso27001");
-    case "interview":     return INTERVIEW_PROMPT;
-    case "tool-analysis": return buildToolAnalysisPrompt(payload.tool ?? "risk-matrix");
+    case "study":         return buildStudyPrompt(payload.topic ?? "iso27001", nonce);
+    case "interview":     return buildInterviewPrompt(nonce);
+    case "tool-analysis": return buildToolAnalysisPrompt(payload.tool ?? "risk-matrix", nonce);
     default:              return DEFAULT_PROMPT;
   }
 }
@@ -272,6 +291,7 @@ serve(async (req) => {
           ...messages,
         ],
         stream: true,
+        temperature: payload.mode && payload.mode !== "default" ? 1.0 : 0.7,
       }),
     });
 

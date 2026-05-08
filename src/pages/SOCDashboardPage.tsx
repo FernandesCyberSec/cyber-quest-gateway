@@ -103,7 +103,7 @@ const LOG_TEMPLATES: Array<Pick<LogLine, "level" | "msg">> = [
   { level: "WARN", msg: "Scan de portas detetado origem: 185.220.101.x" },
   { level: "INFO", msg: "DNS query analisada: exemplo.com → 93.184.216.34" },
   { level: "ALERT", msg: "Tentativa de login falhada (3x) IP: 192.168.1.100" },
-  { level: "INFO", msg: "SSL cert verificado: cyberstartstudent.lovable.app ✅" },
+  { level: "INFO", msg: "SSL cert verificado: cyberprostudent.lovable.app ✅" },
   { level: "WARN", msg: "Hash suspeito detetado: a3f2b1c4d5e6… → VirusTotal: 3/72" },
   { level: "INFO", msg: "Regra Suricata atualizada: ET SCAN Nmap Scripting Engine" },
   { level: "OK", msg: "Backup verificado. Integridade: SHA256 OK" },
@@ -118,7 +118,7 @@ export default function SOCDashboardPage() {
   const { t, lang, pick } = useLang();
   const [now, setNow] = useState<string>(fmtTs());
   useEffect(() => {
-    document.title = "SOC Analyst Dashboard — CyberStart";
+    document.title = "SOC Analyst Dashboard — CyberPro";
     const i = window.setInterval(() => setNow(fmtTs()), 1000);
     return () => window.clearInterval(i);
   }, []);

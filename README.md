@@ -1,14 +1,14 @@
-# 🛡️ CyberStart Student
+# 🛡️ CyberPro Student
 
 Este projeto nasceu da minha necessidade, enquanto aluno de Cibersegurança (CET 5), de criar uma ferramenta prática que centralizasse o fluxo de estudo e a aplicação de conceitos técnicos da área. 
 
 A ideia inicial para a execução deste programa foi aplicar o que aprendo nas aulas, e também o que vou pesquisando e que acho ser necessário para um profissional de cibersegurança num ambiente real e funcional.
 
-🚀 **Vê o projeto a correr aqui:** [https://cyberstartstudent.lovable.app]
+🚀 **Vê o projeto a correr aqui:** [https://cyberprostudent.lovable.app]
 
 ---
 
-## 🎯 O que é o CyberStart Student?
+## 🎯 O que é o CyberPro Student?
 É uma plataforma de apoio ao estudante de cibersegurança. Mais do que um site, é um exercício de arquitetura e segurança onde aplico lógica de defesa e organização de dados. Desenvolvi-o através de "vibe coding", o que me permitiu saltar a parte burocrática da escrita de código e focar-me inteiramente na lógica do produto e nos requisitos de segurança.
 
 ## 🛠️ O que pode ser encontrado aqui:
@@ -17,7 +17,7 @@ A ideia inicial para a execução deste programa foi aplicar o que aprendo nas a
 - **Foco em Segurança:** Implementação de boas práticas para garantir que a interface é robusta contra falhas comuns.
 
 ## 🚀 O meu percurso com este projeto
-Desenvolver o CyberStart Student permitiu-me:
+Desenvolver o CyberPro Student permitiu-me:
 1.  Acelerar o seu desenvolvimentoUsei, pois foi construido por IA, provando que a tecnologia é um multiplicador de produtividade quando sabemos o que queremos construir.
 2.  Foquei o código na segurança e garanti que os inputs e a navegação seguem princípios básicos de proteção.
 3.  Este não é um exercício académico teórico, é um software que pode ser testado e auditado por qualquer pessoa.

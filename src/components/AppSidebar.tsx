@@ -58,7 +58,7 @@ export function AppSidebar() {
         {/* Header (logo removed per user request) */}
         {!collapsed && (
           <div className="p-4 border-b border-sidebar-border" style={{ minHeight: 56 }}>
-            <div className="text-sm font-bold text-gradient-cyber leading-tight">CyberStart</div>
+            <div className="text-sm font-bold text-gradient-cyber leading-tight">CyberPro</div>
             <div className="text-[10px] text-muted-foreground font-medium tracking-wider uppercase">Student</div>
           </div>
         )}

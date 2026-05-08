@@ -1,5 +1,5 @@
 ===================================================================
-  CyberStart Student — Plataforma de Apoio à Cibersegurança
+  CyberPro Student — Plataforma de Apoio à Cibersegurança
 ===================================================================
 
 DESCRIÇÃO:
@@ -42,7 +42,7 @@ LICENÇA:
   e legislação em vigor.
 
 ===================================================================
-  CyberStart Student — Cybersecurity Learning Platform (English)
+  CyberPro Student — Cybersecurity Learning Platform (English)
 ===================================================================
 
 DESCRIPTION:

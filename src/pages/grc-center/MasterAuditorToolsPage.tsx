@@ -84,7 +84,10 @@ export default function MasterAuditorToolsPage() {
         body: JSON.stringify({
           mode: "tool-analysis",
           tool: tool.id,
-          messages: [{ role: "user", content: `Gera a Análise do Master Auditor para ${tool.en.title}.` }],
+          nonce: (typeof crypto !== "undefined" && "randomUUID" in crypto)
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+          messages: [{ role: "user", content: `Gera uma NOVA Análise do Master Auditor para ${tool.en.title}, com exemplos diferentes de qualquer análise anterior.` }],
         }),
       });
       if (!resp.ok || !resp.body) {

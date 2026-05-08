@@ -4,7 +4,7 @@
  */
 
 /** App metadata */
-export const APP_NAME = "CyberStart Student";
+export const APP_NAME = "CyberPro Student";
 export const APP_VERSION = import.meta.env.VITE_APP_VERSION || "1.0.0";
 
 /** Session configuration */
