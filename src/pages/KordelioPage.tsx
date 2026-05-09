@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useMemo, lazy, Suspense } from "react";
 import { useLang } from "@/contexts/LanguageContext";
-import { Send, Download, Trash2, Loader2, Shield, ShieldCheck, Sparkles, AlertTriangle, X, GraduationCap, Briefcase, BookOpen } from "lucide-react";
+import { Send, Download, Trash2, Loader2, Shield, ShieldCheck, Sparkles, AlertTriangle, X, GraduationCap, Briefcase, BookOpen, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 
 const ReactMarkdown = lazy(() => import("react-markdown"));
@@ -282,6 +282,19 @@ export default function KordelioPage() {
     toast.info(t("Modo terminado.", "Mode ended."));
   }, [t]);
 
+  const refreshMode = useCallback(() => {
+    if (isLoading) return;
+    if (mode.kind === "study") {
+      const labelPt = `Estudar ${mode.label}`;
+      const labelEn = `Study ${mode.label}`;
+      startStudy(mode.topic, labelPt, labelEn);
+      toast.info(t("Novas perguntas geradas.", "Fresh questions generated."));
+    } else if (mode.kind === "interview") {
+      startInterview();
+      toast.info(t("Nova entrevista iniciada.", "New interview started."));
+    }
+  }, [isLoading, mode, startStudy, startInterview, t]);
+
 
   const handleAdminAuth = useCallback(async () => {
     if (!passwordInput || isAuthenticatingAdmin) return;
@@ -547,15 +560,27 @@ export default function KordelioPage() {
       </div>
 
       {mode.kind !== "default" && (
-        <div className={`mb-2 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-mono uppercase tracking-wider ${
-          mode.kind === "interview"
-            ? "border border-amber-400/50 bg-amber-500/10 text-amber-200"
-            : "border border-violet-400/40 bg-violet-500/10 text-violet-200"
-        }`}>
-          {mode.kind === "interview" ? <Briefcase className="h-3.5 w-3.5" /> : <GraduationCap className="h-3.5 w-3.5" />}
-          {mode.kind === "interview"
-            ? t("Modo Entrevista — Master Auditor Kordelio (CISO/RH)", "Interview Mode — Master Auditor Kordelio (CISO/HR)")
-            : `${t("Modo Estudo", "Study Mode")} · ${mode.label}`}
+        <div className="mb-2 flex items-center gap-2 flex-wrap">
+          <div className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-mono uppercase tracking-wider ${
+            mode.kind === "interview"
+              ? "border border-amber-400/50 bg-amber-500/10 text-amber-200"
+              : "border border-violet-400/40 bg-violet-500/10 text-violet-200"
+          }`}>
+            {mode.kind === "interview" ? <Briefcase className="h-3.5 w-3.5" /> : <GraduationCap className="h-3.5 w-3.5" />}
+            {mode.kind === "interview"
+              ? t("Modo Entrevista — Master Auditor Kordelio (CISO/RH)", "Interview Mode — Master Auditor Kordelio (CISO/HR)")
+              : `${t("Modo Estudo", "Study Mode")} · ${mode.label}`}
+          </div>
+          <button
+            type="button"
+            onClick={refreshMode}
+            disabled={isLoading}
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs text-primary hover:bg-primary/20 transition-all disabled:opacity-50"
+            title={t("Gerar novas perguntas (IA)", "Generate fresh questions (AI)")}
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
+            {t("Atualizar", "Refresh")}
+          </button>
         </div>
       )}
 
