@@ -424,7 +424,7 @@ export const PHRASES_EN_FR: Record<string, string> = {
   "new interview started.": "Nouvel entretien lancé.",
   "nova entrevista iniciada.": "Nouvel entretien lancé.",
   "modo estudo": "Mode étude",
-  "interview mode — master auditor kordelio (ciso/hr) ": "Mode entretien — Master Auditor Kordelio (CISO/RH)",
+  // (interview mode label already mapped above)
   "simulate a grc/audit job interview": "Simuler un entretien d'embauche GRC/Audit",
   "simular entrevista de emprego em grc/auditoria": "Simuler un entretien d'embauche GRC/Audit",
   "sair do modo": "Quitter le mode",
