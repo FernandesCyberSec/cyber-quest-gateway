@@ -21,15 +21,19 @@ export default function HomePage() {
       {/* Hero — fixed min-height to lock LCP */}
       <div className="relative mb-12 md:mb-16" style={{ minHeight: 200 }}>
         <div className="relative flex items-center gap-6 flex-wrap">
-          <img
-            src="/cyberprostudent-logo.png"
-            alt="CyberPro Student logo"
-            width={160}
-            height={160}
-            className="h-32 w-32 md:h-40 md:w-40 object-contain shrink-0 drop-shadow-[0_4px_18px_rgba(56,130,255,0.35)]"
-            loading="eager"
-            decoding="async"
-          />
+          <picture>
+            <source srcSet="/cyberprostudent-logo.webp" type="image/webp" />
+            <img
+              src="/cyberprostudent-logo.webp"
+              alt="CyberPro Student logo"
+              width={160}
+              height={160}
+              className="h-32 w-32 md:h-40 md:w-40 object-contain shrink-0 drop-shadow-[0_4px_18px_rgba(56,130,255,0.35)]"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </picture>
           <div className="flex-1 min-w-[260px]">
             <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 mb-4 w-fit">
               <Lock className="h-3 w-3 text-primary" />
