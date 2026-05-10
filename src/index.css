@@ -229,6 +229,56 @@
     0%, 100% { box-shadow: 0 0 0 1px hsl(var(--gold) / 0.3), 0 0 30px -5px hsl(var(--gold) / 0.45), 0 0 60px -10px hsl(var(--gold) / 0.25); }
     50%      { box-shadow: 0 0 0 1px hsl(var(--gold) / 0.5), 0 0 45px -5px hsl(var(--gold) / 0.65), 0 0 90px -10px hsl(var(--gold) / 0.35); }
   }
+
+  /* ISO 27001 Audit Kit — sub-headings inside clauses */
+  .audit-subhead {
+    color: hsl(var(--primary));
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-bottom: 1px solid hsl(var(--primary) / 0.4);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ───────── ISO 27001 Audit Kit — Print Layout ───────── */
+.print-only { display: none; }
+@media print {
+  @page { size: A4; margin: 2.5cm 2cm 2.5cm 2.5cm; }
+
+  body { background: white !important; color: black !important; font-family: 'Inter', 'Arial', sans-serif !important; font-size: 11pt; line-height: 1.5; }
+  .no-print, nav[aria-label], header, footer, aside, .legal-notice { display: none !important; }
+
+  /* Hide all sections by default; show selected via body classes */
+  body.audit-print-single .audit-section { display: none !important; }
+  body.audit-print-single [data-print-section] { display: none !important; }
+  body.audit-print-all   .audit-section { display: block !important; }
+  body[data-print-target] [data-print-section] { display: none !important; }
+  /* Use attribute selector via data; show when matches via JS — simplified: show all in 'all', hide others in single */
+
+  .print-only { display: block !important; }
+  .print-cover { text-align: center; margin-bottom: 30pt; padding-bottom: 18pt; border-bottom: 3px solid #000; }
+  .print-cover h1 { font-size: 18pt; margin: 0 0 12pt; color: #000; }
+  .print-meta { margin: 12pt auto; border-collapse: collapse; }
+  .print-meta th, .print-meta td { border: 1px solid #999; padding: 4pt 10pt; font-size: 10pt; text-align: left; }
+  .print-meta th { background: #eee; font-weight: 700; }
+  .print-classification { margin-top: 12pt; font-size: 9pt; color: #b30000; letter-spacing: 0.15em; font-weight: 700; }
+
+  .print-signatures { margin-top: 40pt; padding-top: 14pt; border-top: 2px solid #000; page-break-inside: avoid; }
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24pt; margin-top: 40pt; text-align: center; }
+  .sig-line { border-top: 1px solid #000; padding-top: 4pt; font-size: 9pt; font-weight: 700; }
+
+  /* Audit content for print */
+  .audit-section h2, .audit-section h3 { color: #000 !important; }
+  .audit-row { border: none !important; background: white !important; padding: 6pt 0 !important; border-bottom: 1px solid #ccc !important; page-break-inside: avoid; }
+  .audit-row select, .audit-row input { background: white !important; color: #000 !important; border: 1px solid #999 !important; }
+  .audit-evidence { background: white !important; color: #000 !important; border: 1px solid #ccc !important; font-family: 'Inter', sans-serif !important; font-size: 10pt !important; min-height: auto !important; }
+  .audit-subhead { color: #000 !important; border-color: #000 !important; }
+  .annex-group { display: block !important; }
+
+  /* Force-show all annex groups when printing */
+  .audit-section [class*="hidden"] { display: block !important; }
 }
 
 /* Reduced motion — respect user preferences */

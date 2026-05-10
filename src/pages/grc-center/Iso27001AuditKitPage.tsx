@@ -250,7 +250,6 @@ export default function Iso27001AuditKitPage() {
                   <div className="audit-subhead">{pick(
                     c.subhead.find((s) => s.afterId === "_top")!.pt,
                     c.subhead.find((s) => s.afterId === "_top")!.en,
-                    c.subhead.find((s) => s.afterId === "_top")!.fr,
                   )}</div>
                 )}
                 <div className="space-y-3">
@@ -266,7 +265,6 @@ export default function Iso27001AuditKitPage() {
                         <div className="audit-subhead mt-3">{pick(
                           c.subhead.find((s) => s.afterId === r.id)!.pt,
                           c.subhead.find((s) => s.afterId === r.id)!.en,
-                          c.subhead.find((s) => s.afterId === r.id)!.fr,
                         )}</div>
                       )}
                     </div>
