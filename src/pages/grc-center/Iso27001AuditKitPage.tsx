@@ -108,10 +108,10 @@ export default function Iso27001AuditKitPage() {
   const [auditMeta, setAuditMeta] = useState({ org: "", auditor: "", date: new Date().toISOString().slice(0, 10) });
 
   const setRow = useCallback((id: string, patch: Partial<RowState>) => {
-    setRowState((s) => ({ ...s, [id]: { status: "", evidence: "", ...s[id], ...patch } }));
+    setRowState((s) => ({ ...s, [id]: Object.assign({ status: "", evidence: "" }, s[id], patch) }));
   }, []);
   const setAnnex = useCallback((id: string, patch: Partial<AnnexState>) => {
-    setAnnexState((s) => ({ ...s, [id]: { usage: "", status: "", comment: "", ...s[id], ...patch } }));
+    setAnnexState((s) => ({ ...s, [id]: Object.assign({ usage: "", status: "", comment: "" }, s[id], patch) }));
   }, []);
 
   const printAll = useCallback((mode: "single" | "all", target?: string) => {
@@ -136,7 +136,7 @@ export default function Iso27001AuditKitPage() {
   }, []);
 
   const navItems: { id: string; label: string }[] = [
-    ...CLAUSES.map((c) => ({ id: c.id, label: pick(c.titlePt, c.titleEn, c.titleFr) })),
+    ...CLAUSES.map((c) => ({ id: c.id, label: pick(c.titlePt, c.titleEn) })),
     { id: "anexoa", label: t("Anexo A: 93 Controlos", "Annex A: 93 Controls", "Annexe A : 93 Contrôles") },
   ];
 
@@ -245,7 +245,7 @@ export default function Iso27001AuditKitPage() {
               data-print-section={c.id}
               className={`audit-section ${active === c.id ? "block" : "hidden"}`}
             >
-              <Panel title={pick(c.titlePt, c.titleEn, c.titleFr)} icon={<ClipboardList className="h-4 w-4" />}>
+              <Panel title={pick(c.titlePt, c.titleEn)} icon={<ClipboardList className="h-4 w-4" />}>
                 {c.subhead?.find((s) => s.afterId === "_top") && (
                   <div className="audit-subhead">{pick(
                     c.subhead.find((s) => s.afterId === "_top")!.pt,
@@ -258,7 +258,7 @@ export default function Iso27001AuditKitPage() {
                     <div key={r.id}>
                       <AuditRow
                         id={r.id}
-                        label={pick(r.pt, r.en, r.fr)}
+                        label={pick(r.pt, r.en)}
                         state={rowState[r.id]}
                         onChange={(p) => setRow(r.id, p)}
                       />
@@ -294,7 +294,7 @@ export default function Iso27001AuditKitPage() {
                         className="w-full flex items-center justify-between px-3 py-2 bg-secondary/40 hover:bg-secondary/60 text-left"
                       >
                         <span className="text-sm font-semibold text-foreground">
-                          {cat.prefix} · {pick(cat.pt, cat.en, cat.fr)}
+                          {cat.prefix} · {pick(cat.pt, cat.en)}
                           <span className="text-muted-foreground font-normal"> ({cat.count})</span>
                         </span>
                         {open ? <ChevronDown className="h-4 w-4 text-primary" /> : <ChevronRight className="h-4 w-4 text-muted-foreground" />}
@@ -350,7 +350,7 @@ function AuditRow({ id, label, state, onChange }:{
           className="rounded-md border border-border bg-background/60 px-2 py-1 text-xs text-foreground focus:border-primary outline-none"
           aria-label={`${t("Estado", "Status", "Statut")} ${id}`}
         >
-          {AUDIT_OPTIONS.map((o) => <option key={o.v} value={o.v}>{pick(o.pt, o.en, o.fr)}</option>)}
+          {AUDIT_OPTIONS.map((o) => <option key={o.v} value={o.v}>{pick(o.pt, o.en)}</option>)}
         </select>
       </div>
       <textarea
@@ -378,7 +378,7 @@ function AnnexRow({ id, state, onChange }:{
           className="rounded-md border border-border bg-background/60 px-1.5 py-1 text-[11px] text-foreground focus:border-primary outline-none"
           aria-label={`${t("Uso", "Usage", "Usage")} ${id}`}
         >
-          {USAGE_OPTIONS.map((o) => <option key={o.v} value={o.v}>{pick(o.pt, o.en, o.fr)}</option>)}
+          {USAGE_OPTIONS.map((o) => <option key={o.v} value={o.v}>{pick(o.pt, o.en)}</option>)}
         </select>
         <select
           value={state?.status ?? ""}
@@ -386,7 +386,7 @@ function AnnexRow({ id, state, onChange }:{
           className="rounded-md border border-border bg-background/60 px-1.5 py-1 text-[11px] text-foreground focus:border-primary outline-none"
           aria-label={`${t("Estado", "Status", "Statut")} ${id}`}
         >
-          {AUDIT_OPTIONS.map((o) => <option key={o.v} value={o.v}>{pick(o.pt, o.en, o.fr)}</option>)}
+          {AUDIT_OPTIONS.map((o) => <option key={o.v} value={o.v}>{pick(o.pt, o.en)}</option>)}
         </select>
       </div>
       <textarea
