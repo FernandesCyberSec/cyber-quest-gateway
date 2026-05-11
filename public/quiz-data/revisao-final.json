@@ -1,0 +1,379 @@
+[
+  {
+    "questionPt": "Quantas funções tem o NIST CSF 2.0?",
+    "questionEn": "How many functions does NIST CSF 2.0 have?",
+    "options": [
+      { "pt": "4", "en": "4" },
+      { "pt": "5", "en": "5" },
+      { "pt": "6", "en": "6" },
+      { "pt": "7", "en": "7" }
+    ],
+    "correctIndex": 2,
+    "explanationPt": "O NIST CSF 2.0 (fev 2024) introduziu 6 funções: Govern, Identify, Protect, Detect, Respond, Recover.",
+    "explanationEn": "NIST CSF 2.0 (Feb 2024) introduced 6 functions: Govern, Identify, Protect, Detect, Respond, Recover."
+  },
+  {
+    "questionPt": "Qual é a função NOVA acrescentada no NIST CSF 2.0?",
+    "questionEn": "Which function was NEWLY added in NIST CSF 2.0?",
+    "options": [
+      { "pt": "Detect", "en": "Detect" },
+      { "pt": "Govern", "en": "Govern" },
+      { "pt": "Recover", "en": "Recover" },
+      { "pt": "Protect", "en": "Protect" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Govern (GV) foi adicionada na versão 2.0 e cobre estratégia, políticas, supervisão e gestão de risco organizacional.",
+    "explanationEn": "Govern (GV) was added in v2.0 and covers strategy, policies, oversight and organizational risk management."
+  },
+  {
+    "questionPt": "Quantas categorias e subcategorias tem o NIST CSF 2.0?",
+    "questionEn": "How many categories and subcategories does NIST CSF 2.0 have?",
+    "options": [
+      { "pt": "23 categorias / 108 subcategorias", "en": "23 categories / 108 subcategories" },
+      { "pt": "22 categorias / 106 subcategorias", "en": "22 categories / 106 subcategories" },
+      { "pt": "20 categorias / 100 subcategorias", "en": "20 categories / 100 subcategories" },
+      { "pt": "18 categorias / 98 subcategorias", "en": "18 categories / 98 subcategorias" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "O CSF 2.0 organiza as 6 funções em 22 categorias e 106 subcategorias.",
+    "explanationEn": "CSF 2.0 organizes the 6 functions into 22 categories and 106 subcategories."
+  },
+  {
+    "questionPt": "Que diretiva europeia é transposta pela NIS2?",
+    "questionEn": "Which European directive is transposed by NIS2?",
+    "options": [
+      { "pt": "Diretiva (UE) 2016/1148", "en": "Directive (EU) 2016/1148" },
+      { "pt": "Diretiva (UE) 2022/2555", "en": "Directive (EU) 2022/2555" },
+      { "pt": "Regulamento (UE) 2022/2554", "en": "Regulation (EU) 2022/2554" },
+      { "pt": "Regulamento (UE) 2016/679", "en": "Regulation (EU) 2016/679" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "A NIS2 corresponde à Diretiva (UE) 2022/2555, que substituiu a NIS1 (2016/1148).",
+    "explanationEn": "NIS2 is Directive (EU) 2022/2555, replacing NIS1 (2016/1148)."
+  },
+  {
+    "questionPt": "Quais são os prazos de notificação de incidentes na NIS2?",
+    "questionEn": "What are the NIS2 incident notification deadlines?",
+    "options": [
+      { "pt": "24h alerta inicial / 72h notificação / 1 mês relatório final", "en": "24h early warning / 72h notification / 1 month final report" },
+      { "pt": "72h alerta / 7 dias relatório", "en": "72h alert / 7 days report" },
+      { "pt": "48h alerta / 30 dias relatório", "en": "48h alert / 30 days report" },
+      { "pt": "Imediato / 24h relatório", "en": "Immediate / 24h report" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "NIS2 (Art. 23): early warning em 24h, notificação completa em 72h, relatório final em 1 mês.",
+    "explanationEn": "NIS2 (Art. 23): early warning within 24h, full notification within 72h, final report within 1 month."
+  },
+  {
+    "questionPt": "Qual é a coima máxima para entidades essenciais sob a NIS2?",
+    "questionEn": "What is the maximum fine for essential entities under NIS2?",
+    "options": [
+      { "pt": "2M€ ou 1% do volume de negócios global", "en": "€2M or 1% of global turnover" },
+      { "pt": "10M€ ou 2% do volume de negócios global", "en": "€10M or 2% of global turnover" },
+      { "pt": "20M€ ou 4% do volume de negócios global", "en": "€20M or 4% of global turnover" },
+      { "pt": "5M€ fixos", "en": "€5M flat" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Entidades essenciais: até 10M€ ou 2% do volume de negócios global anual (o que for maior).",
+    "explanationEn": "Essential entities: up to €10M or 2% of annual global turnover (whichever is higher)."
+  },
+  {
+    "questionPt": "A NIS2 responsabiliza diretamente que nível organizacional?",
+    "questionEn": "NIS2 directly holds which organizational level accountable?",
+    "options": [
+      { "pt": "Apenas o DPO", "en": "Only the DPO" },
+      { "pt": "Órgãos de gestão / administração (top management)", "en": "Management/board bodies (top management)" },
+      { "pt": "Apenas o CISO", "en": "Only the CISO" },
+      { "pt": "Apenas a equipa de IT", "en": "Only the IT team" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Art. 20 da NIS2 obriga formação e responsabiliza pessoalmente os órgãos de gestão pela aprovação e supervisão das medidas.",
+    "explanationEn": "NIS2 Art. 20 mandates training and holds management bodies personally accountable for approving and supervising measures."
+  },
+  {
+    "questionPt": "Qual é o prazo de notificação de violações de dados pessoais sob o RGPD?",
+    "questionEn": "What is the personal data breach notification deadline under GDPR?",
+    "options": [
+      { "pt": "24 horas", "en": "24 hours" },
+      { "pt": "72 horas à autoridade de controlo", "en": "72 hours to the supervisory authority" },
+      { "pt": "7 dias", "en": "7 days" },
+      { "pt": "30 dias", "en": "30 days" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Art. 33 RGPD: notificação à autoridade de controlo (CNPD em PT) sem demora injustificada e até 72h após conhecimento.",
+    "explanationEn": "GDPR Art. 33: notify the supervisory authority (CNPD in PT) without undue delay and within 72h of awareness."
+  },
+  {
+    "questionPt": "Qual é a coima máxima do RGPD para infrações graves?",
+    "questionEn": "What is the maximum GDPR fine for serious infringements?",
+    "options": [
+      { "pt": "10M€ ou 2% do volume global", "en": "€10M or 2% of global turnover" },
+      { "pt": "20M€ ou 4% do volume de negócios anual global", "en": "€20M or 4% of annual global turnover" },
+      { "pt": "5M€ fixos", "en": "€5M flat" },
+      { "pt": "100k€", "en": "€100k" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Art. 83(5) RGPD: até 20M€ ou 4% do volume de negócios anual mundial, o que for maior.",
+    "explanationEn": "GDPR Art. 83(5): up to €20M or 4% of worldwide annual turnover, whichever is higher."
+  },
+  {
+    "questionPt": "Qual orientação do EDPB (2024-2025) abordou especificamente transferências internacionais pós-Schrems II?",
+    "questionEn": "Which EDPB guideline (2024-2025) specifically addressed international transfers post-Schrems II?",
+    "options": [
+      { "pt": "Guidelines 02/2024 sobre legítimos interesses", "en": "Guidelines 02/2024 on legitimate interests" },
+      { "pt": "Recomendações 01/2020 sobre medidas suplementares (atualizadas)", "en": "Recommendations 01/2020 on supplementary measures (updated)" },
+      { "pt": "Guidelines sobre cookies apenas", "en": "Guidelines on cookies only" },
+      { "pt": "Nenhuma", "en": "None" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "As Recommendations 01/2020 do EDPB definem o quadro de avaliação de risco e medidas suplementares (TIA) para transferências internacionais.",
+    "explanationEn": "EDPB Recommendations 01/2020 define the TIA framework and supplementary measures for international transfers."
+  },
+  {
+    "questionPt": "Quantos controlos do Anexo A tem a ISO/IEC 27001:2022?",
+    "questionEn": "How many Annex A controls does ISO/IEC 27001:2022 have?",
+    "options": [
+      { "pt": "114", "en": "114" },
+      { "pt": "93", "en": "93" },
+      { "pt": "133", "en": "133" },
+      { "pt": "75", "en": "75" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "A versão 2022 reduziu os controlos para 93 (de 114 em 2013), reorganizados em 4 temas.",
+    "explanationEn": "The 2022 version reduced controls to 93 (from 114 in 2013), reorganized into 4 themes."
+  },
+  {
+    "questionPt": "Em que 4 temas a ISO 27001:2022 organiza o Anexo A?",
+    "questionEn": "Into which 4 themes does ISO 27001:2022 organize Annex A?",
+    "options": [
+      { "pt": "Organizacionais, Pessoas, Físicos, Tecnológicos", "en": "Organizational, People, Physical, Technological" },
+      { "pt": "Estratégicos, Táticos, Operacionais, Técnicos", "en": "Strategic, Tactical, Operational, Technical" },
+      { "pt": "Preventivos, Detetivos, Corretivos, Compensatórios", "en": "Preventive, Detective, Corrective, Compensating" },
+      { "pt": "Confidencialidade, Integridade, Disponibilidade, Autenticidade", "en": "Confidentiality, Integrity, Availability, Authenticity" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Os 4 temas da ISO 27001:2022 são: Organizacionais (37), Pessoas (8), Físicos (14), Tecnológicos (34).",
+    "explanationEn": "The 4 themes of ISO 27001:2022 are: Organizational (37), People (8), Physical (14), Technological (34)."
+  },
+  {
+    "questionPt": "Quantos controlos NOVOS introduziu a ISO 27001:2022?",
+    "questionEn": "How many NEW controls were introduced by ISO 27001:2022?",
+    "options": [
+      { "pt": "5", "en": "5" },
+      { "pt": "11", "en": "11" },
+      { "pt": "20", "en": "20" },
+      { "pt": "Nenhum", "en": "None" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "11 controlos novos, incluindo Threat Intelligence (5.7), Cloud Services (5.23), Data Masking (8.11), Web Filtering (8.23), Secure Coding (8.28).",
+    "explanationEn": "11 new controls, including Threat Intelligence (5.7), Cloud Services (5.23), Data Masking (8.11), Web Filtering (8.23), Secure Coding (8.28)."
+  },
+  {
+    "questionPt": "Qual é o prazo final para transição obrigatória para a ISO 27001:2022?",
+    "questionEn": "What is the deadline for mandatory transition to ISO 27001:2022?",
+    "options": [
+      { "pt": "Outubro de 2024", "en": "October 2024" },
+      { "pt": "Outubro de 2025", "en": "October 2025" },
+      { "pt": "Janeiro de 2026", "en": "January 2026" },
+      { "pt": "Sem prazo", "en": "No deadline" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "A IAF estabeleceu 31 de outubro de 2025 como data limite de transição da ISO 27001:2013 para a versão 2022.",
+    "explanationEn": "IAF set 31 October 2025 as the transition deadline from ISO 27001:2013 to the 2022 version."
+  },
+  {
+    "questionPt": "Quantas práticas tem a ITIL 4?",
+    "questionEn": "How many practices does ITIL 4 have?",
+    "options": [
+      { "pt": "26 processos", "en": "26 processes" },
+      { "pt": "34 práticas", "en": "34 practices" },
+      { "pt": "5 fases do ciclo de vida", "en": "5 lifecycle stages" },
+      { "pt": "10 domínios", "en": "10 domains" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "ITIL 4 substituiu os 26 processos da v3 por 34 práticas (Geral, Serviço e Técnica). Não existe versão oficial 'ITIL 5'.",
+    "explanationEn": "ITIL 4 replaced v3's 26 processes with 34 practices (General, Service, Technical). There is no official 'ITIL 5'."
+  },
+  {
+    "questionPt": "O que é o SVS na ITIL 4?",
+    "questionEn": "What is the SVS in ITIL 4?",
+    "options": [
+      { "pt": "Service Value System — modelo holístico de criação de valor", "en": "Service Value System — holistic value creation model" },
+      { "pt": "Secure Vault Service", "en": "Secure Vault Service" },
+      { "pt": "Service Validation & Support", "en": "Service Validation & Support" },
+      { "pt": "Standard Versioning System", "en": "Standard Versioning System" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "O Service Value System (SVS) descreve como todos os componentes da organização trabalham juntos para criar valor; inclui a Service Value Chain, princípios orientadores, governance, práticas e melhoria contínua.",
+    "explanationEn": "The Service Value System (SVS) describes how all organizational components work together to create value; it includes the Service Value Chain, guiding principles, governance, practices and continual improvement."
+  },
+  {
+    "questionPt": "Quais são as 4 dimensões da ITIL 4?",
+    "questionEn": "What are the 4 dimensions of ITIL 4?",
+    "options": [
+      { "pt": "Pessoas, Processos, Tecnologia, Parceiros", "en": "People, Processes, Technology, Partners" },
+      { "pt": "Organizações e Pessoas; Informação e Tecnologia; Parceiros e Fornecedores; Fluxos de Valor e Processos", "en": "Organizations & People; Information & Technology; Partners & Suppliers; Value Streams & Processes" },
+      { "pt": "Estratégia, Desenho, Transição, Operação", "en": "Strategy, Design, Transition, Operation" },
+      { "pt": "Plan, Do, Check, Act", "en": "Plan, Do, Check, Act" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "As 4 dimensões garantem uma abordagem holística à gestão de serviços e devem ser consideradas em todos os componentes do SVS.",
+    "explanationEn": "The 4 dimensions ensure a holistic approach to service management and must be considered across all SVS components."
+  },
+  {
+    "questionPt": "Qual é a versão atual do COBIT?",
+    "questionEn": "What is the current COBIT version?",
+    "options": [
+      { "pt": "COBIT 5", "en": "COBIT 5" },
+      { "pt": "COBIT 2019", "en": "COBIT 2019" },
+      { "pt": "COBIT 4.1", "en": "COBIT 4.1" },
+      { "pt": "COBIT 7", "en": "COBIT 7" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "COBIT 2019 é a versão atual da ISACA, sucessora do COBIT 5; introduz design factors e focus areas adaptáveis.",
+    "explanationEn": "COBIT 2019 is ISACA's current version, succeeding COBIT 5; it introduces adaptable design factors and focus areas."
+  },
+  {
+    "questionPt": "Quantos objetivos de governance e gestão (governance & management objectives) tem o COBIT 2019?",
+    "questionEn": "How many governance & management objectives does COBIT 2019 have?",
+    "options": [
+      { "pt": "37", "en": "37" },
+      { "pt": "40", "en": "40" },
+      { "pt": "34", "en": "34" },
+      { "pt": "45", "en": "45" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "COBIT 2019 tem 40 objetivos: 5 de Governance (EDM) + 35 de Management (APO, BAI, DSS, MEA).",
+    "explanationEn": "COBIT 2019 has 40 objectives: 5 Governance (EDM) + 35 Management (APO, BAI, DSS, MEA)."
+  },
+  {
+    "questionPt": "Quais são os 5 domínios do COBIT 2019?",
+    "questionEn": "What are the 5 COBIT 2019 domains?",
+    "options": [
+      { "pt": "EDM, APO, BAI, DSS, MEA", "en": "EDM, APO, BAI, DSS, MEA" },
+      { "pt": "Plan, Build, Run, Monitor, Govern", "en": "Plan, Build, Run, Monitor, Govern" },
+      { "pt": "Identify, Protect, Detect, Respond, Recover", "en": "Identify, Protect, Detect, Respond, Recover" },
+      { "pt": "Strategy, Design, Transition, Operation, Improvement", "en": "Strategy, Design, Transition, Operation, Improvement" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "EDM (Evaluate, Direct, Monitor — governance), APO (Align, Plan, Organize), BAI (Build, Acquire, Implement), DSS (Deliver, Service, Support), MEA (Monitor, Evaluate, Assess).",
+    "explanationEn": "EDM (Evaluate, Direct, Monitor — governance), APO (Align, Plan, Organize), BAI (Build, Acquire, Implement), DSS (Deliver, Service, Support), MEA (Monitor, Evaluate, Assess)."
+  },
+  {
+    "questionPt": "O COBIT 2019 introduziu o conceito de 'design factors'. Para que servem?",
+    "questionEn": "COBIT 2019 introduced 'design factors'. What are they for?",
+    "options": [
+      { "pt": "Customizar o sistema de governance ao contexto da organização", "en": "Customize the governance system to the organization's context" },
+      { "pt": "Definir cores do dashboard", "en": "Define dashboard colors" },
+      { "pt": "Substituir os controlos da ISO 27001", "en": "Replace ISO 27001 controls" },
+      { "pt": "Calcular o ROI de IT", "en": "Calculate IT ROI" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Os 11 design factors (estratégia, objetivos, perfil de risco, threat landscape, etc.) permitem adaptar o sistema de governance à realidade específica da organização.",
+    "explanationEn": "The 11 design factors (strategy, goals, risk profile, threat landscape, etc.) allow adapting the governance system to the organization's specific reality."
+  },
+  {
+    "questionPt": "Qual norma é o equivalente europeu/regulatório à ISO 27001 para o setor financeiro?",
+    "questionEn": "Which regulation is the EU equivalent to ISO 27001 for the financial sector?",
+    "options": [
+      { "pt": "NIS2", "en": "NIS2" },
+      { "pt": "DORA — Regulamento (UE) 2022/2554", "en": "DORA — Regulation (EU) 2022/2554" },
+      { "pt": "RGPD", "en": "GDPR" },
+      { "pt": "PSD2", "en": "PSD2" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "DORA (Digital Operational Resilience Act), em vigor desde 17 jan 2025, regula resiliência operacional digital do setor financeiro UE.",
+    "explanationEn": "DORA (Digital Operational Resilience Act), in force since 17 Jan 2025, regulates digital operational resilience for the EU financial sector."
+  },
+  {
+    "questionPt": "Como se relacionam NIST CSF 2.0 e ISO 27001:2022?",
+    "questionEn": "How do NIST CSF 2.0 and ISO 27001:2022 relate?",
+    "options": [
+      { "pt": "São incompatíveis", "en": "They are incompatible" },
+      { "pt": "CSF é framework de outcomes; ISO 27001 é norma certificável de SGSI — complementares e mapeáveis", "en": "CSF is an outcome framework; ISO 27001 is a certifiable ISMS standard — complementary and mappable" },
+      { "pt": "São idênticos", "en": "They are identical" },
+      { "pt": "ISO 27001 substituiu o NIST CSF", "en": "ISO 27001 replaced NIST CSF" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "O NIST CSF 2.0 fornece referências informativas que mapeiam diretamente para os controlos da ISO/IEC 27001:2022 e 27002:2022.",
+    "explanationEn": "NIST CSF 2.0 provides informative references that map directly to ISO/IEC 27001:2022 and 27002:2022 controls."
+  },
+  {
+    "questionPt": "Que controlo NOVO da ISO 27001:2022 aborda especificamente serviços de cloud?",
+    "questionEn": "Which NEW ISO 27001:2022 control specifically addresses cloud services?",
+    "options": [
+      { "pt": "5.23 Information security for use of cloud services", "en": "5.23 Information security for use of cloud services" },
+      { "pt": "8.11 Data masking", "en": "8.11 Data masking" },
+      { "pt": "5.7 Threat intelligence", "en": "5.7 Threat intelligence" },
+      { "pt": "8.28 Secure coding", "en": "8.28 Secure coding" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "O controlo 5.23 (Organizacional) é novo na 2022 e exige processos para aquisição, uso, gestão e cessação de serviços cloud.",
+    "explanationEn": "Control 5.23 (Organizational) is new in 2022 and requires processes for acquisition, use, management and exit of cloud services."
+  },
+  {
+    "questionPt": "Que função do NIST CSF 2.0 cobre supply chain risk management de forma explícita?",
+    "questionEn": "Which NIST CSF 2.0 function explicitly covers supply chain risk management?",
+    "options": [
+      { "pt": "Detect (DE)", "en": "Detect (DE)" },
+      { "pt": "Govern (GV) — categoria GV.SC", "en": "Govern (GV) — category GV.SC" },
+      { "pt": "Recover (RC)", "en": "Recover (RC)" },
+      { "pt": "Respond (RS)", "en": "Respond (RS)" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "No CSF 2.0, a categoria GV.SC (Cybersecurity Supply Chain Risk Management) está sob a função Govern — antes (v1.1) estava em Identify.",
+    "explanationEn": "In CSF 2.0, category GV.SC (Cybersecurity Supply Chain Risk Management) sits under Govern — previously (v1.1) it was under Identify."
+  },
+  {
+    "questionPt": "Quem em Portugal supervisiona a aplicação do RGPD?",
+    "questionEn": "Who supervises GDPR application in Portugal?",
+    "options": [
+      { "pt": "ANACOM", "en": "ANACOM" },
+      { "pt": "CNPD — Comissão Nacional de Proteção de Dados", "en": "CNPD — National Data Protection Commission" },
+      { "pt": "CNCS", "en": "CNCS" },
+      { "pt": "Banco de Portugal", "en": "Bank of Portugal" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "A CNPD é a autoridade de controlo independente em Portugal, responsável pela aplicação do RGPD e da Lei 58/2019.",
+    "explanationEn": "CNPD is Portugal's independent supervisory authority, responsible for enforcing GDPR and Law 58/2019."
+  },
+  {
+    "questionPt": "Quem em Portugal coordena a transposição/supervisão da NIS2?",
+    "questionEn": "Who in Portugal coordinates NIS2 transposition/supervision?",
+    "options": [
+      { "pt": "CNPD", "en": "CNPD" },
+      { "pt": "CNCS — Centro Nacional de Cibersegurança", "en": "CNCS — National Cybersecurity Centre" },
+      { "pt": "GNS", "en": "GNS" },
+      { "pt": "AMA", "en": "AMA" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "O CNCS é a autoridade nacional de cibersegurança e ponto de contacto para a NIS2 em Portugal.",
+    "explanationEn": "CNCS is Portugal's national cybersecurity authority and NIS2 single point of contact."
+  },
+  {
+    "questionPt": "Que princípio do RGPD limita a recolha ao estritamente necessário para a finalidade?",
+    "questionEn": "Which GDPR principle limits collection to what is strictly necessary for the purpose?",
+    "options": [
+      { "pt": "Limitação da finalidade", "en": "Purpose limitation" },
+      { "pt": "Minimização dos dados", "en": "Data minimization" },
+      { "pt": "Exatidão", "en": "Accuracy" },
+      { "pt": "Integridade e confidencialidade", "en": "Integrity and confidentiality" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Art. 5(1)(c) RGPD — princípio da minimização dos dados.",
+    "explanationEn": "GDPR Art. 5(1)(c) — data minimization principle."
+  },
+  {
+    "questionPt": "Qual é o objetivo principal de uma análise comparada NIST CSF 2.0 + ISO 27001:2022 + COBIT 2019 num programa de GRC?",
+    "questionEn": "What is the main goal of a combined NIST CSF 2.0 + ISO 27001:2022 + COBIT 2019 analysis in a GRC program?",
+    "options": [
+      { "pt": "Substituir auditorias", "en": "Replace audits" },
+      { "pt": "Integrar governance (COBIT) + gestão de risco/outcomes (CSF) + controlos certificáveis (ISO) num único sistema coerente", "en": "Integrate governance (COBIT) + risk/outcomes (CSF) + certifiable controls (ISO) into one coherent system" },
+      { "pt": "Eliminar a necessidade de DPO", "en": "Remove the need for a DPO" },
+      { "pt": "Reduzir o RGPD", "en": "Reduce GDPR scope" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "COBIT 2019 fornece o sistema de governance, NIST CSF 2.0 os outcomes e tiers, ISO 27001:2022 os controlos certificáveis — juntos cobrem governance, gestão e operação.",
+    "explanationEn": "COBIT 2019 provides the governance system, NIST CSF 2.0 the outcomes/tiers, ISO 27001:2022 the certifiable controls — together they cover governance, management and operations."
+  }
+]
