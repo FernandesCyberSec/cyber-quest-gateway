@@ -189,7 +189,7 @@ const TOOLS: Tool[] = [
     enWhat: "Official ENISA best practices for smart mobility, urban IoT and secure procurement.",
     ptWhy: "Em concursos públicos europeus, citar ENISA dá pontos imediatos.",
     enWhy: "In European public tenders, citing ENISA scores immediate points.",
-    url: "https://www.enisa.europa.eu/topics/critical-information-infrastructures-and-services/smart-infrastructures",
+    url: "https://www.enisa.europa.eu/topics/iot-and-smart-infrastructures",
     tags: ["ENISA", "EU"],
   },
   {
