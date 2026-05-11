@@ -175,6 +175,23 @@ export default function LegislacaoPage() {
           <QuizCard jsonPath="/quiz-data/iso27001.json" titlePt="Quiz ISO 27001" titleEn="ISO 27001 Quiz" sessionSize={40} />
           <QuizCard jsonPath="/quiz-data/rgpd.json" titlePt="Quiz RGPD" titleEn="GDPR Quiz" sessionSize={40} />
           <QuizCard jsonPath="/quiz-data/nist.json" titlePt="Quiz NIST CSF" titleEn="NIST CSF Quiz" sessionSize={40} />
+          <div className="mt-6 p-4 rounded-lg border border-primary/40 bg-primary/5">
+            <h3 className="font-mono text-sm font-semibold text-primary mb-2">
+              {t("🎯 Revisão Final — Normas Atualizadas 2024/2025", "🎯 Final Review — Updated Standards 2024/2025")}
+            </h3>
+            <p className="text-xs text-muted-foreground mb-3">
+              {t(
+                "Quiz consolidado com feedback explicativo: NIST CSF 2.0, NIS2, RGPD, ISO 27001:2022, ITIL 4 e COBIT 2019.",
+                "Consolidated quiz with explanatory feedback: NIST CSF 2.0, NIS2, GDPR, ISO 27001:2022, ITIL 4 and COBIT 2019."
+              )}
+            </p>
+            <QuizCard
+              jsonPath="/quiz-data/revisao-final.json"
+              titlePt="Revisão Final — Normas Atualizadas"
+              titleEn="Final Review — Updated Standards"
+              sessionSize={30}
+            />
+          </div>
           <div className="mt-6 p-4 rounded-lg border border-border bg-card">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo", "Full Quiz")}</h3>
             <p className="text-xs text-muted-foreground mb-3">{t("Perguntas aleatórias de toda a legislação.", "Random questions from all legislation.")}</p>
