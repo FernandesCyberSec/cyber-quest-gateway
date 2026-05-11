@@ -338,13 +338,29 @@ export function StrideQuizCard() {
               · {progress.attempts} {t("tentativas pontuadas", "scored attempts")}
             </span>
           </div>
-          <button
-            onClick={resetProgress}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
-            title={t("Repor progresso", "Reset progress")}
-          >
-            <RotateCcw className="h-3 w-3" />{t("Repor", "Reset")}
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={exportCsv}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              title={t("Exportar estatísticas em CSV", "Export stats as CSV")}
+            >
+              <Download className="h-3 w-3" />CSV
+            </button>
+            <button
+              onClick={exportPdf}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              title={t("Exportar / imprimir como PDF", "Export / print as PDF")}
+            >
+              <FileText className="h-3 w-3" />PDF
+            </button>
+            <button
+              onClick={resetProgress}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              title={t("Repor progresso", "Reset progress")}
+            >
+              <RotateCcw className="h-3 w-3" />{t("Repor", "Reset")}
+            </button>
+          </div>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {DIFFS.map((d) => {
