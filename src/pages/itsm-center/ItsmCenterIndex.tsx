@@ -50,16 +50,16 @@ const CARDS: Card[] = [
   {
     to: "/itsm-center/sla-tools",
     icon: Gauge,
-    tools: ["Uptime", "MTTR", "Error Budget", "Penalty"],
-    pt: { title: "Ferramentas de SLA", metrics: "10 utilitários · ITIL 5 SLM · ISO 20000 cl.8.3.3", desc: "Calculadoras interativas para uptime/downtime, créditos, MTTR/MTBF, error budget e geração de relatórios SLA." },
-    en: { title: "SLA Tools",            metrics: "10 utilities · ITIL 5 SLM · ISO 20000 cl.8.3.3", desc: "Interactive calculators for uptime/downtime, credits, MTTR/MTBF, error budget and SLA report generation." },
+    tools: ["NIS2 24/72h", "CVSS→SLA", "MTTD/MTTR", "RTO/RPO"],
+    pt: { title: "SLA — Cibersegurança", metrics: "10 utilitários · SOC · IR · NIS2", desc: "Janelas NIS2 24h/72h/1mês, IR por severidade, prazos por CVSS, takedown phishing, MTTD/MTTC/MTTR e RTO/RPO de ransomware." },
+    en: { title: "SLA — Cybersecurity",   metrics: "10 utilities · SOC · IR · NIS2",   desc: "NIS2 24h/72h/1m windows, IR by severity, CVSS deadlines, phishing takedown, MTTD/MTTC/MTTR and ransomware RTO/RPO." },
   },
   {
     to: "/itsm-center/kpi-tools",
     icon: BarChart3,
-    tools: ["FCR", "CSAT", "NPS", "Change SR", "Scoreboard"],
-    pt: { title: "Ferramentas de KPI", metrics: "10 indicadores · CSI · Service Desk", desc: "Calculadoras e mini-dashboards para FCR, CSAT, NPS, ageing, change success, reopen, custo e scoreboard global." },
-    en: { title: "KPI Tools",            metrics: "10 indicators · CSI · Service Desk", desc: "Calculators and mini-dashboards for FCR, CSAT, NPS, ageing, change success, reopen, cost and overall scoreboard." },
+    tools: ["MTTD", "MTTR", "FPR", "ATT&CK", "Phishing"],
+    pt: { title: "KPI — Cibersegurança", metrics: "10 indicadores · SOC · VM · Awareness", desc: "MTTD, MTTR, False Positive Rate, alert/incident, patch coverage, vuln aging CVSS, phishing click/report e ATT&CK coverage." },
+    en: { title: "KPI — Cybersecurity",   metrics: "10 indicators · SOC · VM · Awareness", desc: "MTTD, MTTR, False Positive Rate, alert/incident, patch coverage, CVSS vuln aging, phishing click/report and ATT&CK coverage." },
   },
   {
     to: "/itsm-center/quizzes",
