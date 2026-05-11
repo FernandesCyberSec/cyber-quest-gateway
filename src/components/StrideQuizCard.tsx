@@ -315,6 +315,15 @@ export function StrideQuizCard() {
     w.document.open(); w.document.write(html); w.document.close();
   };
 
+  if (loading) {
+    return (
+      <div className="rounded-xl border border-border/50 bg-card p-8 flex items-center justify-center gap-3">
+        <Loader2 className="h-5 w-5 animate-spin text-primary" />
+        <span className="text-muted-foreground text-sm">{t("A carregar perguntas…", "Loading questions…")}</span>
+      </div>
+    );
+  }
+
   const wrongAnswers = answers.filter((a) => !a.correct);
 
   return (
