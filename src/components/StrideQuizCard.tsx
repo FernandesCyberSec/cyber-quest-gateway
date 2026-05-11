@@ -251,14 +251,69 @@ export function StrideQuizCard() {
     saveProgress(fresh);
   };
 
-  if (loading) {
-    return (
-      <div className="rounded-xl border border-border/50 bg-card p-8 flex items-center justify-center gap-3">
-        <Loader2 className="h-5 w-5 animate-spin text-primary" />
-        <span className="text-muted-foreground text-sm">{t("A carregar perguntas…", "Loading questions…")}</span>
-      </div>
-    );
-  }
+  const restudyMistakes = useCallback(() => {
+    const wrongs = answers.filter((a) => !a.correct).map((a) => a.q);
+    if (wrongs.length === 0) return;
+    setSession(shuffle(wrongs));
+    setSessionSize(wrongs.length);
+    setCurrent(0);
+    setSelected(null);
+    setScore(0);
+    setAnswers([]);
+    setFinished(false);
+    setReviewing(false);
+    startedAtRef.current = Date.now();
+    questionStartedAtRef.current = Date.now();
+    setElapsedMs(0);
+    setQElapsedMs(0);
+    setFinalMs(0);
+  }, [answers]);
+
+  const exportCsv = () => {
+    const rows: string[][] = [
+      ["Difficulty", "Best %", "Best time", "Avg time", "Attempts"],
+    ];
+    (["all", "easy", "medium", "hard"] as const).forEach((k) => {
+      const s = progress.byDifficulty[k] ?? emptyStats();
+      rows.push([k, `${s.best}`, fmtTime(s.bestTimeMs), fmtTime(s.avgTimeMs), `${s.attempts}`]);
+    });
+    rows.push([]);
+    rows.push(["Total scored attempts", `${progress.attempts}`]);
+    rows.push(["Best overall %", `${progress.bestPctOverall}`]);
+    const csv = rows.map((r) => r.map((c) => `"${(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `stride-stats-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const exportPdf = () => {
+    const rowsHtml = (["all", "easy", "medium", "hard"] as const).map((k) => {
+      const s = progress.byDifficulty[k] ?? emptyStats();
+      return `<tr><td>${k}</td><td>${s.best}%</td><td>${fmtTime(s.bestTimeMs)}</td><td>${fmtTime(s.avgTimeMs)}</td><td>${s.attempts}</td></tr>`;
+    }).join("");
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>STRIDE Quiz Stats</title>
+      <style>
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;color:#0f172a;padding:32px;}
+        h1{font-size:20px;margin:0 0 4px;}h2{font-size:13px;color:#64748b;font-weight:500;margin:0 0 24px;}
+        table{border-collapse:collapse;width:100%;font-size:13px;}
+        th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;}
+        th{background:#f1f5f9;text-transform:uppercase;font-size:11px;letter-spacing:.05em;}
+        .meta{margin-top:18px;font-size:12px;color:#475569;}
+      </style></head><body>
+      <h1>STRIDE Quiz — Estatísticas / Stats</h1>
+      <h2>${new Date().toLocaleString()}</h2>
+      <table><thead><tr><th>Dificuldade</th><th>Melhor %</th><th>Melhor tempo</th><th>Tempo médio</th><th>Tentativas</th></tr></thead>
+      <tbody>${rowsHtml}</tbody></table>
+      <p class="meta">Total de tentativas pontuadas: <b>${progress.attempts}</b> · Melhor % global: <b>${progress.bestPctOverall}%</b></p>
+      <script>window.onload=()=>{setTimeout(()=>window.print(),200);}</script>
+      </body></html>`;
+    const w = window.open("", "_blank");
+    if (!w) return;
+    w.document.open(); w.document.write(html); w.document.close();
+  };
 
   const wrongAnswers = answers.filter((a) => !a.correct);
 
