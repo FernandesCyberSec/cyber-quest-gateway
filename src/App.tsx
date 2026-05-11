@@ -162,6 +162,7 @@ const ArsenalPentestPage = lazy(() => import("./pages/portfolio/ArsenalPentestPa
 const ArsenalLogsPage = lazy(() => import("./pages/portfolio/ArsenalLogsPage"));
 const CveLabPage = lazy(() => import("./pages/portfolio/CveLabPage"));
 const JuniorEdgePage = lazy(() => import("./pages/portfolio/JuniorEdgePage"));
+const SmartCitiesPage = lazy(() => import("./pages/portfolio/SmartCitiesPage"));
 const RedirectNotice = lazy(() => import("./shared/components/RedirectNotice"));
 
 /* SecOps advanced */
@@ -271,6 +272,7 @@ const App = () => (
                   <Route path="/kordelio" element={<KordelioPage />} />
                   <Route path="/portfolio" element={<PortfolioIndex />} />
                   <Route path="/portfolio/junior-edge" element={<JuniorEdgePage />} />
+                  <Route path="/portfolio/smart-cities" element={<SmartCitiesPage />} />
                   <Route path="/portfolio/edr/dashboard" element={<EdrDashboardPage />} />
                   <Route path="/portfolio/edr/workflow" element={<EdrWorkflowPage />} />
                   <Route path="/portfolio/edr/threats" element={<EdrThreatsPage />} />

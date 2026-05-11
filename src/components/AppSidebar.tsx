@@ -1,4 +1,4 @@
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase, Building2 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
@@ -26,6 +26,7 @@ export function AppSidebar() {
     { title: t("Início", "Home", "Accueil"), url: "/", icon: Home, end: true },
     { title: "SecOps", url: "/portfolio", icon: ShieldCheck, end: true },
     { title: t("Junior Edge", "Junior Edge"), url: "/portfolio/junior-edge", icon: Briefcase },
+    { title: t("Smart Cities", "Smart Cities"), url: "/portfolio/smart-cities", icon: Building2 },
     { title: "SOC Dashboard", url: "/soc", icon: Activity },
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },
     { title: "OSINT", url: "/osint-center", icon: Search },
