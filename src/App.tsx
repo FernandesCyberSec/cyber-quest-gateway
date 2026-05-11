@@ -161,6 +161,7 @@ const PortHardeningPage = lazy(() => import("./pages/portfolio/PortHardeningPage
 const ArsenalPentestPage = lazy(() => import("./pages/portfolio/ArsenalPentestPage"));
 const ArsenalLogsPage = lazy(() => import("./pages/portfolio/ArsenalLogsPage"));
 const CveLabPage = lazy(() => import("./pages/portfolio/CveLabPage"));
+const JuniorEdgePage = lazy(() => import("./pages/portfolio/JuniorEdgePage"));
 const RedirectNotice = lazy(() => import("./shared/components/RedirectNotice"));
 
 /* SecOps advanced */
