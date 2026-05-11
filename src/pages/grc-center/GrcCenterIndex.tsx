@@ -69,6 +69,24 @@ const CARDS: Card[] = [
     pt: { title: "Compliance Checker", metrics: "Maturidade ISO 27001: 67%", desc: "Checklist de controlos com gap analysis automático." },
     en: { title: "Compliance Checker", metrics: "ISO 27001 maturity: 67%",   desc: "Controls checklist with automatic gap analysis." },
   },
+  {
+    to: "/grc-center/threat-modeling", icon: ShieldAlert, chart: "stride",
+    tools: ["STRIDE", "PASTA", "MITRE ATT&CK"],
+    pt: { title: "Threat Modeling (STRIDE)", metrics: "6 categorias · DFD · shift-left design", desc: "Modelação de ameaças por interação com mapeamento a TTPs." },
+    en: { title: "Threat Modeling (STRIDE)", metrics: "6 categories · DFD · shift-left design", desc: "Per-interaction threat modeling mapped to TTPs." },
+  },
+  {
+    to: "/grc-center/phishing", icon: Mail, chart: "phishing",
+    tools: ["NIS2 21(2)(g)", "ISO 27001 A.6.3"],
+    pt: { title: "Phishing Simulator", metrics: "Click <10% · Report >40% · Dwell <5min", desc: "Programa em 5 fases com just-in-time training e KPIs executivos." },
+    en: { title: "Phishing Simulator", metrics: "Click <10% · Report >40% · Dwell <5min", desc: "5-phase program with just-in-time training and executive KPIs." },
+  },
+  {
+    to: "/grc-center/tprm", icon: Network, chart: "tprm",
+    tools: ["NIS2 21(2)(d)", "ISO 27001 A.5.19-A.5.22", "DORA Cap. V"],
+    pt: { title: "TPRM Center (Vendor Risk)", metrics: "Tier 1-4 · Registry of information · 4-eyes offboarding", desc: "Ciclo de vida de fornecedores com tiering, due diligence e monitorização contínua." },
+    en: { title: "TPRM Center (Vendor Risk)", metrics: "Tier 1-4 · Register of information · 4-eyes offboarding", desc: "Vendor lifecycle with tiering, due diligence and continuous monitoring." },
+  },
 ];
 
 const STATS = [
