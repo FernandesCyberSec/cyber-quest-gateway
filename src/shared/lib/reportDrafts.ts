@@ -117,7 +117,16 @@ export type ReportTemplate =
   | "itsm_change_rfc"
   | "itsm_sla_report"
   | "itsm_service_catalogue"
-  | "itsm_cmdb_audit";
+  | "itsm_cmdb_audit"
+  // Smart Cities
+  | "smartcity_iot_inventory"
+  | "smartcity_mqtt_audit"
+  | "smartcity_lorawan_keys"
+  | "smartcity_cctv_dpia"
+  | "smartcity_traffic_ot_pentest"
+  | "smartcity_ev_charging_audit"
+  | "smartcity_water_scada_segmentation"
+  | "smartcity_air_quality_data_integrity";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
