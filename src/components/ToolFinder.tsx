@@ -142,7 +142,7 @@ export function ToolFinder() {
           ))}
         </ul>
       )}
-      {open && q.trim() && results.length === 0 && (
+      {open && q.trim().length >= 3 && results.length === 0 && (
         <div className="absolute z-30 mt-1 w-full rounded-xl border border-border/60 bg-popover shadow-lg px-3 py-2 text-sm text-muted-foreground">
           {t("Sem resultados.", "No results.", "Aucun résultat.")}
         </div>
