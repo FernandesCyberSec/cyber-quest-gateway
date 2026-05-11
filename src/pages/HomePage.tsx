@@ -22,9 +22,9 @@ export default function HomePage() {
       <div className="relative mb-12 md:mb-16" style={{ minHeight: 200 }}>
         <div className="relative flex items-center gap-6 flex-wrap">
           <picture>
-            <source srcSet="/cyberprostudent-logo-v2.webp" type="image/webp" />
+            <source srcSet="/cyberprostudent-logo-v3.webp" type="image/webp" />
             <img
-              src="/cyberprostudent-logo-v2.png"
+              src="/cyberprostudent-logo-v3.png"
               alt="CyberPro Student logo"
               width={160}
               height={160}
