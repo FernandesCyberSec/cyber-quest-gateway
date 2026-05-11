@@ -1,17 +1,392 @@
 [
-  { "questionPt": "Qual técnica MITRE ATT&CK corresponde a Spoofing por email malicioso?", "questionEn": "Which MITRE ATT&CK technique maps to Spoofing via malicious email?", "options": [{"pt":"T1190 — Exploit Public-Facing Application","en":"T1190 — Exploit Public-Facing Application"},{"pt":"T1566 — Phishing","en":"T1566 — Phishing"},{"pt":"T1486 — Data Encrypted for Impact","en":"T1486 — Data Encrypted for Impact"},{"pt":"T1068 — Exploitation for Privilege Escalation","en":"T1068 — Exploitation for Privilege Escalation"}], "correctIndex": 1, "explanationPt": "T1566 (Phishing) é a técnica clássica de Spoofing — viola Autenticidade. Mitiga com MFA, DMARC/SPF/DKIM e awareness.", "explanationEn": "T1566 (Phishing) is the classic Spoofing technique — violates Authenticity. Mitigate with MFA, DMARC/SPF/DKIM and awareness." },
-  { "questionPt": "T1078 (Valid Accounts) cai em que categoria STRIDE?", "questionEn": "T1078 (Valid Accounts) falls under which STRIDE category?", "options": [{"pt":"Spoofing","en":"Spoofing"},{"pt":"Tampering","en":"Tampering"},{"pt":"Repudiation","en":"Repudiation"},{"pt":"DoS","en":"DoS"}], "correctIndex": 0, "explanationPt": "Usar credenciais válidas roubadas para fingir-se de utilizador legítimo é Spoofing (Autenticidade).", "explanationEn": "Using stolen valid credentials to impersonate a legitimate user is Spoofing (Authenticity)." },
-  { "questionPt": "Qual técnica representa Tampering em apps web?", "questionEn": "Which technique represents Tampering in web apps?", "options": [{"pt":"T1190 — Exploit Public-Facing Application (ex.: SQLi)","en":"T1190 — Exploit Public-Facing Application (e.g., SQLi)"},{"pt":"T1498 — Network DoS","en":"T1498 — Network DoS"},{"pt":"T1530 — Data from Cloud Storage","en":"T1530 — Data from Cloud Storage"},{"pt":"T1566 — Phishing","en":"T1566 — Phishing"}], "correctIndex": 0, "explanationPt": "T1190 cobre exploração de inputs (SQLi, XXE, deserialização) que modificam dados/comportamento → Tampering (Integridade).", "explanationEn": "T1190 covers input exploitation (SQLi, XXE, deserialization) that alters data/behavior → Tampering (Integrity)." },
-  { "questionPt": "T1565 (Data Manipulation) viola que propriedade?", "questionEn": "T1565 (Data Manipulation) violates which property?", "options": [{"pt":"Confidencialidade","en":"Confidentiality"},{"pt":"Integridade","en":"Integrity"},{"pt":"Disponibilidade","en":"Availability"},{"pt":"Autenticidade","en":"Authenticity"}], "correctIndex": 1, "explanationPt": "Data Manipulation é Tampering — altera dados em trânsito, em uso ou em repouso. Mitiga com hashes, code signing e TLS.", "explanationEn": "Data Manipulation is Tampering — alters data in transit, in use or at rest. Mitigate with hashes, code signing and TLS." },
-  { "questionPt": "Apagar logs de Windows para esconder atividade — qual ID e categoria STRIDE?", "questionEn": "Clearing Windows logs to hide activity — which ID and STRIDE category?", "options": [{"pt":"T1070.001 — Repudiation","en":"T1070.001 — Repudiation"},{"pt":"T1070.001 — Tampering","en":"T1070.001 — Tampering"},{"pt":"T1486 — Repudiation","en":"T1486 — Repudiation"},{"pt":"T1078 — Repudiation","en":"T1078 — Repudiation"}], "correctIndex": 0, "explanationPt": "T1070.001 (Clear Windows Event Logs) é Repudiation — quebra Não-Repúdio. Mitiga com logs assinados e WORM storage centralizado.", "explanationEn": "T1070.001 (Clear Windows Event Logs) is Repudiation — breaks Non-Repudiation. Mitigate with signed logs and centralized WORM storage." },
-  { "questionPt": "Que técnica desativa o registo de eventos no Windows?", "questionEn": "Which technique disables Windows event logging?", "options": [{"pt":"T1562.002 — Disable Windows Event Logging","en":"T1562.002 — Disable Windows Event Logging"},{"pt":"T1499 — Endpoint DoS","en":"T1499 — Endpoint DoS"},{"pt":"T1098 — Account Manipulation","en":"T1098 — Account Manipulation"},{"pt":"T1213 — Data from Information Repositories","en":"T1213 — Data from Information Repositories"}], "correctIndex": 0, "explanationPt": "T1562.002 cai em Repudiation: sem logs, o atacante pode negar ações. Detete via auditoria do próprio canal de logs (log-of-log).", "explanationEn": "T1562.002 falls under Repudiation: without logs, the attacker can deny actions. Detect via audit of the logging pipeline itself (log-of-log)." },
-  { "questionPt": "Bucket S3 público exposto mapeia para que técnica?", "questionEn": "An exposed public S3 bucket maps to which technique?", "options": [{"pt":"T1530 — Data from Cloud Storage","en":"T1530 — Data from Cloud Storage"},{"pt":"T1566 — Phishing","en":"T1566 — Phishing"},{"pt":"T1485 — Data Destruction","en":"T1485 — Data Destruction"},{"pt":"T1134 — Access Token Manipulation","en":"T1134 — Access Token Manipulation"}], "correctIndex": 0, "explanationPt": "T1530 — Information Disclosure (Confidencialidade). Mitiga com IAM least-privilege, bucket policies, encryption-at-rest e DLP.", "explanationEn": "T1530 — Information Disclosure (Confidentiality). Mitigate with least-privilege IAM, bucket policies, encryption-at-rest and DLP." },
-  { "questionPt": "T1552 (Unsecured Credentials) é categorizado como…", "questionEn": "T1552 (Unsecured Credentials) is categorized as…", "options": [{"pt":"DoS","en":"DoS"},{"pt":"Information Disclosure","en":"Information Disclosure"},{"pt":"Repudiation","en":"Repudiation"},{"pt":"Tampering","en":"Tampering"}], "correctIndex": 1, "explanationPt": "Credenciais em código, ficheiros .env ou histórico de bash → Information Disclosure. Mitiga com secrets vault (HashiCorp Vault, AWS Secrets Manager).", "explanationEn": "Credentials in code, .env files or bash history → Information Disclosure. Mitigate with secrets vaults (HashiCorp Vault, AWS Secrets Manager)." },
-  { "questionPt": "T1498 (Network DoS) e T1499 (Endpoint DoS) violam…", "questionEn": "T1498 (Network DoS) and T1499 (Endpoint DoS) violate…", "options": [{"pt":"Disponibilidade","en":"Availability"},{"pt":"Integridade","en":"Integrity"},{"pt":"Autenticidade","en":"Authenticity"},{"pt":"Não-Repúdio","en":"Non-Repudiation"}], "correctIndex": 0, "explanationPt": "Ambas são DoS no STRIDE. Mitiga com rate limiting, WAF, anti-DDoS (CDN/scrubbing) e autoscaling.", "explanationEn": "Both are DoS in STRIDE. Mitigate with rate limiting, WAF, anti-DDoS (CDN/scrubbing) and autoscaling." },
-  { "questionPt": "Ransomware (T1486 — Data Encrypted for Impact) classifica-se primeiro como…", "questionEn": "Ransomware (T1486 — Data Encrypted for Impact) is primarily classified as…", "options": [{"pt":"Information Disclosure","en":"Information Disclosure"},{"pt":"Denial of Service (impacto na Disponibilidade)","en":"Denial of Service (Availability impact)"},{"pt":"Spoofing","en":"Spoofing"},{"pt":"Repudiation","en":"Repudiation"}], "correctIndex": 1, "explanationPt": "T1486 e T1485 (Data Destruction) entram na categoria DoS do STRIDE — negam acesso/uso dos dados. Mitiga com backups offline imutáveis e EDR.", "explanationEn": "T1486 and T1485 (Data Destruction) fall in STRIDE's DoS category — they deny access/use of data. Mitigate with immutable offline backups and EDR." },
-  { "questionPt": "T1068 (Exploitation for Privilege Escalation) corresponde a…", "questionEn": "T1068 (Exploitation for Privilege Escalation) corresponds to…", "options": [{"pt":"Elevation of Privilege","en":"Elevation of Privilege"},{"pt":"Tampering","en":"Tampering"},{"pt":"Spoofing","en":"Spoofing"},{"pt":"Information Disclosure","en":"Information Disclosure"}], "correctIndex": 0, "explanationPt": "T1068 explora vulnerabilidades para ganhar privilégios → EoP. Mitiga com least privilege, patching, kernel hardening e sandboxing.", "explanationEn": "T1068 exploits vulnerabilities to gain privileges → EoP. Mitigate with least privilege, patching, kernel hardening and sandboxing." },
-  { "questionPt": "T1548 (Abuse Elevation Control Mechanism) inclui…", "questionEn": "T1548 (Abuse Elevation Control Mechanism) includes…", "options": [{"pt":"Phishing por SMS","en":"SMS phishing"},{"pt":"Bypass de UAC, sudo abuse, setuid","en":"UAC bypass, sudo abuse, setuid"},{"pt":"DDoS volumétrico","en":"Volumetric DDoS"},{"pt":"Exfiltração via DNS","en":"DNS exfiltration"}], "correctIndex": 1, "explanationPt": "Cobre técnicas que abusam de mecanismos legítimos de elevação → STRIDE: Elevation of Privilege.", "explanationEn": "Covers techniques abusing legitimate elevation mechanisms → STRIDE: Elevation of Privilege." },
-  { "questionPt": "T1557 (Adversary-in-the-Middle) pode classificar-se como…", "questionEn": "T1557 (Adversary-in-the-Middle) can be classified as…", "options": [{"pt":"Apenas Information Disclosure","en":"Only Information Disclosure"},{"pt":"Spoofing e Tampering simultaneamente","en":"Spoofing and Tampering simultaneously"},{"pt":"Apenas DoS","en":"Only DoS"},{"pt":"Apenas Repudiation","en":"Only Repudiation"}], "correctIndex": 1, "explanationPt": "AiTM (LLMNR/NBT-NS poisoning, ARP spoofing, evilginx) intercepta sessões → Spoofing (Autenticidade) e Tampering (Integridade). Mitiga com TLS mútuo, HSTS, FIDO2.", "explanationEn": "AiTM (LLMNR/NBT-NS poisoning, ARP spoofing, evilginx) intercepts sessions → Spoofing (Authenticity) and Tampering (Integrity). Mitigate with mutual TLS, HSTS, FIDO2." },
-  { "questionPt": "Supply chain compromise (T1195) corresponde a que letra STRIDE?", "questionEn": "Supply chain compromise (T1195) corresponds to which STRIDE letter?", "options": [{"pt":"S — Spoofing","en":"S — Spoofing"},{"pt":"T — Tampering","en":"T — Tampering"},{"pt":"D — DoS","en":"D — DoS"},{"pt":"E — EoP","en":"E — EoP"}], "correctIndex": 1, "explanationPt": "T1195 introduz código malicioso na pipeline ou em dependências → Tampering. Mitiga com SBOM, code signing, SLSA e dependency scanning.", "explanationEn": "T1195 injects malicious code into the pipeline or dependencies → Tampering. Mitigate with SBOM, code signing, SLSA and dependency scanning." },
-  { "questionPt": "Boa prática ao mapear STRIDE → ATT&CK num threat model:", "questionEn": "Best practice when mapping STRIDE → ATT&CK in a threat model:", "options": [{"pt":"Atribuir 1 técnica por categoria sempre","en":"Assign 1 technique per category always"},{"pt":"Listar várias técnicas relevantes por interação e priorizar com DREAD/risk matrix","en":"List several relevant techniques per interaction and prioritize with DREAD/risk matrix"},{"pt":"Ignorar ATT&CK em design","en":"Ignore ATT&CK in design"},{"pt":"Usar apenas tactics, nunca techniques","en":"Use only tactics, never techniques"}], "correctIndex": 1, "explanationPt": "ATT&CK enriquece o STRIDE com TTPs concretos — múltiplas técnicas por interação e priorização por risco/impacto produzem o melhor backlog de mitigações.", "explanationEn": "ATT&CK enriches STRIDE with concrete TTPs — multiple techniques per interaction plus risk/impact prioritization produce the best mitigation backlog." }
+  {
+    "questionPt": "Qual técnica MITRE ATT&CK corresponde a Spoofing por email malicioso?",
+    "questionEn": "Which MITRE ATT&CK technique maps to Spoofing via malicious email?",
+    "options": [
+      {
+        "pt": "T1190 — Exploit Public-Facing Application",
+        "en": "T1190 — Exploit Public-Facing Application"
+      },
+      {
+        "pt": "T1566 — Phishing",
+        "en": "T1566 — Phishing"
+      },
+      {
+        "pt": "T1486 — Data Encrypted for Impact",
+        "en": "T1486 — Data Encrypted for Impact"
+      },
+      {
+        "pt": "T1068 — Exploitation for Privilege Escalation",
+        "en": "T1068 — Exploitation for Privilege Escalation"
+      }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "T1566 (Phishing) é a técnica clássica de Spoofing — viola Autenticidade. Mitiga com MFA, DMARC/SPF/DKIM e awareness.",
+    "explanationEn": "T1566 (Phishing) is the classic Spoofing technique — violates Authenticity. Mitigate with MFA, DMARC/SPF/DKIM and awareness.",
+    "difficulty": "easy"
+  },
+  {
+    "questionPt": "T1078 (Valid Accounts) cai em que categoria STRIDE?",
+    "questionEn": "T1078 (Valid Accounts) falls under which STRIDE category?",
+    "options": [
+      {
+        "pt": "Spoofing",
+        "en": "Spoofing"
+      },
+      {
+        "pt": "Tampering",
+        "en": "Tampering"
+      },
+      {
+        "pt": "Repudiation",
+        "en": "Repudiation"
+      },
+      {
+        "pt": "DoS",
+        "en": "DoS"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Usar credenciais válidas roubadas para fingir-se de utilizador legítimo é Spoofing (Autenticidade).",
+    "explanationEn": "Using stolen valid credentials to impersonate a legitimate user is Spoofing (Authenticity).",
+    "difficulty": "easy"
+  },
+  {
+    "questionPt": "Qual técnica representa Tampering em apps web?",
+    "questionEn": "Which technique represents Tampering in web apps?",
+    "options": [
+      {
+        "pt": "T1190 — Exploit Public-Facing Application (ex.: SQLi)",
+        "en": "T1190 — Exploit Public-Facing Application (e.g., SQLi)"
+      },
+      {
+        "pt": "T1498 — Network DoS",
+        "en": "T1498 — Network DoS"
+      },
+      {
+        "pt": "T1530 — Data from Cloud Storage",
+        "en": "T1530 — Data from Cloud Storage"
+      },
+      {
+        "pt": "T1566 — Phishing",
+        "en": "T1566 — Phishing"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "T1190 cobre exploração de inputs (SQLi, XXE, deserialização) que modificam dados/comportamento → Tampering (Integridade).",
+    "explanationEn": "T1190 covers input exploitation (SQLi, XXE, deserialization) that alters data/behavior → Tampering (Integrity).",
+    "difficulty": "easy"
+  },
+  {
+    "questionPt": "T1565 (Data Manipulation) viola que propriedade?",
+    "questionEn": "T1565 (Data Manipulation) violates which property?",
+    "options": [
+      {
+        "pt": "Confidencialidade",
+        "en": "Confidentiality"
+      },
+      {
+        "pt": "Integridade",
+        "en": "Integrity"
+      },
+      {
+        "pt": "Disponibilidade",
+        "en": "Availability"
+      },
+      {
+        "pt": "Autenticidade",
+        "en": "Authenticity"
+      }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Data Manipulation é Tampering — altera dados em trânsito, em uso ou em repouso. Mitiga com hashes, code signing e TLS.",
+    "explanationEn": "Data Manipulation is Tampering — alters data in transit, in use or at rest. Mitigate with hashes, code signing and TLS.",
+    "difficulty": "easy"
+  },
+  {
+    "questionPt": "Apagar logs de Windows para esconder atividade — qual ID e categoria STRIDE?",
+    "questionEn": "Clearing Windows logs to hide activity — which ID and STRIDE category?",
+    "options": [
+      {
+        "pt": "T1070.001 — Repudiation",
+        "en": "T1070.001 — Repudiation"
+      },
+      {
+        "pt": "T1070.001 — Tampering",
+        "en": "T1070.001 — Tampering"
+      },
+      {
+        "pt": "T1486 — Repudiation",
+        "en": "T1486 — Repudiation"
+      },
+      {
+        "pt": "T1078 — Repudiation",
+        "en": "T1078 — Repudiation"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "T1070.001 (Clear Windows Event Logs) é Repudiation — quebra Não-Repúdio. Mitiga com logs assinados e WORM storage centralizado.",
+    "explanationEn": "T1070.001 (Clear Windows Event Logs) is Repudiation — breaks Non-Repudiation. Mitigate with signed logs and centralized WORM storage.",
+    "difficulty": "medium"
+  },
+  {
+    "questionPt": "Que técnica desativa o registo de eventos no Windows?",
+    "questionEn": "Which technique disables Windows event logging?",
+    "options": [
+      {
+        "pt": "T1562.002 — Disable Windows Event Logging",
+        "en": "T1562.002 — Disable Windows Event Logging"
+      },
+      {
+        "pt": "T1499 — Endpoint DoS",
+        "en": "T1499 — Endpoint DoS"
+      },
+      {
+        "pt": "T1098 — Account Manipulation",
+        "en": "T1098 — Account Manipulation"
+      },
+      {
+        "pt": "T1213 — Data from Information Repositories",
+        "en": "T1213 — Data from Information Repositories"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "T1562.002 cai em Repudiation: sem logs, o atacante pode negar ações. Detete via auditoria do próprio canal de logs (log-of-log).",
+    "explanationEn": "T1562.002 falls under Repudiation: without logs, the attacker can deny actions. Detect via audit of the logging pipeline itself (log-of-log).",
+    "difficulty": "medium"
+  },
+  {
+    "questionPt": "Bucket S3 público exposto mapeia para que técnica?",
+    "questionEn": "An exposed public S3 bucket maps to which technique?",
+    "options": [
+      {
+        "pt": "T1530 — Data from Cloud Storage",
+        "en": "T1530 — Data from Cloud Storage"
+      },
+      {
+        "pt": "T1566 — Phishing",
+        "en": "T1566 — Phishing"
+      },
+      {
+        "pt": "T1485 — Data Destruction",
+        "en": "T1485 — Data Destruction"
+      },
+      {
+        "pt": "T1134 — Access Token Manipulation",
+        "en": "T1134 — Access Token Manipulation"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "T1530 — Information Disclosure (Confidencialidade). Mitiga com IAM least-privilege, bucket policies, encryption-at-rest e DLP.",
+    "explanationEn": "T1530 — Information Disclosure (Confidentiality). Mitigate with least-privilege IAM, bucket policies, encryption-at-rest and DLP.",
+    "difficulty": "easy"
+  },
+  {
+    "questionPt": "T1552 (Unsecured Credentials) é categorizado como…",
+    "questionEn": "T1552 (Unsecured Credentials) is categorized as…",
+    "options": [
+      {
+        "pt": "DoS",
+        "en": "DoS"
+      },
+      {
+        "pt": "Information Disclosure",
+        "en": "Information Disclosure"
+      },
+      {
+        "pt": "Repudiation",
+        "en": "Repudiation"
+      },
+      {
+        "pt": "Tampering",
+        "en": "Tampering"
+      }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Credenciais em código, ficheiros .env ou histórico de bash → Information Disclosure. Mitiga com secrets vault (HashiCorp Vault, AWS Secrets Manager).",
+    "explanationEn": "Credentials in code, .env files or bash history → Information Disclosure. Mitigate with secrets vaults (HashiCorp Vault, AWS Secrets Manager).",
+    "difficulty": "medium"
+  },
+  {
+    "questionPt": "T1498 (Network DoS) e T1499 (Endpoint DoS) violam…",
+    "questionEn": "T1498 (Network DoS) and T1499 (Endpoint DoS) violate…",
+    "options": [
+      {
+        "pt": "Disponibilidade",
+        "en": "Availability"
+      },
+      {
+        "pt": "Integridade",
+        "en": "Integrity"
+      },
+      {
+        "pt": "Autenticidade",
+        "en": "Authenticity"
+      },
+      {
+        "pt": "Não-Repúdio",
+        "en": "Non-Repudiation"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Ambas são DoS no STRIDE. Mitiga com rate limiting, WAF, anti-DDoS (CDN/scrubbing) e autoscaling.",
+    "explanationEn": "Both are DoS in STRIDE. Mitigate with rate limiting, WAF, anti-DDoS (CDN/scrubbing) and autoscaling.",
+    "difficulty": "easy"
+  },
+  {
+    "questionPt": "Ransomware (T1486 — Data Encrypted for Impact) classifica-se primeiro como…",
+    "questionEn": "Ransomware (T1486 — Data Encrypted for Impact) is primarily classified as…",
+    "options": [
+      {
+        "pt": "Information Disclosure",
+        "en": "Information Disclosure"
+      },
+      {
+        "pt": "Denial of Service (impacto na Disponibilidade)",
+        "en": "Denial of Service (Availability impact)"
+      },
+      {
+        "pt": "Spoofing",
+        "en": "Spoofing"
+      },
+      {
+        "pt": "Repudiation",
+        "en": "Repudiation"
+      }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "T1486 e T1485 (Data Destruction) entram na categoria DoS do STRIDE — negam acesso/uso dos dados. Mitiga com backups offline imutáveis e EDR.",
+    "explanationEn": "T1486 and T1485 (Data Destruction) fall in STRIDE's DoS category — they deny access/use of data. Mitigate with immutable offline backups and EDR.",
+    "difficulty": "medium"
+  },
+  {
+    "questionPt": "T1068 (Exploitation for Privilege Escalation) corresponde a…",
+    "questionEn": "T1068 (Exploitation for Privilege Escalation) corresponds to…",
+    "options": [
+      {
+        "pt": "Elevation of Privilege",
+        "en": "Elevation of Privilege"
+      },
+      {
+        "pt": "Tampering",
+        "en": "Tampering"
+      },
+      {
+        "pt": "Spoofing",
+        "en": "Spoofing"
+      },
+      {
+        "pt": "Information Disclosure",
+        "en": "Information Disclosure"
+      }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "T1068 explora vulnerabilidades para ganhar privilégios → EoP. Mitiga com least privilege, patching, kernel hardening e sandboxing.",
+    "explanationEn": "T1068 exploits vulnerabilities to gain privileges → EoP. Mitigate with least privilege, patching, kernel hardening and sandboxing.",
+    "difficulty": "easy"
+  },
+  {
+    "questionPt": "T1548 (Abuse Elevation Control Mechanism) inclui…",
+    "questionEn": "T1548 (Abuse Elevation Control Mechanism) includes…",
+    "options": [
+      {
+        "pt": "Phishing por SMS",
+        "en": "SMS phishing"
+      },
+      {
+        "pt": "Bypass de UAC, sudo abuse, setuid",
+        "en": "UAC bypass, sudo abuse, setuid"
+      },
+      {
+        "pt": "DDoS volumétrico",
+        "en": "Volumetric DDoS"
+      },
+      {
+        "pt": "Exfiltração via DNS",
+        "en": "DNS exfiltration"
+      }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Cobre técnicas que abusam de mecanismos legítimos de elevação → STRIDE: Elevation of Privilege.",
+    "explanationEn": "Covers techniques abusing legitimate elevation mechanisms → STRIDE: Elevation of Privilege.",
+    "difficulty": "medium"
+  },
+  {
+    "questionPt": "T1557 (Adversary-in-the-Middle) pode classificar-se como…",
+    "questionEn": "T1557 (Adversary-in-the-Middle) can be classified as…",
+    "options": [
+      {
+        "pt": "Apenas Information Disclosure",
+        "en": "Only Information Disclosure"
+      },
+      {
+        "pt": "Spoofing e Tampering simultaneamente",
+        "en": "Spoofing and Tampering simultaneously"
+      },
+      {
+        "pt": "Apenas DoS",
+        "en": "Only DoS"
+      },
+      {
+        "pt": "Apenas Repudiation",
+        "en": "Only Repudiation"
+      }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "AiTM (LLMNR/NBT-NS poisoning, ARP spoofing, evilginx) intercepta sessões → Spoofing (Autenticidade) e Tampering (Integridade). Mitiga com TLS mútuo, HSTS, FIDO2.",
+    "explanationEn": "AiTM (LLMNR/NBT-NS poisoning, ARP spoofing, evilginx) intercepts sessions → Spoofing (Authenticity) and Tampering (Integrity). Mitigate with mutual TLS, HSTS, FIDO2.",
+    "difficulty": "hard"
+  },
+  {
+    "questionPt": "Supply chain compromise (T1195) corresponde a que letra STRIDE?",
+    "questionEn": "Supply chain compromise (T1195) corresponds to which STRIDE letter?",
+    "options": [
+      {
+        "pt": "S — Spoofing",
+        "en": "S — Spoofing"
+      },
+      {
+        "pt": "T — Tampering",
+        "en": "T — Tampering"
+      },
+      {
+        "pt": "D — DoS",
+        "en": "D — DoS"
+      },
+      {
+        "pt": "E — EoP",
+        "en": "E — EoP"
+      }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "T1195 introduz código malicioso na pipeline ou em dependências → Tampering. Mitiga com SBOM, code signing, SLSA e dependency scanning.",
+    "explanationEn": "T1195 injects malicious code into the pipeline or dependencies → Tampering. Mitigate with SBOM, code signing, SLSA and dependency scanning.",
+    "difficulty": "hard"
+  },
+  {
+    "questionPt": "Boa prática ao mapear STRIDE → ATT&CK num threat model:",
+    "questionEn": "Best practice when mapping STRIDE → ATT&CK in a threat model:",
+    "options": [
+      {
+        "pt": "Atribuir 1 técnica por categoria sempre",
+        "en": "Assign 1 technique per category always"
+      },
+      {
+        "pt": "Listar várias técnicas relevantes por interação e priorizar com DREAD/risk matrix",
+        "en": "List several relevant techniques per interaction and prioritize with DREAD/risk matrix"
+      },
+      {
+        "pt": "Ignorar ATT&CK em design",
+        "en": "Ignore ATT&CK in design"
+      },
+      {
+        "pt": "Usar apenas tactics, nunca techniques",
+        "en": "Use only tactics, never techniques"
+      }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "ATT&CK enriquece o STRIDE com TTPs concretos — múltiplas técnicas por interação e priorização por risco/impacto produzem o melhor backlog de mitigações.",
+    "explanationEn": "ATT&CK enriches STRIDE with concrete TTPs — multiple techniques per interaction plus risk/impact prioritization produce the best mitigation backlog.",
+    "difficulty": "hard"
+  }
 ]
