@@ -14,9 +14,9 @@ import { Badge } from "@/components/ui/badge";
 import type { LucideIcon } from "lucide-react";
 
 /* =========================================================================
-   Smart Cities — Intern Toolkit (Orientador-Grade)
-   20 ferramentas/funções imprescindíveis para um estagiário CET-5 em
-   projetos de Smart Cities (IoT/OT, redes urbanas, dados, GRC e privacidade).
+   Smart Cities — Intern Toolkit
+   Ferramentas/funções para um estagiário CET-5 em projetos de Smart Cities
+   (IoT/OT, redes urbanas, dados, GRC e privacidade).
    100% educativo, fontes públicas/open-source. Sem PII.
    ========================================================================= */
 
