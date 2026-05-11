@@ -196,6 +196,8 @@ export function StrideQuizCard() {
 
   const handleSelect = (i: number) => {
     if (selected !== null) return;
+    const tMs = Date.now() - questionStartedAtRef.current;
+    setQElapsedMs(tMs);
     setSelected(i);
     const ok = !!q && i === q.correctIndex;
     if (ok && mode === "scored") {
@@ -204,7 +206,7 @@ export function StrideQuizCard() {
     } else if (ok && mode === "training") {
       try { window.dispatchEvent(new CustomEvent("kordelio:correct")); } catch { /* ignore */ }
     }
-    if (q) setAnswers((prev) => [...prev, { q, selected: i, correct: ok }]);
+    if (q) setAnswers((prev) => [...prev, { q, selected: i, correct: ok, timeMs: tMs }]);
   };
 
   const next = () => {
