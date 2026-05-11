@@ -129,6 +129,25 @@ export default function ThreatModelingStridePage() {
                 <p className="text-xs text-muted-foreground"><b>{t("Propriedade violada", "Violated property")}:</b> {pick(s.propPt, s.propEn)}</p>
                 <p className="text-xs text-muted-foreground mt-1"><b>{t("Exemplos", "Examples")}:</b> {pick(s.egPt, s.egEn)}</p>
                 <p className="text-xs text-emerald-400 mt-1"><b>{t("Mitigação", "Mitigation")}:</b> {pick(s.mitPt, s.mitEn)}</p>
+                <div className="mt-3 pt-3 border-t border-border/40">
+                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground/70 font-mono mb-1.5">
+                    {t("MITRE ATT&CK", "MITRE ATT&CK")}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {s.attack.map((a) => (
+                      <a
+                        key={a.id}
+                        href={attackUrl(a.id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={pick(a.namePt, a.nameEn)}
+                        className="inline-flex items-center gap-1 rounded-md border border-cyber-blue/30 bg-cyber-blue/10 px-2 py-0.5 text-[11px] font-mono text-cyber-blue hover:bg-cyber-blue/20 hover:border-cyber-blue/50 transition-colors"
+                      >
+                        {a.id} <ExternalLink className="h-2.5 w-2.5" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </Panel>
             ))}
           </div>
