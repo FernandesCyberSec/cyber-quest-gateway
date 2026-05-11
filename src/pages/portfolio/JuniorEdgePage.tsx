@@ -450,6 +450,7 @@ export default function JuniorEdgePage() {
       <PageHeader
         eyebrow="Junior Edge"
         title={t("Toolkit do Estagiário", "Intern Toolkit")}
+        description=""
       />
 
       <Tabs defaultValue="triage" className="w-full">
