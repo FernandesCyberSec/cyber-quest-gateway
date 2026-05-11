@@ -160,7 +160,7 @@ const TOOLS: Tool[] = [
     enWhat: "CTI platform to correlate OT/Smart City IoCs (CISA ICS-CERT, Dragos, MITRE ATT&CK for ICS).",
     ptWhy: "Mostra ao orientador que o estagiário consome inteligência sectorial, não apenas IT genérica.",
     enWhy: "Shows the mentor the intern consumes sector intel, not just generic IT.",
-    url: "https://www.opencti.io/",
+    url: "https://filigran.io/solutions/open-cti/",
     tags: ["CTI", "ATT&CK ICS"],
   },
   {
