@@ -67,6 +67,14 @@ const CobitGovernanceReportPage = lazy(() => import("./pages/reports/CobitGovern
 const BcpTestReportPage = lazy(() => import("./pages/reports/BcpTestReportPage"));
 const PatchManagementReportPage = lazy(() => import("./pages/reports/PatchManagementReportPage"));
 const AssetInventoryReportPage = lazy(() => import("./pages/reports/AssetInventoryReportPage"));
+const SmartCityIotInventoryReportPage = lazy(() => import("./pages/reports/SmartCityIotInventoryReportPage"));
+const SmartCityMqttAuditReportPage = lazy(() => import("./pages/reports/SmartCityMqttAuditReportPage"));
+const SmartCityLorawanKeysReportPage = lazy(() => import("./pages/reports/SmartCityLorawanKeysReportPage"));
+const SmartCityCctvDpiaReportPage = lazy(() => import("./pages/reports/SmartCityCctvDpiaReportPage"));
+const SmartCityTrafficOtPentestReportPage = lazy(() => import("./pages/reports/SmartCityTrafficOtPentestReportPage"));
+const SmartCityEvChargingAuditReportPage = lazy(() => import("./pages/reports/SmartCityEvChargingAuditReportPage"));
+const SmartCityWaterScadaSegmentationReportPage = lazy(() => import("./pages/reports/SmartCityWaterScadaSegmentationReportPage"));
+const SmartCityAirQualityDataIntegrityReportPage = lazy(() => import("./pages/reports/SmartCityAirQualityDataIntegrityReportPage"));
 const SoarPlaybookReportPage = lazy(() => import("./pages/reports/SoarPlaybookReportPage"));
 const MemoryForensicsReportPage = lazy(() => import("./pages/reports/MemoryForensicsReportPage"));
 const PurpleTeamAtomicReportPage = lazy(() => import("./pages/reports/PurpleTeamAtomicReportPage"));
