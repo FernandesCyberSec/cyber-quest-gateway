@@ -82,7 +82,7 @@ export function ToolFinder() {
 
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
-    if (!term) return [];
+    if (term.length < 3) return [];
     return INDEX.filter((e) => {
       const hay = [e.name, ...(e.aliases ?? [])].join(" ").toLowerCase();
       return hay.includes(term);
