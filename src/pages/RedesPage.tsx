@@ -56,12 +56,12 @@ const microsoftResources = [
 
 export default function RedesPage() {
   const { t } = useLang();
-  const [networkCmds, setNetworkCmds] = useState<Command[]>([]);
+  const [linuxCmds, setLinuxCmds] = useState<Command[]>([]);
+  const [winCmds, setWinCmds] = useState<Command[]>([]);
 
   useEffect(() => {
-    fetch("/commands/network.json")
-      .then((r) => r.json())
-      .then(setNetworkCmds);
+    fetch("/commands/network-linux.json").then((r) => r.json()).then(setLinuxCmds);
+    fetch("/commands/network-windows.json").then((r) => r.json()).then(setWinCmds);
   }, []);
 
   return (
