@@ -25,6 +25,7 @@ export function AppSidebar() {
   const primary = [
     { title: t("Início", "Home", "Accueil"), url: "/", icon: Home, end: true },
     { title: "SecOps", url: "/portfolio", icon: ShieldCheck },
+    { title: t("Junior Edge", "Junior Edge"), url: "/portfolio/junior-edge", icon: Briefcase },
     { title: "SOC Dashboard", url: "/soc", icon: Activity },
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },
     { title: "OSINT", url: "/osint-center", icon: Search },
