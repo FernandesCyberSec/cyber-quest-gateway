@@ -151,7 +151,7 @@ const TOOLS: Tool[] = [
     enWhat: "European standard for Smart City context brokers (ETSI ISG CIM).",
     ptWhy: "Lisboa, Porto, Santander e Valencia usam FIWARE — falar NGSI-LD impressiona qualquer orientador.",
     enWhy: "Lisbon, Porto, Santander and Valencia use FIWARE — speaking NGSI-LD impresses any mentor.",
-    url: "https://fiware-orion.readthedocs.io/",
+    url: "https://github.com/FIWARE/context.Orion-LD",
     tags: ["FIWARE", "NGSI-LD"],
   },
   {
