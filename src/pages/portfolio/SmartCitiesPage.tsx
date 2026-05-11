@@ -198,7 +198,7 @@ const TOOLS: Tool[] = [
     enWhat: "Data Protection Impact Assessment (GDPR Art. 35) for cameras, LPR, Wi-Fi tracking, smart meters.",
     ptWhy: "Sem DPIA aprovado pela CNPD/EDPB, o projeto não arranca legalmente em Portugal/UE.",
     enWhy: "Without a DPIA approved by CNPD/EDPB, the project can't legally launch in Portugal/EU.",
-    url: "https://www.cnpd.pt/organizacoes/avaliacao-de-impacto/",
+    url: "https://www.cnpd.pt/organizacoes/avaliacao-de-impacto-aipd/",
     tags: ["RGPD", "Art. 35"],
   },
   {
