@@ -70,7 +70,7 @@ const TOOLS: Tool[] = [
     ptWhy: "Permite validar telemetria de sensores urbanos e identificar tráfego em claro (chave do hardening).",
     enWhy: "Lets you validate urban sensor telemetry and identify cleartext traffic (key to hardening).",
     example: "tshark -i eth0 -Y 'mqtt.msgtype == 3' -T fields -e mqtt.topic -e mqtt.msg",
-    url: "https://wiki.wireshark.org/IoT",
+    url: "https://www.wireshark.org/docs/dfref/m/mqtt.html",
     tags: ["MQTT", "CoAP", "LoRaWAN"],
   },
   {
