@@ -270,6 +270,7 @@ const App = () => (
                   <Route path="/install" element={<InstallPage />} />
                   <Route path="/kordelio" element={<KordelioPage />} />
                   <Route path="/portfolio" element={<PortfolioIndex />} />
+                  <Route path="/portfolio/junior-edge" element={<JuniorEdgePage />} />
                   <Route path="/portfolio/edr/dashboard" element={<EdrDashboardPage />} />
                   <Route path="/portfolio/edr/workflow" element={<EdrWorkflowPage />} />
                   <Route path="/portfolio/edr/threats" element={<EdrThreatsPage />} />
