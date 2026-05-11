@@ -583,6 +583,16 @@ export function StrideQuizCard() {
                 <button onClick={() => startSession(difficulty, sessionSize, mode)} className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:brightness-110 transition-all">
                   {t("Nova tentativa", "Try again")}
                 </button>
+                {wrongAnswers.length > 0 && (
+                  <button
+                    onClick={restudyMistakes}
+                    className="rounded-lg border border-amber-400/50 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-amber-200 hover:bg-amber-400/20 transition-all inline-flex items-center gap-2"
+                    title={t("Reestudar apenas as perguntas que errei (mantém modo e dificuldade)", "Restudy only the questions I got wrong (keeps mode and difficulty)")}
+                  >
+                    <RefreshCcw className="h-4 w-4" />
+                    {t("Reestudar erros", "Restudy mistakes")} ({wrongAnswers.length})
+                  </button>
+                )}
                 <button
                   onClick={() => setReviewing(true)}
                   className="rounded-lg border border-border/60 px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary transition-all inline-flex items-center gap-2"
