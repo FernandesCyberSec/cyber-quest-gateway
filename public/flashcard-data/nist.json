@@ -1,22 +1,152 @@
 [
-  {"frontPt":"O que é o NIST CSF?","frontEn":"What is NIST CSF?","backPt":"Cybersecurity Framework do NIST — referência global voluntária para gestão de risco cibernético.","backEn":"NIST Cybersecurity Framework — voluntary global reference for cyber risk management."},
-  {"frontPt":"Versão atual","frontEn":"Current version","backPt":"2.0, lançada em 26 de fevereiro de 2024.","backEn":"2.0, released 26 February 2024."},
-  {"frontPt":"6 funções principais","frontEn":"6 core functions","backPt":"Govern, Identify, Protect, Detect, Respond, Recover.","backEn":"Govern, Identify, Protect, Detect, Respond, Recover."},
-  {"frontPt":"Govern (GV)","frontEn":"Govern (GV)","backPt":"Nova na v2.0 — estratégia, políticas, gestão de risco e supervisão.","backEn":"New in v2.0 — strategy, policies, risk management and oversight."},
-  {"frontPt":"Identify (ID)","frontEn":"Identify (ID)","backPt":"Compreender ativos, riscos, contexto e dependências.","backEn":"Understand assets, risks, context and dependencies."},
-  {"frontPt":"Protect (PR)","frontEn":"Protect (PR)","backPt":"Salvaguardas: controlo de acessos, formação, segurança de dados, plataforma.","backEn":"Safeguards: access control, training, data security, platform."},
-  {"frontPt":"Detect (DE)","frontEn":"Detect (DE)","backPt":"Identificar eventos e anomalias em tempo útil.","backEn":"Identify events and anomalies in a timely manner."},
-  {"frontPt":"Respond (RS)","frontEn":"Respond (RS)","backPt":"Conter, mitigar e comunicar incidentes.","backEn":"Contain, mitigate and communicate incidents."},
-  {"frontPt":"Recover (RC)","frontEn":"Recover (RC)","backPt":"Restaurar capacidades, lições aprendidas, comunicação pós-incidente.","backEn":"Restore capabilities, lessons learned, post-incident communication."},
-  {"frontPt":"Implementation Tiers","frontEn":"Implementation Tiers","backPt":"Partial, Risk Informed, Repeatable, Adaptive.","backEn":"Partial, Risk Informed, Repeatable, Adaptive."},
-  {"frontPt":"Profiles","frontEn":"Profiles","backPt":"Current Profile vs Target Profile — análise de gap.","backEn":"Current Profile vs Target Profile — gap analysis."},
-  {"frontPt":"Categorias e subcategorias","frontEn":"Categories & subcategories","backPt":"Cada função divide-se em categorias (ex: ID.AM) e subcategorias (ex: ID.AM-1).","backEn":"Each function splits into categories (e.g. ID.AM) and subcategories (e.g. ID.AM-1)."},
-  {"frontPt":"Informative References","frontEn":"Informative References","backPt":"Mapeamentos para ISO 27001, COBIT, CIS Controls, NIST 800-53, etc.","backEn":"Mappings to ISO 27001, COBIT, CIS Controls, NIST 800-53, etc."},
-  {"frontPt":"Custo do CSF","frontEn":"CSF cost","backPt":"Gratuito em nist.gov/cyberframework.","backEn":"Free at nist.gov/cyberframework."},
-  {"frontPt":"Aplicabilidade","frontEn":"Applicability","backPt":"Setor-agnóstico — qualquer organização, qualquer dimensão.","backEn":"Sector-agnostic — any organization, any size."},
-  {"frontPt":"Supply chain","frontEn":"Supply chain","backPt":"v2.0 dá ênfase a Cybersecurity Supply Chain Risk Management (C-SCM).","backEn":"v2.0 emphasises Cybersecurity Supply Chain Risk Management (C-SCM)."},
-  {"frontPt":"Quick Start Guides","frontEn":"Quick Start Guides","backPt":"NIST publica guias para PME, supply chain, entre outros.","backEn":"NIST publishes guides for SMBs, supply chain and others."},
-  {"frontPt":"Relação com NIST 800-53","frontEn":"Relation to NIST 800-53","backPt":"800-53 fornece controlos detalhados; CSF organiza ao nível estratégico.","backEn":"800-53 provides detailed controls; CSF organizes at strategic level."},
-  {"frontPt":"Origem","frontEn":"Origin","backPt":"Criado em 2014 sob Executive Order 13636 dos EUA.","backEn":"Created in 2014 under US Executive Order 13636."},
-  {"frontPt":"Adoção","frontEn":"Adoption","backPt":"Utilizado globalmente como referência por governos e empresas.","backEn":"Used globally as reference by governments and enterprises."}
+  {
+    "frontPt": "O que é o NIST CSF?",
+    "frontEn": "What is NIST CSF?",
+    "backPt": "Cybersecurity Framework do NIST — referência global voluntária para gestão de risco cibernético.",
+    "backEn": "NIST Cybersecurity Framework — voluntary global reference for cyber risk management."
+  },
+  {
+    "frontPt": "Versão atual",
+    "frontEn": "Current version",
+    "backPt": "2.0, lançada em 26 de fevereiro de 2024.",
+    "backEn": "2.0, released 26 February 2024."
+  },
+  {
+    "frontPt": "6 funções principais",
+    "frontEn": "6 core functions",
+    "backPt": "Govern, Identify, Protect, Detect, Respond, Recover.",
+    "backEn": "Govern, Identify, Protect, Detect, Respond, Recover."
+  },
+  {
+    "frontPt": "Govern (GV)",
+    "frontEn": "Govern (GV)",
+    "backPt": "Nova na v2.0 — estratégia, políticas, gestão de risco e supervisão.",
+    "backEn": "New in v2.0 — strategy, policies, risk management and oversight."
+  },
+  {
+    "frontPt": "Identify (ID)",
+    "frontEn": "Identify (ID)",
+    "backPt": "Compreender ativos, riscos, contexto e dependências.",
+    "backEn": "Understand assets, risks, context and dependencies."
+  },
+  {
+    "frontPt": "Protect (PR)",
+    "frontEn": "Protect (PR)",
+    "backPt": "Salvaguardas: controlo de acessos, formação, segurança de dados, plataforma.",
+    "backEn": "Safeguards: access control, training, data security, platform."
+  },
+  {
+    "frontPt": "Detect (DE)",
+    "frontEn": "Detect (DE)",
+    "backPt": "Identificar eventos e anomalias em tempo útil.",
+    "backEn": "Identify events and anomalies in a timely manner."
+  },
+  {
+    "frontPt": "Respond (RS)",
+    "frontEn": "Respond (RS)",
+    "backPt": "Conter, mitigar e comunicar incidentes.",
+    "backEn": "Contain, mitigate and communicate incidents."
+  },
+  {
+    "frontPt": "Recover (RC)",
+    "frontEn": "Recover (RC)",
+    "backPt": "Restaurar capacidades, lições aprendidas, comunicação pós-incidente.",
+    "backEn": "Restore capabilities, lessons learned, post-incident communication."
+  },
+  {
+    "frontPt": "Implementation Tiers",
+    "frontEn": "Implementation Tiers",
+    "backPt": "Partial, Risk Informed, Repeatable, Adaptive.",
+    "backEn": "Partial, Risk Informed, Repeatable, Adaptive."
+  },
+  {
+    "frontPt": "Profiles",
+    "frontEn": "Profiles",
+    "backPt": "Current Profile vs Target Profile — análise de gap.",
+    "backEn": "Current Profile vs Target Profile — gap analysis."
+  },
+  {
+    "frontPt": "Categorias e subcategorias",
+    "frontEn": "Categories & subcategories",
+    "backPt": "Cada função divide-se em categorias (ex: ID.AM) e subcategorias (ex: ID.AM-1).",
+    "backEn": "Each function splits into categories (e.g. ID.AM) and subcategories (e.g. ID.AM-1)."
+  },
+  {
+    "frontPt": "Informative References",
+    "frontEn": "Informative References",
+    "backPt": "Mapeamentos para ISO 27001, COBIT, CIS Controls, NIST 800-53, etc.",
+    "backEn": "Mappings to ISO 27001, COBIT, CIS Controls, NIST 800-53, etc."
+  },
+  {
+    "frontPt": "Custo do CSF",
+    "frontEn": "CSF cost",
+    "backPt": "Gratuito em nist.gov/cyberframework.",
+    "backEn": "Free at nist.gov/cyberframework."
+  },
+  {
+    "frontPt": "Aplicabilidade",
+    "frontEn": "Applicability",
+    "backPt": "Setor-agnóstico — qualquer organização, qualquer dimensão.",
+    "backEn": "Sector-agnostic — any organization, any size."
+  },
+  {
+    "frontPt": "Supply chain",
+    "frontEn": "Supply chain",
+    "backPt": "v2.0 dá ênfase a Cybersecurity Supply Chain Risk Management (C-SCM).",
+    "backEn": "v2.0 emphasises Cybersecurity Supply Chain Risk Management (C-SCM)."
+  },
+  {
+    "frontPt": "Quick Start Guides",
+    "frontEn": "Quick Start Guides",
+    "backPt": "NIST publica guias para PME, supply chain, entre outros.",
+    "backEn": "NIST publishes guides for SMBs, supply chain and others."
+  },
+  {
+    "frontPt": "Relação com NIST 800-53",
+    "frontEn": "Relation to NIST 800-53",
+    "backPt": "800-53 fornece controlos detalhados; CSF organiza ao nível estratégico.",
+    "backEn": "800-53 provides detailed controls; CSF organizes at strategic level."
+  },
+  {
+    "frontPt": "Origem",
+    "frontEn": "Origin",
+    "backPt": "Criado em 2014 sob Executive Order 13636 dos EUA.",
+    "backEn": "Created in 2014 under US Executive Order 13636."
+  },
+  {
+    "frontPt": "Adoção",
+    "frontEn": "Adoption",
+    "backPt": "Utilizado globalmente como referência por governos e empresas.",
+    "backEn": "Used globally as reference by governments and enterprises."
+  },
+  {
+    "frontPt": "Quando foi publicado o NIST CSF 2.0?",
+    "frontEn": "When was NIST CSF 2.0 published?",
+    "backPt": "26 de fevereiro de 2024.",
+    "backEn": "26 February 2024."
+  },
+  {
+    "frontPt": "Qual a função NOVA introduzida no NIST CSF 2.0?",
+    "frontEn": "What NEW function was added in NIST CSF 2.0?",
+    "backPt": "GOVERN (GV) — governança, papéis, política, supply chain, estratégia de risco.",
+    "backEn": "GOVERN (GV) — governance, roles, policy, supply chain, risk strategy."
+  },
+  {
+    "frontPt": "Quantas funções tem o NIST CSF 2.0?",
+    "frontEn": "How many functions in NIST CSF 2.0?",
+    "backPt": "6 funções: Govern, Identify, Protect, Detect, Respond, Recover.",
+    "backEn": "6 functions: Govern, Identify, Protect, Detect, Respond, Recover."
+  },
+  {
+    "frontPt": "Quantas categorias e subcategorias tem o CSF 2.0?",
+    "frontEn": "How many categories and subcategories in CSF 2.0?",
+    "backPt": "22 categorias e 106 subcategorias.",
+    "backEn": "22 categories and 106 subcategories."
+  },
+  {
+    "frontPt": "O CSF 2.0 aplica-se apenas a infraestruturas críticas?",
+    "frontEn": "Does CSF 2.0 only apply to critical infrastructure?",
+    "backPt": "Não — aplica-se a qualquer organização (alargado em 2.0).",
+    "backEn": "No — applies to any organisation (broadened in 2.0)."
+  }
 ]
