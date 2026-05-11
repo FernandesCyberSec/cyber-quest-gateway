@@ -516,19 +516,6 @@ export default function JuniorEdgePage() {
         </TabsContent>
       </Tabs>
 
-      <div className="mt-6 rounded-xl border border-amber-400/40 bg-amber-500/5 p-4 flex items-start gap-3">
-        <Award className="h-5 w-5 text-amber-300 shrink-0 mt-0.5" />
-        <div className="text-xs text-foreground/90">
-          <div className="font-semibold mb-1 flex items-center gap-2"><Briefcase className="h-3.5 w-3.5" /> {t("Como apresentar isto numa entrevista", "How to pitch this in an interview")}</div>
-          <p>
-            {t(
-              "“Construí estas 5 ferramentas de raiz como projeto de curso CET-5. Cada uma cobre uma competência exigida pela equipa: triagem L1, CVSS, maturidade NIST CSF 2.0, análise de phishing e gestão de vulnerabilidades exploradas. Tudo client-side, sem dados sensíveis, alinhado com ISO 27001, NIS2 e RGPD.”",
-              "“I built these 5 tools from scratch as my CET-5 capstone. Each covers a skill the team needs: L1 triage, CVSS, NIST CSF 2.0 maturity, phishing analysis and exploited-vulnerability management. All client-side, no sensitive data, aligned with ISO 27001, NIS2 and GDPR.”",
-            )}
-          </p>
-        </div>
-      </div>
-
       <LegalNotice variant="secops" />
     </PortfolioShell>
   );
