@@ -4,30 +4,29 @@ import { useLang } from "@/contexts/LanguageContext";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import {
-  Smile, Star, TrendingUp, Layers, Repeat, RefreshCw,
-  CircleDollarSign, Activity, Gauge, BarChart3,
+  Eye, AlarmClock, Filter, Layers, Bug, Mail,
+  Target, Activity, ShieldCheck, BarChart3,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 /* =========================================================================
-   ITSM Center — KPI Tools (10 ferramentas interativas)
-   Indicadores chave para Service Desk, Change e Continual Improvement
-   alinhados a ITIL 5 / ISO/IEC 20000-1.
+   ITSM Center — KPI Tools (cibersegurança)
+   10 indicadores chave para SOC / IR / Vuln Mgmt / Awareness.
    ========================================================================= */
 
 type ToolMeta = { id: string; pt: string; en: string; icon: LucideIcon; tags: string[] };
 
 const TOOLS: ToolMeta[] = [
-  { id: "fcr",     pt: "FCR — First Contact Resolution", en: "FCR — First Contact Resolution", icon: Repeat,             tags: ["Service Desk"] },
-  { id: "csat",    pt: "CSAT — Satisfação",              en: "CSAT — Satisfaction",            icon: Smile,              tags: ["Customer"] },
-  { id: "nps",     pt: "NPS — Net Promoter Score",       en: "NPS — Net Promoter Score",       icon: Star,               tags: ["Customer"] },
-  { id: "aging",   pt: "Ticket Aging",                   en: "Ticket Aging",                   icon: Layers,             tags: ["Backlog"] },
-  { id: "trend",   pt: "Backlog Trend",                  en: "Backlog Trend",                  icon: TrendingUp,         tags: ["Trend"] },
-  { id: "change",  pt: "Change Success Rate",            en: "Change Success Rate",            icon: RefreshCw,          tags: ["Change"] },
-  { id: "reopen",  pt: "Reopen Rate",                    en: "Reopen Rate",                    icon: Repeat,             tags: ["Quality"] },
-  { id: "cost",    pt: "Custo por Ticket",               en: "Cost per Ticket",                icon: CircleDollarSign,   tags: ["Finance"] },
-  { id: "util",    pt: "Utilização do Agente",           en: "Agent Utilization",              icon: Activity,           tags: ["Capacity"] },
-  { id: "scoreboard", pt: "Scoreboard de KPIs",          en: "KPI Scoreboard",                 icon: BarChart3,          tags: ["Dashboard"] },
+  { id: "mttd",     pt: "MTTD — Detecção",                en: "MTTD — Detection",            icon: Eye,         tags: ["SOC"] },
+  { id: "mttr",     pt: "MTTR — Resposta",                en: "MTTR — Response",             icon: AlarmClock,  tags: ["IR"] },
+  { id: "fpr",      pt: "False Positive Rate",            en: "False Positive Rate",         icon: Filter,      tags: ["SIEM"] },
+  { id: "alert",    pt: "Alert → Incident ratio",         en: "Alert → Incident ratio",      icon: Layers,      tags: ["Triage"] },
+  { id: "patch",    pt: "Patch Coverage",                 en: "Patch Coverage",              icon: ShieldCheck, tags: ["VM", "CIS-7"] },
+  { id: "vulnage",  pt: "Vulnerability Aging (CVSS)",     en: "Vulnerability Aging (CVSS)",  icon: Bug,         tags: ["VM"] },
+  { id: "phish",    pt: "Phishing Click Rate",            en: "Phishing Click Rate",         icon: Mail,        tags: ["Awareness"] },
+  { id: "attack",   pt: "ATT&CK Coverage",                en: "ATT&CK Coverage",             icon: Target,      tags: ["MITRE"] },
+  { id: "util",     pt: "Utilização do Analista SOC",     en: "SOC Analyst Utilization",     icon: Activity,    tags: ["Capacity"] },
+  { id: "scoreboard", pt: "Scoreboard de KPIs cyber",     en: "Cyber KPI Scoreboard",        icon: BarChart3,   tags: ["Dashboard"] },
 ];
 
 const num = (v: string, d = 0) => {
@@ -72,159 +71,152 @@ function statusFor(v: number, good: number, warn: number, higherIsBetter = true)
 }
 
 /* ---------------- Tools ---------------- */
-function FcrTool() {
+function MttdTool() {
   const { t } = useLang();
-  const [solved, setSolved] = useState("145");
-  const [total, setTotal] = useState("220");
-  const v = (num(solved) / Math.max(1, num(total, 1))) * 100;
-  const s = statusFor(v, 75, 60);
+  const [tot, setTot] = useState("420");
+  const [n, setN] = useState("12");
+  const v = num(tot) / Math.max(1, num(n, 1));
+  const s = statusFor(v, 60, 240, false);
   return (
     <div className="grid gap-3 md:grid-cols-3">
-      <Field label={t("Resolvidos no 1.º contacto", "Solved on first contact")}><NumInput value={solved} onChange={(e) => setSolved(e.target.value)} /></Field>
-      <Field label={t("Total de contactos", "Total contacts")}><NumInput value={total} onChange={(e) => setTotal(e.target.value)} /></Field>
+      <Field label={t("Tempo total deteção (min)", "Total detection time (min)")}><NumInput value={tot} onChange={(e) => setTot(e.target.value)} /></Field>
+      <Field label={t("Nº incidentes", "Incidents")}><NumInput value={n} onChange={(e) => setN(e.target.value)} /></Field>
       <div className="md:col-span-3">
-        <ResultBox>FCR: <b>{fmt(v, 2)}%</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("(alvo ≥75%)", "(target ≥75%)")}</span></ResultBox>
+        <ResultBox>MTTD: <b>{fmt(v, 1)} min</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("(alvo ≤60 min)", "(target ≤60 min)")}</span></ResultBox>
       </div>
     </div>
   );
 }
 
-function CsatTool() {
+function MttrTool() {
   const { t } = useLang();
-  const [s5, setS5] = useState("80");
-  const [s4, setS4] = useState("45");
-  const [s3, setS3] = useState("18");
-  const [s2, setS2] = useState("6");
-  const [s1, setS1] = useState("3");
-  const sat = num(s5) + num(s4);
-  const total = sat + num(s3) + num(s2) + num(s1);
-  const csat = (sat / Math.max(1, total)) * 100;
-  const s = statusFor(csat, 85, 70);
-  return (
-    <div className="grid gap-3 md:grid-cols-5">
-      {[["5", s5, setS5], ["4", s4, setS4], ["3", s3, setS3], ["2", s2, setS2], ["1", s1, setS1]].map(([lbl, v, set]) => (
-        <Field key={lbl as string} label={`${lbl}★`}>
-          <NumInput value={v as string} onChange={(e) => (set as (s: string) => void)(e.target.value)} />
-        </Field>
-      ))}
-      <div className="md:col-span-5">
-        <ResultBox>CSAT: <b>{fmt(csat, 1)}%</b> ({sat}/{total}) · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("(4–5★ contam como satisfeitos)", "(4–5★ counted as satisfied)")}</span></ResultBox>
-      </div>
-    </div>
-  );
-}
-
-function NpsTool() {
-  const { t } = useLang();
-  const [pro, setPro] = useState("60");
-  const [pas, setPas] = useState("25");
-  const [det, setDet] = useState("15");
-  const total = num(pro) + num(pas) + num(det);
-  const nps = total ? ((num(pro) - num(det)) / total) * 100 : 0;
-  const s = statusFor(nps, 50, 0);
+  const [tot, setTot] = useState("2400");
+  const [n, setN] = useState("12");
+  const v = num(tot) / Math.max(1, num(n, 1));
+  const s = statusFor(v, 240, 720, false);
   return (
     <div className="grid gap-3 md:grid-cols-3">
-      <Field label={t("Promotores (9–10)", "Promoters (9–10)")}><NumInput value={pro} onChange={(e) => setPro(e.target.value)} /></Field>
-      <Field label={t("Passivos (7–8)", "Passives (7–8)")}><NumInput value={pas} onChange={(e) => setPas(e.target.value)} /></Field>
-      <Field label={t("Detratores (0–6)", "Detractors (0–6)")}><NumInput value={det} onChange={(e) => setDet(e.target.value)} /></Field>
+      <Field label={t("Tempo total resposta (min)", "Total response time (min)")}><NumInput value={tot} onChange={(e) => setTot(e.target.value)} /></Field>
+      <Field label={t("Nº incidentes", "Incidents")}><NumInput value={n} onChange={(e) => setN(e.target.value)} /></Field>
       <div className="md:col-span-3">
-        <ResultBox>NPS: <b>{fmt(nps, 0)}</b> · <b className={s.cls}>{s.label}</b></ResultBox>
+        <ResultBox>MTTR: <b>{fmt(v, 1)} min</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("(alvo ≤4h)", "(target ≤4h)")}</span></ResultBox>
       </div>
     </div>
   );
 }
 
-function AgingTool() {
+function FprTool() {
   const { t } = useLang();
-  const [b1, setB1] = useState("60");
-  const [b2, setB2] = useState("35");
-  const [b3, setB3] = useState("12");
-  const [b4, setB4] = useState("4");
-  const total = num(b1) + num(b2) + num(b3) + num(b4);
-  const aged = num(b3) + num(b4);
-  const pctAged = total ? (aged / total) * 100 : 0;
+  const [fp, setFp] = useState("180");
+  const [tot, setTot] = useState("420");
+  const v = (num(fp) / Math.max(1, num(tot, 1))) * 100;
+  const s = statusFor(v, 20, 40, false);
   return (
-    <div className="grid gap-3 md:grid-cols-4">
-      <Field label={t("0–1 dia", "0–1 day")}><NumInput value={b1} onChange={(e) => setB1(e.target.value)} /></Field>
-      <Field label={t("2–7 dias", "2–7 days")}><NumInput value={b2} onChange={(e) => setB2(e.target.value)} /></Field>
-      <Field label={t("8–30 dias", "8–30 days")}><NumInput value={b3} onChange={(e) => setB3(e.target.value)} /></Field>
-      <Field label={t(">30 dias", ">30 days")}><NumInput value={b4} onChange={(e) => setB4(e.target.value)} /></Field>
-      <div className="md:col-span-4">
-        <ResultBox>{t("Total", "Total")}: <b>{total}</b> · {t("Envelhecidos (>7d)", "Aged (>7d)")}: <b>{aged}</b> ({fmt(pctAged, 1)}%)</ResultBox>
+    <div className="grid gap-3 md:grid-cols-3">
+      <Field label={t("Falsos positivos", "False positives")}><NumInput value={fp} onChange={(e) => setFp(e.target.value)} /></Field>
+      <Field label={t("Total de alertas", "Total alerts")}><NumInput value={tot} onChange={(e) => setTot(e.target.value)} /></Field>
+      <div className="md:col-span-3">
+        <ResultBox>FPR: <b>{fmt(v, 1)}%</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("(alvo ≤20%)", "(target ≤20%)")}</span></ResultBox>
       </div>
     </div>
   );
 }
 
-function TrendTool() {
+function AlertRatioTool() {
   const { t } = useLang();
-  const [series, setSeries] = useState("120, 118, 124, 131, 128, 122, 115");
-  const arr = series.split(/[,;\s]+/).map((x) => Number(x)).filter((x) => Number.isFinite(x));
-  const avg = arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
-  const first = arr[0] ?? 0, last = arr.at(-1) ?? 0;
-  const delta = last - first;
-  const dir = delta > 0 ? "↑" : delta < 0 ? "↓" : "→";
-  const max = Math.max(1, ...arr);
+  const [alerts, setAlerts] = useState("420");
+  const [inc, setInc] = useState("12");
+  const ratio = num(alerts) / Math.max(1, num(inc, 1));
   return (
-    <div className="space-y-3">
-      <Field label={t("Backlog semanal (separado por vírgulas)", "Weekly backlog (comma-separated)")}>
-        <input value={series} onChange={(e) => setSeries(e.target.value)} className="w-full rounded-md border border-border/60 bg-background/80 px-2.5 py-1.5 text-sm font-mono" />
-      </Field>
-      <div className="flex items-end gap-1 h-24">
-        {arr.map((v, i) => (
-          <div key={i} className="flex-1 bg-cyan-500/40 rounded-t" style={{ height: `${(v / max) * 100}%` }} title={`W${i + 1}: ${v}`} />
-        ))}
+    <div className="grid gap-3 md:grid-cols-3">
+      <Field label={t("Alertas no período", "Alerts in period")}><NumInput value={alerts} onChange={(e) => setAlerts(e.target.value)} /></Field>
+      <Field label={t("Incidentes confirmados", "Confirmed incidents")}><NumInput value={inc} onChange={(e) => setInc(e.target.value)} /></Field>
+      <div className="md:col-span-3">
+        <ResultBox>{t("Rácio alerta/incidente", "Alert/incident ratio")}: <b>{fmt(ratio, 1)} : 1</b> <span className="text-xs text-muted-foreground">{t("(alvo 10–30:1; >50:1 = ruído)", "(target 10–30:1; >50:1 = noise)")}</span></ResultBox>
       </div>
-      <ResultBox>{t("Média", "Avg")}: <b>{fmt(avg, 1)}</b> · Δ: <b>{dir} {fmt(Math.abs(delta), 0)}</b> ({arr.length} {t("pontos", "points")})</ResultBox>
     </div>
   );
 }
 
-function ChangeTool() {
+function PatchCovTool() {
   const { t } = useLang();
-  const [success, setSuccess] = useState("38");
-  const [total, setTotal] = useState("42");
-  const v = (num(success) / Math.max(1, num(total, 1))) * 100;
+  const [done, setDone] = useState("184");
+  const [tot, setTot] = useState("210");
+  const v = (num(done) / Math.max(1, num(tot, 1))) * 100;
   const s = statusFor(v, 95, 85);
   return (
     <div className="grid gap-3 md:grid-cols-3">
-      <Field label={t("RFCs com sucesso", "Successful RFCs")}><NumInput value={success} onChange={(e) => setSuccess(e.target.value)} /></Field>
-      <Field label={t("Total de RFCs", "Total RFCs")}><NumInput value={total} onChange={(e) => setTotal(e.target.value)} /></Field>
+      <Field label={t("Endpoints com patch", "Patched endpoints")}><NumInput value={done} onChange={(e) => setDone(e.target.value)} /></Field>
+      <Field label={t("Endpoints totais", "Total endpoints")}><NumInput value={tot} onChange={(e) => setTot(e.target.value)} /></Field>
       <div className="md:col-span-3">
-        <ResultBox>Change Success Rate: <b>{fmt(v, 2)}%</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("(alvo ≥95%)", "(target ≥95%)")}</span></ResultBox>
+        <ResultBox>{t("Cobertura", "Coverage")}: <b>{fmt(v, 2)}%</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">CIS Control 7 (≥95%)</span></ResultBox>
       </div>
     </div>
   );
 }
 
-function ReopenTool() {
+function VulnAgeTool() {
   const { t } = useLang();
-  const [reopen, setReopen] = useState("8");
-  const [closed, setClosed] = useState("210");
-  const v = (num(reopen) / Math.max(1, num(closed, 1))) * 100;
-  const s = statusFor(v, 3, 6, false);
+  const [crit, setCrit] = useState("3");
+  const [high, setHigh] = useState("12");
+  const [med, setMed]   = useState("48");
+  const [low, setLow]   = useState("120");
+  // Weighted age score: lower is better
+  const c = num(crit), h = num(high), m = num(med), l = num(low);
+  const wScore = c * 9 + h * 5 + m * 2 + l * 0.5;
+  const status = c > 0 ? "🔴 Critical aged > 0" : h > 5 ? "🟠 High backlog" : "🟢 Acceptable";
   return (
-    <div className="grid gap-3 md:grid-cols-3">
-      <Field label={t("Tickets reabertos", "Reopened tickets")}><NumInput value={reopen} onChange={(e) => setReopen(e.target.value)} /></Field>
-      <Field label={t("Total fechados", "Total closed")}><NumInput value={closed} onChange={(e) => setClosed(e.target.value)} /></Field>
-      <div className="md:col-span-3">
-        <ResultBox>Reopen Rate: <b>{fmt(v, 2)}%</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("(alvo ≤3%)", "(target ≤3%)")}</span></ResultBox>
+    <div className="grid gap-3 md:grid-cols-4">
+      <Field label={t("Críticas >7d", "Critical >7d")}><NumInput value={crit} onChange={(e) => setCrit(e.target.value)} /></Field>
+      <Field label={t("Altas >30d", "High >30d")}><NumInput value={high} onChange={(e) => setHigh(e.target.value)} /></Field>
+      <Field label={t("Médias >90d", "Medium >90d")}><NumInput value={med} onChange={(e) => setMed(e.target.value)} /></Field>
+      <Field label={t("Baixas >180d", "Low >180d")}><NumInput value={low} onChange={(e) => setLow(e.target.value)} /></Field>
+      <div className="md:col-span-4">
+        <ResultBox>{t("Score ponderado", "Weighted score")}: <b>{fmt(wScore, 1)}</b> · {status} <span className="text-xs text-muted-foreground">{t("(pesos 9/5/2/0.5)", "(weights 9/5/2/0.5)")}</span></ResultBox>
       </div>
     </div>
   );
 }
 
-function CostTool() {
+function PhishClickTool() {
   const { t } = useLang();
-  const [cost, setCost] = useState("18000");
-  const [tickets, setTickets] = useState("1200");
-  const v = num(cost) / Math.max(1, num(tickets, 1));
+  const [sent, setSent] = useState("500");
+  const [opened, setOpened] = useState("210");
+  const [clicked, setClicked] = useState("38");
+  const [reported, setReported] = useState("145");
+  const open = (num(opened) / Math.max(1, num(sent, 1))) * 100;
+  const click = (num(clicked) / Math.max(1, num(sent, 1))) * 100;
+  const rep = (num(reported) / Math.max(1, num(sent, 1))) * 100;
+  const sClick = statusFor(click, 5, 12, false);
+  const sRep = statusFor(rep, 25, 10);
+  return (
+    <div className="grid gap-3 md:grid-cols-4">
+      <Field label={t("Enviados", "Sent")}><NumInput value={sent} onChange={(e) => setSent(e.target.value)} /></Field>
+      <Field label={t("Abertos", "Opened")}><NumInput value={opened} onChange={(e) => setOpened(e.target.value)} /></Field>
+      <Field label={t("Clicados", "Clicked")}><NumInput value={clicked} onChange={(e) => setClicked(e.target.value)} /></Field>
+      <Field label={t("Reportados", "Reported")}><NumInput value={reported} onChange={(e) => setReported(e.target.value)} /></Field>
+      <div className="md:col-span-4">
+        <ResultBox>
+          Open: <b>{fmt(open, 1)}%</b> · Click: <b className={sClick.cls}>{fmt(click, 1)}%</b> · Report: <b className={sRep.cls}>{fmt(rep, 1)}%</b>
+          <div className="text-xs text-muted-foreground mt-1">{t("Alvo: click ≤5%, report ≥25% (ENISA Awareness).", "Target: click ≤5%, report ≥25% (ENISA Awareness).")}</div>
+        </ResultBox>
+      </div>
+    </div>
+  );
+}
+
+function AttackCovTool() {
+  const { t } = useLang();
+  const [covered, setCovered] = useState("142");
+  const [total, setTotal] = useState("201");
+  const v = (num(covered) / Math.max(1, num(total, 1))) * 100;
+  const s = statusFor(v, 70, 50);
   return (
     <div className="grid gap-3 md:grid-cols-3">
-      <Field label={t("Custo total mensal (€)", "Monthly total cost (€)")}><NumInput value={cost} onChange={(e) => setCost(e.target.value)} /></Field>
-      <Field label={t("Tickets resolvidos", "Tickets resolved")}><NumInput value={tickets} onChange={(e) => setTickets(e.target.value)} /></Field>
+      <Field label={t("Técnicas com deteção", "Techniques with detection")}><NumInput value={covered} onChange={(e) => setCovered(e.target.value)} /></Field>
+      <Field label={t("Total relevantes", "Total relevant")}><NumInput value={total} onChange={(e) => setTotal(e.target.value)} /></Field>
       <div className="md:col-span-3">
-        <ResultBox>{t("Custo por ticket", "Cost per ticket")}: <b>€ {fmt(v, 2)}</b></ResultBox>
+        <ResultBox>ATT&CK Coverage: <b>{fmt(v, 1)}%</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("Mapeia regras Sigma/Suricata a TTPs.", "Map Sigma/Suricata rules to TTPs.")}</span></ResultBox>
       </div>
     </div>
   );
@@ -232,16 +224,16 @@ function CostTool() {
 
 function UtilTool() {
   const { t } = useLang();
-  const [productive, setProductive] = useState("110");
-  const [available, setAvailable] = useState("160");
-  const v = (num(productive) / Math.max(1, num(available, 1))) * 100;
+  const [prod, setProd] = useState("110");
+  const [avail, setAvail] = useState("160");
+  const v = (num(prod) / Math.max(1, num(avail, 1))) * 100;
   const s = statusFor(v, 75, 60);
   return (
     <div className="grid gap-3 md:grid-cols-3">
-      <Field label={t("Horas produtivas", "Productive hours")}><NumInput value={productive} onChange={(e) => setProductive(e.target.value)} /></Field>
-      <Field label={t("Horas disponíveis", "Available hours")}><NumInput value={available} onChange={(e) => setAvailable(e.target.value)} /></Field>
+      <Field label={t("Horas em casos/triagem", "Hours on cases/triage")}><NumInput value={prod} onChange={(e) => setProd(e.target.value)} /></Field>
+      <Field label={t("Horas disponíveis", "Available hours")}><NumInput value={avail} onChange={(e) => setAvail(e.target.value)} /></Field>
       <div className="md:col-span-3">
-        <ResultBox>{t("Utilização", "Utilization")}: <b>{fmt(v, 1)}%</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("(óptimo 70–85%)", "(optimal 70–85%)")}</span></ResultBox>
+        <ResultBox>{t("Utilização", "Utilization")}: <b>{fmt(v, 1)}%</b> · <b className={s.cls}>{s.label}</b> <span className="text-xs text-muted-foreground">{t("(óptimo 70–85%; >90% = burnout)", "(optimal 70–85%; >90% = burnout)")}</span></ResultBox>
       </div>
     </div>
   );
@@ -249,24 +241,24 @@ function UtilTool() {
 
 function ScoreboardTool() {
   const { t } = useLang();
-  const [fcr, setFcr] = useState("78");
-  const [csat, setCsat] = useState("88");
-  const [sla, setSla] = useState("96");
-  const [chg, setChg] = useState("94");
-  const [reopen, setReopen] = useState("4");
+  const [mttd, setMttd] = useState("45");      // ≤60
+  const [mttr, setMttr] = useState("180");     // ≤240
+  const [fpr, setFpr]   = useState("18");      // ≤20
+  const [patch, setPatch] = useState("96");    // ≥95
+  const [click, setClick] = useState("4");     // ≤5
   const items = useMemo(() => ([
-    { k: "FCR",     v: num(fcr),    target: 75, hib: true,  set: setFcr,    val: fcr },
-    { k: "CSAT",    v: num(csat),   target: 85, hib: true,  set: setCsat,   val: csat },
-    { k: "SLA",     v: num(sla),    target: 95, hib: true,  set: setSla,    val: sla },
-    { k: "Change",  v: num(chg),    target: 95, hib: true,  set: setChg,    val: chg },
-    { k: "Reopen",  v: num(reopen), target: 3,  hib: false, set: setReopen, val: reopen },
-  ]), [fcr, csat, sla, chg, reopen]);
+    { k: "MTTD",  v: num(mttd),  target: 60,  hib: false, set: setMttd,  val: mttd,  unit: "min" },
+    { k: "MTTR",  v: num(mttr),  target: 240, hib: false, set: setMttr,  val: mttr,  unit: "min" },
+    { k: "FPR",   v: num(fpr),   target: 20,  hib: false, set: setFpr,   val: fpr,   unit: "%" },
+    { k: "Patch", v: num(patch), target: 95,  hib: true,  set: setPatch, val: patch, unit: "%" },
+    { k: "Click", v: num(click), target: 5,   hib: false, set: setClick, val: click, unit: "%" },
+  ]), [mttd, mttr, fpr, patch, click]);
   const score = items.reduce((acc, i) => acc + (i.hib ? (i.v >= i.target ? 1 : 0) : (i.v <= i.target ? 1 : 0)), 0);
   return (
     <div className="space-y-3">
       <div className="grid gap-3 md:grid-cols-5">
         {items.map((i) => (
-          <Field key={i.k} label={`${i.k} (${i.hib ? "≥" : "≤"}${i.target})`}>
+          <Field key={i.k} label={`${i.k} (${i.hib ? "≥" : "≤"}${i.target}${i.unit})`}>
             <NumInput value={i.val} onChange={(e) => i.set(e.target.value)} />
           </Field>
         ))}
@@ -277,7 +269,7 @@ function ScoreboardTool() {
           return (
             <div key={i.k} className={`rounded-lg border p-3 text-center font-mono ${ok ? "border-emerald-500/40 bg-emerald-500/5 text-emerald-400" : "border-red-500/40 bg-red-500/5 text-red-400"}`}>
               <div className="text-xs uppercase tracking-wider">{i.k}</div>
-              <div className="text-2xl font-bold">{fmt(i.v, 0)}{i.k === "Reopen" ? "%" : "%"}</div>
+              <div className="text-2xl font-bold">{fmt(i.v, 0)}{i.unit}</div>
               <div className="text-[10px]">{ok ? "✓ OK" : "✗ MISS"}</div>
             </div>
           );
@@ -289,24 +281,24 @@ function ScoreboardTool() {
 }
 
 const RENDER: Record<string, () => JSX.Element> = {
-  fcr: FcrTool, csat: CsatTool, nps: NpsTool, aging: AgingTool, trend: TrendTool,
-  change: ChangeTool, reopen: ReopenTool, cost: CostTool, util: UtilTool, scoreboard: ScoreboardTool,
+  mttd: MttdTool, mttr: MttrTool, fpr: FprTool, alert: AlertRatioTool, patch: PatchCovTool,
+  vulnage: VulnAgeTool, phish: PhishClickTool, attack: AttackCovTool, util: UtilTool, scoreboard: ScoreboardTool,
 };
 
 export default function ItsmKpiToolsPage() {
   const { t, pick } = useLang();
-  const [tool, setTool] = useState<string>("fcr");
+  const [tool, setTool] = useState<string>("mttd");
   const Active = RENDER[tool];
 
   return (
     <ItsmShell>
       <header className="mb-6">
-        <div className="text-[10px] uppercase tracking-[0.18em] text-cyan-400 font-mono mb-1">ITSM Center · KPI</div>
-        <h1 className="text-2xl md:text-3xl font-bold">{t("Ferramentas de KPI", "KPI Tools")}</h1>
+        <div className="text-[10px] uppercase tracking-[0.18em] text-cyan-400 font-mono mb-1">ITSM Center · KPI · Cyber</div>
+        <h1 className="text-2xl md:text-3xl font-bold">{t("Ferramentas de KPI — Cibersegurança", "KPI Tools — Cybersecurity")}</h1>
         <p className="mt-2 text-sm text-muted-foreground max-w-3xl">
           {t(
-            "10 calculadoras e mini-dashboards para os indicadores essenciais do Service Desk e Continual Improvement: FCR, CSAT, NPS, ageing, change success, reopen, custo e scoreboard.",
-            "10 calculators and mini-dashboards for essential Service Desk and Continual Improvement indicators: FCR, CSAT, NPS, ageing, change success, reopen, cost and scoreboard.",
+            "10 calculadoras e mini-dashboards para indicadores SOC/IR/Vuln Mgmt: MTTD, MTTR, FPR, Alert/Incident, Patch Coverage, Vuln Aging, Phishing Click Rate, ATT&CK Coverage e scoreboard global.",
+            "10 calculators and mini-dashboards for SOC/IR/Vuln Mgmt indicators: MTTD, MTTR, FPR, Alert/Incident, Patch Coverage, Vuln Aging, Phishing Click Rate, ATT&CK Coverage and overall scoreboard.",
           )}
         </p>
       </header>
@@ -349,8 +341,8 @@ export default function ItsmKpiToolsPage() {
 
       <div className="mt-4 rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-3 text-xs text-foreground/90">
         {t(
-          "Conteúdo educativo. Alvos ilustrativos — calibra com o teu baseline e os objetivos do CSI/CIP (ITIL 5).",
-          "Educational content. Illustrative targets — calibrate against your baseline and CSI/CIP objectives (ITIL 5).",
+          "Conteúdo educativo. Alvos ilustrativos — calibra com o teu baseline e os objetivos do SOC (NIST CSF 2.0, ENISA, MITRE).",
+          "Educational content. Illustrative targets — calibrate against your baseline and SOC objectives (NIST CSF 2.0, ENISA, MITRE).",
         )}
       </div>
     </ItsmShell>
