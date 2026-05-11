@@ -29,16 +29,15 @@ export interface AuditEventRow {
  */
 export async function logAuditEvent(input: AuditEventInput): Promise<void> {
   const { data: auth } = await supabase.auth.getUser();
-  const user = auth?.user;
-  if (!user) return;
+  if (!auth?.user) return;
 
-  const { error } = await supabase.from("audit_events").insert({
-    user_id: user.id,
-    actor: user.email ?? user.id,
-    action: input.action,
-    target: input.target,
-    outcome: input.outcome ?? "success",
-    metadata: (input.metadata ?? {}) as never,
+  // Server-side SECURITY DEFINER RPC enforces user_id/actor and validates inputs,
+  // preventing forged audit rows attributed to other users.
+  const { error } = await supabase.rpc("log_audit_event", {
+    _action: input.action,
+    _target: input.target,
+    _outcome: input.outcome ?? "success",
+    _metadata: (input.metadata ?? {}) as never,
   });
 
   if (error && import.meta.env.DEV) {

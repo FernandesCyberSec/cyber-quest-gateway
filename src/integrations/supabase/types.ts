@@ -170,6 +170,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      log_audit_event: {
+        Args: {
+          _action: string
+          _metadata?: Json
+          _outcome?: Database["public"]["Enums"]["audit_outcome"]
+          _target: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
