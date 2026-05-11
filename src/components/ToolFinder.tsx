@@ -54,6 +54,7 @@ const INDEX: Entry[] = [
   // Centers
   { name: "SOC Dashboard", route: "/soc", areaPt: "Operações", areaEn: "Operations" },
   { name: "Junior Edge", route: "/portfolio/junior-edge", areaPt: "Toolkit", areaEn: "Toolkit" },
+  { name: "Smart Cities", route: "/portfolio/smart-cities", areaPt: "Toolkit", areaEn: "Toolkit", aliases: ["iot", "ot", "ics", "modbus", "lorawan", "mqtt", "fiware"] },
   { name: "SecOps Center", route: "/portfolio", areaPt: "Centro", areaEn: "Center" },
   { name: "GRC Center", route: "/grc-center", areaPt: "Centro", areaEn: "Center" },
   { name: "OSINT Center", route: "/osint-center", areaPt: "Centro", areaEn: "Center" },
