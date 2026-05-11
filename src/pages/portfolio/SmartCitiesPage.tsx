@@ -294,14 +294,7 @@ export default function SmartCitiesPage() {
     <PortfolioShell>
       <PageHeader
         eyebrow={t("Smart Cities", "Smart Cities")}
-        title={t(
-          "Smart Cities — Ferramentas para o Estagiário",
-          "Smart Cities — Intern Toolkit",
-        )}
-        description={t(
-          "Conjunto de utilitários e referências para o dia-a-dia em projetos de mobilidade, energia, águas, iluminação, vídeo urbano e sensores ambientais. Catálogo de tecnologias e ferramentas interativas de auditoria.",
-          "Utilities and references for day-to-day work on mobility, energy, water, lighting, urban video and environmental sensor projects. Technology catalog and interactive audit tools.",
-        )}
+        title="Smart Cities"
       />
 
       <Tabs defaultValue="catalog" className="w-full">
