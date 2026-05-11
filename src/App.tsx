@@ -202,6 +202,9 @@ const DrpCenterPage = lazy(() => import("./pages/grc-center/DrpCenterPage"));
 const Iso22301Page = lazy(() => import("./pages/grc-center/Iso22301Page"));
 const MasterAuditorToolsPage = lazy(() => import("./pages/grc-center/MasterAuditorToolsPage"));
 const Iso27001AuditKitPage = lazy(() => import("./pages/grc-center/Iso27001AuditKitPage"));
+const ThreatModelingStridePage = lazy(() => import("./pages/grc-center/ThreatModelingStridePage"));
+const PhishingSimulatorPage = lazy(() => import("./pages/grc-center/PhishingSimulatorPage"));
+const TprmCenterPage = lazy(() => import("./pages/grc-center/TprmCenterPage"));
 
 /* OSINT Center */
 const OsintCenterIndex = lazy(() => import("./pages/osint-center/OsintCenterIndex"));
