@@ -117,7 +117,16 @@ export type ReportTemplate =
   | "itsm_change_rfc"
   | "itsm_sla_report"
   | "itsm_service_catalogue"
-  | "itsm_cmdb_audit";
+  | "itsm_cmdb_audit"
+  // Smart Cities
+  | "smartcity_iot_inventory"
+  | "smartcity_mqtt_audit"
+  | "smartcity_lorawan_keys"
+  | "smartcity_cctv_dpia"
+  | "smartcity_traffic_ot_pentest"
+  | "smartcity_ev_charging_audit"
+  | "smartcity_water_scada_segmentation"
+  | "smartcity_air_quality_data_integrity";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
@@ -1250,5 +1259,78 @@ export const REPORT_TEMPLATES: Array<{
     descEn: "CMDB data quality, baseline compliance and action plan.",
     legal: "ISO/IEC 20000-1:2018 §8.2.6 · ITIL 5 — Service Configuration Management",
     category: "ITSM", subcategory: "Configuração",
+  },
+  // ============ Smart Cities ============
+  {
+    key: "smartcity_iot_inventory", route: "/reports/smartcity-iot-inventory",
+    titlePt: "Smart City — Inventário de Dispositivos IoT/OT",
+    titleEn: "Smart City — IoT/OT Device Inventory",
+    descPt: "Inventário de sensores, gateways e PLCs urbanos com criticidade e owner.",
+    descEn: "Inventory of urban sensors, gateways and PLCs with criticality and owner.",
+    legal: "IEC 62443-2-1 · ENISA Smart Cities · ISO 27001 A.5.9",
+    category: "SecOps", subcategory: "Smart Cities",
+  },
+  {
+    key: "smartcity_mqtt_audit", route: "/reports/smartcity-mqtt-audit",
+    titlePt: "Smart City — Auditoria de Broker MQTT",
+    titleEn: "Smart City — MQTT Broker Audit",
+    descPt: "Verificação de TLS mútuo, ACLs por tópico e rotação de credenciais em Mosquitto/EMQX.",
+    descEn: "Verification of mTLS, per-topic ACLs and credential rotation on Mosquitto/EMQX.",
+    legal: "OASIS MQTT v5 · ENISA Good Practices for IoT · ISO 27001 A.8.20",
+    category: "SecOps", subcategory: "Smart Cities",
+  },
+  {
+    key: "smartcity_lorawan_keys", route: "/reports/smartcity-lorawan-keys",
+    titlePt: "Smart City — Revisão de Gestão de Chaves LoRaWAN",
+    titleEn: "Smart City — LoRaWAN Key Management Review",
+    descPt: "AppKey/NwkKey rotation, OTAA vs ABP, Join Server e frame counters em ChirpStack.",
+    descEn: "AppKey/NwkKey rotation, OTAA vs ABP, Join Server and frame counters on ChirpStack.",
+    legal: "LoRa Alliance TS001-1.1 · ENISA LPWAN Threat Landscape",
+    category: "SecOps", subcategory: "Smart Cities",
+  },
+  {
+    key: "smartcity_cctv_dpia", route: "/reports/smartcity-cctv-dpia",
+    titlePt: "Smart City — DPIA de Videovigilância Urbana / LPR",
+    titleEn: "Smart City — Urban CCTV / LPR DPIA",
+    descPt: "Avaliação de impacto para câmaras municipais, ANPR e analytics de pessoas.",
+    descEn: "Impact assessment for municipal cameras, ANPR and people analytics.",
+    legal: "RGPD Art. 35 · CNPD Del. 1789/2022 · Lei 67/2013",
+    category: "GRC", subcategory: "Smart Cities",
+  },
+  {
+    key: "smartcity_traffic_ot_pentest", route: "/reports/smartcity-traffic-ot-pentest",
+    titlePt: "Smart City — Pentest OT a Sinalização e PLCs de Tráfego",
+    titleEn: "Smart City — OT Pentest on Traffic Signals and PLCs",
+    descPt: "Engagement seguro (passivo + grey-box) a controladores de tráfego (Modbus/S7).",
+    descEn: "Safe engagement (passive + grey-box) on traffic controllers (Modbus/S7).",
+    legal: "PTES · ISA/IEC 62443-3-3 · CISA ICS Recommended Practices",
+    category: "OffSec", subcategory: "Smart Cities",
+  },
+  {
+    key: "smartcity_ev_charging_audit", route: "/reports/smartcity-ev-charging-audit",
+    titlePt: "Smart City — Auditoria a Postos de Carregamento EV (OCPP)",
+    titleEn: "Smart City — EV Charging Audit (OCPP)",
+    descPt: "OCPP 1.6/2.0.1 com TLS, ISO 15118 Plug&Charge, hardening de CSMS.",
+    descEn: "OCPP 1.6/2.0.1 with TLS, ISO 15118 Plug&Charge, CSMS hardening.",
+    legal: "OCPP 2.0.1 Security · ISO 15118-2/-20 · ENISA EV Charging",
+    category: "SecOps", subcategory: "Smart Cities",
+  },
+  {
+    key: "smartcity_water_scada_segmentation", route: "/reports/smartcity-water-scada-segmentation",
+    titlePt: "Smart City — Segmentação SCADA/Águas (Purdue)",
+    titleEn: "Smart City — Water/SCADA Segmentation (Purdue)",
+    descPt: "Revisão de zonas/condutas Purdue 0–5, DMZ OT e firewall industrial.",
+    descEn: "Review of Purdue zones/conduits 0–5, OT DMZ and industrial firewall.",
+    legal: "ISA-95 / Purdue · IEC 62443-3-2 · NIS2 Setor Águas",
+    category: "SecOps", subcategory: "Smart Cities",
+  },
+  {
+    key: "smartcity_air_quality_data_integrity", route: "/reports/smartcity-air-quality-data-integrity",
+    titlePt: "Smart City — Integridade de Dados de Sensores Ambientais",
+    titleEn: "Smart City — Environmental Sensor Data Integrity",
+    descPt: "Validação de calibração, assinatura, deduplicação e qualidade NGSI-LD/FIWARE.",
+    descEn: "Calibration, signing, dedup and NGSI-LD/FIWARE data-quality validation.",
+    legal: "ETSI ISG CIM NGSI-LD · ISO 8000 (Data Quality) · ENISA",
+    category: "SecOps", subcategory: "Smart Cities",
   },
 ];

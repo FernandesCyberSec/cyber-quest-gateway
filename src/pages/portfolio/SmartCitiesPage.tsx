@@ -70,7 +70,7 @@ const TOOLS: Tool[] = [
     ptWhy: "Permite validar telemetria de sensores urbanos e identificar tráfego em claro (chave do hardening).",
     enWhy: "Lets you validate urban sensor telemetry and identify cleartext traffic (key to hardening).",
     example: "tshark -i eth0 -Y 'mqtt.msgtype == 3' -T fields -e mqtt.topic -e mqtt.msg",
-    url: "https://wiki.wireshark.org/IoT",
+    url: "https://www.wireshark.org/docs/dfref/m/mqtt.html",
     tags: ["MQTT", "CoAP", "LoRaWAN"],
   },
   {
@@ -151,7 +151,7 @@ const TOOLS: Tool[] = [
     enWhat: "European standard for Smart City context brokers (ETSI ISG CIM).",
     ptWhy: "Lisboa, Porto, Santander e Valencia usam FIWARE — falar NGSI-LD impressiona qualquer orientador.",
     enWhy: "Lisbon, Porto, Santander and Valencia use FIWARE — speaking NGSI-LD impresses any mentor.",
-    url: "https://fiware-orion.readthedocs.io/",
+    url: "https://github.com/FIWARE/context.Orion-LD",
     tags: ["FIWARE", "NGSI-LD"],
   },
   {
@@ -160,7 +160,7 @@ const TOOLS: Tool[] = [
     enWhat: "CTI platform to correlate OT/Smart City IoCs (CISA ICS-CERT, Dragos, MITRE ATT&CK for ICS).",
     ptWhy: "Mostra ao orientador que o estagiário consome inteligência sectorial, não apenas IT genérica.",
     enWhy: "Shows the mentor the intern consumes sector intel, not just generic IT.",
-    url: "https://www.opencti.io/",
+    url: "https://filigran.io/solutions/open-cti/",
     tags: ["CTI", "ATT&CK ICS"],
   },
   {
@@ -189,7 +189,7 @@ const TOOLS: Tool[] = [
     enWhat: "Official ENISA best practices for smart mobility, urban IoT and secure procurement.",
     ptWhy: "Em concursos públicos europeus, citar ENISA dá pontos imediatos.",
     enWhy: "In European public tenders, citing ENISA scores immediate points.",
-    url: "https://www.enisa.europa.eu/topics/critical-information-infrastructures-and-services/smart-infrastructures",
+    url: "https://www.enisa.europa.eu/topics/iot-and-smart-infrastructures",
     tags: ["ENISA", "EU"],
   },
   {
@@ -198,7 +198,7 @@ const TOOLS: Tool[] = [
     enWhat: "Data Protection Impact Assessment (GDPR Art. 35) for cameras, LPR, Wi-Fi tracking, smart meters.",
     ptWhy: "Sem DPIA aprovado pela CNPD/EDPB, o projeto não arranca legalmente em Portugal/UE.",
     enWhy: "Without a DPIA approved by CNPD/EDPB, the project can't legally launch in Portugal/EU.",
-    url: "https://www.cnpd.pt/organizacoes/avaliacao-de-impacto/",
+    url: "https://www.cnpd.pt/organizacoes/avaliacao-de-impacto-aipd/",
     tags: ["RGPD", "Art. 35"],
   },
   {
@@ -216,7 +216,7 @@ const TOOLS: Tool[] = [
     enWhat: "Directive (EU) 2022/2555 transposed by Law 49/2024 — duties for essential and important entities.",
     ptWhy: "Câmaras municipais que operam infraestruturas críticas estão abrangidas — saber prazos de notificação (24h/72h/1mês) é obrigatório.",
     enWhy: "Municipalities running critical infrastructure are covered — knowing notification windows (24h/72h/1m) is mandatory.",
-    url: "https://www.cncs.gov.pt/pt/diretiva-nis-2/",
+    url: "https://www.cncs.gov.pt/pt/nis2/",
     tags: ["NIS2", "CNCS"],
   },
   {

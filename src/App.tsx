@@ -67,6 +67,14 @@ const CobitGovernanceReportPage = lazy(() => import("./pages/reports/CobitGovern
 const BcpTestReportPage = lazy(() => import("./pages/reports/BcpTestReportPage"));
 const PatchManagementReportPage = lazy(() => import("./pages/reports/PatchManagementReportPage"));
 const AssetInventoryReportPage = lazy(() => import("./pages/reports/AssetInventoryReportPage"));
+const SmartCityIotInventoryReportPage = lazy(() => import("./pages/reports/SmartCityIotInventoryReportPage"));
+const SmartCityMqttAuditReportPage = lazy(() => import("./pages/reports/SmartCityMqttAuditReportPage"));
+const SmartCityLorawanKeysReportPage = lazy(() => import("./pages/reports/SmartCityLorawanKeysReportPage"));
+const SmartCityCctvDpiaReportPage = lazy(() => import("./pages/reports/SmartCityCctvDpiaReportPage"));
+const SmartCityTrafficOtPentestReportPage = lazy(() => import("./pages/reports/SmartCityTrafficOtPentestReportPage"));
+const SmartCityEvChargingAuditReportPage = lazy(() => import("./pages/reports/SmartCityEvChargingAuditReportPage"));
+const SmartCityWaterScadaSegmentationReportPage = lazy(() => import("./pages/reports/SmartCityWaterScadaSegmentationReportPage"));
+const SmartCityAirQualityDataIntegrityReportPage = lazy(() => import("./pages/reports/SmartCityAirQualityDataIntegrityReportPage"));
 const SoarPlaybookReportPage = lazy(() => import("./pages/reports/SoarPlaybookReportPage"));
 const MemoryForensicsReportPage = lazy(() => import("./pages/reports/MemoryForensicsReportPage"));
 const PurpleTeamAtomicReportPage = lazy(() => import("./pages/reports/PurpleTeamAtomicReportPage"));
@@ -388,6 +396,16 @@ const App = () => (
                   <Route path="/reports/bcp-test-report/:draftId?" element={<BcpTestReportPage />} />
                   <Route path="/reports/patch-management/:draftId?" element={<PatchManagementReportPage />} />
                   <Route path="/reports/asset-inventory/:draftId?" element={<AssetInventoryReportPage />} />
+
+                  {/* Smart Cities */}
+                  <Route path="/reports/smartcity-iot-inventory/:draftId?" element={<SmartCityIotInventoryReportPage />} />
+                  <Route path="/reports/smartcity-mqtt-audit/:draftId?" element={<SmartCityMqttAuditReportPage />} />
+                  <Route path="/reports/smartcity-lorawan-keys/:draftId?" element={<SmartCityLorawanKeysReportPage />} />
+                  <Route path="/reports/smartcity-cctv-dpia/:draftId?" element={<SmartCityCctvDpiaReportPage />} />
+                  <Route path="/reports/smartcity-traffic-ot-pentest/:draftId?" element={<SmartCityTrafficOtPentestReportPage />} />
+                  <Route path="/reports/smartcity-ev-charging-audit/:draftId?" element={<SmartCityEvChargingAuditReportPage />} />
+                  <Route path="/reports/smartcity-water-scada-segmentation/:draftId?" element={<SmartCityWaterScadaSegmentationReportPage />} />
+                  <Route path="/reports/smartcity-air-quality-data-integrity/:draftId?" element={<SmartCityAirQualityDataIntegrityReportPage />} />
                   <Route path="/reports/soar-playbook/:draftId?" element={<SoarPlaybookReportPage />} />
                   <Route path="/reports/memory-forensics/:draftId?" element={<MemoryForensicsReportPage />} />
                   <Route path="/reports/purple-team-atomic/:draftId?" element={<PurpleTeamAtomicReportPage />} />

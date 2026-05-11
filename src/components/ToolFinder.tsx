@@ -82,7 +82,7 @@ export function ToolFinder() {
 
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
-    if (term.length < 3) return [];
+    if (term.length < 2) return [];
     return INDEX.filter((e) => {
       const hay = [e.name, ...(e.aliases ?? [])].join(" ").toLowerCase();
       return hay.includes(term);
@@ -142,7 +142,7 @@ export function ToolFinder() {
           ))}
         </ul>
       )}
-      {open && q.trim().length >= 3 && results.length === 0 && (
+      {open && q.trim().length >= 2 && results.length === 0 && (
         <div className="absolute z-30 mt-1 w-full rounded-xl border border-border/60 bg-popover shadow-lg px-3 py-2 text-sm text-muted-foreground">
           {t("Sem resultados.", "No results.", "Aucun résultat.")}
         </div>
