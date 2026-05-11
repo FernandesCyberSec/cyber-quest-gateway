@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Briefcase, Siren, Calculator, Radar, MailWarning, ShieldAlert, Award, Target, RefreshCw, ExternalLink } from "lucide-react";
+import { Siren, Calculator, Radar, MailWarning, ShieldAlert, Target, RefreshCw, ExternalLink } from "lucide-react";
 import { PageHeader, Panel } from "./components/Panel";
 import { PortfolioShell } from "./PortfolioLayout";
 import { LegalNotice } from "./components/LegalNotice";
