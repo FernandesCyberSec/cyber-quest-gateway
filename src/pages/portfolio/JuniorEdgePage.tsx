@@ -449,11 +449,8 @@ export default function JuniorEdgePage() {
     <PortfolioShell>
       <PageHeader
         eyebrow="Junior Edge"
-        title={t("Toolkit do Estagiário — Recruiter-Grade", "Intern Toolkit — Recruiter-Grade")}
-        description={t(
-          "Cinco ferramentas operacionais escolhidas como se fosse um recrutador exigente da Axians, Siemens, Inetum ou BNP a avaliar um candidato a estágio CET-5: cada uma demonstra uma competência diferente — triagem SOC, scoring CVSS, maturidade NIST CSF 2.0, análise de cabeçalhos de phishing e vigilância CISA KEV.",
-          "Five operational tools picked as a tough recruiter at Axians, Siemens, Inetum or BNP would for a CET-5 intern candidate: each shows a distinct skill — SOC triage, CVSS scoring, NIST CSF 2.0 maturity, phishing header analysis and CISA KEV watch.",
-        )}
+        title={t("Toolkit do Estagiário", "Intern Toolkit")}
+        description=""
       />
 
       <Tabs defaultValue="triage" className="w-full">

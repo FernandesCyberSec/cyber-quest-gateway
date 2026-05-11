@@ -55,7 +55,7 @@ export const Panel = forwardRef<HTMLDivElement, PanelProps>(function Panel(
   );
 });
 
-type PageHeaderProps = { eyebrow: string; title: string; description: string; toolKey?: string };
+type PageHeaderProps = { eyebrow: string; title: string; description?: string; toolKey?: string };
 export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function PageHeader(
   { eyebrow, title, description, toolKey },
   ref,
@@ -67,7 +67,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function Page
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{title}</h1>
         {toolKey && <ToolExplainer toolKey={toolKey} />}
       </div>
-      <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{description}</p>
+      {description && <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{description}</p>}
     </header>
   );
 });
