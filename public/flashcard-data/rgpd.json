@@ -1,22 +1,152 @@
 [
-  {"frontPt":"O que é o RGPD?","frontEn":"What is GDPR?","backPt":"Regulamento (UE) 2016/679 sobre proteção de dados pessoais.","backEn":"Regulation (EU) 2016/679 on personal data protection."},
-  {"frontPt":"Aplicação","frontEn":"Applicability","backPt":"Desde 25 de maio de 2018.","backEn":"Since 25 May 2018."},
-  {"frontPt":"Dados pessoais","frontEn":"Personal data","backPt":"Qualquer informação relativa a pessoa singular identificada ou identificável.","backEn":"Any information relating to an identified or identifiable natural person."},
-  {"frontPt":"6 bases jurídicas","frontEn":"6 lawful bases","backPt":"Consentimento, contrato, obrigação legal, interesses vitais, missão pública, interesse legítimo.","backEn":"Consent, contract, legal obligation, vital interests, public task, legitimate interest."},
-  {"frontPt":"Princípios (Art. 5)","frontEn":"Principles (Art. 5)","backPt":"Licitude, finalidade, minimização, exatidão, conservação, integridade, responsabilização.","backEn":"Lawfulness, purpose, minimization, accuracy, storage, integrity, accountability."},
-  {"frontPt":"Direitos do titular","frontEn":"Subject rights","backPt":"Acesso, retificação, apagamento, limitação, portabilidade, oposição, decisões automatizadas.","backEn":"Access, rectification, erasure, restriction, portability, objection, automated decisions."},
-  {"frontPt":"Notificação de violação","frontEn":"Breach notification","backPt":"À autoridade em 72h; ao titular se risco elevado, sem demora injustificada.","backEn":"To authority within 72h; to subject if high risk, without undue delay."},
-  {"frontPt":"Coimas","frontEn":"Fines","backPt":"Até 20M€ ou 4% volume negócios mundial (escalão superior); 10M€ ou 2% (escalão inferior).","backEn":"Up to €20M or 4% global turnover (higher tier); €10M or 2% (lower tier)."},
-  {"frontPt":"DPO","frontEn":"DPO","backPt":"Data Protection Officer — obrigatório para autoridades públicas e tratamentos em larga escala.","backEn":"Data Protection Officer — mandatory for public authorities and large-scale processing."},
-  {"frontPt":"DPIA","frontEn":"DPIA","backPt":"Avaliação de Impacto sobre Proteção de Dados — para tratamentos de risco elevado.","backEn":"Data Protection Impact Assessment — for high-risk processing."},
-  {"frontPt":"Categorias especiais (Art. 9)","frontEn":"Special categories (Art. 9)","backPt":"Saúde, biometria, genéticos, religião, política, sindical, orientação sexual.","backEn":"Health, biometric, genetic, religion, politics, union, sexual orientation."},
-  {"frontPt":"Privacy by design","frontEn":"Privacy by design","backPt":"Art. 25 — proteção desde a conceção e por defeito.","backEn":"Art. 25 — protection by design and by default."},
-  {"frontPt":"Transferências internacionais","frontEn":"International transfers","backPt":"Decisão de adequação, SCCs, BCRs ou derrogações específicas.","backEn":"Adequacy decision, SCCs, BCRs or specific derogations."},
-  {"frontPt":"Controller vs Processor","frontEn":"Controller vs Processor","backPt":"Controller define finalidades; processor trata dados em nome do controller.","backEn":"Controller defines purposes; processor handles data on controller's behalf."},
-  {"frontPt":"Registo de tratamentos","frontEn":"Records of processing","backPt":"Art. 30 — obrigatório para empresas ≥250 trabalhadores ou tratamentos de risco.","backEn":"Art. 30 — mandatory for companies with ≥250 employees or risky processing."},
-  {"frontPt":"Direito ao esquecimento","frontEn":"Right to be forgotten","backPt":"Art. 17 — apagamento de dados em condições específicas.","backEn":"Art. 17 — erasure of data under specific conditions."},
-  {"frontPt":"Consentimento de menores","frontEn":"Children's consent","backPt":"Idade mínima 16 anos (UE), Estados podem reduzir para 13.","backEn":"Minimum age 16 (EU); Member States may lower to 13."},
-  {"frontPt":"Pseudonimização","frontEn":"Pseudonymisation","backPt":"Tratamento que impede atribuição direta sem informação adicional.","backEn":"Processing that prevents direct attribution without additional information."},
-  {"frontPt":"Autoridade portuguesa","frontEn":"Portuguese authority","backPt":"CNPD — Comissão Nacional de Proteção de Dados.","backEn":"CNPD — National Data Protection Commission."},
-  {"frontPt":"EDPB","frontEn":"EDPB","backPt":"European Data Protection Board — coordena autoridades nacionais na UE.","backEn":"European Data Protection Board — coordinates national authorities in the EU."}
+  {
+    "frontPt": "O que é o RGPD?",
+    "frontEn": "What is GDPR?",
+    "backPt": "Regulamento (UE) 2016/679 sobre proteção de dados pessoais.",
+    "backEn": "Regulation (EU) 2016/679 on personal data protection."
+  },
+  {
+    "frontPt": "Aplicação",
+    "frontEn": "Applicability",
+    "backPt": "Desde 25 de maio de 2018.",
+    "backEn": "Since 25 May 2018."
+  },
+  {
+    "frontPt": "Dados pessoais",
+    "frontEn": "Personal data",
+    "backPt": "Qualquer informação relativa a pessoa singular identificada ou identificável.",
+    "backEn": "Any information relating to an identified or identifiable natural person."
+  },
+  {
+    "frontPt": "6 bases jurídicas",
+    "frontEn": "6 lawful bases",
+    "backPt": "Consentimento, contrato, obrigação legal, interesses vitais, missão pública, interesse legítimo.",
+    "backEn": "Consent, contract, legal obligation, vital interests, public task, legitimate interest."
+  },
+  {
+    "frontPt": "Princípios (Art. 5)",
+    "frontEn": "Principles (Art. 5)",
+    "backPt": "Licitude, finalidade, minimização, exatidão, conservação, integridade, responsabilização.",
+    "backEn": "Lawfulness, purpose, minimization, accuracy, storage, integrity, accountability."
+  },
+  {
+    "frontPt": "Direitos do titular",
+    "frontEn": "Subject rights",
+    "backPt": "Acesso, retificação, apagamento, limitação, portabilidade, oposição, decisões automatizadas.",
+    "backEn": "Access, rectification, erasure, restriction, portability, objection, automated decisions."
+  },
+  {
+    "frontPt": "Notificação de violação",
+    "frontEn": "Breach notification",
+    "backPt": "À autoridade em 72h; ao titular se risco elevado, sem demora injustificada.",
+    "backEn": "To authority within 72h; to subject if high risk, without undue delay."
+  },
+  {
+    "frontPt": "Coimas",
+    "frontEn": "Fines",
+    "backPt": "Até 20M€ ou 4% volume negócios mundial (escalão superior); 10M€ ou 2% (escalão inferior).",
+    "backEn": "Up to €20M or 4% global turnover (higher tier); €10M or 2% (lower tier)."
+  },
+  {
+    "frontPt": "DPO",
+    "frontEn": "DPO",
+    "backPt": "Data Protection Officer — obrigatório para autoridades públicas e tratamentos em larga escala.",
+    "backEn": "Data Protection Officer — mandatory for public authorities and large-scale processing."
+  },
+  {
+    "frontPt": "DPIA",
+    "frontEn": "DPIA",
+    "backPt": "Avaliação de Impacto sobre Proteção de Dados — para tratamentos de risco elevado.",
+    "backEn": "Data Protection Impact Assessment — for high-risk processing."
+  },
+  {
+    "frontPt": "Categorias especiais (Art. 9)",
+    "frontEn": "Special categories (Art. 9)",
+    "backPt": "Saúde, biometria, genéticos, religião, política, sindical, orientação sexual.",
+    "backEn": "Health, biometric, genetic, religion, politics, union, sexual orientation."
+  },
+  {
+    "frontPt": "Privacy by design",
+    "frontEn": "Privacy by design",
+    "backPt": "Art. 25 — proteção desde a conceção e por defeito.",
+    "backEn": "Art. 25 — protection by design and by default."
+  },
+  {
+    "frontPt": "Transferências internacionais",
+    "frontEn": "International transfers",
+    "backPt": "Decisão de adequação, SCCs, BCRs ou derrogações específicas.",
+    "backEn": "Adequacy decision, SCCs, BCRs or specific derogations."
+  },
+  {
+    "frontPt": "Controller vs Processor",
+    "frontEn": "Controller vs Processor",
+    "backPt": "Controller define finalidades; processor trata dados em nome do controller.",
+    "backEn": "Controller defines purposes; processor handles data on controller's behalf."
+  },
+  {
+    "frontPt": "Registo de tratamentos",
+    "frontEn": "Records of processing",
+    "backPt": "Art. 30 — obrigatório para empresas ≥250 trabalhadores ou tratamentos de risco.",
+    "backEn": "Art. 30 — mandatory for companies with ≥250 employees or risky processing."
+  },
+  {
+    "frontPt": "Direito ao esquecimento",
+    "frontEn": "Right to be forgotten",
+    "backPt": "Art. 17 — apagamento de dados em condições específicas.",
+    "backEn": "Art. 17 — erasure of data under specific conditions."
+  },
+  {
+    "frontPt": "Consentimento de menores",
+    "frontEn": "Children's consent",
+    "backPt": "Idade mínima 16 anos (UE), Estados podem reduzir para 13.",
+    "backEn": "Minimum age 16 (EU); Member States may lower to 13."
+  },
+  {
+    "frontPt": "Pseudonimização",
+    "frontEn": "Pseudonymisation",
+    "backPt": "Tratamento que impede atribuição direta sem informação adicional.",
+    "backEn": "Processing that prevents direct attribution without additional information."
+  },
+  {
+    "frontPt": "Autoridade portuguesa",
+    "frontEn": "Portuguese authority",
+    "backPt": "CNPD — Comissão Nacional de Proteção de Dados.",
+    "backEn": "CNPD — National Data Protection Commission."
+  },
+  {
+    "frontPt": "EDPB",
+    "frontEn": "EDPB",
+    "backPt": "European Data Protection Board — coordena autoridades nacionais na UE.",
+    "backEn": "European Data Protection Board — coordinates national authorities in the EU."
+  },
+  {
+    "frontPt": "Coima recorde aplicada à Meta em 2023 ao abrigo do RGPD?",
+    "frontEn": "Record GDPR fine on Meta in 2023?",
+    "backPt": "1,2 mil milhões € pela DPC irlandesa por transferências para os EUA.",
+    "backEn": "€1.2 billion by the Irish DPC for US data transfers."
+  },
+  {
+    "frontPt": "O que diz a Opinion 28/2024 do EDPB?",
+    "frontEn": "What does EDPB Opinion 28/2024 cover?",
+    "backPt": "Avaliação caso-a-caso da legitimidade do uso de dados pessoais para treino de modelos de IA.",
+    "backEn": "Case-by-case assessment of using personal data to train AI models."
+  },
+  {
+    "frontPt": "Quando entrou em vigor o EU AI Act?",
+    "frontEn": "When did the EU AI Act enter into force?",
+    "backPt": "1 de agosto de 2024 (Reg. UE 2024/1689), com aplicação faseada até 2 ago 2027.",
+    "backEn": "1 August 2024 (Reg. EU 2024/1689), with phased application until 2 Aug 2027."
+  },
+  {
+    "frontPt": "Que artigo do RGPD obriga a DPIA?",
+    "frontEn": "Which GDPR article mandates a DPIA?",
+    "backPt": "Artigo 35.º — Avaliação de Impacto sobre a Proteção de Dados.",
+    "backEn": "Article 35 — Data Protection Impact Assessment."
+  },
+  {
+    "frontPt": "Que lei portuguesa executa o RGPD?",
+    "frontEn": "Which Portuguese law implements GDPR?",
+    "backPt": "Lei n.º 58/2019, de 8 de agosto.",
+    "backEn": "Law 58/2019, of 8 August."
+  }
 ]
