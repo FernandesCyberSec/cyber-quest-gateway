@@ -216,7 +216,7 @@ const TOOLS: Tool[] = [
     enWhat: "Directive (EU) 2022/2555 transposed by Law 49/2024 — duties for essential and important entities.",
     ptWhy: "Câmaras municipais que operam infraestruturas críticas estão abrangidas — saber prazos de notificação (24h/72h/1mês) é obrigatório.",
     enWhy: "Municipalities running critical infrastructure are covered — knowing notification windows (24h/72h/1m) is mandatory.",
-    url: "https://www.cncs.gov.pt/pt/diretiva-nis-2/",
+    url: "https://www.cncs.gov.pt/pt/nis2/",
     tags: ["NIS2", "CNCS"],
   },
   {
