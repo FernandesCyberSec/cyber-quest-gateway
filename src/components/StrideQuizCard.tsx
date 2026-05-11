@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import {
   CheckCircle, XCircle, Loader2, Shuffle, Trophy, Medal, Award, RotateCcw,
-  Timer, GraduationCap, ListChecks, ExternalLink, ArrowLeft,
+  Timer, GraduationCap, ListChecks, ExternalLink, ArrowLeft, Download, FileText, RefreshCcw,
 } from "lucide-react";
 
 type Difficulty = "easy" | "medium" | "hard";
@@ -111,6 +111,7 @@ interface AnswerRecord {
   q: StrideQuestion;
   selected: number;
   correct: boolean;
+  timeMs: number;
 }
 
 export function StrideQuizCard() {
@@ -133,6 +134,9 @@ export function StrideQuizCard() {
   const startedAtRef = useRef<number>(0);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [finalMs, setFinalMs] = useState(0);
+  // per-question timer
+  const questionStartedAtRef = useRef<number>(0);
+  const [qElapsedMs, setQElapsedMs] = useState(0);
 
   useEffect(() => {
     fetch(JSON_PATH)
@@ -145,10 +149,19 @@ export function StrideQuizCard() {
   useEffect(() => {
     if (finished || reviewing || session.length === 0) return;
     const id = window.setInterval(() => {
-      setElapsedMs(Date.now() - startedAtRef.current);
-    }, 500);
+      const now = Date.now();
+      setElapsedMs(now - startedAtRef.current);
+      if (selected === null) setQElapsedMs(now - questionStartedAtRef.current);
+    }, 250);
     return () => window.clearInterval(id);
-  }, [finished, reviewing, session.length]);
+  }, [finished, reviewing, session.length, selected]);
+
+  // reset per-question timer when question changes
+  useEffect(() => {
+    if (finished || reviewing || session.length === 0) return;
+    questionStartedAtRef.current = Date.now();
+    setQElapsedMs(0);
+  }, [current, session, finished, reviewing]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: allQuestions.length, easy: 0, medium: 0, hard: 0 };
@@ -183,6 +196,8 @@ export function StrideQuizCard() {
 
   const handleSelect = (i: number) => {
     if (selected !== null) return;
+    const tMs = Date.now() - questionStartedAtRef.current;
+    setQElapsedMs(tMs);
     setSelected(i);
     const ok = !!q && i === q.correctIndex;
     if (ok && mode === "scored") {
@@ -191,7 +206,7 @@ export function StrideQuizCard() {
     } else if (ok && mode === "training") {
       try { window.dispatchEvent(new CustomEvent("kordelio:correct")); } catch { /* ignore */ }
     }
-    if (q) setAnswers((prev) => [...prev, { q, selected: i, correct: ok }]);
+    if (q) setAnswers((prev) => [...prev, { q, selected: i, correct: ok, timeMs: tMs }]);
   };
 
   const next = () => {
@@ -236,6 +251,70 @@ export function StrideQuizCard() {
     saveProgress(fresh);
   };
 
+  const restudyMistakes = useCallback(() => {
+    const wrongs = answers.filter((a) => !a.correct).map((a) => a.q);
+    if (wrongs.length === 0) return;
+    setSession(shuffle(wrongs));
+    setSessionSize(wrongs.length);
+    setCurrent(0);
+    setSelected(null);
+    setScore(0);
+    setAnswers([]);
+    setFinished(false);
+    setReviewing(false);
+    startedAtRef.current = Date.now();
+    questionStartedAtRef.current = Date.now();
+    setElapsedMs(0);
+    setQElapsedMs(0);
+    setFinalMs(0);
+  }, [answers]);
+
+  const exportCsv = () => {
+    const rows: string[][] = [
+      ["Difficulty", "Best %", "Best time", "Avg time", "Attempts"],
+    ];
+    (["all", "easy", "medium", "hard"] as const).forEach((k) => {
+      const s = progress.byDifficulty[k] ?? emptyStats();
+      rows.push([k, `${s.best}`, fmtTime(s.bestTimeMs), fmtTime(s.avgTimeMs), `${s.attempts}`]);
+    });
+    rows.push([]);
+    rows.push(["Total scored attempts", `${progress.attempts}`]);
+    rows.push(["Best overall %", `${progress.bestPctOverall}`]);
+    const csv = rows.map((r) => r.map((c) => `"${(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `stride-stats-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const exportPdf = () => {
+    const rowsHtml = (["all", "easy", "medium", "hard"] as const).map((k) => {
+      const s = progress.byDifficulty[k] ?? emptyStats();
+      return `<tr><td>${k}</td><td>${s.best}%</td><td>${fmtTime(s.bestTimeMs)}</td><td>${fmtTime(s.avgTimeMs)}</td><td>${s.attempts}</td></tr>`;
+    }).join("");
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>STRIDE Quiz Stats</title>
+      <style>
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;color:#0f172a;padding:32px;}
+        h1{font-size:20px;margin:0 0 4px;}h2{font-size:13px;color:#64748b;font-weight:500;margin:0 0 24px;}
+        table{border-collapse:collapse;width:100%;font-size:13px;}
+        th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;}
+        th{background:#f1f5f9;text-transform:uppercase;font-size:11px;letter-spacing:.05em;}
+        .meta{margin-top:18px;font-size:12px;color:#475569;}
+      </style></head><body>
+      <h1>STRIDE Quiz — Estatísticas / Stats</h1>
+      <h2>${new Date().toLocaleString()}</h2>
+      <table><thead><tr><th>Dificuldade</th><th>Melhor %</th><th>Melhor tempo</th><th>Tempo médio</th><th>Tentativas</th></tr></thead>
+      <tbody>${rowsHtml}</tbody></table>
+      <p class="meta">Total de tentativas pontuadas: <b>${progress.attempts}</b> · Melhor % global: <b>${progress.bestPctOverall}%</b></p>
+      <script>window.onload=()=>{setTimeout(()=>window.print(),200);}</script>
+      </body></html>`;
+    const w = window.open("", "_blank");
+    if (!w) return;
+    w.document.open(); w.document.write(html); w.document.close();
+  };
+
   if (loading) {
     return (
       <div className="rounded-xl border border-border/50 bg-card p-8 flex items-center justify-center gap-3">
@@ -259,13 +338,29 @@ export function StrideQuizCard() {
               · {progress.attempts} {t("tentativas pontuadas", "scored attempts")}
             </span>
           </div>
-          <button
-            onClick={resetProgress}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
-            title={t("Repor progresso", "Reset progress")}
-          >
-            <RotateCcw className="h-3 w-3" />{t("Repor", "Reset")}
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={exportCsv}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              title={t("Exportar estatísticas em CSV", "Export stats as CSV")}
+            >
+              <Download className="h-3 w-3" />CSV
+            </button>
+            <button
+              onClick={exportPdf}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              title={t("Exportar / imprimir como PDF", "Export / print as PDF")}
+            >
+              <FileText className="h-3 w-3" />PDF
+            </button>
+            <button
+              onClick={resetProgress}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              title={t("Repor progresso", "Reset progress")}
+            >
+              <RotateCcw className="h-3 w-3" />{t("Repor", "Reset")}
+            </button>
+          </div>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {DIFFS.map((d) => {
@@ -374,12 +469,23 @@ export function StrideQuizCard() {
                 {t("Revisão de erros", "Review of mistakes")} ({wrongAnswers.length})
               </h3>
             </div>
-            <button
-              onClick={() => setReviewing(false)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-xs text-muted-foreground hover:bg-secondary hover:text-foreground"
-            >
-              <ArrowLeft className="h-3 w-3" />{t("Voltar", "Back")}
-            </button>
+            <div className="flex items-center gap-1.5">
+              {wrongAnswers.length > 0 && (
+                <button
+                  onClick={restudyMistakes}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-400/20"
+                  title={t("Reestudar apenas as perguntas que errei", "Restudy only the questions I got wrong")}
+                >
+                  <RefreshCcw className="h-3 w-3" />{t("Reestudar erros", "Restudy mistakes")}
+                </button>
+              )}
+              <button
+                onClick={() => setReviewing(false)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-xs text-muted-foreground hover:bg-secondary hover:text-foreground"
+              >
+                <ArrowLeft className="h-3 w-3" />{t("Voltar", "Back")}
+              </button>
+            </div>
           </div>
 
           {wrongAnswers.length === 0 ? (
@@ -390,9 +496,14 @@ export function StrideQuizCard() {
                 const techniques = extractAttack(`${a.q.explanationPt} ${a.q.explanationEn} ${a.q.questionPt} ${a.q.questionEn}`);
                 return (
                   <div key={idx} className="rounded-lg border border-border/40 bg-secondary/20 p-4">
-                    <div className="flex items-start gap-2 mb-2">
-                      <XCircle className="h-4 w-4 text-destructive flex-shrink-0 mt-0.5" />
-                      <p className="text-sm font-medium text-foreground">{pick(a.q.questionPt, a.q.questionEn)}</p>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="flex items-start gap-2">
+                        <XCircle className="h-4 w-4 text-destructive flex-shrink-0 mt-0.5" />
+                        <p className="text-sm font-medium text-foreground">{pick(a.q.questionPt, a.q.questionEn)}</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground tabular-nums font-mono shrink-0" title={t("Tempo nesta pergunta","Time on this question")}>
+                        <Timer className="h-3 w-3" />{fmtTime(a.timeMs)}
+                      </span>
                     </div>
                     <div className="ml-6 space-y-1 text-xs">
                       <div className="text-destructive">
@@ -488,6 +599,16 @@ export function StrideQuizCard() {
                 <button onClick={() => startSession(difficulty, sessionSize, mode)} className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:brightness-110 transition-all">
                   {t("Nova tentativa", "Try again")}
                 </button>
+                {wrongAnswers.length > 0 && (
+                  <button
+                    onClick={restudyMistakes}
+                    className="rounded-lg border border-amber-400/50 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-amber-200 hover:bg-amber-400/20 transition-all inline-flex items-center gap-2"
+                    title={t("Reestudar apenas as perguntas que errei (mantém modo e dificuldade)", "Restudy only the questions I got wrong (keeps mode and difficulty)")}
+                  >
+                    <RefreshCcw className="h-4 w-4" />
+                    {t("Reestudar erros", "Restudy mistakes")} ({wrongAnswers.length})
+                  </button>
+                )}
                 <button
                   onClick={() => setReviewing(true)}
                   className="rounded-lg border border-border/60 px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary transition-all inline-flex items-center gap-2"
@@ -518,7 +639,10 @@ export function StrideQuizCard() {
               )}
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground tabular-nums bg-muted rounded-md px-2 py-0.5" title={t("Tempo decorrido","Elapsed time")}>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-primary tabular-nums bg-primary/10 border border-primary/30 rounded-md px-2 py-0.5" title={t("Tempo nesta pergunta","Time on this question")}>
+                <Timer className="h-3 w-3" />{fmtTime(qElapsedMs)}
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground tabular-nums bg-muted rounded-md px-2 py-0.5" title={t("Tempo total decorrido","Total elapsed time")}>
                 <Timer className="h-3 w-3" />{fmtTime(elapsedMs)}
               </span>
               <button onClick={() => startSession(difficulty, sessionSize, mode)} className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-all">
