@@ -510,7 +510,7 @@ export default function SmartCitiesPage() {
       </div>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="w-full">
-        <TabsList className="grid grid-cols-2 sm:grid-cols-5 gap-1 h-auto">
+        <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1 h-auto">
           <TabsTrigger value="all" className="text-xs gap-1"><MapPin className="h-3.5 w-3.5" />{t("Tudo", "All")}</TabsTrigger>
           {CATEGORIES.map((c) => {
             const Icon = c.icon;
