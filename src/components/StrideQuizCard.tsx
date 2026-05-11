@@ -485,9 +485,14 @@ export function StrideQuizCard() {
                 const techniques = extractAttack(`${a.q.explanationPt} ${a.q.explanationEn} ${a.q.questionPt} ${a.q.questionEn}`);
                 return (
                   <div key={idx} className="rounded-lg border border-border/40 bg-secondary/20 p-4">
-                    <div className="flex items-start gap-2 mb-2">
-                      <XCircle className="h-4 w-4 text-destructive flex-shrink-0 mt-0.5" />
-                      <p className="text-sm font-medium text-foreground">{pick(a.q.questionPt, a.q.questionEn)}</p>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="flex items-start gap-2">
+                        <XCircle className="h-4 w-4 text-destructive flex-shrink-0 mt-0.5" />
+                        <p className="text-sm font-medium text-foreground">{pick(a.q.questionPt, a.q.questionEn)}</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground tabular-nums font-mono shrink-0" title={t("Tempo nesta pergunta","Time on this question")}>
+                        <Timer className="h-3 w-3" />{fmtTime(a.timeMs)}
+                      </span>
                     </div>
                     <div className="ml-6 space-y-1 text-xs">
                       <div className="text-destructive">
