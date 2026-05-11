@@ -149,10 +149,19 @@ export function StrideQuizCard() {
   useEffect(() => {
     if (finished || reviewing || session.length === 0) return;
     const id = window.setInterval(() => {
-      setElapsedMs(Date.now() - startedAtRef.current);
-    }, 500);
+      const now = Date.now();
+      setElapsedMs(now - startedAtRef.current);
+      if (selected === null) setQElapsedMs(now - questionStartedAtRef.current);
+    }, 250);
     return () => window.clearInterval(id);
-  }, [finished, reviewing, session.length]);
+  }, [finished, reviewing, session.length, selected]);
+
+  // reset per-question timer when question changes
+  useEffect(() => {
+    if (finished || reviewing || session.length === 0) return;
+    questionStartedAtRef.current = Date.now();
+    setQElapsedMs(0);
+  }, [current, session, finished, reviewing]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: allQuestions.length, easy: 0, medium: 0, hard: 0 };
