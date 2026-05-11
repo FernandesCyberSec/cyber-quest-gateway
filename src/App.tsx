@@ -154,6 +154,8 @@ const ITSMPage = lazy(() => import("./pages/ITSMPage"));
 const ItsmCenterIndex = lazy(() => import("./pages/itsm-center/ItsmCenterIndex"));
 const ItsmFrameworkPage = lazy(() => import("./pages/itsm-center/ItsmFrameworkPage"));
 const ItsmStudyPage = lazy(() => import("./pages/itsm-center/ItsmStudyPage"));
+const ItsmSlaToolsPage = lazy(() => import("./pages/itsm-center/ItsmSlaToolsPage"));
+const ItsmKpiToolsPage = lazy(() => import("./pages/itsm-center/ItsmKpiToolsPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
@@ -480,6 +482,8 @@ const App = () => (
                   <Route path="/itsm-center" element={<ItsmCenterIndex />} />
                   <Route path="/itsm-center/quizzes" element={<ItsmStudyPage />} />
                   <Route path="/itsm-center/flashcards" element={<ItsmStudyPage />} />
+                  <Route path="/itsm-center/sla-tools" element={<ItsmSlaToolsPage />} />
+                  <Route path="/itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
                   <Route path="/itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="/reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
                   <Route path="/reports/itsm-problem/:draftId?" element={<ItsmProblemReportPage />} />

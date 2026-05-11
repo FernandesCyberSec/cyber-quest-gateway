@@ -2,6 +2,7 @@ import { ReactNode, memo, useCallback, useEffect, useMemo, useState } from "reac
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   ChevronDown, Settings2, Wrench, BookOpen, FileText, GraduationCap, ClipboardList, Activity,
+  Gauge, BarChart3,
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -23,6 +24,13 @@ const GROUPS: Group[] = [
       { to: "/itsm-center/itil5",    labelPt: "ITIL 5",        labelEn: "ITIL 5",        icon: BookOpen },
       { to: "/itsm-center/cobit",    labelPt: "COBIT",         labelEn: "COBIT",         icon: BookOpen },
       { to: "/itsm-center/fitsm",    labelPt: "FitSM",         labelEn: "FitSM",         icon: BookOpen },
+    ],
+  },
+  {
+    id: "metrics", labelPt: "SLA & KPIs", labelEn: "SLA & KPIs", icon: Gauge,
+    subs: [
+      { to: "/itsm-center/sla-tools", labelPt: "Ferramentas de SLA", labelEn: "SLA Tools", icon: Gauge },
+      { to: "/itsm-center/kpi-tools", labelPt: "Ferramentas de KPI", labelEn: "KPI Tools", icon: BarChart3 },
     ],
   },
   {
