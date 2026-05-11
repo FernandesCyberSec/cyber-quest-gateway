@@ -1,5 +1,5 @@
 import { lazy, memo, Suspense } from "react";
-import { ShieldCheck, ClipboardCheck, FileBarChart, Scale, Building2, Users, BookOpen, ArrowRight } from "lucide-react";
+import { ShieldCheck, ClipboardCheck, FileBarChart, Scale, Building2, Users, BookOpen, ArrowRight, ShieldAlert, Mail, Network } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { CountUp } from "../portfolio/components/CountUp";
