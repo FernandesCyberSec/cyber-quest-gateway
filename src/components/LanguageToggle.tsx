@@ -3,7 +3,6 @@ import { useLang, type Lang } from "@/contexts/LanguageContext";
 const OPTIONS: { code: Lang; flag: string; label: string }[] = [
   { code: "pt", flag: "🇵🇹", label: "Português" },
   { code: "en", flag: "🇬🇧", label: "English" },
-  { code: "fr", flag: "🇫🇷", label: "Français" },
 ];
 
 export function LanguageToggle() {

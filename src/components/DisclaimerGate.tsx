@@ -72,7 +72,6 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
                 {([
                   { code: "pt", flag: "🇵🇹", label: "Português" },
                   { code: "en", flag: "🇬🇧", label: "English" },
-                  { code: "fr", flag: "🇫🇷", label: "Français" },
                 ] as const).map((opt) => (
                   <button
                     key={opt.code}
@@ -95,7 +94,6 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
               {([
                 { code: "pt", flag: "🇵🇹", label: "Português" },
                 { code: "en", flag: "🇬🇧", label: "English" },
-                { code: "fr", flag: "🇫🇷", label: "Français" },
               ] as const).map((opt) => (
                 <button
                   key={opt.code}
@@ -136,17 +134,6 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
                 <p><strong className="text-foreground">5. Limitations and responsibility.</strong> This program does not guarantee approval in any official exam, certification or assessment process. Users must always verify and validate information against official sources (ISO, ENISA, NIST, data protection authorities, PeopleCert, vendors and competent authorities). The author assumes no responsibility for decisions — technical, professional, academic or legal — made based on the content provided here.</p>
                 <p><strong className="text-foreground">6. Compliance.</strong> This platform respects data minimization, transparency and privacy-by-design (GDPR), as well as ISO/IEC 27001 controls and NIS2 Directive recommendations.</p>
                 <p><strong className="text-foreground">7. Acceptance.</strong> By proceeding, the user declares having read, understood and fully accepted these terms. If you do not agree, you must immediately leave the platform.</p>
-              </>
-            )}
-            {lang === "fr" && (
-              <>
-                <p><strong className="text-foreground">1. Finalité strictement éducative.</strong> CyberPro Student est une plateforme d'étude, de formation et de recherche académique en cybersécurité, GRC, OSINT et ITSM. Tous les contenus, outils, commandes, scripts, payloads, indicateurs et techniques présentés sont destinés exclusivement à des fins éducatives, de démonstration et de sensibilisation.</p>
-                <p><strong className="text-foreground">2. Usage autorisé et légal.</strong> L'utilisateur s'engage à appliquer les contenus uniquement sur des systèmes, réseaux, comptes et données dont il est propriétaire ou pour lesquels il dispose d'une autorisation écrite préalable (ex. : contrat de pentest, mandat CSIRT, consentement RGPD, environnement de laboratoire contrôlé).</p>
-                <p><strong className="text-foreground">3. Interdictions absolues.</strong> Il est expressément interdit d'utiliser ce programme pour : (a) accéder, intercepter, modifier, saboter ou détruire des systèmes ou données sans autorisation (lois sur la cybercriminalité, ex. Loi 109/2009 au Portugal, LCEN/Code pénal en France) ; (b) traiter des données personnelles sans base légale (RGPD UE 2016/679) ; (c) violer le secret des affaires, la propriété intellectuelle ou les droits d'auteur ; (d) toute activité contraire au droit national, européen ou international applicable.</p>
-                <p><strong className="text-foreground">4. Clause de non-responsabilité.</strong> L'auteur de la plateforme décline toute responsabilité pour les dommages directs, indirects, matériels, moraux ou de toute autre nature résultant d'un usage abusif, illégal ou négligent des contenus mis à disposition. Le risque lié à l'usage est intégralement assumé par l'utilisateur.</p>
-                <p><strong className="text-foreground">5. Limites et responsabilité.</strong> Ce programme ne garantit la réussite à aucun examen officiel, certification ou processus d'évaluation. L'utilisateur doit toujours vérifier et valider l'information auprès de sources officielles (ISO, ENISA, NIST, autorités de protection des données, PeopleCert, éditeurs et autorités compétentes). L'auteur n'assume aucune responsabilité pour les décisions — techniques, professionnelles, académiques ou juridiques — prises sur la base de ce contenu.</p>
-                <p><strong className="text-foreground">6. Conformité.</strong> Cette plateforme respecte les principes de minimisation des données, de transparence et de privacy-by-design (RGPD), ainsi que les contrôles ISO/IEC 27001 et les recommandations de la directive NIS2.</p>
-                <p><strong className="text-foreground">7. Acceptation.</strong> En poursuivant, l'utilisateur déclare avoir lu, compris et pleinement accepté les présents termes. En cas de désaccord, il doit quitter immédiatement la plateforme.</p>
               </>
             )}
           </div>
