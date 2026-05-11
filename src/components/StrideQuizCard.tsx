@@ -111,6 +111,7 @@ interface AnswerRecord {
   q: StrideQuestion;
   selected: number;
   correct: boolean;
+  timeMs: number;
 }
 
 export function StrideQuizCard() {
