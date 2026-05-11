@@ -469,12 +469,23 @@ export function StrideQuizCard() {
                 {t("Revisão de erros", "Review of mistakes")} ({wrongAnswers.length})
               </h3>
             </div>
-            <button
-              onClick={() => setReviewing(false)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-xs text-muted-foreground hover:bg-secondary hover:text-foreground"
-            >
-              <ArrowLeft className="h-3 w-3" />{t("Voltar", "Back")}
-            </button>
+            <div className="flex items-center gap-1.5">
+              {wrongAnswers.length > 0 && (
+                <button
+                  onClick={restudyMistakes}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-400/20"
+                  title={t("Reestudar apenas as perguntas que errei", "Restudy only the questions I got wrong")}
+                >
+                  <RefreshCcw className="h-3 w-3" />{t("Reestudar erros", "Restudy mistakes")}
+                </button>
+              )}
+              <button
+                onClick={() => setReviewing(false)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-xs text-muted-foreground hover:bg-secondary hover:text-foreground"
+              >
+                <ArrowLeft className="h-3 w-3" />{t("Voltar", "Back")}
+              </button>
+            </div>
           </div>
 
           {wrongAnswers.length === 0 ? (
