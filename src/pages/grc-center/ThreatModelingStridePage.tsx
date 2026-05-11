@@ -184,7 +184,7 @@ export default function ThreatModelingStridePage() {
         </TabsContent>
 
         <TabsContent value="quiz" className="mt-4">
-          <QuizCard jsonPath="/quiz-data/stride.json" titlePt="Quiz STRIDE" titleEn="STRIDE Quiz" sessionSize={10} />
+          <StrideQuizCard />
         </TabsContent>
 
         <TabsContent value="flashcards" className="mt-4">
