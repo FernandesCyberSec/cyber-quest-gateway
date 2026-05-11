@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import {
   CheckCircle, XCircle, Loader2, Shuffle, Trophy, Medal, Award, RotateCcw,
-  Timer, GraduationCap, ListChecks, ExternalLink, ArrowLeft,
+  Timer, GraduationCap, ListChecks, ExternalLink, ArrowLeft, Download, FileText, RefreshCcw,
 } from "lucide-react";
 
 type Difficulty = "easy" | "medium" | "hard";
