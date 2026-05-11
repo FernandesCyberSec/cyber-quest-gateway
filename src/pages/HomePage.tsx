@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText, Settings2, Briefcase } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText, Settings2, Briefcase, Building2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ToolFinder } from "@/components/ToolFinder";
 
@@ -109,6 +109,32 @@ export default function HomePage() {
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-amber-300 group-hover:translate-x-1 transition-transform" />
+        </div>
+      </Link>
+
+      {/* Smart Cities — featured card below Junior Edge */}
+      <Link
+        to="/portfolio/smart-cities"
+        className="group relative block mb-4 overflow-hidden rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-card to-card p-5 md:p-6 card-hover"
+        style={{ minHeight: 100 }}
+        aria-label={t("Abrir Smart Cities", "Open Smart Cities", "Ouvrir Smart Cities")}
+      >
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-cyan-500/15 to-transparent" />
+        <div className="relative flex items-center gap-4">
+          <div className="rounded-lg bg-cyan-500/15 p-3 ring-1 ring-cyan-500/30 shrink-0">
+            <Building2 className="h-6 w-6 text-cyan-300" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-cyan-300 font-mono">{t("Estágio Smart Cities", "Smart Cities Internship", "Stage Smart Cities")}</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
+            </div>
+            <h2 className="text-lg md:text-xl font-bold text-foreground">Smart Cities</h2>
+            <p className="text-sm text-muted-foreground">
+              {t("20 ferramentas IoT/OT, edge, dados e privacidade para projetos de cidades inteligentes.", "20 IoT/OT, edge, data and privacy tools for smart-city projects.", "20 outils IoT/OT, edge, données et vie privée pour projets de villes intelligentes.")}
+            </p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-cyan-300 group-hover:translate-x-1 transition-transform" />
         </div>
       </Link>
 
