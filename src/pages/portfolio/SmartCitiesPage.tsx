@@ -2,13 +2,12 @@ import { useMemo, useState } from "react";
 import {
   Building2, Cpu, Network, ShieldCheck, Database, MapPin, ExternalLink, Search,
   Radio, Lock, Activity, FileSearch, Globe2, Cloud, Eye, Layers, Gauge, Siren,
-  Workflow, Wifi, Bot, ScrollText,
-  FileText, ClipboardCheck, Wrench, Terminal, Bug, Package, Shield, CreditCard,
-  KeyRound, GitBranch, Award, ClipboardList,
+  Workflow, Wifi, Bot, ScrollText, ClipboardCheck,
 } from "lucide-react";
 import { PageHeader, Panel } from "./components/Panel";
 import { PortfolioShell } from "./PortfolioLayout";
 import { LegalNotice } from "./components/LegalNotice";
+import { SmartCitiesAuditTools } from "./components/SmartCitiesAuditTools";
 import { useLang } from "@/contexts/LanguageContext";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
@@ -294,61 +293,80 @@ export default function SmartCitiesPage() {
   return (
     <PortfolioShell>
       <PageHeader
-        eyebrow={t("Smart Cities — Toolkit do Estagiário", "Smart Cities — Intern Toolkit")}
+        eyebrow={t("Smart Cities", "Smart Cities")}
         title={t(
-          "20 ferramentas que deixam o orientador estupefacto",
-          "20 tools that leave your mentor stunned",
+          "Smart Cities — Ferramentas para o Estagiário",
+          "Smart Cities — Intern Toolkit",
         )}
         description={t(
-          "Selecionadas como se fosse o orientador de estágio em projetos de Smart Cities (mobilidade, energia, águas, iluminação, vídeo urbano e sensores ambientais) a avaliar um estagiário CET-5 em cibersegurança. Cada ferramenta resolve um problema concreto do dia-a-dia: descoberta OT, hardening edge, protocolos IoT, observabilidade, privacidade de cidadãos e compliance NIS2/RGPD.",
-          "Picked as a Smart Cities internship mentor (mobility, energy, water, lighting, urban video and environmental sensors) would for a CET-5 cybersecurity intern. Each tool solves a concrete day-to-day problem: OT discovery, edge hardening, IoT protocols, observability, citizen privacy and NIS2/GDPR compliance.",
+          "Conjunto de utilitários e referências para o dia-a-dia em projetos de mobilidade, energia, águas, iluminação, vídeo urbano e sensores ambientais. Catálogo de tecnologias e ferramentas interativas de auditoria.",
+          "Utilities and references for day-to-day work on mobility, energy, water, lighting, urban video and environmental sensor projects. Technology catalog and interactive audit tools.",
         )}
       />
 
-      <div className="mb-4 grid gap-3 md:grid-cols-[1fr_auto] items-center">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-          <input
-            type="text"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t("Filtrar por nome, tag ou descrição…", "Filter by name, tag or description…")}
-            className="w-full rounded-xl border border-border/60 bg-card/70 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
-            aria-label={t("Filtrar ferramentas", "Filter tools")}
-          />
-        </div>
-        <span className="text-xs text-muted-foreground font-mono">
-          {filtered.length}/{TOOLS.length} {t("ferramentas", "tools")}
-        </span>
-      </div>
-
-      <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="w-full">
-        <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1 h-auto">
-          <TabsTrigger value="all" className="text-xs gap-1"><MapPin className="h-3.5 w-3.5" />{t("Tudo", "All")}</TabsTrigger>
-          {CATEGORIES.map((c) => {
-            const Icon = c.icon;
-            return (
-              <TabsTrigger key={c.id} value={c.id} className="text-xs gap-1">
-                <Icon className="h-3.5 w-3.5" />{pick(c.ptLabel, c.enLabel)}
-              </TabsTrigger>
-            );
-          })}
+      <Tabs defaultValue="catalog" className="w-full">
+        <TabsList className="grid grid-cols-2 gap-1 h-auto mb-3">
+          <TabsTrigger value="catalog" className="text-xs gap-1"><Building2 className="h-3.5 w-3.5" />{t("Catálogo de tecnologias", "Technology catalog")}</TabsTrigger>
+          <TabsTrigger value="audit" className="text-xs gap-1"><ClipboardCheck className="h-3.5 w-3.5" />{t("Ferramentas de Auditoria", "Audit Tools")}</TabsTrigger>
         </TabsList>
 
-        <TabsContent value={tab} className="mt-4">
-          <Panel
-            title={t("Catálogo curado", "Curated catalog")}
-            icon={<Building2 className="h-4 w-4" />}
-            accent="primary"
-          >
-            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((t2) => <ToolCard key={t2.id} tool={t2} />)}
-              {filtered.length === 0 && (
-                <p className="text-sm text-muted-foreground col-span-full text-center py-6">
-                  {t("Sem resultados para esse filtro.", "No results for this filter.")}
-                </p>
-              )}
+        <TabsContent value="catalog">
+          <div className="mb-4 grid gap-3 md:grid-cols-[1fr_auto] items-center">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <input
+                type="text"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder={t("Filtrar por nome, tag ou descrição…", "Filter by name, tag or description…")}
+                className="w-full rounded-xl border border-border/60 bg-card/70 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+                aria-label={t("Filtrar ferramentas", "Filter tools")}
+              />
             </div>
+            <span className="text-xs text-muted-foreground font-mono">
+              {filtered.length}/{TOOLS.length} {t("ferramentas", "tools")}
+            </span>
+          </div>
+
+          <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="w-full">
+            <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1 h-auto">
+              <TabsTrigger value="all" className="text-xs gap-1"><MapPin className="h-3.5 w-3.5" />{t("Tudo", "All")}</TabsTrigger>
+              {CATEGORIES.map((c) => {
+                const Icon = c.icon;
+                return (
+                  <TabsTrigger key={c.id} value={c.id} className="text-xs gap-1">
+                    <Icon className="h-3.5 w-3.5" />{pick(c.ptLabel, c.enLabel)}
+                  </TabsTrigger>
+                );
+              })}
+            </TabsList>
+
+            <TabsContent value={tab} className="mt-4">
+              <Panel
+                title={t("Catálogo curado", "Curated catalog")}
+                icon={<Building2 className="h-4 w-4" />}
+                accent="primary"
+              >
+                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                  {filtered.map((t2) => <ToolCard key={t2.id} tool={t2} />)}
+                  {filtered.length === 0 && (
+                    <p className="text-sm text-muted-foreground col-span-full text-center py-6">
+                      {t("Sem resultados para esse filtro.", "No results for this filter.")}
+                    </p>
+                  )}
+                </div>
+              </Panel>
+            </TabsContent>
+          </Tabs>
+        </TabsContent>
+
+        <TabsContent value="audit" className="mt-2">
+          <Panel
+            title={t("Ferramentas Interativas de Auditoria", "Interactive Audit Tools")}
+            icon={<ClipboardCheck className="h-4 w-4" />}
+            accent="accent"
+          >
+            <SmartCitiesAuditTools />
           </Panel>
         </TabsContent>
       </Tabs>
