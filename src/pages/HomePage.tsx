@@ -126,12 +126,12 @@ export default function HomePage() {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-cyan-300 font-mono">{t("Estágio Smart Cities", "Smart Cities Internship", "Stage Smart Cities")}</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-cyan-300 font-mono">{t("Smart Cities", "Smart Cities", "Smart Cities")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
             <h2 className="text-lg md:text-xl font-bold text-foreground">Smart Cities</h2>
             <p className="text-sm text-muted-foreground">
-              {t("20 ferramentas IoT/OT, edge, dados e privacidade para projetos de cidades inteligentes.", "20 IoT/OT, edge, data and privacy tools for smart-city projects.", "20 outils IoT/OT, edge, données et vie privée pour projets de villes intelligentes.")}
+              {t("Ferramentas IoT/OT, edge, dados e privacidade para projetos de cidades inteligentes.", "IoT/OT, edge, data and privacy tools for smart-city projects.", "Outils IoT/OT, edge, données et vie privée pour projets de villes intelligentes.")}
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-cyan-300 group-hover:translate-x-1 transition-transform" />
