@@ -2,13 +2,12 @@ import { useMemo, useState } from "react";
 import {
   Building2, Cpu, Network, ShieldCheck, Database, MapPin, ExternalLink, Search,
   Radio, Lock, Activity, FileSearch, Globe2, Cloud, Eye, Layers, Gauge, Siren,
-  Workflow, Wifi, Bot, ScrollText,
-  FileText, ClipboardCheck, Wrench, Terminal, Bug, Package, Shield, CreditCard,
-  KeyRound, GitBranch, Award, ClipboardList,
+  Workflow, Wifi, Bot, ScrollText, ClipboardCheck,
 } from "lucide-react";
 import { PageHeader, Panel } from "./components/Panel";
 import { PortfolioShell } from "./PortfolioLayout";
 import { LegalNotice } from "./components/LegalNotice";
+import { SmartCitiesAuditTools } from "./components/SmartCitiesAuditTools";
 import { useLang } from "@/contexts/LanguageContext";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
@@ -25,7 +24,7 @@ type Tool = {
   id: string;
   name: string;
   icon: LucideIcon;
-  category: "iot" | "net" | "data" | "grc" | "audit";
+  category: "iot" | "net" | "data" | "grc";
   ptWhat: string; enWhat: string;
   ptWhy: string; enWhy: string;
   example?: string;
@@ -229,192 +228,6 @@ const TOOLS: Tool[] = [
     url: "https://attack.mitre.org/matrices/ics/",
     tags: ["ATT&CK", "OT"],
   },
-
-  // ============= AUDITORIA Smart Cities (20) =============
-  {
-    id: "iso19011", name: "ISO 19011 — Audit Management", icon: ScrollText, category: "audit",
-    ptWhat: "Diretrizes oficiais para planeamento, condução e relatório de auditorias a sistemas de gestão.",
-    enWhat: "Official guidelines to plan, conduct and report management-system audits.",
-    ptWhy: "É a bíblia do auditor — citá-la num plano de auditoria municipal é sinal imediato de profissionalismo.",
-    enWhy: "The auditor's bible — citing it in a municipal audit plan is an immediate professionalism signal.",
-    url: "https://www.iso.org/standard/70017.html",
-    tags: ["ISO 19011", "Audit"],
-  },
-  {
-    id: "isa62443-2-1", name: "ISA/IEC 62443-2-1 Conformity Checklist", icon: ClipboardList, category: "audit",
-    ptWhat: "Checklist de conformidade para Cybersecurity Management Systems (CSMS) em IACS/Smart Cities.",
-    enWhat: "Conformity checklist for Cybersecurity Management Systems (CSMS) in IACS/Smart Cities.",
-    ptWhy: "Em RFP da Siemens/Inetum, esta é a checklist usada para validar fornecedores de OT.",
-    enWhy: "In Siemens/Inetum RFPs, this is the checklist used to validate OT vendors.",
-    url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
-    tags: ["IEC 62443", "CSMS"],
-  },
-  {
-    id: "enisa-audit-wb", name: "ENISA Smart Cities Audit Workbook", icon: FileSearch, category: "audit",
-    ptWhat: "Workbook ENISA com perguntas de auditoria para mobilidade inteligente, IoT urbano e procurement.",
-    enWhat: "ENISA workbook with audit questions for smart mobility, urban IoT and procurement.",
-    ptWhy: "Pronto a usar em auditorias internas — orientador europeu reconhece-o de imediato.",
-    enWhy: "Ready to use for internal audits — any European mentor recognises it instantly.",
-    url: "https://www.enisa.europa.eu/publications/good-practices-for-security-of-smart-cars",
-    tags: ["ENISA", "Workbook"],
-  },
-  {
-    id: "csa-caiq", name: "CSA CAIQ / STAR Self-Assessment", icon: Cloud, category: "audit",
-    ptWhat: "Consensus Assessments Initiative Questionnaire — 261 perguntas para auditar fornecedores cloud.",
-    enWhat: "Consensus Assessments Initiative Questionnaire — 261 questions to audit cloud vendors.",
-    ptWhy: "Smart Cities = SaaS de mobilidade, energia, vídeo. Sem CAIQ assinado, nenhum fornecedor entra.",
-    enWhy: "Smart Cities = SaaS for mobility, energy, video. No signed CAIQ, no vendor onboarded.",
-    url: "https://cloudsecurityalliance.org/star/",
-    tags: ["CSA", "Cloud"],
-  },
-  {
-    id: "nis2-saq-cncs", name: "NIS2 Self-Assessment (CNCS)", icon: Building2, category: "audit",
-    ptWhat: "Questionário de autoavaliação NIS2 do CNCS para entidades essenciais e importantes em Portugal.",
-    enWhat: "CNCS NIS2 self-assessment questionnaire for essential and important entities in Portugal.",
-    ptWhy: "Para câmaras municipais, é literalmente o ponto de partida da auditoria de conformidade.",
-    enWhy: "For municipalities, it is literally the starting point of the compliance audit.",
-    url: "https://www.cncs.gov.pt/pt/diretiva-nis-2/",
-    tags: ["NIS2", "CNCS"],
-  },
-  {
-    id: "ropa-art30", name: "ROPA — RGPD Art. 30", icon: FileText, category: "audit",
-    ptWhat: "Registo de Atividades de Tratamento — modelo CNPD para auditar fluxos de dados de cidadãos.",
-    enWhat: "Records of Processing Activities — CNPD template to audit citizen data flows.",
-    ptWhy: "Sem ROPA atualizada, qualquer auditoria CNPD termina com não-conformidade major.",
-    enWhy: "Without an up-to-date ROPA, any CNPD audit ends with a major non-conformity.",
-    url: "https://www.cnpd.pt/organizacoes/registo-de-atividades-de-tratamento/",
-    tags: ["RGPD", "Art. 30"],
-  },
-  {
-    id: "cis-v8-ig1", name: "CIS Controls v8 — IG1 Audit", icon: ClipboardCheck, category: "audit",
-    ptWhat: "56 salvaguardas mínimas (Implementation Group 1) — checklist auditável para IT municipal.",
-    enWhat: "56 essential safeguards (Implementation Group 1) — auditable checklist for municipal IT.",
-    ptWhy: "Excelente baseline para câmaras pequenas/médias; mapeia para NIS2, ISO 27001 e NIST CSF.",
-    enWhy: "Great baseline for small/medium municipalities; maps to NIS2, ISO 27001 and NIST CSF.",
-    url: "https://www.cisecurity.org/controls/cis-controls-list",
-    tags: ["CIS v8", "IG1"],
-  },
-  {
-    id: "openscap", name: "OpenSCAP / SCAP-Workbench", icon: Wrench, category: "audit",
-    ptWhat: "Auditoria automática de configuração contra perfis SCAP (CIS, STIG, PCI) em servidores edge.",
-    enWhat: "Automated configuration audit against SCAP profiles (CIS, STIG, PCI) on edge servers.",
-    ptWhy: "Gera relatórios HTML/XCCDF prontos a entregar — auditor sai a sorrir.",
-    enWhy: "Produces HTML/XCCDF reports ready to deliver — the auditor leaves smiling.",
-    example: "oscap xccdf eval --profile xccdf_org.ssgproject.content_profile_cis --report report.html /usr/share/xml/scap/ssg/content/ssg-ubuntu2204-ds.xml",
-    url: "https://www.open-scap.org/",
-    tags: ["SCAP", "STIG"],
-  },
-  {
-    id: "lynis", name: "Lynis — Linux Hardening Audit", icon: Terminal, category: "audit",
-    ptWhat: "Auditoria de hardening em servidores e edge gateways (Debian/Ubuntu/RHEL).",
-    enWhat: "Hardening audit for servers and edge gateways (Debian/Ubuntu/RHEL).",
-    ptWhy: "Output detalhado com warnings + suggestions; perfeito como anexo de auditoria técnica.",
-    enWhy: "Detailed output with warnings + suggestions; perfect as a technical-audit annex.",
-    example: "lynis audit system --report-file /var/log/lynis-report.dat",
-    url: "https://cisofy.com/lynis/",
-    tags: ["Linux", "Hardening"],
-  },
-  {
-    id: "wazuh-sca", name: "Wazuh SCA — Security Configuration Assessment", icon: ShieldCheck, category: "audit",
-    ptWhat: "Avaliação contínua de configuração contra políticas (CIS, PCI) na frota IoT/edge.",
-    enWhat: "Continuous configuration assessment against policies (CIS, PCI) across IoT/edge fleet.",
-    ptWhy: "Auditoria que corre 24/7, não só uma vez por ano — diferencial absoluto num SOC municipal.",
-    enWhy: "Audit running 24/7, not once a year — absolute differentiator in a municipal SOC.",
-    url: "https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/",
-    tags: ["Wazuh", "SCA"],
-  },
-  {
-    id: "openvas", name: "OpenVAS / Greenbone — Vulnerability Audit", icon: Bug, category: "audit",
-    ptWhat: "Scanner de vulnerabilidades open-source para auditorias periódicas a servidores e edge.",
-    enWhat: "Open-source vulnerability scanner for periodic audits of servers and edge.",
-    ptWhy: "Substitui Nessus em câmaras com orçamento limitado; relatórios PDF/CSV para auditoria.",
-    enWhy: "Replaces Nessus in budget-limited municipalities; PDF/CSV reports for audit.",
-    url: "https://www.greenbone.net/en/community-edition/",
-    tags: ["VA", "Greenbone"],
-  },
-  {
-    id: "sbom-cdx", name: "CycloneDX SBOM — Firmware Inventory", icon: Package, category: "audit",
-    ptWhat: "Software Bill of Materials para firmware de sensores, gateways e câmaras (formato CycloneDX/SPDX).",
-    enWhat: "Software Bill of Materials for sensor, gateway and camera firmware (CycloneDX/SPDX format).",
-    ptWhy: "Exigência da Cyber Resilience Act (UE) e EO 14028 — sem SBOM, fornecedor é eliminado.",
-    enWhy: "Required by EU Cyber Resilience Act and EO 14028 — without SBOM, vendor is dropped.",
-    example: "syft packages dir:/firmware -o cyclonedx-json > sbom.cdx.json",
-    url: "https://cyclonedx.org/",
-    tags: ["SBOM", "CRA"],
-  },
-  {
-    id: "d3fend", name: "MITRE D3FEND — Defensive Mapping", icon: Shield, category: "audit",
-    ptWhat: "Ontologia de contramedidas defensivas mapeada a ATT&CK — usado para auditar cobertura.",
-    enWhat: "Defensive countermeasure ontology mapped to ATT&CK — used to audit coverage.",
-    ptWhy: "Permite responder à pergunta clássica do auditor: 'que controlos têm e contra que TTPs?'.",
-    enWhy: "Answers the classic auditor question: 'which controls do you have and against what TTPs?'.",
-    url: "https://d3fend.mitre.org/",
-    tags: ["D3FEND", "ATT&CK"],
-  },
-  {
-    id: "pci-saq", name: "PCI DSS v4.0 SAQ — Parking/Ticketing", icon: CreditCard, category: "audit",
-    ptWhat: "Self-Assessment Questionnaire PCI DSS para parquímetros, ticketing e cobrança em transportes.",
-    enWhat: "PCI DSS Self-Assessment Questionnaire for parking, ticketing and transport fares.",
-    ptWhy: "Qualquer Smart City processa cartões — sem SAQ válido, fines do PCI Council e bancos adquirentes.",
-    enWhy: "Any Smart City processes cards — no valid SAQ means PCI Council and acquirer fines.",
-    url: "https://www.pcisecuritystandards.org/document_library/",
-    tags: ["PCI DSS", "v4.0"],
-  },
-  {
-    id: "iso27001-annexa", name: "ISO 27001:2022 Annex A Audit Kit", icon: ClipboardCheck, category: "audit",
-    ptWhat: "Checklist auditável dos 93 controlos do Annex A (4 temas: organizacional, pessoas, físico, tecnológico).",
-    enWhat: "Auditable checklist of the 93 Annex A controls (4 themes: organizational, people, physical, technological).",
-    ptWhy: "Já existe no programa (GRC Center → Iso27001AuditKit) — base obrigatória para certificação.",
-    enWhy: "Already in the program (GRC Center → Iso27001AuditKit) — mandatory base for certification.",
-    url: "https://www.iso.org/standard/27001",
-    tags: ["ISO 27001", "Annex A"],
-  },
-  {
-    id: "immudb", name: "Immudb / Loki — Tamper-Evident Audit Trail", icon: KeyRound, category: "audit",
-    ptWhat: "Base de dados imutável (Merkle-tree) para guardar logs de auditoria com prova criptográfica.",
-    enWhat: "Immutable database (Merkle-tree) to store audit logs with cryptographic proof.",
-    ptWhy: "Garante integridade legal da trilha de auditoria (Lei 109/2009, RGPD Art. 32).",
-    enWhy: "Guarantees legal integrity of the audit trail (Law 109/2009, GDPR Art. 32).",
-    url: "https://immudb.io/",
-    tags: ["WORM", "Integrity"],
-  },
-  {
-    id: "pbd-7", name: "Privacy by Design — Cavoukian 7 Principles", icon: Eye, category: "audit",
-    ptWhat: "Os 7 princípios de Privacy by Design — usados para auditar projetos antes de desenho técnico.",
-    enWhat: "The 7 Privacy by Design principles — used to audit projects before technical design.",
-    ptWhy: "Câmaras Lisboa/Porto exigem PbD em todos os RFP; saber citá-los é nível sénior.",
-    enWhy: "Lisbon/Porto municipalities require PbD in every RFP; quoting them is senior-level.",
-    url: "https://iapp.org/resources/article/privacy-by-design-the-7-foundational-principles/",
-    tags: ["PbD", "Privacy"],
-  },
-  {
-    id: "linddun", name: "LINDDUN — Privacy Threat Modeling", icon: GitBranch, category: "audit",
-    ptWhat: "Threat modeling focado em privacidade (Linkability, Identifiability, Non-repudiation, Detectability...).",
-    enWhat: "Privacy-focused threat modeling (Linkability, Identifiability, Non-repudiation, Detectability...).",
-    ptWhy: "Complemento perfeito ao STRIDE — exigido para projetos com vídeo, LPR, Wi-Fi tracking.",
-    enWhy: "Perfect complement to STRIDE — required for video, LPR, Wi-Fi tracking projects.",
-    url: "https://linddun.org/",
-    tags: ["LINDDUN", "Privacy TM"],
-  },
-  {
-    id: "soc2-ready", name: "SOC 2 Type II — Vendor Readiness", icon: Award, category: "audit",
-    ptWhat: "Avaliação de prontidão SOC 2 (Trust Service Criteria) para fornecedores SaaS de Smart City.",
-    enWhat: "SOC 2 (Trust Service Criteria) readiness assessment for Smart City SaaS vendors.",
-    ptWhy: "Fornecedores com SOC 2 Type II reduzem risco contratual; ausência = red flag em due diligence.",
-    enWhy: "Vendors with SOC 2 Type II reduce contractual risk; absence = red flag in due diligence.",
-    url: "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
-    tags: ["SOC 2", "TSC"],
-  },
-  {
-    id: "steampipe", name: "Steampipe / Cloud Custodian — Continuous Audit", icon: Workflow, category: "audit",
-    ptWhat: "Auditoria contínua de tenants AWS/Azure/GCP municipais via SQL (Steampipe) ou políticas YAML (Custodian).",
-    enWhat: "Continuous audit of AWS/Azure/GCP municipal tenants via SQL (Steampipe) or YAML policies (Custodian).",
-    ptWhy: "Transforma auditoria pontual em controlo contínuo — exatamente o que NIS2 art. 21 exige.",
-    enWhy: "Turns point-in-time audit into continuous control — exactly what NIS2 art. 21 requires.",
-    example: "steampipe query \"select name, encryption from aws_s3_bucket where encryption is null\"",
-    url: "https://steampipe.io/",
-    tags: ["Continuous", "Cloud"],
-  },
 ];
 
 const CATEGORIES = [
@@ -422,7 +235,6 @@ const CATEGORIES = [
   { id: "net",   ptLabel: "Rede & Edge",         enLabel: "Network & Edge",      icon: Network },
   { id: "data",  ptLabel: "Dados & Cloud",       enLabel: "Data & Cloud",        icon: Database },
   { id: "grc",   ptLabel: "GRC & Privacidade",   enLabel: "GRC & Privacy",       icon: ShieldCheck },
-  { id: "audit", ptLabel: "Auditoria",           enLabel: "Audit",               icon: ClipboardCheck },
 ] as const;
 
 function ToolCard({ tool }: { tool: Tool }) {
@@ -481,61 +293,80 @@ export default function SmartCitiesPage() {
   return (
     <PortfolioShell>
       <PageHeader
-        eyebrow={t("Smart Cities — Toolkit do Estagiário", "Smart Cities — Intern Toolkit")}
+        eyebrow={t("Smart Cities", "Smart Cities")}
         title={t(
-          "20 ferramentas que deixam o orientador estupefacto",
-          "20 tools that leave your mentor stunned",
+          "Smart Cities — Ferramentas para o Estagiário",
+          "Smart Cities — Intern Toolkit",
         )}
         description={t(
-          "Selecionadas como se fosse o orientador de estágio em projetos de Smart Cities (mobilidade, energia, águas, iluminação, vídeo urbano e sensores ambientais) a avaliar um estagiário CET-5 em cibersegurança. Cada ferramenta resolve um problema concreto do dia-a-dia: descoberta OT, hardening edge, protocolos IoT, observabilidade, privacidade de cidadãos e compliance NIS2/RGPD.",
-          "Picked as a Smart Cities internship mentor (mobility, energy, water, lighting, urban video and environmental sensors) would for a CET-5 cybersecurity intern. Each tool solves a concrete day-to-day problem: OT discovery, edge hardening, IoT protocols, observability, citizen privacy and NIS2/GDPR compliance.",
+          "Conjunto de utilitários e referências para o dia-a-dia em projetos de mobilidade, energia, águas, iluminação, vídeo urbano e sensores ambientais. Catálogo de tecnologias e ferramentas interativas de auditoria.",
+          "Utilities and references for day-to-day work on mobility, energy, water, lighting, urban video and environmental sensor projects. Technology catalog and interactive audit tools.",
         )}
       />
 
-      <div className="mb-4 grid gap-3 md:grid-cols-[1fr_auto] items-center">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-          <input
-            type="text"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t("Filtrar por nome, tag ou descrição…", "Filter by name, tag or description…")}
-            className="w-full rounded-xl border border-border/60 bg-card/70 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
-            aria-label={t("Filtrar ferramentas", "Filter tools")}
-          />
-        </div>
-        <span className="text-xs text-muted-foreground font-mono">
-          {filtered.length}/{TOOLS.length} {t("ferramentas", "tools")}
-        </span>
-      </div>
-
-      <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="w-full">
-        <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1 h-auto">
-          <TabsTrigger value="all" className="text-xs gap-1"><MapPin className="h-3.5 w-3.5" />{t("Tudo", "All")}</TabsTrigger>
-          {CATEGORIES.map((c) => {
-            const Icon = c.icon;
-            return (
-              <TabsTrigger key={c.id} value={c.id} className="text-xs gap-1">
-                <Icon className="h-3.5 w-3.5" />{pick(c.ptLabel, c.enLabel)}
-              </TabsTrigger>
-            );
-          })}
+      <Tabs defaultValue="catalog" className="w-full">
+        <TabsList className="grid grid-cols-2 gap-1 h-auto mb-3">
+          <TabsTrigger value="catalog" className="text-xs gap-1"><Building2 className="h-3.5 w-3.5" />{t("Catálogo de tecnologias", "Technology catalog")}</TabsTrigger>
+          <TabsTrigger value="audit" className="text-xs gap-1"><ClipboardCheck className="h-3.5 w-3.5" />{t("Ferramentas de Auditoria", "Audit Tools")}</TabsTrigger>
         </TabsList>
 
-        <TabsContent value={tab} className="mt-4">
-          <Panel
-            title={t("Catálogo curado", "Curated catalog")}
-            icon={<Building2 className="h-4 w-4" />}
-            accent="primary"
-          >
-            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((t2) => <ToolCard key={t2.id} tool={t2} />)}
-              {filtered.length === 0 && (
-                <p className="text-sm text-muted-foreground col-span-full text-center py-6">
-                  {t("Sem resultados para esse filtro.", "No results for this filter.")}
-                </p>
-              )}
+        <TabsContent value="catalog">
+          <div className="mb-4 grid gap-3 md:grid-cols-[1fr_auto] items-center">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <input
+                type="text"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder={t("Filtrar por nome, tag ou descrição…", "Filter by name, tag or description…")}
+                className="w-full rounded-xl border border-border/60 bg-card/70 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+                aria-label={t("Filtrar ferramentas", "Filter tools")}
+              />
             </div>
+            <span className="text-xs text-muted-foreground font-mono">
+              {filtered.length}/{TOOLS.length} {t("ferramentas", "tools")}
+            </span>
+          </div>
+
+          <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="w-full">
+            <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1 h-auto">
+              <TabsTrigger value="all" className="text-xs gap-1"><MapPin className="h-3.5 w-3.5" />{t("Tudo", "All")}</TabsTrigger>
+              {CATEGORIES.map((c) => {
+                const Icon = c.icon;
+                return (
+                  <TabsTrigger key={c.id} value={c.id} className="text-xs gap-1">
+                    <Icon className="h-3.5 w-3.5" />{pick(c.ptLabel, c.enLabel)}
+                  </TabsTrigger>
+                );
+              })}
+            </TabsList>
+
+            <TabsContent value={tab} className="mt-4">
+              <Panel
+                title={t("Catálogo curado", "Curated catalog")}
+                icon={<Building2 className="h-4 w-4" />}
+                accent="primary"
+              >
+                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                  {filtered.map((t2) => <ToolCard key={t2.id} tool={t2} />)}
+                  {filtered.length === 0 && (
+                    <p className="text-sm text-muted-foreground col-span-full text-center py-6">
+                      {t("Sem resultados para esse filtro.", "No results for this filter.")}
+                    </p>
+                  )}
+                </div>
+              </Panel>
+            </TabsContent>
+          </Tabs>
+        </TabsContent>
+
+        <TabsContent value="audit" className="mt-2">
+          <Panel
+            title={t("Ferramentas Interativas de Auditoria", "Interactive Audit Tools")}
+            icon={<ClipboardCheck className="h-4 w-4" />}
+            accent="accent"
+          >
+            <SmartCitiesAuditTools />
           </Panel>
         </TabsContent>
       </Tabs>
