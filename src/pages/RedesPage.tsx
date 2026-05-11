@@ -56,12 +56,12 @@ const microsoftResources = [
 
 export default function RedesPage() {
   const { t } = useLang();
-  const [networkCmds, setNetworkCmds] = useState<Command[]>([]);
+  const [linuxCmds, setLinuxCmds] = useState<Command[]>([]);
+  const [winCmds, setWinCmds] = useState<Command[]>([]);
 
   useEffect(() => {
-    fetch("/commands/network.json")
-      .then((r) => r.json())
-      .then(setNetworkCmds);
+    fetch("/commands/network-linux.json").then((r) => r.json()).then(setLinuxCmds);
+    fetch("/commands/network-windows.json").then((r) => r.json()).then(setWinCmds);
   }, []);
 
   return (
@@ -109,16 +109,36 @@ export default function RedesPage() {
         </TabsContent>
 
         <TabsContent value="commands" className="space-y-6 mt-6">
-          {networkCmds.length > 0 && (
-            <CommandList
-              commands={networkCmds}
-              titlePt="100 Comandos de Segurança de Redes"
-              titleEn="100 Network Security Commands"
-              showCount={50}
-              pdfTitlePt="100 Comandos de Segurança de Redes — Guia Completo"
-              pdfTitleEn="100 Network Security Commands — Complete Guide"
-            />
-          )}
+          <Tabs defaultValue="linux" className="w-full">
+            <TabsList className="bg-muted">
+              <TabsTrigger value="linux">{t("Linux", "Linux")}</TabsTrigger>
+              <TabsTrigger value="windows">{t("Windows", "Windows")}</TabsTrigger>
+            </TabsList>
+            <TabsContent value="linux" className="mt-4">
+              {linuxCmds.length > 0 && (
+                <CommandList
+                  commands={linuxCmds}
+                  titlePt="Comandos de Rede — Linux"
+                  titleEn="Network Commands — Linux"
+                  showCount={50}
+                  pdfTitlePt="Comandos de Rede Linux — Guia Completo"
+                  pdfTitleEn="Linux Network Commands — Complete Guide"
+                />
+              )}
+            </TabsContent>
+            <TabsContent value="windows" className="mt-4">
+              {winCmds.length > 0 && (
+                <CommandList
+                  commands={winCmds}
+                  titlePt="Comandos de Rede — Windows"
+                  titleEn="Network Commands — Windows"
+                  showCount={50}
+                  pdfTitlePt="Comandos de Rede Windows — Guia Completo"
+                  pdfTitleEn="Windows Network Commands — Complete Guide"
+                />
+              )}
+            </TabsContent>
+          </Tabs>
         </TabsContent>
 
         <TabsContent value="quiz" className="mt-6">
