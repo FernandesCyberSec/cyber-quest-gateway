@@ -1,6 +1,7 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText, Settings2 } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText, Settings2, Briefcase } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ToolFinder } from "@/components/ToolFinder";
 
 const sections = [
   { icon: BookOpen, path: "/legislacao", titlePt: "Legislação", titleEn: "Legislation", descPt: "NIS2, DORA, ISO 27001 e mais", descEn: "NIS2, DORA, ISO 27001 and more", gradient: "from-emerald-500/20 to-teal-500/10" },
@@ -57,6 +58,8 @@ export default function HomePage() {
         </div>
       </div>
 
+      <ToolFinder />
+
       {/* SOC Dashboard — full-width featured card ABOVE SecOps/GRC/OSINT */}
       <Link
         to="/soc"
@@ -80,6 +83,32 @@ export default function HomePage() {
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-emerald-400 group-hover:translate-x-1 transition-transform" />
+        </div>
+      </Link>
+
+      {/* Junior Edge — featured card below SOC Dashboard */}
+      <Link
+        to="/portfolio/junior-edge"
+        className="group relative block mb-4 overflow-hidden rounded-xl border border-amber-400/30 bg-gradient-to-br from-amber-400/10 via-card to-card p-5 md:p-6 card-hover"
+        style={{ minHeight: 100 }}
+        aria-label={t("Abrir Junior Edge", "Open Junior Edge", "Ouvrir Junior Edge")}
+      >
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-amber-400/15 to-transparent" />
+        <div className="relative flex items-center gap-4">
+          <div className="rounded-lg bg-amber-400/15 p-3 ring-1 ring-amber-400/30 shrink-0">
+            <Briefcase className="h-6 w-6 text-amber-300" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-amber-300 font-mono">{t("Toolkit Estagiário", "Intern Toolkit", "Toolkit Stagiaire")}</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
+            </div>
+            <h2 className="text-lg md:text-xl font-bold text-foreground">Junior Edge</h2>
+            <p className="text-sm text-muted-foreground">
+              {t("Triage SOC L1, CVSS 3.1, NIST CSF 2.0, análise de phishing e CISA KEV.", "SOC L1 triage, CVSS 3.1, NIST CSF 2.0, phishing analysis and CISA KEV.", "Triage SOC L1, CVSS 3.1, NIST CSF 2.0, analyse phishing et CISA KEV.")}
+            </p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-amber-300 group-hover:translate-x-1 transition-transform" />
         </div>
       </Link>
 
