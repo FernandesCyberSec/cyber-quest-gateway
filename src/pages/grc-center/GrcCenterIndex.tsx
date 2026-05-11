@@ -1,5 +1,5 @@
 import { lazy, memo, Suspense } from "react";
-import { ShieldCheck, ClipboardCheck, FileBarChart, Scale, Building2, Users, BookOpen, ArrowRight } from "lucide-react";
+import { ShieldCheck, ClipboardCheck, FileBarChart, Scale, Building2, Users, BookOpen, ArrowRight, ShieldAlert, Mail, Network } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { CountUp } from "../portfolio/components/CountUp";
@@ -23,7 +23,7 @@ type Card = {
   pt: { title: string; metrics: string; desc: string };
   en: { title: string; metrics: string; desc: string };
   tools: string[];
-  chart: "iso" | "nist" | "risk" | "gdpr" | "bia" | "awareness" | "checker";
+  chart: "iso" | "nist" | "risk" | "gdpr" | "bia" | "awareness" | "checker" | "stride" | "phishing" | "tprm";
 };
 
 const CARDS: Card[] = [
@@ -69,6 +69,24 @@ const CARDS: Card[] = [
     pt: { title: "Compliance Checker", metrics: "Maturidade ISO 27001: 67%", desc: "Checklist de controlos com gap analysis automático." },
     en: { title: "Compliance Checker", metrics: "ISO 27001 maturity: 67%",   desc: "Controls checklist with automatic gap analysis." },
   },
+  {
+    to: "/grc-center/threat-modeling", icon: ShieldAlert, chart: "stride",
+    tools: ["STRIDE", "PASTA", "MITRE ATT&CK"],
+    pt: { title: "Threat Modeling (STRIDE)", metrics: "6 categorias · DFD · shift-left design", desc: "Modelação de ameaças por interação com mapeamento a TTPs." },
+    en: { title: "Threat Modeling (STRIDE)", metrics: "6 categories · DFD · shift-left design", desc: "Per-interaction threat modeling mapped to TTPs." },
+  },
+  {
+    to: "/grc-center/phishing", icon: Mail, chart: "phishing",
+    tools: ["NIS2 21(2)(g)", "ISO 27001 A.6.3"],
+    pt: { title: "Phishing Simulator", metrics: "Click <10% · Report >40% · Dwell <5min", desc: "Programa em 5 fases com just-in-time training e KPIs executivos." },
+    en: { title: "Phishing Simulator", metrics: "Click <10% · Report >40% · Dwell <5min", desc: "5-phase program with just-in-time training and executive KPIs." },
+  },
+  {
+    to: "/grc-center/tprm", icon: Network, chart: "tprm",
+    tools: ["NIS2 21(2)(d)", "ISO 27001 A.5.19-A.5.22", "DORA Cap. V"],
+    pt: { title: "TPRM Center (Vendor Risk)", metrics: "Tier 1-4 · Registry of information · 4-eyes offboarding", desc: "Ciclo de vida de fornecedores com tiering, due diligence e monitorização contínua." },
+    en: { title: "TPRM Center (Vendor Risk)", metrics: "Tier 1-4 · Register of information · 4-eyes offboarding", desc: "Vendor lifecycle with tiering, due diligence and continuous monitoring." },
+  },
 ];
 
 const STATS = [
@@ -100,6 +118,27 @@ const MiniChart = memo(function MiniChart({ kind }: { kind: Card["chart"] }) {
                 <div className="h-full bg-violet-500" style={{ width: "67%" }} />
               </div>
               <div className="font-mono text-[11px] text-muted-foreground">ISO 27001 · 67%</div>
+            </div>
+          )}
+          {kind === "stride" && (
+            <div className="h-full grid grid-cols-6 gap-1 px-2 items-center">
+              {["S","T","R","I","D","E"].map((l) => (
+                <div key={l} className="aspect-square rounded bg-violet-500/10 border border-violet-500/30 flex items-center justify-center font-mono text-[11px] text-violet-300">{l}</div>
+              ))}
+            </div>
+          )}
+          {kind === "phishing" && (
+            <div className="h-full flex items-center justify-around font-mono text-[11px] text-muted-foreground px-3">
+              <div className="text-center"><div className="text-emerald-400 text-base">&lt;10%</div>click</div>
+              <div className="text-center"><div className="text-violet-400 text-base">&gt;40%</div>report</div>
+              <div className="text-center"><div className="text-cyan-400 text-base">&lt;5m</div>dwell</div>
+            </div>
+          )}
+          {kind === "tprm" && (
+            <div className="h-full flex items-center justify-center gap-2 font-mono text-[11px]">
+              {[{l:"T1",c:"bg-destructive/30 border-destructive/50"},{l:"T2",c:"bg-warning/30 border-warning/50"},{l:"T3",c:"bg-violet-500/20 border-violet-500/40"},{l:"T4",c:"bg-emerald-500/20 border-emerald-500/40"}].map((x) => (
+                <div key={x.l} className={`h-10 w-10 rounded border ${x.c} flex items-center justify-center text-foreground/80`}>{x.l}</div>
+              ))}
             </div>
           )}
         </Suspense>
