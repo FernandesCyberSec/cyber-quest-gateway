@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Settings2, Wrench, BookOpen, FileText, GraduationCap, ClipboardList, ArrowRight } from "lucide-react";
+import { Settings2, Wrench, BookOpen, FileText, GraduationCap, ClipboardList, ArrowRight, Gauge, BarChart3 } from "lucide-react";
 import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -46,6 +46,20 @@ const CARDS: Card[] = [
     tools: ["FitSM-1, FitSM-2"],
     pt: { title: "FitSM", metrics: "Lightweight · 14 processos · Gratuito", desc: "Norma leve e gratuita de gestão de serviços, ideal para PMEs e federações académicas." },
     en: { title: "FitSM", metrics: "Lightweight · 14 processes · Free",      desc: "Lightweight free service management standard, ideal for SMEs and academic federations." },
+  },
+  {
+    to: "/itsm-center/sla-tools",
+    icon: Gauge,
+    tools: ["Uptime", "MTTR", "Error Budget", "Penalty"],
+    pt: { title: "Ferramentas de SLA", metrics: "10 utilitários · ITIL 5 SLM · ISO 20000 cl.8.3.3", desc: "Calculadoras interativas para uptime/downtime, créditos, MTTR/MTBF, error budget e geração de relatórios SLA." },
+    en: { title: "SLA Tools",            metrics: "10 utilities · ITIL 5 SLM · ISO 20000 cl.8.3.3", desc: "Interactive calculators for uptime/downtime, credits, MTTR/MTBF, error budget and SLA report generation." },
+  },
+  {
+    to: "/itsm-center/kpi-tools",
+    icon: BarChart3,
+    tools: ["FCR", "CSAT", "NPS", "Change SR", "Scoreboard"],
+    pt: { title: "Ferramentas de KPI", metrics: "10 indicadores · CSI · Service Desk", desc: "Calculadoras e mini-dashboards para FCR, CSAT, NPS, ageing, change success, reopen, custo e scoreboard global." },
+    en: { title: "KPI Tools",            metrics: "10 indicators · CSI · Service Desk", desc: "Calculators and mini-dashboards for FCR, CSAT, NPS, ageing, change success, reopen, cost and overall scoreboard." },
   },
   {
     to: "/itsm-center/quizzes",
