@@ -623,7 +623,10 @@ export function StrideQuizCard() {
               )}
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground tabular-nums bg-muted rounded-md px-2 py-0.5" title={t("Tempo decorrido","Elapsed time")}>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-primary tabular-nums bg-primary/10 border border-primary/30 rounded-md px-2 py-0.5" title={t("Tempo nesta pergunta","Time on this question")}>
+                <Timer className="h-3 w-3" />{fmtTime(qElapsedMs)}
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground tabular-nums bg-muted rounded-md px-2 py-0.5" title={t("Tempo total decorrido","Total elapsed time")}>
                 <Timer className="h-3 w-3" />{fmtTime(elapsedMs)}
               </span>
               <button onClick={() => startSession(difficulty, sessionSize, mode)} className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-all">
