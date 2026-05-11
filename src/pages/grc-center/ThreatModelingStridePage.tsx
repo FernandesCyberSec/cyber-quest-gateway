@@ -4,6 +4,7 @@ import { LiveHeader } from "../portfolio/components/LiveHeader";
 import { LegalNotice } from "../portfolio/components/LegalNotice";
 import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard } from "@/components/QuizCard";
+import { StrideQuizCard } from "@/components/StrideQuizCard";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ShieldAlert, Target, Workflow, Layers, ExternalLink } from "lucide-react";
