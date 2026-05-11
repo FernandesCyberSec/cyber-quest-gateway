@@ -182,7 +182,8 @@ function severityOf(s: number) {
 }
 function CvssCalc() {
   const { t } = useLang();
-  const [v, setV] = useState({ AV: "N" as const, AC: "L" as const, PR: "N" as const, UI: "N" as const, S: "U" as "U" | "C", C: "H" as const, I: "H" as const, A: "H" as const });
+  type CvssV = { AV: keyof typeof CVSS_W.AV; AC: keyof typeof CVSS_W.AC; PR: keyof typeof CVSS_W.PR_U; UI: keyof typeof CVSS_W.UI; S: "U" | "C"; C: keyof typeof CVSS_W.CIA; I: keyof typeof CVSS_W.CIA; A: keyof typeof CVSS_W.CIA };
+  const [v, setV] = useState<CvssV>({ AV: "N", AC: "L", PR: "N", UI: "N", S: "U", C: "H", I: "H", A: "H" });
   const out = useMemo(() => cvssBase(v), [v]);
   const sev = severityOf(out.score);
   const vector = `CVSS:3.1/AV:${v.AV}/AC:${v.AC}/PR:${v.PR}/UI:${v.UI}/S:${v.S}/C:${v.C}/I:${v.I}/A:${v.A}`;
