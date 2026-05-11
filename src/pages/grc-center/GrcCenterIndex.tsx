@@ -120,6 +120,27 @@ const MiniChart = memo(function MiniChart({ kind }: { kind: Card["chart"] }) {
               <div className="font-mono text-[11px] text-muted-foreground">ISO 27001 · 67%</div>
             </div>
           )}
+          {kind === "stride" && (
+            <div className="h-full grid grid-cols-6 gap-1 px-2 items-center">
+              {["S","T","R","I","D","E"].map((l) => (
+                <div key={l} className="aspect-square rounded bg-violet-500/10 border border-violet-500/30 flex items-center justify-center font-mono text-[11px] text-violet-300">{l}</div>
+              ))}
+            </div>
+          )}
+          {kind === "phishing" && (
+            <div className="h-full flex items-center justify-around font-mono text-[11px] text-muted-foreground px-3">
+              <div className="text-center"><div className="text-emerald-400 text-base">&lt;10%</div>click</div>
+              <div className="text-center"><div className="text-violet-400 text-base">&gt;40%</div>report</div>
+              <div className="text-center"><div className="text-cyan-400 text-base">&lt;5m</div>dwell</div>
+            </div>
+          )}
+          {kind === "tprm" && (
+            <div className="h-full flex items-center justify-center gap-2 font-mono text-[11px]">
+              {[{l:"T1",c:"bg-destructive/30 border-destructive/50"},{l:"T2",c:"bg-warning/30 border-warning/50"},{l:"T3",c:"bg-violet-500/20 border-violet-500/40"},{l:"T4",c:"bg-emerald-500/20 border-emerald-500/40"}].map((x) => (
+                <div key={x.l} className={`h-10 w-10 rounded border ${x.c} flex items-center justify-center text-foreground/80`}>{x.l}</div>
+              ))}
+            </div>
+          )}
         </Suspense>
       </div>
     </LazyOnVisible>
