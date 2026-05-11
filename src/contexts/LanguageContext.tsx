@@ -36,7 +36,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored === "pt" || stored === "en" || stored === "fr") return stored;
+      if (stored === "pt" || stored === "en") return stored;
+      if (stored === "fr") {
+        try { localStorage.setItem(STORAGE_KEY, "pt"); } catch { /* ignore */ }
+        return "pt";
+      }
     } catch { /* ignore */ }
     return "pt";
   });
