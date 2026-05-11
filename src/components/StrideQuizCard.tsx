@@ -134,6 +134,9 @@ export function StrideQuizCard() {
   const startedAtRef = useRef<number>(0);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [finalMs, setFinalMs] = useState(0);
+  // per-question timer
+  const questionStartedAtRef = useRef<number>(0);
+  const [qElapsedMs, setQElapsedMs] = useState(0);
 
   useEffect(() => {
     fetch(JSON_PATH)
