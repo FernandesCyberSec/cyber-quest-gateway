@@ -6,16 +6,98 @@ import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard } from "@/components/QuizCard";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ShieldAlert, Target, Workflow, Layers } from "lucide-react";
+import { ShieldAlert, Target, Workflow, Layers, ExternalLink } from "lucide-react";
 
-const STRIDE = [
-  { letter: "S", titlePt: "Spoofing", titleEn: "Spoofing", propPt: "Autenticidade", propEn: "Authenticity", egPt: "Phishing, token theft, ARP spoofing", egEn: "Phishing, token theft, ARP spoofing", mitPt: "MFA, certificados, DMARC/SPF/DKIM", mitEn: "MFA, certificates, DMARC/SPF/DKIM" },
-  { letter: "T", titlePt: "Tampering", titleEn: "Tampering", propPt: "Integridade", propEn: "Integrity", egPt: "SQLi, MitM, manipulação de ficheiros", egEn: "SQLi, MitM, file tampering", mitPt: "Input validation, hashes, TLS, code signing", mitEn: "Input validation, hashes, TLS, code signing" },
-  { letter: "R", titlePt: "Repudiation", titleEn: "Repudiation", propPt: "Não-Repúdio", propEn: "Non-Repudiation", egPt: "Negar transação, apagar logs", egEn: "Denying a transaction, deleting logs", mitPt: "Logs assinados, audit trail, WORM storage", mitEn: "Signed logs, audit trail, WORM storage" },
-  { letter: "I", titlePt: "Information Disclosure", titleEn: "Information Disclosure", propPt: "Confidencialidade", propEn: "Confidentiality", egPt: "Bucket S3 público, error verboso", egEn: "Public S3 bucket, verbose errors", mitPt: "TLS, encryption-at-rest, ACLs, DLP", mitEn: "TLS, encryption-at-rest, ACLs, DLP" },
-  { letter: "D", titlePt: "Denial of Service", titleEn: "Denial of Service", propPt: "Disponibilidade", propEn: "Availability", egPt: "DDoS volumétrico, ReDoS", egEn: "Volumetric DDoS, ReDoS", mitPt: "WAF, rate limiting, CDN, autoscaling", mitEn: "WAF, rate limiting, CDN, autoscaling" },
-  { letter: "E", titlePt: "Elevation of Privilege", titleEn: "Elevation of Privilege", propPt: "Autorização", propEn: "Authorization", egPt: "Sudo abuse, IDOR, JWT none-alg", egEn: "Sudo abuse, IDOR, JWT none-alg", mitPt: "Least privilege, RBAC/ABAC, sandboxing", mitEn: "Least privilege, RBAC/ABAC, sandboxing" },
+type AttackRef = { id: string; namePt: string; nameEn: string };
+
+const STRIDE: Array<{
+  letter: string;
+  titlePt: string; titleEn: string;
+  propPt: string; propEn: string;
+  egPt: string; egEn: string;
+  mitPt: string; mitEn: string;
+  attack: AttackRef[];
+}> = [
+  {
+    letter: "S", titlePt: "Spoofing", titleEn: "Spoofing",
+    propPt: "Autenticidade", propEn: "Authenticity",
+    egPt: "Phishing, token theft, ARP spoofing", egEn: "Phishing, token theft, ARP spoofing",
+    mitPt: "MFA, certificados, DMARC/SPF/DKIM", mitEn: "MFA, certificates, DMARC/SPF/DKIM",
+    attack: [
+      { id: "T1566", namePt: "Phishing", nameEn: "Phishing" },
+      { id: "T1078", namePt: "Valid Accounts", nameEn: "Valid Accounts" },
+      { id: "T1557", namePt: "Adversary-in-the-Middle", nameEn: "Adversary-in-the-Middle" },
+      { id: "T1556", namePt: "Modify Authentication Process", nameEn: "Modify Authentication Process" },
+    ],
+  },
+  {
+    letter: "T", titlePt: "Tampering", titleEn: "Tampering",
+    propPt: "Integridade", propEn: "Integrity",
+    egPt: "SQLi, MitM, manipulação de ficheiros", egEn: "SQLi, MitM, file tampering",
+    mitPt: "Input validation, hashes, TLS, code signing", mitEn: "Input validation, hashes, TLS, code signing",
+    attack: [
+      { id: "T1565", namePt: "Data Manipulation", nameEn: "Data Manipulation" },
+      { id: "T1190", namePt: "Exploit Public-Facing Application", nameEn: "Exploit Public-Facing Application" },
+      { id: "T1554", namePt: "Compromise Host Software Binary", nameEn: "Compromise Host Software Binary" },
+      { id: "T1195", namePt: "Supply Chain Compromise", nameEn: "Supply Chain Compromise" },
+    ],
+  },
+  {
+    letter: "R", titlePt: "Repudiation", titleEn: "Repudiation",
+    propPt: "Não-Repúdio", propEn: "Non-Repudiation",
+    egPt: "Negar transação, apagar logs", egEn: "Denying a transaction, deleting logs",
+    mitPt: "Logs assinados, audit trail, WORM storage", mitEn: "Signed logs, audit trail, WORM storage",
+    attack: [
+      { id: "T1070", namePt: "Indicator Removal", nameEn: "Indicator Removal" },
+      { id: "T1070.001", namePt: "Clear Windows Event Logs", nameEn: "Clear Windows Event Logs" },
+      { id: "T1070.002", namePt: "Clear Linux/Mac Logs", nameEn: "Clear Linux or Mac System Logs" },
+      { id: "T1562.002", namePt: "Disable Windows Event Logging", nameEn: "Disable Windows Event Logging" },
+    ],
+  },
+  {
+    letter: "I", titlePt: "Information Disclosure", titleEn: "Information Disclosure",
+    propPt: "Confidencialidade", propEn: "Confidentiality",
+    egPt: "Bucket S3 público, error verboso", egEn: "Public S3 bucket, verbose errors",
+    mitPt: "TLS, encryption-at-rest, ACLs, DLP", mitEn: "TLS, encryption-at-rest, ACLs, DLP",
+    attack: [
+      { id: "T1530", namePt: "Data from Cloud Storage", nameEn: "Data from Cloud Storage" },
+      { id: "T1213", namePt: "Data from Information Repositories", nameEn: "Data from Information Repositories" },
+      { id: "T1041", namePt: "Exfiltration over C2", nameEn: "Exfiltration Over C2 Channel" },
+      { id: "T1552", namePt: "Unsecured Credentials", nameEn: "Unsecured Credentials" },
+    ],
+  },
+  {
+    letter: "D", titlePt: "Denial of Service", titleEn: "Denial of Service",
+    propPt: "Disponibilidade", propEn: "Availability",
+    egPt: "DDoS volumétrico, ReDoS", egEn: "Volumetric DDoS, ReDoS",
+    mitPt: "WAF, rate limiting, CDN, autoscaling", mitEn: "WAF, rate limiting, CDN, autoscaling",
+    attack: [
+      { id: "T1498", namePt: "Network Denial of Service", nameEn: "Network Denial of Service" },
+      { id: "T1499", namePt: "Endpoint Denial of Service", nameEn: "Endpoint Denial of Service" },
+      { id: "T1486", namePt: "Data Encrypted for Impact", nameEn: "Data Encrypted for Impact" },
+      { id: "T1485", namePt: "Data Destruction", nameEn: "Data Destruction" },
+    ],
+  },
+  {
+    letter: "E", titlePt: "Elevation of Privilege", titleEn: "Elevation of Privilege",
+    propPt: "Autorização", propEn: "Authorization",
+    egPt: "Sudo abuse, IDOR, JWT none-alg", egEn: "Sudo abuse, IDOR, JWT none-alg",
+    mitPt: "Least privilege, RBAC/ABAC, sandboxing", mitEn: "Least privilege, RBAC/ABAC, sandboxing",
+    attack: [
+      { id: "T1068", namePt: "Exploitation for Privilege Escalation", nameEn: "Exploitation for Privilege Escalation" },
+      { id: "T1548", namePt: "Abuse Elevation Control Mechanism", nameEn: "Abuse Elevation Control Mechanism" },
+      { id: "T1134", namePt: "Access Token Manipulation", nameEn: "Access Token Manipulation" },
+      { id: "T1098", namePt: "Account Manipulation", nameEn: "Account Manipulation" },
+    ],
+  },
 ];
+
+function attackUrl(id: string) {
+  const [base, sub] = id.split(".");
+  return sub
+    ? `https://attack.mitre.org/techniques/${base}/${sub}/`
+    : `https://attack.mitre.org/techniques/${base}/`;
+}
 
 export default function ThreatModelingStridePage() {
   const { t, pick } = useLang();
