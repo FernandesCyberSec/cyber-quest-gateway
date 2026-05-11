@@ -23,7 +23,7 @@ type Card = {
   pt: { title: string; metrics: string; desc: string };
   en: { title: string; metrics: string; desc: string };
   tools: string[];
-  chart: "iso" | "nist" | "risk" | "gdpr" | "bia" | "awareness" | "checker";
+  chart: "iso" | "nist" | "risk" | "gdpr" | "bia" | "awareness" | "checker" | "stride" | "phishing" | "tprm";
 };
 
 const CARDS: Card[] = [
