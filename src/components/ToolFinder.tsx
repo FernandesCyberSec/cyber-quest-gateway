@@ -63,6 +63,15 @@ const INDEX: Entry[] = [
   { name: "NIST CSF 2.0", route: "/portfolio/junior-edge", areaPt: "Junior Edge", areaEn: "Junior Edge", aliases: ["csf", "nist"] },
   { name: "Phishing Header Analyzer", route: "/portfolio/junior-edge", areaPt: "Junior Edge", areaEn: "Junior Edge", aliases: ["spf", "dkim", "dmarc"] },
   { name: "CISA KEV", route: "/portfolio/junior-edge", areaPt: "Junior Edge", areaEn: "Junior Edge", aliases: ["kev", "cisa"] },
+  // Disambiguation: "comandos"
+  { name: "Comandos — Linux (Redes)", route: "/redes", areaPt: "Redes", areaEn: "Networks", aliases: ["comandos", "comandos linux", "linux"] },
+  { name: "Comandos — Windows (Redes)", route: "/redes", areaPt: "Redes", areaEn: "Networks", aliases: ["comandos", "comandos windows", "windows"] },
+  { name: "Comandos — Bash", route: "/programacao", areaPt: "Programação", areaEn: "Programming", aliases: ["comandos", "bash"] },
+  { name: "Comandos — PowerShell", route: "/programacao", areaPt: "Programação", areaEn: "Programming", aliases: ["comandos", "powershell", "ps"] },
+  { name: "Comandos — Nmap", route: "/ferramentas", areaPt: "Ferramentas", areaEn: "Tools", aliases: ["comandos", "nmap"] },
+  { name: "Comandos — Wireshark", route: "/ferramentas", areaPt: "Ferramentas", areaEn: "Tools", aliases: ["comandos", "wireshark", "tshark"] },
+  { name: "Comandos — Metasploit", route: "/ferramentas", areaPt: "Ferramentas", areaEn: "Tools", aliases: ["comandos", "msf", "metasploit"] },
+  { name: "Comandos — Cisco IOS", route: "/redes", areaPt: "Redes", areaEn: "Networks", aliases: ["comandos", "cisco", "ios"] },
 ];
 
 export function ToolFinder() {
@@ -77,7 +86,7 @@ export function ToolFinder() {
     return INDEX.filter((e) => {
       const hay = [e.name, ...(e.aliases ?? [])].join(" ").toLowerCase();
       return hay.includes(term);
-    }).slice(0, 8);
+    }).slice(0, 12);
   }, [q]);
 
   const go = (route: string) => {
