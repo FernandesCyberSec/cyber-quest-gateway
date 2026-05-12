@@ -205,7 +205,7 @@ export function ToolFinder() {
     return INDEX.filter((e) => {
       const hay = [e.name, ...(e.aliases ?? [])].join(" ").toLowerCase();
       return hay.includes(term);
-    }).slice(0, 12);
+    }).slice(0, 20);
   }, [q]);
 
   const go = (route: string) => {
