@@ -20,6 +20,8 @@ interface Props<T extends Record<string, unknown>> {
   renderForm: (data: T, set: (patch: Partial<T>) => void) => ReactNode;
   /** Generates the PDF. The shell triggers this; component owns formatting. */
   generatePdf: (data: T, title: string) => Promise<void>;
+  /** Optional CSV export. When provided, an "Export CSV" button is shown. */
+  generateCsv?: (data: T, title: string) => Promise<void> | void;
 }
 
 /**
