@@ -188,6 +188,7 @@ export default function LegislacaoPage() {
           <QuizCard jsonPath="/quiz-data/iso27001.json" titlePt="Quiz ISO 27001" titleEn="ISO 27001 Quiz" sessionSize={40} />
           <QuizCard jsonPath="/quiz-data/rgpd.json" titlePt="Quiz RGPD" titleEn="GDPR Quiz" sessionSize={40} />
           <QuizCard jsonPath="/quiz-data/nist.json" titlePt="Quiz NIST CSF" titleEn="NIST CSF Quiz" sessionSize={40} />
+          <QuizCard jsonPath="/quiz-data/iec62443.json" titlePt="Quiz ISA/IEC 62443 (OT)" titleEn="ISA/IEC 62443 Quiz (OT)" sessionSize={15} />
           <div className="mt-6 p-4 rounded-lg border border-primary/40 bg-primary/5">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">
               {t("🎯 Revisão Final — Normas Atualizadas 2024/2025", "🎯 Final Review — Updated Standards 2024/2025")}
