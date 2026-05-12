@@ -191,6 +191,51 @@ const INDEX: Entry[] = [
   { name: "Ferramentas Gratuitas", route: "/ferramentas-gratuitas", areaPt: "Aprender", areaEn: "Learn", aliases: ["gratis", "free"] },
   { name: "Kordelio (AI)", route: "/kordelio", areaPt: "AI", areaEn: "AI", aliases: ["ai", "chat", "assistant"] },
   { name: "Instalar App (PWA)", route: "/install", areaPt: "App", areaEn: "App", aliases: ["pwa", "install"] },
+
+  // Certificações (índice individual — todos abrem /certificacoes)
+  { name: "Cert · CompTIA Security+", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["security+", "comptia", "sec+"] },
+  { name: "Cert · CompTIA CySA+", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["cysa", "comptia"] },
+  { name: "Cert · CompTIA PenTest+", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["pentest+", "comptia"] },
+  { name: "Cert · Google Cybersecurity", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["google", "coursera"] },
+  { name: "Cert · Microsoft SC-200", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["sc-200", "sc200", "microsoft", "soc analyst"] },
+  { name: "Cert · Microsoft SC-900", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["sc-900", "sc900", "microsoft", "fundamentals"] },
+  { name: "Cert · (ISC)² CC", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["isc2", "cc", "certified"] },
+  { name: "Cert · Blue Team Level 1 (BTL1)", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["btl1", "blue team"] },
+  { name: "Cert · eJPT", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["ejpt", "ine", "elearnsecurity"] },
+  { name: "Cert · ISO 27001 Lead Implementer", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["iso", "27001", "implementer", "pecb"] },
+  { name: "Cert · ISO 27001 Lead Auditor", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["iso", "27001", "auditor", "pecb"] },
+  { name: "Cert · ITIL 5 Foundation", route: "/certificacoes", areaPt: "Certificações", areaEn: "Certifications", aliases: ["itil", "peoplecert"] },
+
+  // Cursos (entradas por provider — todos abrem /cursos)
+  { name: "Cursos · Cisco Networking Academy", route: "/cursos", areaPt: "Cursos", areaEn: "Courses", aliases: ["cisco", "netacad"] },
+  { name: "Cursos · Google Cybersecurity", route: "/cursos", areaPt: "Cursos", areaEn: "Courses", aliases: ["google", "coursera"] },
+  { name: "Cursos · Microsoft Learn", route: "/cursos", areaPt: "Cursos", areaEn: "Courses", aliases: ["microsoft", "learn", "azure"] },
+  { name: "Cursos · CNCS (Centro Nacional)", route: "/cursos", areaPt: "Cursos", areaEn: "Courses", aliases: ["cncs", "portugal"] },
+  { name: "Cursos · OCEG GRC Fundamentals", route: "/cursos", areaPt: "Cursos", areaEn: "Courses", aliases: ["oceg", "grc"] },
+  { name: "Cursos · OSINT Framework", route: "/cursos", areaPt: "Cursos", areaEn: "Courses", aliases: ["osint", "framework"] },
+  { name: "Cursos · Bellingcat", route: "/cursos", areaPt: "Cursos", areaEn: "Courses", aliases: ["bellingcat", "osint"] },
+  { name: "Cursos · Trace Labs OSINT", route: "/cursos", areaPt: "Cursos", areaEn: "Courses", aliases: ["trace labs", "osint"] },
+  { name: "Cursos · SimpleRisk Academy", route: "/cursos", areaPt: "Cursos", areaEn: "Courses", aliases: ["simplerisk", "grc"] },
+
+  // Ferramentas gratuitas
+  { name: "Free · OWASP ZAP", route: "/ferramentas-gratuitas", areaPt: "Ferramentas Free", areaEn: "Free Tools", aliases: ["zap", "owasp", "web"] },
+  { name: "Free · Suricata", route: "/ferramentas-gratuitas", areaPt: "Ferramentas Free", areaEn: "Free Tools", aliases: ["suricata", "ids"] },
+  { name: "Free · Security Onion", route: "/ferramentas-gratuitas", areaPt: "Ferramentas Free", areaEn: "Free Tools", aliases: ["security onion", "soc"] },
+  { name: "Free · MISP", route: "/ferramentas-gratuitas", areaPt: "Ferramentas Free", areaEn: "Free Tools", aliases: ["misp", "threat intel"] },
+  { name: "Free · Autopsy", route: "/ferramentas-gratuitas", areaPt: "Ferramentas Free", areaEn: "Free Tools", aliases: ["autopsy", "forensics"] },
+  { name: "Free · Volatility 3", route: "/ferramentas-gratuitas", areaPt: "Ferramentas Free", areaEn: "Free Tools", aliases: ["volatility", "memory", "forensics"] },
+  { name: "Free · Maltego CE", route: "/ferramentas-gratuitas", areaPt: "Ferramentas Free", areaEn: "Free Tools", aliases: ["maltego", "osint"] },
+
+  // Áreas / hubs
+  { name: "Home", route: "/", areaPt: "Navegação", areaEn: "Navigation", aliases: ["inicio", "home", "main"] },
+  { name: "ITSM (visão geral)", route: "/itsm", areaPt: "Navegação", areaEn: "Navigation", aliases: ["itsm", "itil"] },
+  { name: "GRC (visão geral)", route: "/grc", areaPt: "Navegação", areaEn: "Navigation", aliases: ["grc"] },
+  { name: "OSINT (visão geral)", route: "/osint", areaPt: "Navegação", areaEn: "Navigation", aliases: ["osint"] },
+  { name: "SIEM (visão geral)", route: "/siem", areaPt: "Navegação", areaEn: "Navigation", aliases: ["siem", "edr", "xdr"] },
+  { name: "Programação (visão geral)", route: "/programacao", areaPt: "Navegação", areaEn: "Navigation", aliases: ["programacao", "code"] },
+  { name: "Ferramentas (visão geral)", route: "/ferramentas", areaPt: "Navegação", areaEn: "Navigation", aliases: ["ferramentas", "tools"] },
+  { name: "Redes (visão geral)", route: "/redes", areaPt: "Navegação", areaEn: "Navigation", aliases: ["redes", "network"] },
+  { name: "Kali / Parrot", route: "/kali-parrot", areaPt: "Navegação", areaEn: "Navigation", aliases: ["kali", "parrot", "linux"] },
 ];
 
 export function ToolFinder() {
