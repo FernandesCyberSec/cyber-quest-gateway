@@ -27,6 +27,8 @@ const TOOLS: ToolMeta[] = [
   { id: "rto",       pt: "RTO / RPO (ransomware)",       en: "RTO / RPO (ransomware)",    icon: Database,    tags: ["BCP", "DRP"] },
   { id: "intel",     pt: "Frescura de Threat Intel",     en: "Threat Intel freshness",    icon: Gauge,       tags: ["CTI"] },
   { id: "report",    pt: "Gerador de Relatório SLA SOC", en: "SOC SLA Report generator",  icon: FileText,    tags: ["Output"] },
+  { id: "playbook",  pt: "Playbook & Evidências",        en: "Playbook & Evidence",       icon: ClipboardCheck, tags: ["Audit", "NIS2"] },
+  { id: "matrix",    pt: "Matriz de Severidade",         en: "Severity Matrix",           icon: Network,     tags: ["CVSS", "ATT&CK"] },
 ];
 
 const num = (v: string, d = 0) => {
