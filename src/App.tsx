@@ -489,6 +489,7 @@ const App = () => (
                   <Route path="/itsm-center/flashcards" element={<ItsmStudyPage />} />
                   <Route path="/itsm-center/sla-tools" element={<ItsmSlaToolsPage />} />
                   <Route path="/itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
+                  <Route path="/itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
                   <Route path="/itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="/reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
                   <Route path="/reports/itsm-problem/:draftId?" element={<ItsmProblemReportPage />} />
