@@ -126,7 +126,13 @@ export type ReportTemplate =
   | "smartcity_traffic_ot_pentest"
   | "smartcity_ev_charging_audit"
   | "smartcity_water_scada_segmentation"
-  | "smartcity_air_quality_data_integrity";
+  | "smartcity_air_quality_data_integrity"
+  // SOC / Cyber SLA
+  | "soc_sla_report"
+  // IEC 62443 (OT/ICS)
+  | "iec62443_risk_assessment"
+  | "iec62443_system_security"
+  | "iec62443_component_requirements";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
