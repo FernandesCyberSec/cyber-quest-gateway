@@ -1,52 +1,76 @@
-# Master Auditor Kordelio — Upgrade Plan
+# Plano de implementação
 
-Vou transformar o Kordelio na versão "Master Auditor", com modos pedagógicos automáticos, simulador de entrevista, e tabela de 10 ferramentas GRC com análises automáticas. Antes de começar a implementação, gostaria de confirmar o âmbito e localização das mudanças.
+Vou entregar este pedido em 6 blocos. Tudo é frontend + ficheiros JSON estáticos (sem alterações de schema na base de dados). Os relatórios usarão a infraestrutura existente em `src/pages/reports/SimpleReportPage.tsx` (PDF + CSV já suportados pelo padrão atual).
 
-## O que vou fazer
+## Bloco 1 — Playbook de Evidências por SLA (Cyber)
+Nova aba **"Playbook & Evidências"** dentro de `ItsmSlaToolsPage.tsx`:
+- Checklist por SLA: NIS2 (24h/72h/1mês), IR por severidade (P1–P4 NIST 800-61), CVSS Remediation (Critical/High/Med/Low) e Patching (CIS-7).
+- Cada item tem: evidência exigida, formato aceite (log, ticket, e-mail, screenshot), responsável e referência normativa.
+- Botão "Marcar como recolhido" com persistência em `localStorage` + barra de progresso para auditorias.
 
-### 1. Backend — `supabase/functions/kordelio-chat/index.ts`
-Adiciono três novos `mode` no payload, cada um com system prompt dedicado:
-- `mode: "study"` + `topic: "iso27001" | "nis2" | "itil5" | "rgpd"` → ciclo Q&A pedagógico orientado a exames oficiais (ISO 27001 LA/LI, ITIL Foundation, etc.), com citações de cláusulas reais.
-- `mode: "interview"` → assume papel CISO/RH Técnico, alterna soft/hard skills (baseado nas 10 ferramentas GRC), termina com "Relatório de Performance do Candidato" quando user escreve "/relatorio" ou após N perguntas.
-- `mode: "tool-analysis"` + `tool: "<id>"` → gera "Análise do Master Auditor" para uma das 10 ferramentas GRC.
+## Bloco 2 — Matriz de Severidade Configurável
+Nova aba **"Severity Matrix"**:
+- Inputs: CVSS score (0–10), tipo de incidente (phishing, ransomware, DDoS, data breach, OT/ICS, insider), cobertura ATT&CK (técnicas detetadas/total).
+- Lógica de scoring combinada → sugere automaticamente: severidade final, SLA de resposta, SLA de resolução e KPIs aplicáveis (MTTD/MTTR/MTTC alvo).
+- Configuração editável (pesos) guardada em `localStorage`.
 
-Cada modo mantém regras éticas, cita normas reais (ISO/IEC 27001:2022, NIS2 Directive 2022/2555, RGPD UE 2016/679, ITIL 4/5, NIST CSF 2.0, etc.) e nunca revela password admin.
+## Bloco 3 — Exportação Relatório SLA SOC (PDF + CSV)
+- Criar `src/pages/reports/SocSlaReportPage.tsx` baseado em `ItsmSlaReportPage.tsx`.
+- Inclui: organização, período, métricas calculadas (MTTD/MTTR/MTTC/FPR/Patch%), tabela de incidentes, bloco "Evidências anexas" (lista de artefactos), conformidade NIS2.
+- O `SimpleReportPage` já gera PDF; adiciono botão **Exportar CSV** que serializa todos os campos + tabelas.
+- Registar rota `/reports/soc-sla` em `App.tsx` e em `reportDrafts.ts`.
 
-### 2. Frontend Chat — `src/pages/KordelioPage.tsx`
-- Novos botões de "quick actions" por cima do input:
-  - `[Estudar ISO 27001]` `[Estudar NIS2]` `[Estudar ITIL 5]` `[Estudar RGPD]`
-  - Botão destacado dourado: `[Simular Entrevista GRC/Auditoria]`
-- Estado `currentMode` propaga para o fetch do edge function.
-- Visual de "Modo Entrevista": rebordo dourado animado no container do chat + badge com ícone gravata (lucide `UserTie`/`Briefcase`).
-- Botão `[Sair do modo]` para regressar ao chat livre.
+## Bloco 4 — Dashboard de KPIs com Gráficos
+Nova página `src/pages/itsm-center/SocKpiDashboardPage.tsx` (Recharts já está no projeto):
+- Linha temporal MTTD/MTTR (últimos 30 dias, dados editáveis).
+- Barra de volume de incidentes por severidade.
+- Gauge/donut de conformidade NIS2 (%).
+- Barra de patching compliance por criticidade.
+- Resumo automático **diário** e **semanal** (texto gerado a partir dos dados) para SOC e IR, com botão copiar.
+- Rota `/itsm-center/soc-dashboard` + entrada na sidebar ITSM e card no índice.
 
-### 3. Tabela 10 Ferramentas GRC — nova página `src/pages/grc-center/MasterAuditorToolsPage.tsx`
-Grid de 10 cards (Risk Matrix, ROI Calculator, ISO Tracker, BIA, Evidence Collector, Tech-to-Biz Translator, Asset Mapper, RGPD Lite, NIST Mapper, Incident Playbook).
-Cada card tem:
-- Ícone, título, descrição curta, badge da norma associada.
-- Botão `[Análise do Master Auditor]` → abre dialog com streaming da edge function em `mode: "tool-analysis"`.
+## Bloco 5 — Completar 10 Ferramentas SLA Cyber
+Auditar `ItsmSlaToolsPage.tsx` e garantir que estas 10 abas existem:
+1. NIS2 Deadlines (24h/72h/1m)
+2. IR Severity SLA (P1–P4)
+3. CVSS Remediation SLA
+4. Patching Compliance (CIS-7)
+5. Phishing Takedown Tracker
+6. RTO/RPO Ransomware
+7. **MTTD / MTTC / MTTR** (calculadora unificada)
+8. **Threat Intel Freshness** (idade de feeds, IoCs, regras)
+9. Playbook & Evidências (Bloco 1)
+10. Severity Matrix (Bloco 2)
 
-Adiciono link no `GrcCenterIndex.tsx` e na sidebar GRC.
+## Bloco 6 — IEC 62443 Center (modelo ISO 27001)
+Estrutura espelhada em `Iso27001CenterPage.tsx`:
 
-### 4. Design
-- Reutilizo design tokens existentes (cyber dark + gradientes).
-- Adiciono token `--gold` (HSL) em `index.css` e classe `.interview-mode-frame` com `box-shadow` dourado pulsante.
-- Cards das ferramentas seguem o padrão `Panel` existente.
+### Conteúdo
+- `public/legislation-summaries/iec62443.json` — resumo PT/EN da norma (partes 1-1, 2-1, 3-2, 3-3, 4-1, 4-2; conceitos: zonas/conduits, SL-T/SL-A/SL-C, FRs, CRs).
+- `public/flashcard-data/iec62443.json` — ~30 flashcards bilingues.
+- `public/quiz-data/iec62443.json` — ~30 perguntas bilingues.
 
-## Detalhes técnicos
-- Edge function continua com streaming SSE atual; só muda o system prompt conforme `mode`.
-- Sem mudanças de DB — tudo client + edge function.
-- Sem novos secrets (usa `LOVABLE_API_KEY` existente).
-- Modelo: `google/gemini-3-flash-preview` (default atual).
-- i18n: textos PT/EN via `useLang().t(...)`. Francês continua via dicionário existente.
+### Páginas
+- `src/pages/grc-center/Iec62443CenterPage.tsx` — hub com tabs: Visão Geral, Zonas & Conduits, Security Levels, FRs/CRs, Ciclo de Vida, Aplicação Smart Cities/OT.
+- `src/pages/grc-center/Iec62443AuditKitPage.tsx` — checklists para auditoria OT (estilo `Iso27001AuditKitPage`).
 
-## Ficheiros tocados
-- `supabase/functions/kordelio-chat/index.ts` (system prompts + branching por mode)
-- `src/pages/KordelioPage.tsx` (quick actions + visual modo entrevista)
-- `src/pages/grc-center/MasterAuditorToolsPage.tsx` (novo)
-- `src/pages/grc-center/GrcLayout.tsx` (entrada na sidebar)
-- `src/pages/grc-center/GrcCenterIndex.tsx` (card de entrada)
-- `src/App.tsx` (rota nova)
-- `src/index.css` (token gold)
+### Relatórios (3 novos)
+- `src/pages/reports/Iec62443RiskAssessmentReportPage.tsx` (Part 3-2 — ZCR).
+- `src/pages/reports/Iec62443SystemSecurityReportPage.tsx` (Part 3-3 — SR/RE por SL).
+- `src/pages/reports/Iec62443ComponentRequirementsReportPage.tsx` (Part 4-2 — CR).
 
-Confirma e avanço com a implementação.
+### Integrações
+- Adicionar entrada em `LegislacaoPage.tsx` (resumo + dialog).
+- Adicionar a `Iec62443CenterPage` no `GrcLayout.tsx` sidebar e no `GrcCenterIndex.tsx`.
+- Registar todas as rotas em `App.tsx` (lazy).
+- Acrescentar drafts em `reportDrafts.ts`.
+- Adicionar quizzes/flashcards à `CursosPage.tsx` se aplicável.
+
+## Notas técnicas
+- Tudo usa tokens semânticos do design system existente (cyan accent ITSM, accent verde GRC).
+- Persistência via `localStorage` (sem migrações de DB).
+- CSV export: helper utilitário `src/shared/lib/csvExport.ts` reutilizável.
+- I18N: usar `useLang()` / `pick(pt, en)` em todos os textos novos.
+- Sem alterações em ficheiros auto-gerados (`supabase/client.ts`, `types.ts`, `.env`).
+
+Confirmas que avanço com este plano completo?
