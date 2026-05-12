@@ -2,7 +2,7 @@ import { ReactNode, memo, useCallback, useEffect, useMemo, useState } from "reac
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   ChevronDown, Settings2, Wrench, BookOpen, FileText, GraduationCap, ClipboardList, Activity,
-  Gauge, BarChart3,
+  Gauge, BarChart3, LineChart,
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
