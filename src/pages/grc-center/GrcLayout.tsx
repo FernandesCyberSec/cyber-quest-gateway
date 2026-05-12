@@ -55,6 +55,7 @@ const GROUPS: Group[] = [
     id: "master-auditor", labelPt: "Master Auditor", labelEn: "Master Auditor", icon: Sparkles,
     subs: [
       { to: "/grc-center/iso27001-audit-kit", labelPt: "ISO 27001 Audit Kit", labelEn: "ISO 27001 Audit Kit", icon: ClipboardCheck },
+      { to: "/grc-center/iec62443-audit-kit", labelPt: "IEC 62443 Audit Kit", labelEn: "IEC 62443 Audit Kit", icon: ClipboardCheck },
       { to: "/grc-center/master-auditor",     labelPt: "10 Ferramentas GRC",  labelEn: "10 GRC Tools",        icon: Sparkles },
     ],
   },
