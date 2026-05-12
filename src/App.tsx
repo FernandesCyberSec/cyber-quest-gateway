@@ -81,6 +81,10 @@ const PurpleTeamAtomicReportPage = lazy(() => import("./pages/reports/PurpleTeam
 const DetectionCoverageReportPage = lazy(() => import("./pages/reports/DetectionCoverageReportPage"));
 const CloudPentestReportPage = lazy(() => import("./pages/reports/CloudPentestReportPage"));
 const RedTeamPhishingReportPage = lazy(() => import("./pages/reports/RedTeamPhishingReportPage"));
+const SocSlaReportPage = lazy(() => import("./pages/reports/SocSlaReportPage"));
+const Iec62443RiskAssessmentReportPage = lazy(() => import("./pages/reports/Iec62443RiskAssessmentReportPage"));
+const Iec62443SystemSecurityReportPage = lazy(() => import("./pages/reports/Iec62443SystemSecurityReportPage"));
+const Iec62443ComponentRequirementsReportPage = lazy(() => import("./pages/reports/Iec62443ComponentRequirementsReportPage"));
 
 const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
 const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
