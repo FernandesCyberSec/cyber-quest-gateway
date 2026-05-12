@@ -16,6 +16,7 @@ const GROUPS: Group[] = [
       { to: "/grc-center/iso27001", labelPt: "ISO 27001",      labelEn: "ISO 27001",    icon: ShieldCheck },
       { to: "/grc-center/nist",     labelPt: "NIST CSF 2.0",   labelEn: "NIST CSF 2.0", icon: ClipboardCheck },
       { to: "/grc-center/cis",      labelPt: "CIS Controls",   labelEn: "CIS Controls", icon: Grid3x3 },
+      { to: "/grc-center/iec62443", labelPt: "ISA/IEC 62443 (OT)", labelEn: "ISA/IEC 62443 (OT)", icon: ShieldCheck },
     ],
   },
   {
