@@ -232,12 +232,12 @@ export function ToolFinder() {
             if (e.key === "Escape") setOpen(false);
           }}
           placeholder={t(
-            "Ex.: Nmap, Splunk, Wazuh, Maltego, CVSS…",
-            "e.g.: Nmap, Splunk, Wazuh, Maltego, CVSS…",
-            "ex. : Nmap, Splunk, Wazuh, Maltego, CVSS…",
+            "Ex.: NIS2, ISO 27001, Quiz 62443, Relatório DPIA, Splunk, KPI…",
+            "e.g.: NIS2, ISO 27001, Quiz 62443, DPIA report, Splunk, KPI…",
+            "ex. : NIS2, ISO 27001, Quiz 62443, rapport DPIA, Splunk, KPI…",
           )}
           className="w-full rounded-xl border border-border/60 bg-card/70 backdrop-blur pl-9 pr-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
-          aria-label={t("Procurar ferramenta", "Find a tool", "Trouver un outil")}
+          aria-label={t("Procurar no programa", "Search the app", "Rechercher dans l'application")}
         />
       </div>
       {open && results.length > 0 && (
