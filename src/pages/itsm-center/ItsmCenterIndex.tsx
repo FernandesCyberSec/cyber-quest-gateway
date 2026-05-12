@@ -62,6 +62,13 @@ const CARDS: Card[] = [
     en: { title: "KPI — Cybersecurity",   metrics: "10 indicators · SOC · VM · Awareness", desc: "MTTD, MTTR, False Positive Rate, alert/incident, patch coverage, CVSS vuln aging, phishing click/report and ATT&CK coverage." },
   },
   {
+    to: "/itsm-center/soc-dashboard",
+    icon: LineChart,
+    tools: ["Recharts", "MTTD/MTTR", "NIS2", "Patching"],
+    pt: { title: "Dashboard SOC (KPIs)", metrics: "12 semanas · 4 gráficos · resumo automático", desc: "MTTD, MTTR, FPR temporais, volume por severidade, conformidade NIS2 e cobertura de patching." },
+    en: { title: "SOC Dashboard (KPIs)",   metrics: "12 weeks · 4 charts · auto summary",          desc: "Temporal MTTD, MTTR, FPR, severity volume, NIS2 compliance and patching coverage." },
+  },
+  {
     to: "/itsm-center/quizzes",
     icon: ClipboardList,
     tools: ["1000+ perguntas", "ISO 20000", "ITIL 5"],
