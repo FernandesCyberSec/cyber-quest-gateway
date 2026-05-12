@@ -81,6 +81,10 @@ const PurpleTeamAtomicReportPage = lazy(() => import("./pages/reports/PurpleTeam
 const DetectionCoverageReportPage = lazy(() => import("./pages/reports/DetectionCoverageReportPage"));
 const CloudPentestReportPage = lazy(() => import("./pages/reports/CloudPentestReportPage"));
 const RedTeamPhishingReportPage = lazy(() => import("./pages/reports/RedTeamPhishingReportPage"));
+const SocSlaReportPage = lazy(() => import("./pages/reports/SocSlaReportPage"));
+const Iec62443RiskAssessmentReportPage = lazy(() => import("./pages/reports/Iec62443RiskAssessmentReportPage"));
+const Iec62443SystemSecurityReportPage = lazy(() => import("./pages/reports/Iec62443SystemSecurityReportPage"));
+const Iec62443ComponentRequirementsReportPage = lazy(() => import("./pages/reports/Iec62443ComponentRequirementsReportPage"));
 
 const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
 const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
@@ -491,6 +495,10 @@ const App = () => (
                   <Route path="/reports/itsm-sla/:draftId?" element={<ItsmSlaReportPage />} />
                   <Route path="/reports/itsm-service-catalogue/:draftId?" element={<ItsmServiceCatalogueReportPage />} />
                   <Route path="/reports/itsm-cmdb-audit/:draftId?" element={<ItsmCmdbAuditReportPage />} />
+                  <Route path="/reports/soc-sla/:draftId?" element={<SocSlaReportPage />} />
+                  <Route path="/reports/iec62443-risk-assessment/:draftId?" element={<Iec62443RiskAssessmentReportPage />} />
+                  <Route path="/reports/iec62443-system-security/:draftId?" element={<Iec62443SystemSecurityReportPage />} />
+                  <Route path="/reports/iec62443-component-requirements/:draftId?" element={<Iec62443ComponentRequirementsReportPage />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>

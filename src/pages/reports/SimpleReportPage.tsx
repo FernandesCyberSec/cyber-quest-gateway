@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { DynamicRows } from "./components/DynamicRows";
 import { renderReportPdf } from "./lib/renderReportPdf";
+import { downloadCsv, recordAndTablesToCsv } from "@/shared/lib/csvExport";
 
 type PdfSection = {
   heading: string;
@@ -175,6 +176,19 @@ export default function SimpleReportPage({ config }: { config: SimpleReportConfi
         doc.save(`${config.template}-${new Date().toISOString().slice(0, 10)}.pdf`);
         // satisfy unused-var in non-pt builds
         void t;
+      }}
+      generateCsv={(d) => {
+        const meta: Record<string, string> = {};
+        config.fields.forEach((f) => {
+          meta[f.labelEn] = (d[f.key] as string) ?? "";
+        });
+        const tables = (config.tables ?? []).map((tbl) => ({
+          name: tbl.labelEn,
+          headers: tbl.columns.map((c) => c.labelEn),
+          rows: ((d[tbl.key] as Row[]) ?? []).map((r) => tbl.columns.map((c) => r[c.key] ?? "")),
+        }));
+        const csv = recordAndTablesToCsv(meta, tables);
+        downloadCsv(`${config.template}-${new Date().toISOString().slice(0, 10)}.csv`, csv);
       }}
     />
   );
