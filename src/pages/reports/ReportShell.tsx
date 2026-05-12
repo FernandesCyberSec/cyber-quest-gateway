@@ -30,7 +30,7 @@ interface Props<T extends Record<string, unknown>> {
  * now fill-and-export, with no persistence — eliminates auth/PII storage risk.
  */
 export function ReportShell<T extends Record<string, unknown>>({
-  template: _template, titlePt, titleEn, legalNotice, emptyData, renderForm, generatePdf,
+  template: _template, titlePt, titleEn, legalNotice, emptyData, renderForm, generatePdf, generateCsv,
 }: Props<T>) {
   const { t, lang, pick } = useLang();
   const { toast } = useToast();
@@ -40,6 +40,7 @@ export function ReportShell<T extends Record<string, unknown>>({
   const [title, setTitle] = useState(pick(titlePt, titleEn));
   const [data, setData] = useState<T>(emptyData);
   const [exporting, setExporting] = useState(false);
+  const [exportingCsv, setExportingCsv] = useState(false);
 
   // Reset title when language changes
   useEffect(() => {
@@ -58,6 +59,18 @@ export function ReportShell<T extends Record<string, unknown>>({
     }
   }
 
+  async function doExportCsv() {
+    if (!generateCsv) return;
+    setExportingCsv(true);
+    try {
+      await generateCsv(data, title);
+    } catch (e) {
+      toast({ title: t("Erro a gerar CSV", "CSV error", "Erreur CSV"), description: String((e as Error).message ?? e), variant: "destructive" });
+    } finally {
+      setExportingCsv(false);
+    }
+  }
+
   return (
     <div className="max-w-5xl mx-auto space-y-4">
       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -65,6 +78,12 @@ export function ReportShell<T extends Record<string, unknown>>({
           <ArrowLeft className="h-3.5 w-3.5" />{t("Todos os relatórios", "All reports", "Tous les rapports")}
         </Link>
         <div className="flex gap-2">
+          {generateCsv && (
+            <Button size="sm" variant="outline" onClick={doExportCsv} disabled={exportingCsv}>
+              {exportingCsv ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <Download className="h-4 w-4 mr-1.5" />}
+              {t("Exportar CSV", "Export CSV", "Exporter CSV")}
+            </Button>
+          )}
           <Button size="sm" variant="default" onClick={doExport} disabled={exporting}>
             {exporting ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <Download className="h-4 w-4 mr-1.5" />}
             {t("Exportar PDF", "Export PDF", "Exporter PDF")}
