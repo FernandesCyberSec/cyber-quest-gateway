@@ -217,7 +217,7 @@ export function ToolFinder() {
   return (
     <div className="relative mb-6">
       <label className="block text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono mb-2">
-        {t("Procurar ferramenta", "Find a tool", "Trouver un outil")}
+        {t("Procurar no programa", "Search the app", "Rechercher dans l'application")}
       </label>
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
