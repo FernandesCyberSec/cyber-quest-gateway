@@ -1339,4 +1339,42 @@ export const REPORT_TEMPLATES: Array<{
     legal: "ETSI ISG CIM NGSI-LD · ISO 8000 (Data Quality) · ENISA",
     category: "SecOps", subcategory: "Smart Cities",
   },
+  // ============ SOC SLA ============
+  {
+    key: "soc_sla_report", route: "/reports/soc-sla",
+    titlePt: "SOC — Relatório de SLA & KPIs (Cyber)",
+    titleEn: "SOC — SLA & KPI Report (Cyber)",
+    descPt: "Relatório mensal SOC/IR com MTTD/MTTR/MTTC, conformidade NIS2 e bloco de evidências.",
+    descEn: "Monthly SOC/IR report with MTTD/MTTR/MTTC, NIS2 compliance and evidence block.",
+    legal: "NIS2 (UE) 2022/2555 · NIST SP 800-61r2 · ISO/IEC 27035 · CIS-7",
+    category: "SecOps", subcategory: "SOC",
+  },
+  // ============ IEC 62443 (OT/ICS) ============
+  {
+    key: "iec62443_risk_assessment", route: "/reports/iec62443-risk-assessment",
+    titlePt: "IEC 62443-3-2 — Avaliação de Risco e Zonas/Conduits",
+    titleEn: "IEC 62443-3-2 — Risk Assessment & Zones/Conduits",
+    descPt: "ZCR (Zone & Conduit Requirements): identificação de ativos OT, zonas, conduits e SL-T.",
+    descEn: "ZCR (Zone & Conduit Requirements): OT asset identification, zones, conduits and SL-T.",
+    legal: "IEC 62443-3-2:2020 · ISA-95/Purdue · CISA ICS Recommended Practices",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_system_security", route: "/reports/iec62443-system-security",
+    titlePt: "IEC 62443-3-3 — Requisitos de Segurança do Sistema (SR)",
+    titleEn: "IEC 62443-3-3 — System Security Requirements (SR)",
+    descPt: "Avaliação dos 7 FRs e SR/RE por SL-T para o IACS (Industrial Automation & Control System).",
+    descEn: "Assessment of the 7 FRs and SR/RE per SL-T for the IACS.",
+    legal: "IEC 62443-3-3:2013 · 7 Foundational Requirements (FR1-FR7)",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_component_requirements", route: "/reports/iec62443-component-requirements",
+    titlePt: "IEC 62443-4-2 — Requisitos por Componente (CR)",
+    titleEn: "IEC 62443-4-2 — Component Requirements (CR)",
+    descPt: "CR por tipo de componente (embedded, host, network, software application) e SL-C.",
+    descEn: "CR per component type (embedded, host, network, software application) and SL-C.",
+    legal: "IEC 62443-4-2:2019 · IEC 62443-4-1 (Secure Development Lifecycle)",
+    category: "GRC", subcategory: "IEC 62443",
+  },
 ];
