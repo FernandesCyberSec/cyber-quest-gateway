@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Settings2, Wrench, BookOpen, FileText, GraduationCap, ClipboardList, ArrowRight, Gauge, BarChart3 } from "lucide-react";
+import { Settings2, Wrench, BookOpen, FileText, GraduationCap, ClipboardList, ArrowRight, Gauge, BarChart3, LineChart } from "lucide-react";
 import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -60,6 +60,13 @@ const CARDS: Card[] = [
     tools: ["MTTD", "MTTR", "FPR", "ATT&CK", "Phishing"],
     pt: { title: "KPI — Cibersegurança", metrics: "10 indicadores · SOC · VM · Awareness", desc: "MTTD, MTTR, False Positive Rate, alert/incident, patch coverage, vuln aging CVSS, phishing click/report e ATT&CK coverage." },
     en: { title: "KPI — Cybersecurity",   metrics: "10 indicators · SOC · VM · Awareness", desc: "MTTD, MTTR, False Positive Rate, alert/incident, patch coverage, CVSS vuln aging, phishing click/report and ATT&CK coverage." },
+  },
+  {
+    to: "/itsm-center/soc-dashboard",
+    icon: LineChart,
+    tools: ["Recharts", "MTTD/MTTR", "NIS2", "Patching"],
+    pt: { title: "Dashboard SOC (KPIs)", metrics: "12 semanas · 4 gráficos · resumo automático", desc: "MTTD, MTTR, FPR temporais, volume por severidade, conformidade NIS2 e cobertura de patching." },
+    en: { title: "SOC Dashboard (KPIs)",   metrics: "12 weeks · 4 charts · auto summary",          desc: "Temporal MTTD, MTTR, FPR, severity volume, NIS2 compliance and patching coverage." },
   },
   {
     to: "/itsm-center/quizzes",

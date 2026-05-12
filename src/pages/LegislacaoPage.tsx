@@ -12,6 +12,7 @@ const LEG_FLASHCARDS = [
   { file: "rgpd", labelPt: "RGPD", labelEn: "GDPR" },
   { file: "nist", labelPt: "NIST CSF", labelEn: "NIST CSF" },
   { file: "iso20000", labelPt: "ISO 20000", labelEn: "ISO 20000" },
+  { file: "iec62443", labelPt: "ISA/IEC 62443 (OT)", labelEn: "ISA/IEC 62443 (OT)" },
 ];
 
 export default function LegislacaoPage() {
@@ -136,6 +137,18 @@ export default function LegislacaoPage() {
                 { pt: "Não certificável; usado em conjunto com ISO 27001 e ISO 20000-1", en: "Not certifiable; used together with ISO 27001 and ISO 20000-1" },
               ],
             },
+            {
+              key: "iec62443",
+              title: "ISA/IEC 62443 — Cibersegurança em IACS (OT)",
+              url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+              pts: [
+                { pt: "Família de normas para cibersegurança em sistemas de automação e controlo industrial", en: "Standards family for cybersecurity in industrial automation and control systems" },
+                { pt: "Quatro grupos: General (1-x), Policies (2-x), System (3-x), Component (4-x)", en: "Four groups: General (1-x), Policies (2-x), System (3-x), Component (4-x)" },
+                { pt: "7 Foundational Requirements (IAC, UC, SI, DC, RDF, TRE, RA) e 5 Security Levels (SL 0–4)", en: "7 Foundational Requirements (IAC, UC, SI, DC, RDF, TRE, RA) and 5 Security Levels (SL 0–4)" },
+                { pt: "Parte 3-2: Zonas/Conduits (ZCR); Parte 3-3: requisitos de sistema; Parte 4-2: requisitos por componente", en: "Part 3-2: Zones/Conduits (ZCR); Part 3-3: system requirements; Part 4-2: per-component requirements" },
+                { pt: "Referência técnica natural para cumprir NIS2 em entidades essenciais OT", en: "Natural technical reference to meet NIS2 in essential OT entities" },
+              ],
+            },
           ].map((leg) => (
             <div key={leg.title} className="rounded-lg border border-border bg-card p-5">
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
@@ -175,6 +188,7 @@ export default function LegislacaoPage() {
           <QuizCard jsonPath="/quiz-data/iso27001.json" titlePt="Quiz ISO 27001" titleEn="ISO 27001 Quiz" sessionSize={40} />
           <QuizCard jsonPath="/quiz-data/rgpd.json" titlePt="Quiz RGPD" titleEn="GDPR Quiz" sessionSize={40} />
           <QuizCard jsonPath="/quiz-data/nist.json" titlePt="Quiz NIST CSF" titleEn="NIST CSF Quiz" sessionSize={40} />
+          <QuizCard jsonPath="/quiz-data/iec62443.json" titlePt="Quiz ISA/IEC 62443 (OT)" titleEn="ISA/IEC 62443 Quiz (OT)" sessionSize={15} />
           <div className="mt-6 p-4 rounded-lg border border-primary/40 bg-primary/5">
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">
               {t("🎯 Revisão Final — Normas Atualizadas 2024/2025", "🎯 Final Review — Updated Standards 2024/2025")}

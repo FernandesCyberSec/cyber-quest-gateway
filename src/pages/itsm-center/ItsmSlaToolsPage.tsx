@@ -1,11 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import {
   ShieldAlert, Bug, Mail, AlarmClock, Activity, Database,
-  Eye, FileText, Layers, Gauge,
+  Eye, FileText, Layers, Gauge, ClipboardCheck, Network,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -27,6 +27,8 @@ const TOOLS: ToolMeta[] = [
   { id: "rto",       pt: "RTO / RPO (ransomware)",       en: "RTO / RPO (ransomware)",    icon: Database,    tags: ["BCP", "DRP"] },
   { id: "intel",     pt: "Frescura de Threat Intel",     en: "Threat Intel freshness",    icon: Gauge,       tags: ["CTI"] },
   { id: "report",    pt: "Gerador de Relatório SLA SOC", en: "SOC SLA Report generator",  icon: FileText,    tags: ["Output"] },
+  { id: "playbook",  pt: "Playbook & Evidências",        en: "Playbook & Evidence",       icon: ClipboardCheck, tags: ["Audit", "NIS2"] },
+  { id: "matrix",    pt: "Matriz de Severidade",         en: "Severity Matrix",           icon: Network,     tags: ["CVSS", "ATT&CK"] },
 ];
 
 const num = (v: string, d = 0) => {
@@ -383,9 +385,126 @@ References: NIST SP 800-61r2 · ISO/IEC 27035 · NIS2 (UE 2022/2555).`
   );
 }
 
+/* ---------------- Playbook & Evidências ---------------- */
+type EvItem = { id: string; group: string; pt: string; en: string; ev: string; refs: string };
+const PLAYBOOK: EvItem[] = [
+  { id: "n24-1", group: "NIS2 24h", pt: "Aviso prévio submetido ao CSIRT.PT", en: "Early warning submitted to CSIRT.PT", ev: "PDF/XML do form CNCS, timestamp", refs: "Lei 49/2024 art. 30; Dir. (UE) 2022/2555 art. 23" },
+  { id: "n24-2", group: "NIS2 24h", pt: "Avaliação inicial: suspeita de ato malicioso vs. erro", en: "Initial assessment: suspected malicious act vs. error", ev: "Memo SOC L2 + classificação inicial", refs: "ENISA Reporting Guidelines 2024" },
+  { id: "n72-1", group: "NIS2 72h", pt: "Notificação de incidente significativo", en: "Significant incident notification", ev: "Submissão CNCS + comprovativo", refs: "Lei 49/2024 art. 30(4)(b)" },
+  { id: "n72-2", group: "NIS2 72h", pt: "Avaliação de impacto, IOCs e medidas tomadas", en: "Impact assessment, IOCs and measures", ev: "Relatório IR L3 + artefactos forenses", refs: "ISO/IEC 27035-2" },
+  { id: "n30-1", group: "NIS2 1 mês", pt: "Relatório final detalhado entregue", en: "Detailed final report delivered", ev: "Relatório PDF + lessons learned", refs: "Lei 49/2024 art. 30(4)(d)" },
+  { id: "ir-p1", group: "IR P1/SEV1", pt: "Equipa convocada e war room aberto", en: "Team mobilised, war room opened", ev: "Convocatória Teams/Slack + acta", refs: "NIST 800-61r2 §3.2" },
+  { id: "ir-p1-2", group: "IR P1/SEV1", pt: "Contenção em ≤1h e isolamento de hosts", en: "Containment ≤1h, host isolation", ev: "Logs EDR (isolate), tickets", refs: "NIST 800-61r2 §3.3" },
+  { id: "ir-p2", group: "IR P2/SEV2", pt: "Triage com correlação de alertas em ≤30 min", en: "Triage with alert correlation ≤30 min", ev: "Caso SIEM/SOAR com TTP MITRE", refs: "ISO/IEC 27035-1" },
+  { id: "cvss-c", group: "CVSS Critical", pt: "Patch ou compensating control aplicado em ≤7d", en: "Patch or compensating control ≤7d", ev: "Ticket CR + change record", refs: "CISA BOD 22-01" },
+  { id: "cvss-h", group: "CVSS High", pt: "Mitigação implementada em ≤30d", en: "Mitigation implemented ≤30d", ev: "Scan pre/post + ticket fechado", refs: "FIRST CVSS v3.1" },
+  { id: "patch-1", group: "Patching", pt: "Cobertura ≥95% endpoints críticos", en: "≥95% coverage on critical endpoints", ev: "Relatório WSUS/Intune/Tanium", refs: "CIS Control 7" },
+  { id: "patch-2", group: "Patching", pt: "Exceções aprovadas com risco aceite por owner", en: "Approved exceptions with owner-accepted risk", ev: "Risk register + assinatura", refs: "ISO 27001 A.8.8" },
+];
+function PlaybookTool() {
+  const { t, pick } = useLang();
+  const KEY = "cps-sla-playbook-v1";
+  const [done, setDone] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    try { setDone(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* noop */ }
+  }, []);
+  const toggle = (id: string) => {
+    setDone((d) => {
+      const next = { ...d, [id]: !d[id] };
+      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* noop */ }
+      return next;
+    });
+  };
+  const total = PLAYBOOK.length;
+  const okN = PLAYBOOK.filter((p) => done[p.id]).length;
+  const groups = Array.from(new Set(PLAYBOOK.map((p) => p.group)));
+  return (
+    <div className="space-y-3">
+      <ResultBox>
+        {t("Progresso de evidências", "Evidence progress")}: <b>{okN}/{total}</b>
+        <div className="mt-1 h-2 w-full rounded-full bg-secondary overflow-hidden">
+          <div className="h-full bg-emerald-500" style={{ width: `${(okN / total) * 100}%` }} />
+        </div>
+      </ResultBox>
+      {groups.map((g) => (
+        <div key={g} className="rounded-lg border border-border/60 bg-background/40 p-3">
+          <div className="text-[11px] uppercase tracking-wider text-cyan-300 font-mono mb-2">{g}</div>
+          <ul className="space-y-1.5">
+            {PLAYBOOK.filter((p) => p.group === g).map((p) => (
+              <li key={p.id} className="flex items-start gap-2 text-sm">
+                <input type="checkbox" checked={!!done[p.id]} onChange={() => toggle(p.id)} className="mt-1 accent-emerald-500" aria-label={p.en} />
+                <div className="flex-1 min-w-0">
+                  <div>{pick(p.pt, p.en)}</div>
+                  <div className="text-xs text-muted-foreground">📎 {p.ev} · <span className="text-violet-300">{p.refs}</span></div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <button
+        type="button"
+        onClick={() => { localStorage.removeItem(KEY); setDone({}); }}
+        className="rounded-md border border-border/60 bg-secondary/50 px-3 py-1.5 text-xs font-mono hover:bg-secondary"
+      >
+        {t("Limpar progresso", "Reset progress")}
+      </button>
+    </div>
+  );
+}
+
+/* ---------------- Severity Matrix ---------------- */
+const INC_TYPES = [
+  { id: "ransomware",   pt: "Ransomware / extorção",   en: "Ransomware / extortion",   weight: 4 },
+  { id: "breach",       pt: "Data breach confirmada",  en: "Confirmed data breach",    weight: 4 },
+  { id: "intrusion",    pt: "Intrusão ativa",          en: "Active intrusion",         weight: 3 },
+  { id: "phishing",     pt: "Phishing direcionado",    en: "Targeted phishing",        weight: 2 },
+  { id: "malware",      pt: "Malware contido",         en: "Contained malware",        weight: 2 },
+  { id: "policy",       pt: "Violação de política",    en: "Policy violation",         weight: 1 },
+];
+function SeverityMatrixTool() {
+  const { t, pick } = useLang();
+  const [cvss, setCvss] = useState("8.4");
+  const [type, setType] = useState("intrusion");
+  const [att, setAtt] = useState("60"); // % ATT&CK techniques observed mapped
+  const c = Math.min(10, Math.max(0, num(cvss, 0)));
+  const ty = INC_TYPES.find((x) => x.id === type)!;
+  const a = Math.min(100, Math.max(0, num(att, 0)));
+  // Score 0-10
+  const score = c * 0.5 + ty.weight * 1.0 + (a / 100) * 1.0;
+  const sev =
+    score >= 8 ? { id: "SEV1", ack: 15, contH: 1, eradH: 8, mttd: 30, mttr: 120, cls: "text-red-400" }
+    : score >= 6 ? { id: "SEV2", ack: 30, contH: 4, eradH: 24, mttd: 60, mttr: 240, cls: "text-amber-400" }
+    : score >= 4 ? { id: "SEV3", ack: 120, contH: 8, eradH: 72, mttd: 240, mttr: 720, cls: "text-yellow-400" }
+    : { id: "SEV4", ack: 240, contH: 24, eradH: 168, mttd: 720, mttr: 1440, cls: "text-emerald-400" };
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-3 md:grid-cols-3">
+        <Field label="CVSS v3.1 base"><NumInput value={cvss} step="0.1" min={0} max={10} onChange={(e) => setCvss(e.target.value)} /></Field>
+        <Field label={t("Tipo de incidente", "Incident type")}>
+          <SelectInput value={type} onChange={(e) => setType(e.target.value)}>
+            {INC_TYPES.map((x) => <option key={x.id} value={x.id}>{pick(x.pt, x.en)}</option>)}
+          </SelectInput>
+        </Field>
+        <Field label={t("Cobertura ATT&CK observada (%)", "ATT&CK coverage observed (%)")}><NumInput value={att} min={0} max={100} onChange={(e) => setAtt(e.target.value)} /></Field>
+      </div>
+      <ResultBox>
+        {t("Score combinado", "Combined score")}: <b>{fmt(score, 2)}/10</b> ·
+        {" "}{t("Severidade sugerida", "Suggested severity")}: <b className={sev.cls}>{sev.id}</b>
+        <div className="mt-2 grid gap-2 md:grid-cols-2 text-xs">
+          <div>SLA — ACK: <b>{sev.ack} min</b> · {t("Contenção", "Containment")}: <b>{sev.contH} h</b> · {t("Erradicação", "Eradication")}: <b>{sev.eradH} h</b></div>
+          <div>KPI alvo — MTTD: <b>≤{sev.mttd} min</b> · MTTR: <b>≤{sev.mttr} min</b></div>
+        </div>
+        <div className="text-xs text-muted-foreground mt-2">{t("Pesos: CVSS×0.5 + tipo (1–4) + ATT&CK (0–1). Calibra no playbook.", "Weights: CVSS×0.5 + type (1–4) + ATT&CK (0–1). Calibrate in your playbook.")}</div>
+      </ResultBox>
+    </div>
+  );
+}
+
 const RENDER: Record<string, () => JSX.Element> = {
   ir: IrSlaTool, nis2: Nis2Tool, vuln: VulnSlaTool, soc: SocSlaTool, phish: PhishTakedownTool,
   patch: PatchSlaTool, mttx: MttxTool, rto: RtoRpoTool, intel: IntelFreshTool, report: ReportGenTool,
+  playbook: PlaybookTool, matrix: SeverityMatrixTool,
 };
 
 export default function ItsmSlaToolsPage() {

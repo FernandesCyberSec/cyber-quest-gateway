@@ -160,6 +160,7 @@ const ItsmFrameworkPage = lazy(() => import("./pages/itsm-center/ItsmFrameworkPa
 const ItsmStudyPage = lazy(() => import("./pages/itsm-center/ItsmStudyPage"));
 const ItsmSlaToolsPage = lazy(() => import("./pages/itsm-center/ItsmSlaToolsPage"));
 const ItsmKpiToolsPage = lazy(() => import("./pages/itsm-center/ItsmKpiToolsPage"));
+const SocKpiDashboardPage = lazy(() => import("./pages/itsm-center/SocKpiDashboardPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
@@ -218,6 +219,8 @@ const DrpCenterPage = lazy(() => import("./pages/grc-center/DrpCenterPage"));
 const Iso22301Page = lazy(() => import("./pages/grc-center/Iso22301Page"));
 const MasterAuditorToolsPage = lazy(() => import("./pages/grc-center/MasterAuditorToolsPage"));
 const Iso27001AuditKitPage = lazy(() => import("./pages/grc-center/Iso27001AuditKitPage"));
+const Iec62443CenterPage = lazy(() => import("./pages/grc-center/Iec62443CenterPage"));
+const Iec62443AuditKitPage = lazy(() => import("./pages/grc-center/Iec62443AuditKitPage"));
 const ThreatModelingStridePage = lazy(() => import("./pages/grc-center/ThreatModelingStridePage"));
 const PhishingSimulatorPage = lazy(() => import("./pages/grc-center/PhishingSimulatorPage"));
 const TprmCenterPage = lazy(() => import("./pages/grc-center/TprmCenterPage"));
@@ -337,6 +340,8 @@ const App = () => (
                   <Route path="/grc-center/comparator" element={<FrameworkComparatorPage />} />
                   <Route path="/grc-center/master-auditor" element={<MasterAuditorToolsPage />} />
                   <Route path="/grc-center/iso27001-audit-kit" element={<Iso27001AuditKitPage />} />
+                  <Route path="/grc-center/iec62443" element={<Iec62443CenterPage />} />
+                  <Route path="/grc-center/iec62443-audit-kit" element={<Iec62443AuditKitPage />} />
                   <Route path="/grc-center/threat-modeling" element={<ThreatModelingStridePage />} />
                   <Route path="/grc-center/phishing" element={<PhishingSimulatorPage />} />
                   <Route path="/grc-center/tprm" element={<TprmCenterPage />} />
@@ -488,6 +493,7 @@ const App = () => (
                   <Route path="/itsm-center/flashcards" element={<ItsmStudyPage />} />
                   <Route path="/itsm-center/sla-tools" element={<ItsmSlaToolsPage />} />
                   <Route path="/itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
+                  <Route path="/itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
                   <Route path="/itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="/reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
                   <Route path="/reports/itsm-problem/:draftId?" element={<ItsmProblemReportPage />} />
