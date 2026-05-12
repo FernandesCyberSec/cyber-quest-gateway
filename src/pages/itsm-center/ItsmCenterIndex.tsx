@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Settings2, Wrench, BookOpen, FileText, GraduationCap, ClipboardList, ArrowRight, Gauge, BarChart3 } from "lucide-react";
+import { Settings2, Wrench, BookOpen, FileText, GraduationCap, ClipboardList, ArrowRight, Gauge, BarChart3, LineChart } from "lucide-react";
 import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 
