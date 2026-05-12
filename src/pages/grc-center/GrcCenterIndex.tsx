@@ -87,6 +87,12 @@ const CARDS: Card[] = [
     pt: { title: "TPRM Center (Vendor Risk)", metrics: "Tier 1-4 · Registry of information · 4-eyes offboarding", desc: "Ciclo de vida de fornecedores com tiering, due diligence e monitorização contínua." },
     en: { title: "TPRM Center (Vendor Risk)", metrics: "Tier 1-4 · Register of information · 4-eyes offboarding", desc: "Vendor lifecycle with tiering, due diligence and continuous monitoring." },
   },
+  {
+    to: "/grc-center/iec62443", icon: ShieldCheck, chart: "iso",
+    tools: ["ISA/IEC 62443", "FR1–FR7", "SL 0–4"],
+    pt: { title: "ISA/IEC 62443 (OT)", metrics: "7 FR · 5 SL · Zonas/Conduits · CSMS", desc: "Cibersegurança em IACS — Asset Owner, Integrador e Vendor com ZCR e Component Requirements." },
+    en: { title: "ISA/IEC 62443 (OT)", metrics: "7 FR · 5 SL · Zones/Conduits · CSMS", desc: "IACS cybersecurity — Asset Owner, Integrator and Vendor with ZCR and Component Requirements." },
+  },
 ];
 
 const STATS = [
