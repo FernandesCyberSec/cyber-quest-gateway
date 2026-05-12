@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { DynamicRows } from "./components/DynamicRows";
 import { renderReportPdf } from "./lib/renderReportPdf";
+import { downloadCsv, recordAndTablesToCsv } from "@/shared/lib/csvExport";
 
 type PdfSection = {
   heading: string;
