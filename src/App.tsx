@@ -340,6 +340,8 @@ const App = () => (
                   <Route path="/grc-center/comparator" element={<FrameworkComparatorPage />} />
                   <Route path="/grc-center/master-auditor" element={<MasterAuditorToolsPage />} />
                   <Route path="/grc-center/iso27001-audit-kit" element={<Iso27001AuditKitPage />} />
+                  <Route path="/grc-center/iec62443" element={<Iec62443CenterPage />} />
+                  <Route path="/grc-center/iec62443-audit-kit" element={<Iec62443AuditKitPage />} />
                   <Route path="/grc-center/threat-modeling" element={<ThreatModelingStridePage />} />
                   <Route path="/grc-center/phishing" element={<PhishingSimulatorPage />} />
                   <Route path="/grc-center/tprm" element={<TprmCenterPage />} />
