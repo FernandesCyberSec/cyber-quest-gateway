@@ -241,7 +241,7 @@ export function ToolFinder() {
         />
       </div>
       {open && results.length > 0 && (
-        <ul className="absolute z-30 mt-1 w-full rounded-xl border border-border/60 bg-popover shadow-lg overflow-hidden">
+        <ul className="absolute z-30 mt-1 w-full rounded-xl border border-border/60 bg-popover shadow-lg overflow-y-auto max-h-80">
           {results.map((r) => (
             <li key={r.name + r.route}>
               <button
