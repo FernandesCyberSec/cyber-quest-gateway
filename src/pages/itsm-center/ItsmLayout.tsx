@@ -31,6 +31,7 @@ const GROUPS: Group[] = [
     subs: [
       { to: "/itsm-center/sla-tools", labelPt: "Ferramentas de SLA", labelEn: "SLA Tools", icon: Gauge },
       { to: "/itsm-center/kpi-tools", labelPt: "Ferramentas de KPI", labelEn: "KPI Tools", icon: BarChart3 },
+      { to: "/itsm-center/soc-dashboard", labelPt: "Dashboard SOC (KPIs)", labelEn: "SOC Dashboard (KPIs)", icon: LineChart },
     ],
   },
   {
