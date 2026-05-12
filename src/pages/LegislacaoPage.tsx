@@ -12,6 +12,7 @@ const LEG_FLASHCARDS = [
   { file: "rgpd", labelPt: "RGPD", labelEn: "GDPR" },
   { file: "nist", labelPt: "NIST CSF", labelEn: "NIST CSF" },
   { file: "iso20000", labelPt: "ISO 20000", labelEn: "ISO 20000" },
+  { file: "iec62443", labelPt: "ISA/IEC 62443 (OT)", labelEn: "ISA/IEC 62443 (OT)" },
 ];
 
 export default function LegislacaoPage() {
