@@ -495,6 +495,10 @@ const App = () => (
                   <Route path="/reports/itsm-sla/:draftId?" element={<ItsmSlaReportPage />} />
                   <Route path="/reports/itsm-service-catalogue/:draftId?" element={<ItsmServiceCatalogueReportPage />} />
                   <Route path="/reports/itsm-cmdb-audit/:draftId?" element={<ItsmCmdbAuditReportPage />} />
+                  <Route path="/reports/soc-sla/:draftId?" element={<SocSlaReportPage />} />
+                  <Route path="/reports/iec62443-risk-assessment/:draftId?" element={<Iec62443RiskAssessmentReportPage />} />
+                  <Route path="/reports/iec62443-system-security/:draftId?" element={<Iec62443SystemSecurityReportPage />} />
+                  <Route path="/reports/iec62443-component-requirements/:draftId?" element={<Iec62443ComponentRequirementsReportPage />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
