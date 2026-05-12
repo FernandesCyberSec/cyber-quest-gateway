@@ -1,11 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import {
   ShieldAlert, Bug, Mail, AlarmClock, Activity, Database,
-  Eye, FileText, Layers, Gauge,
+  Eye, FileText, Layers, Gauge, ClipboardCheck, Network,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
