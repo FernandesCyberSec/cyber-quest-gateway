@@ -160,6 +160,7 @@ const ItsmFrameworkPage = lazy(() => import("./pages/itsm-center/ItsmFrameworkPa
 const ItsmStudyPage = lazy(() => import("./pages/itsm-center/ItsmStudyPage"));
 const ItsmSlaToolsPage = lazy(() => import("./pages/itsm-center/ItsmSlaToolsPage"));
 const ItsmKpiToolsPage = lazy(() => import("./pages/itsm-center/ItsmKpiToolsPage"));
+const SocKpiDashboardPage = lazy(() => import("./pages/itsm-center/SocKpiDashboardPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
