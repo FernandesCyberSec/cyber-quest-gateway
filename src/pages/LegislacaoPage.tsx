@@ -137,6 +137,18 @@ export default function LegislacaoPage() {
                 { pt: "Não certificável; usado em conjunto com ISO 27001 e ISO 20000-1", en: "Not certifiable; used together with ISO 27001 and ISO 20000-1" },
               ],
             },
+            {
+              key: "iec62443",
+              title: "ISA/IEC 62443 — Cibersegurança em IACS (OT)",
+              url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+              pts: [
+                { pt: "Família de normas para cibersegurança em sistemas de automação e controlo industrial", en: "Standards family for cybersecurity in industrial automation and control systems" },
+                { pt: "Quatro grupos: General (1-x), Policies (2-x), System (3-x), Component (4-x)", en: "Four groups: General (1-x), Policies (2-x), System (3-x), Component (4-x)" },
+                { pt: "7 Foundational Requirements (IAC, UC, SI, DC, RDF, TRE, RA) e 5 Security Levels (SL 0–4)", en: "7 Foundational Requirements (IAC, UC, SI, DC, RDF, TRE, RA) and 5 Security Levels (SL 0–4)" },
+                { pt: "Parte 3-2: Zonas/Conduits (ZCR); Parte 3-3: requisitos de sistema; Parte 4-2: requisitos por componente", en: "Part 3-2: Zones/Conduits (ZCR); Part 3-3: system requirements; Part 4-2: per-component requirements" },
+                { pt: "Referência técnica natural para cumprir NIS2 em entidades essenciais OT", en: "Natural technical reference to meet NIS2 in essential OT entities" },
+              ],
+            },
           ].map((leg) => (
             <div key={leg.title} className="rounded-lg border border-border bg-card p-5">
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
