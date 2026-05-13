@@ -35,6 +35,13 @@ const GROUPS: Group[] = [
     ],
   },
   {
+    id: "monitoring", labelPt: "Monitorização", labelEn: "Monitoring", icon: Activity,
+    subs: [
+      { to: "/itsm-center/zabbix",  labelPt: "Zabbix",  labelEn: "Zabbix",  icon: Activity },
+      { to: "/itsm-center/grafana", labelPt: "Grafana", labelEn: "Grafana", icon: LineChart },
+    ],
+  },
+  {
     id: "study", labelPt: "Estudo", labelEn: "Study", icon: GraduationCap,
     subs: [
       { to: "/itsm-center/quizzes",    labelPt: "Quizzes",    labelEn: "Quizzes",    icon: ClipboardList },
