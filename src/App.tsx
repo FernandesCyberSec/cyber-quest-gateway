@@ -85,6 +85,18 @@ const SocSlaReportPage = lazy(() => import("./pages/reports/SocSlaReportPage"));
 const Iec62443RiskAssessmentReportPage = lazy(() => import("./pages/reports/Iec62443RiskAssessmentReportPage"));
 const Iec62443SystemSecurityReportPage = lazy(() => import("./pages/reports/Iec62443SystemSecurityReportPage"));
 const Iec62443ComponentRequirementsReportPage = lazy(() => import("./pages/reports/Iec62443ComponentRequirementsReportPage"));
+const Iec62443CsmsReportPage = lazy(() => import("./pages/reports/Iec62443CsmsReportPage"));
+const Iec62443PatchMgmtReportPage = lazy(() => import("./pages/reports/Iec62443PatchMgmtReportPage"));
+const Iec62443ServiceProvidersReportPage = lazy(() => import("./pages/reports/Iec62443ServiceProvidersReportPage"));
+const Iec62443SdlReportPage = lazy(() => import("./pages/reports/Iec62443SdlReportPage"));
+const Iec62443OtIncidentResponseReportPage = lazy(() => import("./pages/reports/Iec62443OtIncidentResponseReportPage"));
+const Iec62443OtMonitoringReportPage = lazy(() => import("./pages/reports/Iec62443OtMonitoringReportPage"));
+const Iec62443NetworkSegmentationReportPage = lazy(() => import("./pages/reports/Iec62443NetworkSegmentationReportPage"));
+const Iec62443OtAssetInventoryReportPage = lazy(() => import("./pages/reports/Iec62443OtAssetInventoryReportPage"));
+const Iec62443ProcurementReportPage = lazy(() => import("./pages/reports/Iec62443ProcurementReportPage"));
+const Iec62443RemoteAccessReportPage = lazy(() => import("./pages/reports/Iec62443RemoteAccessReportPage"));
+const ZabbixCenterPage = lazy(() => import("./pages/itsm-center/ZabbixCenterPage"));
+const GrafanaCenterPage = lazy(() => import("./pages/itsm-center/GrafanaCenterPage"));
 
 const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
 const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
@@ -493,6 +505,8 @@ const App = () => (
                   <Route path="/itsm-center/flashcards" element={<ItsmStudyPage />} />
                   <Route path="/itsm-center/sla-tools" element={<ItsmSlaToolsPage />} />
                   <Route path="/itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
+                  <Route path="/itsm-center/zabbix" element={<ZabbixCenterPage />} />
+                  <Route path="/itsm-center/grafana" element={<GrafanaCenterPage />} />
                   <Route path="/itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
                   <Route path="/itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="/reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
@@ -505,6 +519,16 @@ const App = () => (
                   <Route path="/reports/iec62443-risk-assessment/:draftId?" element={<Iec62443RiskAssessmentReportPage />} />
                   <Route path="/reports/iec62443-system-security/:draftId?" element={<Iec62443SystemSecurityReportPage />} />
                   <Route path="/reports/iec62443-component-requirements/:draftId?" element={<Iec62443ComponentRequirementsReportPage />} />
+                  <Route path="/reports/iec62443-csms/:draftId?" element={<Iec62443CsmsReportPage />} />
+                  <Route path="/reports/iec62443-patch-mgmt/:draftId?" element={<Iec62443PatchMgmtReportPage />} />
+                  <Route path="/reports/iec62443-service-providers/:draftId?" element={<Iec62443ServiceProvidersReportPage />} />
+                  <Route path="/reports/iec62443-sdl/:draftId?" element={<Iec62443SdlReportPage />} />
+                  <Route path="/reports/iec62443-ot-ir/:draftId?" element={<Iec62443OtIncidentResponseReportPage />} />
+                  <Route path="/reports/iec62443-ot-monitoring/:draftId?" element={<Iec62443OtMonitoringReportPage />} />
+                  <Route path="/reports/iec62443-segmentation/:draftId?" element={<Iec62443NetworkSegmentationReportPage />} />
+                  <Route path="/reports/iec62443-ot-assets/:draftId?" element={<Iec62443OtAssetInventoryReportPage />} />
+                  <Route path="/reports/iec62443-procurement/:draftId?" element={<Iec62443ProcurementReportPage />} />
+                  <Route path="/reports/iec62443-remote-access/:draftId?" element={<Iec62443RemoteAccessReportPage />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>

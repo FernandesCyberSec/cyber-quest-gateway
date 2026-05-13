@@ -278,12 +278,12 @@ function ToolCard({ tool }: { tool: Tool }) {
 
 export default function SmartCitiesPage() {
   const { t, pick } = useLang();
-  const [tab, setTab] = useState<"all" | (typeof CATEGORIES)[number]["id"]>("all");
+  const [tab, setTab] = useState<(typeof CATEGORIES)[number]["id"]>(CATEGORIES[0].id);
   const [q, setQ] = useState("");
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return TOOLS.filter((t2) => (tab === "all" || t2.category === tab))
+    return TOOLS.filter((t2) => t2.category === tab)
       .filter((t2) => {
         if (!term) return true;
         return [t2.name, t2.ptWhat, t2.enWhat, ...t2.tags].join(" ").toLowerCase().includes(term);
@@ -322,8 +322,8 @@ export default function SmartCitiesPage() {
           </div>
 
           <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="w-full">
-            <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1 h-auto">
-              <TabsTrigger value="all" className="text-xs gap-1"><MapPin className="h-3.5 w-3.5" />{t("Tudo", "All")}</TabsTrigger>
+            <TabsList className="grid grid-cols-2 sm:grid-cols-4 gap-1 h-auto">
+
               {CATEGORIES.map((c) => {
                 const Icon = c.icon;
                 return (

@@ -132,7 +132,17 @@ export type ReportTemplate =
   // IEC 62443 (OT/ICS)
   | "iec62443_risk_assessment"
   | "iec62443_system_security"
-  | "iec62443_component_requirements";
+  | "iec62443_component_requirements"
+  | "iec62443_csms"
+  | "iec62443_patch_mgmt"
+  | "iec62443_service_providers"
+  | "iec62443_sdl"
+  | "iec62443_ot_ir"
+  | "iec62443_ot_monitoring"
+  | "iec62443_segmentation"
+  | "iec62443_ot_assets"
+  | "iec62443_procurement"
+  | "iec62443_remote_access";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
@@ -1375,6 +1385,96 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "CR por tipo de componente (embedded, host, network, software application) e SL-C.",
     descEn: "CR per component type (embedded, host, network, software application) and SL-C.",
     legal: "IEC 62443-4-2:2019 · IEC 62443-4-1 (Secure Development Lifecycle)",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_csms", route: "/reports/iec62443-csms",
+    titlePt: "IEC 62443-2-1 — CSMS (Cyber Security Management System)",
+    titleEn: "IEC 62443-2-1 — CSMS",
+    descPt: "Programa de gestão de cibersegurança IACS, políticas, papéis, gestão de risco e melhoria contínua.",
+    descEn: "IACS cybersecurity management program, policies, roles, risk management and continual improvement.",
+    legal: "IEC 62443-2-1:2010 · ISO/IEC 27001 alignment",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_patch_mgmt", route: "/reports/iec62443-patch-mgmt",
+    titlePt: "IEC 62443-2-3 — Gestão de Patch em IACS",
+    titleEn: "IEC 62443-2-3 — Patch Management in IACS",
+    descPt: "Programa de patching OT com janelas de manutenção, testes e mitigações compensatórias.",
+    descEn: "OT patching program with maintenance windows, testing and compensating mitigations.",
+    legal: "IEC 62443-2-3:2015",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_service_providers", route: "/reports/iec62443-service-providers",
+    titlePt: "IEC 62443-2-4 — Requisitos para Service Providers",
+    titleEn: "IEC 62443-2-4 — Service Provider Requirements",
+    descPt: "Avaliação de requisitos de segurança para integradores e prestadores de serviços IACS.",
+    descEn: "Security requirements assessment for IACS integrators and service providers.",
+    legal: "IEC 62443-2-4:2015 + Amd1:2017",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_sdl", route: "/reports/iec62443-sdl",
+    titlePt: "IEC 62443-4-1 — Secure Development Lifecycle",
+    titleEn: "IEC 62443-4-1 — Secure Development Lifecycle",
+    descPt: "Avaliação do SDLC do fabricante: práticas SD-1 a SD-13 e gestão de vulnerabilidades.",
+    descEn: "Vendor SDLC assessment: practices SD-1 to SD-13 and vulnerability handling.",
+    legal: "IEC 62443-4-1:2018",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_ot_ir", route: "/reports/iec62443-ot-ir",
+    titlePt: "IEC 62443 — OT Incident Response",
+    titleEn: "IEC 62443 — OT Incident Response",
+    descPt: "Plano e relatório de resposta a incidentes em ambientes OT/ICS, com coordenação IT/OT.",
+    descEn: "OT/ICS incident response plan and report, with IT/OT coordination.",
+    legal: "IEC 62443-2-1 · NIST SP 800-82r3 · NIS2",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_ot_monitoring", route: "/reports/iec62443-ot-monitoring",
+    titlePt: "IEC 62443 — Monitorização OT (SOC/SIEM ICS)",
+    titleEn: "IEC 62443 — OT Monitoring (ICS SOC/SIEM)",
+    descPt: "Cobertura de visibilidade OT, taps passivos, regras Suricata/Zeek e casos de uso ICS.",
+    descEn: "OT visibility coverage, passive taps, Suricata/Zeek rules and ICS use-cases.",
+    legal: "IEC 62443-3-3 SR 6.x · NIST 800-82r3",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_segmentation", route: "/reports/iec62443-segmentation",
+    titlePt: "IEC 62443 — Segmentação de Rede e Conduits",
+    titleEn: "IEC 62443 — Network Segmentation & Conduits",
+    descPt: "Desenho de segmentação Purdue, firewalls industriais, DMZ OT e regras por conduit.",
+    descEn: "Purdue segmentation design, industrial firewalls, OT DMZ and per-conduit rules.",
+    legal: "IEC 62443-3-2 · ISA-95 / Purdue",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_ot_assets", route: "/reports/iec62443-ot-assets",
+    titlePt: "IEC 62443 — Inventário de Ativos OT/ICS",
+    titleEn: "IEC 62443 — OT/ICS Asset Inventory",
+    descPt: "Inventário passivo de ativos OT (PLC, RTU, HMI, SCADA, gateways) com criticidade e SL-T.",
+    descEn: "Passive OT asset inventory (PLC, RTU, HMI, SCADA, gateways) with criticality and SL-T.",
+    legal: "IEC 62443-2-1 · NIST 800-82r3",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_procurement", route: "/reports/iec62443-procurement",
+    titlePt: "IEC 62443 — Segurança em Compras / Procurement",
+    titleEn: "IEC 62443 — Procurement Security",
+    descPt: "Cláusulas de segurança em concursos/contratos OT, alinhadas com 62443-2-4 e 4-1/4-2.",
+    descEn: "Security clauses in OT tenders/contracts, aligned with 62443-2-4 and 4-1/4-2.",
+    legal: "IEC 62443-2-4 · 4-1 · 4-2",
+    category: "GRC", subcategory: "IEC 62443",
+  },
+  {
+    key: "iec62443_remote_access", route: "/reports/iec62443-remote-access",
+    titlePt: "IEC 62443 — Acesso Remoto Seguro a IACS",
+    titleEn: "IEC 62443 — Secure Remote Access to IACS",
+    descPt: "Auditoria de acesso remoto OT (jump host, MFA, sessão gravada, just-in-time).",
+    descEn: "OT remote access audit (jump host, MFA, recorded session, just-in-time).",
+    legal: "IEC 62443-3-3 SR 1.13 / SR 2.6 · NIST 800-82r3",
     category: "GRC", subcategory: "IEC 62443",
   },
 ];
