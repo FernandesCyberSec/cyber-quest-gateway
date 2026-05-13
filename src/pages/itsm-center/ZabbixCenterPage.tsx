@@ -329,6 +329,7 @@ export default function ZabbixCenterPage() {
                     </div>
                     <IntegrationDetailDialog
                       item={item}
+                      defaultTab={integSystem === "linux" ? "linux" : integSystem === "windows" ? "windows" : "summary"}
                       trigger={
                         <Button size="sm" variant="outline" className="shrink-0 h-8 gap-1.5">
                           <HelpCircle className="h-3.5 w-3.5" />{t("Abrir", "Open")}
