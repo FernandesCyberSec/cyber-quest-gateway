@@ -69,6 +69,20 @@ const CARDS: Card[] = [
     en: { title: "SOC Dashboard (KPIs)",   metrics: "12 weeks · 4 charts · auto summary",          desc: "Temporal MTTD, MTTR, FPR, severity volume, NIS2 compliance and patching coverage." },
   },
   {
+    to: "/itsm-center/zabbix",
+    icon: LineChart,
+    tools: ["Zabbix 6.x/7.x", "SNMP", "Agent2", "Proxies"],
+    pt: { title: "Zabbix — Monitorização", metrics: "100+ regras · 50+ exemplos · oficial", desc: "Plataforma open-source de monitorização: agentes, triggers, escalation, SLA, mapas e proxies." },
+    en: { title: "Zabbix — Monitoring",      metrics: "100+ rules · 50+ examples · official",  desc: "Open-source monitoring platform: agents, triggers, escalation, SLA, maps and proxies." },
+  },
+  {
+    to: "/itsm-center/grafana",
+    icon: LineChart,
+    tools: ["Grafana 10/11", "Prometheus", "Loki", "Tempo"],
+    pt: { title: "Grafana — Visualização", metrics: "100+ regras · 50+ exemplos · oficial", desc: "Visualização e alerting unificado para métricas, logs e traces (Prometheus, Loki, Tempo)." },
+    en: { title: "Grafana — Visualization",  metrics: "100+ rules · 50+ examples · official",  desc: "Unified visualization and alerting for metrics, logs and traces (Prometheus, Loki, Tempo)." },
+  },
+  {
     to: "/itsm-center/quizzes",
     icon: ClipboardList,
     tools: ["1000+ perguntas", "ISO 20000", "ITIL 5"],
