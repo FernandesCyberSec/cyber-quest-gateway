@@ -201,12 +201,45 @@ export default function GrafanaCenterPage() {
 
         <TabsContent value="config" className="mt-4">
           <div className="rounded-xl border border-border/60 bg-card/60 p-5 space-y-3">
-            {RULES.map((r, i) => (
-              <div key={i} className="border-l-2 pl-3" style={{ borderColor: "#f46800" }}>
-                <div className="text-sm font-semibold text-foreground">{i + 1}. {pick(r.pt, r.en)}</div>
-                <div className="text-xs text-muted-foreground mt-1 leading-relaxed">{pick(r.descPt, r.descEn)}</div>
-              </div>
-            ))}
+            {RULES.map((r, i) => {
+              const ex = buildRuleExplain(r.pt, r.en, "grafana");
+              return (
+                <div key={i} className="border-l-2 pl-3 flex items-start justify-between gap-3" style={{ borderColor: "#f46800" }}>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold text-foreground">{i + 1}. {pick(r.pt, r.en)}</div>
+                    <div className="text-xs text-muted-foreground mt-1 leading-relaxed">{pick(r.descPt, r.descEn)}</div>
+                  </div>
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button size="sm" variant="outline" className="shrink-0 h-8 gap-1.5">
+                        <HelpCircle className="h-3.5 w-3.5" />{t("Explicação", "Explanation")}
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle>{i + 1}. {pick(r.pt, r.en)}</DialogTitle>
+                        <DialogDescription>{pick(r.descPt, r.descEn)}</DialogDescription>
+                      </DialogHeader>
+                      <section className="mt-3">
+                        <h4 className="text-sm font-semibold text-foreground mb-2">{t("Como aplicar — passo a passo", "How to apply — step by step")}</h4>
+                        <ol className="list-decimal pl-5 space-y-1 text-xs text-foreground/85">
+                          {pickAny<string[]>(ex.stepsPt, ex.stepsEn).map((s, j) => <li key={j}>{s}</li>)}
+                        </ol>
+                      </section>
+                      <section className="mt-4">
+                        <h4 className="text-sm font-semibold text-foreground mb-2">{t("Exemplo", "Example")} · {ex.exampleTitle}</h4>
+                        <pre className="text-xs bg-secondary/40 rounded-md p-3 overflow-x-auto whitespace-pre-wrap text-foreground/90">{pick(ex.examplePt, ex.exampleEn)}</pre>
+                        <div className="text-[11px] uppercase tracking-wider text-muted-foreground mt-2 mb-1">{t("Passo a passo do exemplo", "Example step by step")}</div>
+                        <ol className="list-decimal pl-5 space-y-1 text-xs text-foreground/85">
+                          {pickAny<string[]>(ex.exampleStepsPt, ex.exampleStepsEn).map((s, j) => <li key={j}>{s}</li>)}
+                        </ol>
+                      </section>
+                      <p className="mt-4 text-[11px] text-muted-foreground">{t("Conteúdo educativo. Validar em laboratório antes de aplicar em produção.", "Educational content. Validate in lab before applying in production.")}</p>
+                    </DialogContent>
+                  </Dialog>
+                </div>
+              );
+            })}
           </div>
         </TabsContent>
 
