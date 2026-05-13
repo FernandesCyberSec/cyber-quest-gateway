@@ -308,9 +308,9 @@ export default function ZabbixCenterPage() {
 
         <TabsContent value="switches" className="mt-4">
           <div className="rounded-xl border border-border/60 bg-card/60 p-4">
-            <div className="text-xs text-muted-foreground mb-3">{t("Os 50 switches mais utilizados em ambientes empresariais. Cada entrada inclui passos de integração SNMP/Trap com Zabbix.", "The 50 most-used enterprise switches. Each entry includes SNMP/Trap integration steps with Zabbix.")}</div>
+            <div className="text-xs text-muted-foreground mb-3">{t("Os switches mais utilizados em ambientes empresariais. Cada entrada inclui passos de integração SNMP/Trap com Zabbix.", "The most-used enterprise switches. Each entry includes SNMP/Trap integration steps with Zabbix.")}</div>
             <div className="grid gap-2 sm:grid-cols-2">
-              {ZABBIX_SWITCHES.map(sw => (
+              {[...ZABBIX_SWITCHES].sort((a, b) => a.model.localeCompare(b.model, undefined, { sensitivity: "base" })).map(sw => (
                 <div key={sw.model} className="flex items-center justify-between gap-3 rounded-md border border-border/40 bg-background/40 px-3 py-2">
                   <div className="text-sm font-semibold text-foreground truncate">{sw.model}</div>
                   <Dialog>
