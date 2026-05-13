@@ -16,6 +16,8 @@ import type { ZabbixIntegration } from "./zabbixIntegrationFilters";
 interface Props {
   item: ZabbixIntegration;
   trigger: ReactNode;
+  /** Initial tab to focus when the dialog opens. */
+  defaultTab?: "summary" | "linux" | "windows" | "example";
 }
 
 /**
@@ -23,9 +25,9 @@ interface Props {
  *   Resumo · Linux · Windows · Exemplo
  * The listing in the integrations menu only renders the trigger.
  */
-export function IntegrationDetailDialog({ item, trigger }: Props) {
+export function IntegrationDetailDialog({ item, trigger, defaultTab = "summary" }: Props) {
   const { t, pick, pickAny } = useLang();
-  const [tab, setTab] = useState("summary");
+  const [tab, setTab] = useState<string>(defaultTab);
 
   const slug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const exampleCode = `# 1) Macro global no Zabbix
