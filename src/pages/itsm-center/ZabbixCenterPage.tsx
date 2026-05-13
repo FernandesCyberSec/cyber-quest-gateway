@@ -179,7 +179,7 @@ export default function ZabbixCenterPage() {
           ITSM · Monitoring
         </div>
         <h1 className="text-2xl md:text-3xl font-bold text-foreground">Zabbix</h1>
-        <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{pick("Zabbix é uma plataforma open-source de monitorização de infraestrutura, redes, aplicações e serviços, com triggers, escalation, dashboards, mapas e SLA. Suporta agentes activos/passivos, SNMP, IPMI, JMX, HTTP e proxies em sites remotos.", "Zabbix is an open-source platform for monitoring infrastructure, networks, applications and services, with triggers, escalation, dashboards, maps and SLA. Supports active/passive agents, SNMP, IPMI, JMX, HTTP and remote-site proxies.")}</p>
+        <p className="mt-2 text-sm text-muted-foreground max-w-3xl whitespace-pre-line">{pick("Zabbix é uma plataforma open-source de monitorização de infraestrutura, redes, aplicações e serviços, com triggers, escalation, dashboards, mapas e SLA. Suporta agentes activos/passivos, SNMP, IPMI, JMX, HTTP e proxies em sites remotos.\nEste separador é educativo. Reúne boas práticas, configurações típicas e exemplos para acelerar a aprendizagem em ambiente de laboratório. Não substitui a documentação oficial do fabricante.", "Zabbix is an open-source platform for monitoring infrastructure, networks, applications and services, with triggers, escalation, dashboards, maps and SLA. Supports active/passive agents, SNMP, IPMI, JMX, HTTP and remote-site proxies.\nThis tab is educational. It compiles best practices, typical configurations and examples to accelerate lab learning. It does not replace the vendor's official documentation.")}</p>
       </header>
 
       <Tabs defaultValue="about" className="w-full">
