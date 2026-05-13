@@ -3798,1251 +3798,6 @@ export const ZABBIX_INTEGRATIONS = [
       "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Sophos XG / UTM'.",
       "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\\\\ProgramData\\\\Zabbix\\\\zabbix_agentd.log."
     ]
-  }
-] as const;
-
-export const ZABBIX_SWITCHES = [
-  {
-    "model": "Cisco Catalyst 9300",
-    "stepsPt": [
-      "Aceder ao Cisco Catalyst 9300 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 9300, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Catalyst 9300 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Catalyst 9300 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Catalyst 9300, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Catalyst 9300 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Catalyst 9200",
-    "stepsPt": [
-      "Aceder ao Cisco Catalyst 9200 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 9200, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Catalyst 9200 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Catalyst 9200 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Catalyst 9200, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Catalyst 9200 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Catalyst 3850",
-    "stepsPt": [
-      "Aceder ao Cisco Catalyst 3850 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 3850, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Catalyst 3850 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Catalyst 3850 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Catalyst 3850, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Catalyst 3850 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Catalyst 3750",
-    "stepsPt": [
-      "Aceder ao Cisco Catalyst 3750 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 3750, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Catalyst 3750 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Catalyst 3750 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Catalyst 3750, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Catalyst 3750 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Catalyst 2960",
-    "stepsPt": [
-      "Aceder ao Cisco Catalyst 2960 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 2960, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Catalyst 2960 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Catalyst 2960 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Catalyst 2960, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Catalyst 2960 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Nexus 9000",
-    "stepsPt": [
-      "Aceder ao Cisco Nexus 9000 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Nexus 9000, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Nexus 9000 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Nexus 9000 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Nexus 9000, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Nexus 9000 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Nexus 7000",
-    "stepsPt": [
-      "Aceder ao Cisco Nexus 7000 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Nexus 7000, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Nexus 7000 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Nexus 7000 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Nexus 7000, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Nexus 7000 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Nexus 5000",
-    "stepsPt": [
-      "Aceder ao Cisco Nexus 5000 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Nexus 5000, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Nexus 5000 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Nexus 5000 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Nexus 5000, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Nexus 5000 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Nexus 3000",
-    "stepsPt": [
-      "Aceder ao Cisco Nexus 3000 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Nexus 3000, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Nexus 3000 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Nexus 3000 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Nexus 3000, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Nexus 3000 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Meraki MS120",
-    "stepsPt": [
-      "Aceder ao Cisco Meraki MS120 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Meraki MS120, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Meraki MS120 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Meraki MS120 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Meraki MS120, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Meraki MS120 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Meraki MS210",
-    "stepsPt": [
-      "Aceder ao Cisco Meraki MS210 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Meraki MS210, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Meraki MS210 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Meraki MS210 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Meraki MS210, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Meraki MS210 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Meraki MS250",
-    "stepsPt": [
-      "Aceder ao Cisco Meraki MS250 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Meraki MS250, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Meraki MS250 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Meraki MS250 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Meraki MS250, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Meraki MS250 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco Meraki MS350",
-    "stepsPt": [
-      "Aceder ao Cisco Meraki MS350 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco Meraki MS350, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco Meraki MS350 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco Meraki MS350 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco Meraki MS350, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco Meraki MS350 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco SG350",
-    "stepsPt": [
-      "Aceder ao Cisco SG350 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco SG350, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco SG350 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco SG350 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco SG350, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco SG350 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Cisco SG250",
-    "stepsPt": [
-      "Aceder ao Cisco SG250 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Cisco SG250, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Cisco SG250 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Cisco SG250 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Cisco SG250, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Cisco SG250 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP Aruba 2530",
-    "stepsPt": [
-      "Aceder ao HP Aruba 2530 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP Aruba 2530, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP Aruba 2530 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP Aruba 2530 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP Aruba 2530, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP Aruba 2530 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP Aruba 2540",
-    "stepsPt": [
-      "Aceder ao HP Aruba 2540 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP Aruba 2540, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP Aruba 2540 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP Aruba 2540 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP Aruba 2540, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP Aruba 2540 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP Aruba 2930F",
-    "stepsPt": [
-      "Aceder ao HP Aruba 2930F via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP Aruba 2930F, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP Aruba 2930F para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP Aruba 2930F via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP Aruba 2930F, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP Aruba 2930F to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP Aruba 2930M",
-    "stepsPt": [
-      "Aceder ao HP Aruba 2930M via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP Aruba 2930M, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP Aruba 2930M para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP Aruba 2930M via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP Aruba 2930M, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP Aruba 2930M to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP Aruba 5400R",
-    "stepsPt": [
-      "Aceder ao HP Aruba 5400R via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP Aruba 5400R, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP Aruba 5400R para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP Aruba 5400R via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP Aruba 5400R, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP Aruba 5400R to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP Aruba CX 6100",
-    "stepsPt": [
-      "Aceder ao HP Aruba CX 6100 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP Aruba CX 6100, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP Aruba CX 6100 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP Aruba CX 6100 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP Aruba CX 6100, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP Aruba CX 6100 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP Aruba CX 6300",
-    "stepsPt": [
-      "Aceder ao HP Aruba CX 6300 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP Aruba CX 6300, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP Aruba CX 6300 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP Aruba CX 6300 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP Aruba CX 6300, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP Aruba CX 6300 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP Aruba CX 8320",
-    "stepsPt": [
-      "Aceder ao HP Aruba CX 8320 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP Aruba CX 8320, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP Aruba CX 8320 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP Aruba CX 8320 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP Aruba CX 8320, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP Aruba CX 8320 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP ProCurve 1810",
-    "stepsPt": [
-      "Aceder ao HP ProCurve 1810 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP ProCurve 1810, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP ProCurve 1810 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP ProCurve 1810 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP ProCurve 1810, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP ProCurve 1810 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "HP ProCurve 2510",
-    "stepsPt": [
-      "Aceder ao HP ProCurve 2510 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do HP ProCurve 2510, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do HP ProCurve 2510 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the HP ProCurve 2510 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the HP ProCurve 2510, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from HP ProCurve 2510 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Juniper EX2300",
-    "stepsPt": [
-      "Aceder ao Juniper EX2300 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Juniper EX2300, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Juniper EX2300 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Juniper EX2300 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Juniper EX2300, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Juniper EX2300 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Juniper EX3400",
-    "stepsPt": [
-      "Aceder ao Juniper EX3400 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Juniper EX3400, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Juniper EX3400 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Juniper EX3400 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Juniper EX3400, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Juniper EX3400 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Juniper EX4300",
-    "stepsPt": [
-      "Aceder ao Juniper EX4300 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Juniper EX4300, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Juniper EX4300 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Juniper EX4300 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Juniper EX4300, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Juniper EX4300 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Juniper EX4600",
-    "stepsPt": [
-      "Aceder ao Juniper EX4600 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Juniper EX4600, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Juniper EX4600 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Juniper EX4600 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Juniper EX4600, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Juniper EX4600 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Juniper QFX5100",
-    "stepsPt": [
-      "Aceder ao Juniper QFX5100 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Juniper QFX5100, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Juniper QFX5100 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Juniper QFX5100 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Juniper QFX5100, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Juniper QFX5100 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Dell PowerSwitch N1500",
-    "stepsPt": [
-      "Aceder ao Dell PowerSwitch N1500 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch N1500, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Dell PowerSwitch N1500 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Dell PowerSwitch N1500 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Dell PowerSwitch N1500, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Dell PowerSwitch N1500 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Dell PowerSwitch N2200",
-    "stepsPt": [
-      "Aceder ao Dell PowerSwitch N2200 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch N2200, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Dell PowerSwitch N2200 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Dell PowerSwitch N2200 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Dell PowerSwitch N2200, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Dell PowerSwitch N2200 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Dell PowerSwitch N3200",
-    "stepsPt": [
-      "Aceder ao Dell PowerSwitch N3200 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch N3200, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Dell PowerSwitch N3200 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Dell PowerSwitch N3200 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Dell PowerSwitch N3200, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Dell PowerSwitch N3200 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Dell PowerSwitch S4148",
-    "stepsPt": [
-      "Aceder ao Dell PowerSwitch S4148 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch S4148, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Dell PowerSwitch S4148 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Dell PowerSwitch S4148 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Dell PowerSwitch S4148, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Dell PowerSwitch S4148 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Dell PowerSwitch Z9100",
-    "stepsPt": [
-      "Aceder ao Dell PowerSwitch Z9100 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch Z9100, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Dell PowerSwitch Z9100 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Dell PowerSwitch Z9100 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Dell PowerSwitch Z9100, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Dell PowerSwitch Z9100 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "MikroTik CRS328",
-    "stepsPt": [
-      "Aceder ao MikroTik CRS328 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do MikroTik CRS328, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do MikroTik CRS328 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the MikroTik CRS328 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the MikroTik CRS328, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from MikroTik CRS328 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "MikroTik CRS326",
-    "stepsPt": [
-      "Aceder ao MikroTik CRS326 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do MikroTik CRS326, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do MikroTik CRS326 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the MikroTik CRS326 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the MikroTik CRS326, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from MikroTik CRS326 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "MikroTik CRS305",
-    "stepsPt": [
-      "Aceder ao MikroTik CRS305 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do MikroTik CRS305, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do MikroTik CRS305 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the MikroTik CRS305 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the MikroTik CRS305, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from MikroTik CRS305 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "MikroTik CSS610",
-    "stepsPt": [
-      "Aceder ao MikroTik CSS610 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do MikroTik CSS610, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do MikroTik CSS610 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the MikroTik CSS610 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the MikroTik CSS610, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from MikroTik CSS610 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "MikroTik CCR2004",
-    "stepsPt": [
-      "Aceder ao MikroTik CCR2004 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do MikroTik CCR2004, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do MikroTik CCR2004 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the MikroTik CCR2004 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the MikroTik CCR2004, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from MikroTik CCR2004 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Ubiquiti UniFi Switch 24",
-    "stepsPt": [
-      "Aceder ao Ubiquiti UniFi Switch 24 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Ubiquiti UniFi Switch 24, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Ubiquiti UniFi Switch 24 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Ubiquiti UniFi Switch 24 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Ubiquiti UniFi Switch 24, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Ubiquiti UniFi Switch 24 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Ubiquiti UniFi Switch 48",
-    "stepsPt": [
-      "Aceder ao Ubiquiti UniFi Switch 48 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Ubiquiti UniFi Switch 48, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Ubiquiti UniFi Switch 48 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Ubiquiti UniFi Switch 48 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Ubiquiti UniFi Switch 48, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Ubiquiti UniFi Switch 48 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Ubiquiti UniFi Switch Pro 24",
-    "stepsPt": [
-      "Aceder ao Ubiquiti UniFi Switch Pro 24 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Ubiquiti UniFi Switch Pro 24, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Ubiquiti UniFi Switch Pro 24 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Ubiquiti UniFi Switch Pro 24 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Ubiquiti UniFi Switch Pro 24, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Ubiquiti UniFi Switch Pro 24 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Ubiquiti UniFi Switch Pro 48",
-    "stepsPt": [
-      "Aceder ao Ubiquiti UniFi Switch Pro 48 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Ubiquiti UniFi Switch Pro 48, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Ubiquiti UniFi Switch Pro 48 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Ubiquiti UniFi Switch Pro 48 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Ubiquiti UniFi Switch Pro 48, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Ubiquiti UniFi Switch Pro 48 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Ubiquiti EdgeSwitch 24",
-    "stepsPt": [
-      "Aceder ao Ubiquiti EdgeSwitch 24 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Ubiquiti EdgeSwitch 24, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Ubiquiti EdgeSwitch 24 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Ubiquiti EdgeSwitch 24 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Ubiquiti EdgeSwitch 24, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Ubiquiti EdgeSwitch 24 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "TP-Link T1600G",
-    "stepsPt": [
-      "Aceder ao TP-Link T1600G via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do TP-Link T1600G, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de TP-Link (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do TP-Link T1600G para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the TP-Link T1600G via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the TP-Link T1600G, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for TP-Link (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from TP-Link T1600G to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "TP-Link T2600G",
-    "stepsPt": [
-      "Aceder ao TP-Link T2600G via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do TP-Link T2600G, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de TP-Link (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do TP-Link T2600G para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the TP-Link T2600G via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the TP-Link T2600G, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for TP-Link (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from TP-Link T2600G to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Netgear GS108T",
-    "stepsPt": [
-      "Aceder ao Netgear GS108T via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Netgear GS108T, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Netgear (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Netgear GS108T para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Netgear GS108T via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Netgear GS108T, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Netgear (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Netgear GS108T to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Netgear GS724T",
-    "stepsPt": [
-      "Aceder ao Netgear GS724T via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Netgear GS724T, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Netgear (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Netgear GS724T para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Netgear GS724T via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Netgear GS724T, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Netgear (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Netgear GS724T to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "Extreme Networks X440",
-    "stepsPt": [
-      "Aceder ao Extreme Networks X440 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
-      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
-      "No Frontend Zabbix, criar Host com nome do Extreme Networks X440, Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Extreme (descarregar de share.zabbix.com).",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Extreme Networks X440 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ],
-    "stepsEn": [
-      "Access the Extreme Networks X440 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
-      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
-      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
-      "In Zabbix Frontend, create Host named after the Extreme Networks X440, Interface SNMP, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Generic SNMP' template or vendor-specific template for Extreme (download from share.zabbix.com).",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Extreme Networks X440 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
-    ]
-  },
-  {
-    "model": "MikroTik RB5009UG+S+IN",
-    "stepsPt": [
-      "Aceder ao MikroTik RB5009UG+S+IN via WinBox/SSH e ativar SNMP: `/snmp set enabled=yes` (preferir SNMPv3 com `/snmp community add` em modo authPriv).",
-      "Criar utilizador SNMPv3: `/snmp community add name=zbx security=private authentication-protocol=SHA1 encryption-protocol=AES authentication-password=PASS encryption-password=PASS2`.",
-      "Restringir acesso por firewall: `/ip firewall filter add chain=input protocol=udp dst-port=161 src-address=<ZBX_IP> action=accept` e drop do restante.",
-      "No Frontend Zabbix, criar Host com nome 'MikroTik RB5009UG+S+IN', Interface tipo SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'MikroTik by SNMP' (ou 'Generic SNMP') disponível em share.zabbix.com.",
-      "Aguardar LLD descobrir interfaces SFP+/Ethernet; validar items em Latest data e ajustar triggers (link down, CPU, temperatura, PoE).",
-      "Opcional: enviar SNMP traps do MikroTik RB5009UG+S+IN para snmptrapd integrado com Zabbix (`/snmp set trap-target=<ZBX_IP> trap-version=3`)."
-    ],
-    "stepsEn": [
-      "Access the MikroTik RB5009UG+S+IN via WinBox/SSH and enable SNMP: `/snmp set enabled=yes` (prefer SNMPv3 via `/snmp community add` in authPriv).",
-      "Create SNMPv3 user: `/snmp community add name=zbx security=private authentication-protocol=SHA1 encryption-protocol=AES authentication-password=PASS encryption-password=PASS2`.",
-      "Restrict access via firewall: `/ip firewall filter add chain=input protocol=udp dst-port=161 src-address=<ZBX_IP> action=accept` and drop the rest.",
-      "In Zabbix Frontend, create Host 'MikroTik RB5009UG+S+IN', SNMP interface, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'MikroTik by SNMP' template (or 'Generic SNMP') from share.zabbix.com.",
-      "Wait for LLD to discover SFP+/Ethernet interfaces; validate items in Latest data and tune triggers (link down, CPU, temperature, PoE).",
-      "Optional: forward SNMP traps from MikroTik RB5009UG+S+IN to snmptrapd integrated with Zabbix (`/snmp set trap-target=<ZBX_IP> trap-version=3`)."
-    ]
-  },
-  {
-    "model": "Huawei CloudEngine S5735-L-V2",
-    "stepsPt": [
-      "Aceder ao Huawei CloudEngine S5735-L-V2 via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
-      "Criar grupo e utilizador SNMPv3: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
-      "Restringir acesso por ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` e aplicar `snmp-agent acl 2010`.",
-      "No Frontend Zabbix, criar Host 'Huawei CloudEngine S5735-L-V2', Interface SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Huawei by SNMP' (CloudEngine) ou 'Generic SNMP' a partir de share.zabbix.com.",
-      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
-      "Opcional: enviar SNMP traps do Huawei CloudEngine S5735-L-V2 para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
-    ],
-    "stepsEn": [
-      "Access the Huawei CloudEngine S5735-L-V2 via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
-      "Create SNMPv3 group and user: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
-      "Restrict access with ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` then apply `snmp-agent acl 2010`.",
-      "In Zabbix Frontend, create Host 'Huawei CloudEngine S5735-L-V2', SNMP interface, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Huawei by SNMP' (CloudEngine) template or 'Generic SNMP' from share.zabbix.com.",
-      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
-      "Optional: forward SNMP traps from Huawei CloudEngine S5735-L-V2 to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
-    ]
-  },
-  {
-    "model": "Huawei CloudEngine 6820H",
-    "stepsPt": [
-      "Aceder ao Huawei CloudEngine 6820H via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
-      "Criar grupo e utilizador SNMPv3: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
-      "Restringir acesso por ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` e aplicar `snmp-agent acl 2010`.",
-      "No Frontend Zabbix, criar Host 'Huawei CloudEngine 6820H', Interface SNMP, IP do equipamento e porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Huawei by SNMP' (CloudEngine 6820) ou 'Generic SNMP' a partir de share.zabbix.com.",
-      "Aguardar LLD descobrir interfaces 25/100GE; validar items em Latest data e ajustar triggers (link down, óptica, CPU, ventilação).",
-      "Opcional: enviar SNMP traps do Huawei CloudEngine 6820H para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
-    ],
-    "stepsEn": [
-      "Access the Huawei CloudEngine 6820H via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
-      "Create SNMPv3 group and user: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
-      "Restrict access with ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` then apply `snmp-agent acl 2010`.",
-      "In Zabbix Frontend, create Host 'Huawei CloudEngine 6820H', SNMP interface, device IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Huawei by SNMP' (CloudEngine 6820) template or 'Generic SNMP' from share.zabbix.com.",
-      "Wait for LLD to discover 25/100GE interfaces; validate items in Latest data and tune triggers (link down, optics, CPU, fans).",
-      "Optional: forward SNMP traps from Huawei CloudEngine 6820H to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
-    ]
-  },
-  {
-    "model": "Huawei S6700-H Series",
-    "stepsPt": [
-      "Aceder a um switch da gama Huawei S6700-H via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
-      "Criar grupo e utilizador SNMPv3: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
-      "Restringir acesso por ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` e aplicar `snmp-agent acl 2010`.",
-      "No Frontend Zabbix, criar Host por modelo da gama (ex.: 'Huawei S6720-30C-EI-24S-AC'), Interface SNMP, IP, porta 161.",
-      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
-      "Aplicar template oficial 'Huawei by SNMP' a todos os modelos da gama S6700-H e versionar em Git.",
-      "Aguardar LLD descobrir interfaces 10/40GE; validar items em Latest data e ajustar triggers (link down, óptica, CPU, temperatura).",
-      "Opcional: enviar SNMP traps de cada equipamento Huawei S6700-H para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
-    ],
-    "stepsEn": [
-      "Access a switch from the Huawei S6700-H range via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
-      "Create SNMPv3 group and user: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
-      "Restrict access with ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` then apply `snmp-agent acl 2010`.",
-      "In Zabbix Frontend, create one Host per model in the range (e.g. 'Huawei S6720-30C-EI-24S-AC'), SNMP interface, IP, port 161.",
-      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
-      "Apply the official 'Huawei by SNMP' template to every model in the S6700-H range and version it in Git.",
-      "Wait for LLD to discover 10/40GE interfaces; validate items in Latest data and tune triggers (link down, optics, CPU, temperature).",
-      "Optional: forward SNMP traps from each Huawei S6700-H device to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
-    ]
   },
   {
     "category": "APM/Erros",
@@ -8842,6 +7597,1251 @@ export const ZABBIX_SWITCHES = [
       "Add Global Macros with Zulip credentials (token/URL) and reference them in the script via {$MACRO}.",
       "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Zulip'.",
       "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  }
+] as const;
+
+export const ZABBIX_SWITCHES = [
+  {
+    "model": "Cisco Catalyst 9300",
+    "stepsPt": [
+      "Aceder ao Cisco Catalyst 9300 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 9300, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Catalyst 9300 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Catalyst 9300 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Catalyst 9300, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Catalyst 9300 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Catalyst 9200",
+    "stepsPt": [
+      "Aceder ao Cisco Catalyst 9200 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 9200, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Catalyst 9200 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Catalyst 9200 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Catalyst 9200, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Catalyst 9200 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Catalyst 3850",
+    "stepsPt": [
+      "Aceder ao Cisco Catalyst 3850 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 3850, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Catalyst 3850 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Catalyst 3850 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Catalyst 3850, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Catalyst 3850 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Catalyst 3750",
+    "stepsPt": [
+      "Aceder ao Cisco Catalyst 3750 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 3750, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Catalyst 3750 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Catalyst 3750 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Catalyst 3750, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Catalyst 3750 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Catalyst 2960",
+    "stepsPt": [
+      "Aceder ao Cisco Catalyst 2960 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Catalyst 2960, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Catalyst 2960 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Catalyst 2960 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Catalyst 2960, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Catalyst 2960 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Nexus 9000",
+    "stepsPt": [
+      "Aceder ao Cisco Nexus 9000 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Nexus 9000, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Nexus 9000 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Nexus 9000 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Nexus 9000, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Nexus 9000 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Nexus 7000",
+    "stepsPt": [
+      "Aceder ao Cisco Nexus 7000 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Nexus 7000, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Nexus 7000 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Nexus 7000 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Nexus 7000, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Nexus 7000 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Nexus 5000",
+    "stepsPt": [
+      "Aceder ao Cisco Nexus 5000 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Nexus 5000, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Nexus 5000 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Nexus 5000 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Nexus 5000, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Nexus 5000 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Nexus 3000",
+    "stepsPt": [
+      "Aceder ao Cisco Nexus 3000 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Nexus 3000, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Nexus 3000 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Nexus 3000 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Nexus 3000, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Nexus 3000 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Meraki MS120",
+    "stepsPt": [
+      "Aceder ao Cisco Meraki MS120 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Meraki MS120, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Meraki MS120 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Meraki MS120 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Meraki MS120, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Meraki MS120 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Meraki MS210",
+    "stepsPt": [
+      "Aceder ao Cisco Meraki MS210 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Meraki MS210, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Meraki MS210 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Meraki MS210 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Meraki MS210, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Meraki MS210 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Meraki MS250",
+    "stepsPt": [
+      "Aceder ao Cisco Meraki MS250 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Meraki MS250, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Meraki MS250 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Meraki MS250 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Meraki MS250, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Meraki MS250 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco Meraki MS350",
+    "stepsPt": [
+      "Aceder ao Cisco Meraki MS350 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco Meraki MS350, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco Meraki MS350 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco Meraki MS350 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco Meraki MS350, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco Meraki MS350 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco SG350",
+    "stepsPt": [
+      "Aceder ao Cisco SG350 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco SG350, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco SG350 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco SG350 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco SG350, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco SG350 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Cisco SG250",
+    "stepsPt": [
+      "Aceder ao Cisco SG250 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Cisco SG250, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Cisco (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Cisco SG250 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Cisco SG250 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Cisco SG250, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Cisco (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Cisco SG250 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP Aruba 2530",
+    "stepsPt": [
+      "Aceder ao HP Aruba 2530 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP Aruba 2530, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP Aruba 2530 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP Aruba 2530 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP Aruba 2530, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP Aruba 2530 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP Aruba 2540",
+    "stepsPt": [
+      "Aceder ao HP Aruba 2540 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP Aruba 2540, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP Aruba 2540 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP Aruba 2540 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP Aruba 2540, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP Aruba 2540 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP Aruba 2930F",
+    "stepsPt": [
+      "Aceder ao HP Aruba 2930F via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP Aruba 2930F, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP Aruba 2930F para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP Aruba 2930F via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP Aruba 2930F, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP Aruba 2930F to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP Aruba 2930M",
+    "stepsPt": [
+      "Aceder ao HP Aruba 2930M via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP Aruba 2930M, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP Aruba 2930M para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP Aruba 2930M via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP Aruba 2930M, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP Aruba 2930M to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP Aruba 5400R",
+    "stepsPt": [
+      "Aceder ao HP Aruba 5400R via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP Aruba 5400R, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP Aruba 5400R para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP Aruba 5400R via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP Aruba 5400R, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP Aruba 5400R to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP Aruba CX 6100",
+    "stepsPt": [
+      "Aceder ao HP Aruba CX 6100 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP Aruba CX 6100, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP Aruba CX 6100 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP Aruba CX 6100 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP Aruba CX 6100, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP Aruba CX 6100 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP Aruba CX 6300",
+    "stepsPt": [
+      "Aceder ao HP Aruba CX 6300 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP Aruba CX 6300, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP Aruba CX 6300 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP Aruba CX 6300 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP Aruba CX 6300, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP Aruba CX 6300 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP Aruba CX 8320",
+    "stepsPt": [
+      "Aceder ao HP Aruba CX 8320 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP Aruba CX 8320, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP Aruba CX 8320 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP Aruba CX 8320 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP Aruba CX 8320, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP Aruba CX 8320 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP ProCurve 1810",
+    "stepsPt": [
+      "Aceder ao HP ProCurve 1810 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP ProCurve 1810, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP ProCurve 1810 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP ProCurve 1810 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP ProCurve 1810, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP ProCurve 1810 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "HP ProCurve 2510",
+    "stepsPt": [
+      "Aceder ao HP ProCurve 2510 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do HP ProCurve 2510, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de HP (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do HP ProCurve 2510 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the HP ProCurve 2510 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the HP ProCurve 2510, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for HP (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from HP ProCurve 2510 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Juniper EX2300",
+    "stepsPt": [
+      "Aceder ao Juniper EX2300 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Juniper EX2300, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Juniper EX2300 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Juniper EX2300 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Juniper EX2300, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Juniper EX2300 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Juniper EX3400",
+    "stepsPt": [
+      "Aceder ao Juniper EX3400 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Juniper EX3400, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Juniper EX3400 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Juniper EX3400 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Juniper EX3400, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Juniper EX3400 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Juniper EX4300",
+    "stepsPt": [
+      "Aceder ao Juniper EX4300 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Juniper EX4300, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Juniper EX4300 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Juniper EX4300 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Juniper EX4300, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Juniper EX4300 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Juniper EX4600",
+    "stepsPt": [
+      "Aceder ao Juniper EX4600 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Juniper EX4600, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Juniper EX4600 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Juniper EX4600 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Juniper EX4600, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Juniper EX4600 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Juniper QFX5100",
+    "stepsPt": [
+      "Aceder ao Juniper QFX5100 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Juniper QFX5100, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Juniper (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Juniper QFX5100 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Juniper QFX5100 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Juniper QFX5100, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Juniper (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Juniper QFX5100 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Dell PowerSwitch N1500",
+    "stepsPt": [
+      "Aceder ao Dell PowerSwitch N1500 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch N1500, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Dell PowerSwitch N1500 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Dell PowerSwitch N1500 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Dell PowerSwitch N1500, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Dell PowerSwitch N1500 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Dell PowerSwitch N2200",
+    "stepsPt": [
+      "Aceder ao Dell PowerSwitch N2200 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch N2200, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Dell PowerSwitch N2200 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Dell PowerSwitch N2200 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Dell PowerSwitch N2200, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Dell PowerSwitch N2200 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Dell PowerSwitch N3200",
+    "stepsPt": [
+      "Aceder ao Dell PowerSwitch N3200 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch N3200, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Dell PowerSwitch N3200 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Dell PowerSwitch N3200 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Dell PowerSwitch N3200, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Dell PowerSwitch N3200 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Dell PowerSwitch S4148",
+    "stepsPt": [
+      "Aceder ao Dell PowerSwitch S4148 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch S4148, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Dell PowerSwitch S4148 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Dell PowerSwitch S4148 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Dell PowerSwitch S4148, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Dell PowerSwitch S4148 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Dell PowerSwitch Z9100",
+    "stepsPt": [
+      "Aceder ao Dell PowerSwitch Z9100 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Dell PowerSwitch Z9100, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Dell (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Dell PowerSwitch Z9100 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Dell PowerSwitch Z9100 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Dell PowerSwitch Z9100, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Dell (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Dell PowerSwitch Z9100 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "MikroTik CRS328",
+    "stepsPt": [
+      "Aceder ao MikroTik CRS328 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do MikroTik CRS328, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do MikroTik CRS328 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the MikroTik CRS328 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the MikroTik CRS328, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from MikroTik CRS328 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "MikroTik CRS326",
+    "stepsPt": [
+      "Aceder ao MikroTik CRS326 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do MikroTik CRS326, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do MikroTik CRS326 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the MikroTik CRS326 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the MikroTik CRS326, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from MikroTik CRS326 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "MikroTik CRS305",
+    "stepsPt": [
+      "Aceder ao MikroTik CRS305 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do MikroTik CRS305, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do MikroTik CRS305 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the MikroTik CRS305 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the MikroTik CRS305, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from MikroTik CRS305 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "MikroTik CSS610",
+    "stepsPt": [
+      "Aceder ao MikroTik CSS610 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do MikroTik CSS610, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do MikroTik CSS610 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the MikroTik CSS610 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the MikroTik CSS610, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from MikroTik CSS610 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "MikroTik CCR2004",
+    "stepsPt": [
+      "Aceder ao MikroTik CCR2004 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do MikroTik CCR2004, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de MikroTik (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do MikroTik CCR2004 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the MikroTik CCR2004 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the MikroTik CCR2004, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for MikroTik (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from MikroTik CCR2004 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Ubiquiti UniFi Switch 24",
+    "stepsPt": [
+      "Aceder ao Ubiquiti UniFi Switch 24 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Ubiquiti UniFi Switch 24, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Ubiquiti UniFi Switch 24 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Ubiquiti UniFi Switch 24 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Ubiquiti UniFi Switch 24, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Ubiquiti UniFi Switch 24 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Ubiquiti UniFi Switch 48",
+    "stepsPt": [
+      "Aceder ao Ubiquiti UniFi Switch 48 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Ubiquiti UniFi Switch 48, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Ubiquiti UniFi Switch 48 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Ubiquiti UniFi Switch 48 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Ubiquiti UniFi Switch 48, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Ubiquiti UniFi Switch 48 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Ubiquiti UniFi Switch Pro 24",
+    "stepsPt": [
+      "Aceder ao Ubiquiti UniFi Switch Pro 24 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Ubiquiti UniFi Switch Pro 24, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Ubiquiti UniFi Switch Pro 24 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Ubiquiti UniFi Switch Pro 24 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Ubiquiti UniFi Switch Pro 24, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Ubiquiti UniFi Switch Pro 24 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Ubiquiti UniFi Switch Pro 48",
+    "stepsPt": [
+      "Aceder ao Ubiquiti UniFi Switch Pro 48 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Ubiquiti UniFi Switch Pro 48, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Ubiquiti UniFi Switch Pro 48 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Ubiquiti UniFi Switch Pro 48 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Ubiquiti UniFi Switch Pro 48, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Ubiquiti UniFi Switch Pro 48 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Ubiquiti EdgeSwitch 24",
+    "stepsPt": [
+      "Aceder ao Ubiquiti EdgeSwitch 24 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Ubiquiti EdgeSwitch 24, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Ubiquiti (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Ubiquiti EdgeSwitch 24 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Ubiquiti EdgeSwitch 24 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Ubiquiti EdgeSwitch 24, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Ubiquiti (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Ubiquiti EdgeSwitch 24 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "TP-Link T1600G",
+    "stepsPt": [
+      "Aceder ao TP-Link T1600G via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do TP-Link T1600G, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de TP-Link (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do TP-Link T1600G para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the TP-Link T1600G via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the TP-Link T1600G, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for TP-Link (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from TP-Link T1600G to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "TP-Link T2600G",
+    "stepsPt": [
+      "Aceder ao TP-Link T2600G via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do TP-Link T2600G, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de TP-Link (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do TP-Link T2600G para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the TP-Link T2600G via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the TP-Link T2600G, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for TP-Link (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from TP-Link T2600G to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Netgear GS108T",
+    "stepsPt": [
+      "Aceder ao Netgear GS108T via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Netgear GS108T, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Netgear (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Netgear GS108T para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Netgear GS108T via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Netgear GS108T, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Netgear (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Netgear GS108T to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Netgear GS724T",
+    "stepsPt": [
+      "Aceder ao Netgear GS724T via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Netgear GS724T, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Netgear (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Netgear GS724T para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Netgear GS724T via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Netgear GS724T, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Netgear (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Netgear GS724T to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "Extreme Networks X440",
+    "stepsPt": [
+      "Aceder ao Extreme Networks X440 via SSH/console e ativar o serviço SNMP (preferir SNMPv3 com auth SHA + priv AES).",
+      "Configurar utilizador SNMPv3: ex. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restringir o SNMP por ACL apenas ao IP do Zabbix Server/Proxy: `access-list 10 permit host <ZBX_IP>` e aplicar com `snmp-server community ... 10` (em SNMPv3 usar VACM).",
+      "No Frontend Zabbix, criar Host com nome do Extreme Networks X440, Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Generic SNMP' ou específico do fabricante de Extreme (descarregar de share.zabbix.com).",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Extreme Networks X440 para o snmptrapd integrado com Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ],
+    "stepsEn": [
+      "Access the Extreme Networks X440 via SSH/console and enable SNMP (prefer SNMPv3 with SHA auth + AES priv).",
+      "Configure SNMPv3 user, e.g. Cisco IOS — `snmp-server group ZBX v3 priv` / `snmp-server user zbx ZBX v3 auth sha PASS priv aes 128 PASS2`.",
+      "Restrict SNMP via ACL to only the Zabbix Server/Proxy IP: `access-list 10 permit host <ZBX_IP>` and apply (with SNMPv3 use VACM).",
+      "In Zabbix Frontend, create Host named after the Extreme Networks X440, Interface SNMP, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Generic SNMP' template or vendor-specific template for Extreme (download from share.zabbix.com).",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Extreme Networks X440 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
+    ]
+  },
+  {
+    "model": "MikroTik RB5009UG+S+IN",
+    "stepsPt": [
+      "Aceder ao MikroTik RB5009UG+S+IN via WinBox/SSH e ativar SNMP: `/snmp set enabled=yes` (preferir SNMPv3 com `/snmp community add` em modo authPriv).",
+      "Criar utilizador SNMPv3: `/snmp community add name=zbx security=private authentication-protocol=SHA1 encryption-protocol=AES authentication-password=PASS encryption-password=PASS2`.",
+      "Restringir acesso por firewall: `/ip firewall filter add chain=input protocol=udp dst-port=161 src-address=<ZBX_IP> action=accept` e drop do restante.",
+      "No Frontend Zabbix, criar Host com nome 'MikroTik RB5009UG+S+IN', Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'MikroTik by SNMP' (ou 'Generic SNMP') disponível em share.zabbix.com.",
+      "Aguardar LLD descobrir interfaces SFP+/Ethernet; validar items em Latest data e ajustar triggers (link down, CPU, temperatura, PoE).",
+      "Opcional: enviar SNMP traps do MikroTik RB5009UG+S+IN para snmptrapd integrado com Zabbix (`/snmp set trap-target=<ZBX_IP> trap-version=3`)."
+    ],
+    "stepsEn": [
+      "Access the MikroTik RB5009UG+S+IN via WinBox/SSH and enable SNMP: `/snmp set enabled=yes` (prefer SNMPv3 via `/snmp community add` in authPriv).",
+      "Create SNMPv3 user: `/snmp community add name=zbx security=private authentication-protocol=SHA1 encryption-protocol=AES authentication-password=PASS encryption-password=PASS2`.",
+      "Restrict access via firewall: `/ip firewall filter add chain=input protocol=udp dst-port=161 src-address=<ZBX_IP> action=accept` and drop the rest.",
+      "In Zabbix Frontend, create Host 'MikroTik RB5009UG+S+IN', SNMP interface, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'MikroTik by SNMP' template (or 'Generic SNMP') from share.zabbix.com.",
+      "Wait for LLD to discover SFP+/Ethernet interfaces; validate items in Latest data and tune triggers (link down, CPU, temperature, PoE).",
+      "Optional: forward SNMP traps from MikroTik RB5009UG+S+IN to snmptrapd integrated with Zabbix (`/snmp set trap-target=<ZBX_IP> trap-version=3`)."
+    ]
+  },
+  {
+    "model": "Huawei CloudEngine S5735-L-V2",
+    "stepsPt": [
+      "Aceder ao Huawei CloudEngine S5735-L-V2 via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Criar grupo e utilizador SNMPv3: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restringir acesso por ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` e aplicar `snmp-agent acl 2010`.",
+      "No Frontend Zabbix, criar Host 'Huawei CloudEngine S5735-L-V2', Interface SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Huawei by SNMP' (CloudEngine) ou 'Generic SNMP' a partir de share.zabbix.com.",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Huawei CloudEngine S5735-L-V2 para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ],
+    "stepsEn": [
+      "Access the Huawei CloudEngine S5735-L-V2 via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Create SNMPv3 group and user: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restrict access with ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` then apply `snmp-agent acl 2010`.",
+      "In Zabbix Frontend, create Host 'Huawei CloudEngine S5735-L-V2', SNMP interface, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Huawei by SNMP' (CloudEngine) template or 'Generic SNMP' from share.zabbix.com.",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Huawei CloudEngine S5735-L-V2 to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ]
+  },
+  {
+    "model": "Huawei CloudEngine 6820H",
+    "stepsPt": [
+      "Aceder ao Huawei CloudEngine 6820H via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Criar grupo e utilizador SNMPv3: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restringir acesso por ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` e aplicar `snmp-agent acl 2010`.",
+      "No Frontend Zabbix, criar Host 'Huawei CloudEngine 6820H', Interface SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Huawei by SNMP' (CloudEngine 6820) ou 'Generic SNMP' a partir de share.zabbix.com.",
+      "Aguardar LLD descobrir interfaces 25/100GE; validar items em Latest data e ajustar triggers (link down, óptica, CPU, ventilação).",
+      "Opcional: enviar SNMP traps do Huawei CloudEngine 6820H para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ],
+    "stepsEn": [
+      "Access the Huawei CloudEngine 6820H via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Create SNMPv3 group and user: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restrict access with ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` then apply `snmp-agent acl 2010`.",
+      "In Zabbix Frontend, create Host 'Huawei CloudEngine 6820H', SNMP interface, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Huawei by SNMP' (CloudEngine 6820) template or 'Generic SNMP' from share.zabbix.com.",
+      "Wait for LLD to discover 25/100GE interfaces; validate items in Latest data and tune triggers (link down, optics, CPU, fans).",
+      "Optional: forward SNMP traps from Huawei CloudEngine 6820H to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ]
+  },
+  {
+    "model": "Huawei S6700-H Series",
+    "stepsPt": [
+      "Aceder a um switch da gama Huawei S6700-H via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Criar grupo e utilizador SNMPv3: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restringir acesso por ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` e aplicar `snmp-agent acl 2010`.",
+      "No Frontend Zabbix, criar Host por modelo da gama (ex.: 'Huawei S6720-30C-EI-24S-AC'), Interface SNMP, IP, porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Huawei by SNMP' a todos os modelos da gama S6700-H e versionar em Git.",
+      "Aguardar LLD descobrir interfaces 10/40GE; validar items em Latest data e ajustar triggers (link down, óptica, CPU, temperatura).",
+      "Opcional: enviar SNMP traps de cada equipamento Huawei S6700-H para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ],
+    "stepsEn": [
+      "Access a switch from the Huawei S6700-H range via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Create SNMPv3 group and user: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restrict access with ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` then apply `snmp-agent acl 2010`.",
+      "In Zabbix Frontend, create one Host per model in the range (e.g. 'Huawei S6720-30C-EI-24S-AC'), SNMP interface, IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Huawei by SNMP' template to every model in the S6700-H range and version it in Git.",
+      "Wait for LLD to discover 10/40GE interfaces; validate items in Latest data and tune triggers (link down, optics, CPU, temperature).",
+      "Optional: forward SNMP traps from each Huawei S6700-H device to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
     ]
   }
 ] as const;
