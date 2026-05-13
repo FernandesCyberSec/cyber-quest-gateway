@@ -186,25 +186,14 @@ export default function ZabbixCenterPage() {
         <p className="mt-2 text-sm text-muted-foreground max-w-3xl whitespace-pre-line">{pick("Zabbix é uma plataforma open-source de monitorização de infraestrutura, redes, aplicações e serviços, com triggers, escalation, dashboards, mapas e SLA. Suporta agentes activos/passivos, SNMP, IPMI, JMX, HTTP e proxies em sites remotos.\nEste separador é educativo. Reúne boas práticas, configurações típicas e exemplos para acelerar a aprendizagem em ambiente de laboratório. Não substitui a documentação oficial do fabricante.", "Zabbix is an open-source platform for monitoring infrastructure, networks, applications and services, with triggers, escalation, dashboards, maps and SLA. Supports active/passive agents, SNMP, IPMI, JMX, HTTP and remote-site proxies.\nThis tab is educational. It compiles best practices, typical configurations and examples to accelerate lab learning. It does not replace the vendor's official documentation.")}</p>
       </header>
 
-      <Tabs defaultValue="about" className="w-full">
+      <Tabs defaultValue="config" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
-          <TabsTrigger value="about"><BookOpen className="h-3.5 w-3.5 mr-1.5" />{t("Sobre", "About")}</TabsTrigger>
           <TabsTrigger value="config"><Settings2 className="h-3.5 w-3.5 mr-1.5" />{t("Regras de configuração", "Configuration rules")}</TabsTrigger>
           <TabsTrigger value="examples"><Code2 className="h-3.5 w-3.5 mr-1.5" />{t("Exemplos", "Examples")}</TabsTrigger>
           <TabsTrigger value="integrations"><Plug className="h-3.5 w-3.5 mr-1.5" />{t("Integração com outras ferramentas", "Integration with other tools")}</TabsTrigger>
           <TabsTrigger value="switches"><Network className="h-3.5 w-3.5 mr-1.5" />{t("Configuração com Switchs", "Switch configuration")}</TabsTrigger>
           <TabsTrigger value="link"><ExternalLink className="h-3.5 w-3.5 mr-1.5" />{t("Site oficial", "Official site")}</TabsTrigger>
         </TabsList>
-
-        <TabsContent value="about" className="mt-4 space-y-4">
-          <div className="rounded-xl border border-border/60 bg-card/60 p-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <p>{pick("Zabbix é uma plataforma open-source de monitorização de infraestrutura, redes, aplicações e serviços, com triggers, escalation, dashboards, mapas e SLA. Suporta agentes activos/passivos, SNMP, IPMI, JMX, HTTP e proxies em sites remotos.", "Zabbix is an open-source platform for monitoring infrastructure, networks, applications and services, with triggers, escalation, dashboards, maps and SLA. Supports active/passive agents, SNMP, IPMI, JMX, HTTP and remote-site proxies.")}</p>
-            <p>{t(
-              "Este separador é educativo. Reúne boas práticas, configurações típicas e exemplos para acelerar a aprendizagem em ambiente de laboratório. Não substitui a documentação oficial do fabricante.",
-              "This tab is educational. It compiles best practices, typical configurations and examples to accelerate lab learning. It does not replace the vendor's official documentation."
-            )}</p>
-          </div>
-        </TabsContent>
 
         <TabsContent value="config" className="mt-4">
           <div className="rounded-xl border border-border/60 bg-card/60 p-5 space-y-3">
