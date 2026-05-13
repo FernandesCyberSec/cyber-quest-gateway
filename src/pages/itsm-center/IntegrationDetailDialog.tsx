@@ -10,14 +10,14 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/contexts/LanguageContext";
-import { ChevronRight, FileText, Settings, Code2, BookOpen } from "lucide-react";
+import { ChevronRight, FileText, Settings, BookOpen } from "lucide-react";
 import type { ZabbixIntegration } from "./zabbixIntegrationFilters";
 
 interface Props {
   item: ZabbixIntegration;
   trigger: ReactNode;
   /** Initial tab to focus when the dialog opens. */
-  defaultTab?: "summary" | "linux" | "windows" | "example";
+  defaultTab?: "summary" | "linux" | "windows";
 }
 
 /**
@@ -30,11 +30,13 @@ export function IntegrationDetailDialog({ item, trigger, defaultTab = "summary" 
   const [tab, setTab] = useState<string>(defaultTab);
 
   const slug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  const exampleCode = `# 1) Macro global no Zabbix
-{$INTEG_URL} = https://api.example.com/${slug}/notify
-{$INTEG_TOKEN} = <token-com-privilegio-minimo>
 
-# 2) Webhook (Media type → Script JS)
+  const linuxExample = `# Linux (bash) — exemplo de integração com ${item.name}
+# 1) Variáveis de ambiente (use um secret manager em produção)
+export INTEG_URL="https://api.example.com/${slug}/notify"
+export INTEG_TOKEN="<token-com-privilegio-minimo>"
+
+# 2) Webhook do Zabbix/Grafana — Media type / Contact point (Script JS)
 var req = new HttpRequest();
 req.addHeader('Authorization: Bearer ' + '{$INTEG_TOKEN}');
 req.addHeader('Content-Type: application/json');
@@ -43,17 +45,49 @@ var body = JSON.stringify({
   host:     '{HOST.NAME}',
   trigger:  '{TRIGGER.NAME}',
   severity: '{TRIGGER.SEVERITY}',
-  status:   '{TRIGGER.STATUS}',
-  url:      '{TRIGGER.URL}'
+  status:   '{TRIGGER.STATUS}'
 });
 var resp = req.post('{$INTEG_URL}', body);
 return JSON.stringify({ http: req.getStatus(), body: resp });
 
 # 3) Teste rápido (curl)
-curl -X POST -H "Authorization: Bearer $TOKEN" \\
-     -H "Content-Type: application/json" \\
-     -d '{"source":"zabbix","trigger":"TEST"}' \\
-     "$INTEG_URL"`;
+curl -sS -X POST \\
+  -H "Authorization: Bearer $INTEG_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"source":"zabbix","trigger":"TEST","host":"lab-linux01"}' \\
+  "$INTEG_URL"
+
+# 4) Validação de logs
+sudo journalctl -u zabbix-server -n 50 --no-pager | grep -i ${slug}`;
+
+  const windowsExample = `# Windows (PowerShell) — exemplo de integração com ${item.name}
+# 1) Variáveis (use Windows Credential Manager / DPAPI em produção)
+$env:INTEG_URL   = "https://api.example.com/${slug}/notify"
+$env:INTEG_TOKEN = "<token-com-privilegio-minimo>"
+
+# 2) Webhook do Zabbix/Grafana — Media type / Contact point (Script JS)
+var req = new HttpRequest();
+req.addHeader('Authorization: Bearer ' + '{$INTEG_TOKEN}');
+req.addHeader('Content-Type: application/json');
+var body = JSON.stringify({
+  source:   'zabbix',
+  host:     '{HOST.NAME}',
+  trigger:  '{TRIGGER.NAME}',
+  severity: '{TRIGGER.SEVERITY}',
+  status:   '{TRIGGER.STATUS}'
+});
+var resp = req.post('{$INTEG_URL}', body);
+return JSON.stringify({ http: req.getStatus(), body: resp });
+
+# 3) Teste rápido (PowerShell)
+$headers = @{ Authorization = "Bearer $env:INTEG_TOKEN"; "Content-Type" = "application/json" }
+$body    = @{ source = "zabbix"; trigger = "TEST"; host = "lab-win01" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri $env:INTEG_URL -Headers $headers -Body $body
+
+# 4) Validação de logs (Event Viewer)
+Get-WinEvent -LogName Application -MaxEvents 50 |
+  Where-Object { $_.Message -match "${slug}" } |
+  Format-Table TimeCreated, Id, Message -AutoSize`;
 
   const linuxSteps = pickAny<readonly string[]>(item.linuxPt, item.linuxEn);
   const windowsSteps = pickAny<readonly string[]>(item.windowsPt, item.windowsEn);
@@ -75,7 +109,6 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \\
             <TabsTrigger value="summary"><BookOpen className="h-3.5 w-3.5 mr-1.5" />{t("Resumo", "Summary")}</TabsTrigger>
             <TabsTrigger value="linux"><Settings className="h-3.5 w-3.5 mr-1.5" />Linux</TabsTrigger>
             <TabsTrigger value="windows"><Settings className="h-3.5 w-3.5 mr-1.5" />Windows</TabsTrigger>
-            <TabsTrigger value="example"><Code2 className="h-3.5 w-3.5 mr-1.5" />{t("Exemplo", "Example")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="summary" className="mt-4 space-y-3">
@@ -90,15 +123,12 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \\
             </section>
             <section>
               <h4 className="text-sm font-semibold text-foreground mb-1">{t("Próximos passos", "Next steps")}</h4>
-              <div className="grid sm:grid-cols-3 gap-2">
+              <div className="grid sm:grid-cols-2 gap-2">
                 <Button variant="outline" size="sm" className="justify-start gap-1.5" onClick={() => setTab("linux")}>
                   <ChevronRight className="h-3.5 w-3.5" />{t("Configurar em Linux", "Configure on Linux")}
                 </Button>
                 <Button variant="outline" size="sm" className="justify-start gap-1.5" onClick={() => setTab("windows")}>
                   <ChevronRight className="h-3.5 w-3.5" />{t("Configurar em Windows", "Configure on Windows")}
-                </Button>
-                <Button variant="outline" size="sm" className="justify-start gap-1.5" onClick={() => setTab("example")}>
-                  <ChevronRight className="h-3.5 w-3.5" />{t("Ver exemplo", "View example")}
                 </Button>
               </div>
             </section>
@@ -112,34 +142,34 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \\
             </section>
           </TabsContent>
 
-          <TabsContent value="linux" className="mt-4">
+          <TabsContent value="linux" className="mt-4 space-y-4">
             <StepList
               title={t("Linux — passo a passo", "Linux — step by step")}
               steps={linuxSteps}
-              nextLabel={t("Ir para o exemplo", "Go to example")}
-              onNext={() => setTab("example")}
+              nextLabel={t("Ir para Windows", "Go to Windows")}
+              onNext={() => setTab("windows")}
+            />
+            <ExampleBlock
+              title={t("Exemplo (Linux / bash)", "Example (Linux / bash)")}
+              code={linuxExample}
+              vendor={item.name}
+              t={t}
             />
           </TabsContent>
 
-          <TabsContent value="windows" className="mt-4">
+          <TabsContent value="windows" className="mt-4 space-y-4">
             <StepList
               title={t("Windows — passo a passo", "Windows — step by step")}
               steps={windowsSteps}
-              nextLabel={t("Ir para o exemplo", "Go to example")}
-              onNext={() => setTab("example")}
+              nextLabel={t("Voltar ao resumo", "Back to summary")}
+              onNext={() => setTab("summary")}
             />
-          </TabsContent>
-
-          <TabsContent value="example" className="mt-4 space-y-3">
-            <h4 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
-              <FileText className="h-3.5 w-3.5" />
-              {t("Exemplo passo a passo (Webhook)", "Step-by-step example (Webhook)")}
-            </h4>
-            <pre className="text-[11px] bg-muted/40 border border-border/40 rounded-md p-3 overflow-x-auto"><code>{exampleCode}</code></pre>
-            <p className="text-[11px] text-muted-foreground">
-              {t("Exemplo educativo. Adapte campos e autenticação à API oficial de ", "Educational example. Adapt fields and authentication to the official API of ")}
-              {item.name}.
-            </p>
+            <ExampleBlock
+              title={t("Exemplo (Windows / PowerShell)", "Example (Windows / PowerShell)")}
+              code={windowsExample}
+              vendor={item.name}
+              t={t}
+            />
           </TabsContent>
         </Tabs>
 
@@ -183,6 +213,32 @@ function StepList({
           <ChevronRight className="h-3.5 w-3.5" />
         </Button>
       </div>
+    </section>
+  );
+}
+
+function ExampleBlock({
+  title,
+  code,
+  vendor,
+  t,
+}: {
+  title: string;
+  code: string;
+  vendor: string;
+  t: (pt: string, en: string) => string;
+}) {
+  return (
+    <section className="space-y-2">
+      <h4 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+        <FileText className="h-3.5 w-3.5" />
+        {title}
+      </h4>
+      <pre className="text-[11px] bg-muted/40 border border-border/40 rounded-md p-3 overflow-x-auto"><code>{code}</code></pre>
+      <p className="text-[11px] text-muted-foreground">
+        {t("Exemplo educativo. Adapte campos e autenticação à API oficial de ", "Educational example. Adapt fields and authentication to the official API of ")}
+        {vendor}.
+      </p>
     </section>
   );
 }
