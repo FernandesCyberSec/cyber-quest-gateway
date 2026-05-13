@@ -169,7 +169,8 @@ const EXAMPLES = [
 ];
 
 export default function ZabbixCenterPage() {
-  const { t, pick } = useLang();
+  const { t, pick, pickAny } = useLang();
+  const integCategories = useMemo(() => Array.from(new Set(ZABBIX_INTEGRATIONS.map(i => i.category))), []);
   return (
     <ItsmShell>
       <header className="mb-6">
