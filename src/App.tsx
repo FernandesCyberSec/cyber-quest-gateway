@@ -517,6 +517,16 @@ const App = () => (
                   <Route path="/reports/iec62443-risk-assessment/:draftId?" element={<Iec62443RiskAssessmentReportPage />} />
                   <Route path="/reports/iec62443-system-security/:draftId?" element={<Iec62443SystemSecurityReportPage />} />
                   <Route path="/reports/iec62443-component-requirements/:draftId?" element={<Iec62443ComponentRequirementsReportPage />} />
+                  <Route path="/reports/iec62443-csms/:draftId?" element={<Iec62443CsmsReportPage />} />
+                  <Route path="/reports/iec62443-patch-mgmt/:draftId?" element={<Iec62443PatchMgmtReportPage />} />
+                  <Route path="/reports/iec62443-service-providers/:draftId?" element={<Iec62443ServiceProvidersReportPage />} />
+                  <Route path="/reports/iec62443-sdl/:draftId?" element={<Iec62443SdlReportPage />} />
+                  <Route path="/reports/iec62443-ot-ir/:draftId?" element={<Iec62443OtIncidentResponseReportPage />} />
+                  <Route path="/reports/iec62443-ot-monitoring/:draftId?" element={<Iec62443OtMonitoringReportPage />} />
+                  <Route path="/reports/iec62443-segmentation/:draftId?" element={<Iec62443NetworkSegmentationReportPage />} />
+                  <Route path="/reports/iec62443-ot-assets/:draftId?" element={<Iec62443OtAssetInventoryReportPage />} />
+                  <Route path="/reports/iec62443-procurement/:draftId?" element={<Iec62443ProcurementReportPage />} />
+                  <Route path="/reports/iec62443-remote-access/:draftId?" element={<Iec62443RemoteAccessReportPage />} />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
