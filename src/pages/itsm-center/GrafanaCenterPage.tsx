@@ -178,26 +178,15 @@ export default function GrafanaCenterPage() {
           ITSM · Monitoring
         </div>
         <h1 className="text-2xl md:text-3xl font-bold text-foreground">Grafana</h1>
-        <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{pick("Grafana é a plataforma open-source líder de visualização e alerting unificado para métricas, logs e traces, com integração nativa com Prometheus, Loki, Tempo, Elasticsearch, InfluxDB, Postgres, MySQL e dezenas de fontes adicionais.", "Grafana is the leading open-source platform for unified visualization and alerting on metrics, logs and traces, with native integration for Prometheus, Loki, Tempo, Elasticsearch, InfluxDB, Postgres, MySQL and many other sources.")}</p>
+        <p className="mt-2 text-sm text-muted-foreground max-w-3xl whitespace-pre-line">{pick("Grafana é a plataforma open-source líder de visualização e alerting unificado para métricas, logs e traces, com integração nativa com Prometheus, Loki, Tempo, Elasticsearch, InfluxDB, Postgres, MySQL e dezenas de fontes adicionais.\nEste separador é educativo. Reúne boas práticas, configurações típicas e exemplos para acelerar a aprendizagem em ambiente de laboratório. Não substitui a documentação oficial do fabricante.", "Grafana is the leading open-source platform for unified visualization and alerting on metrics, logs and traces, with native integration for Prometheus, Loki, Tempo, Elasticsearch, InfluxDB, Postgres, MySQL and many other sources.\nThis tab is educational. It compiles best practices, typical configurations and examples to accelerate lab learning. It does not replace the vendor's official documentation.")}</p>
       </header>
 
-      <Tabs defaultValue="about" className="w-full">
+      <Tabs defaultValue="config" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
-          <TabsTrigger value="about"><BookOpen className="h-3.5 w-3.5 mr-1.5" />{t("Sobre", "About")}</TabsTrigger>
           <TabsTrigger value="config"><Settings2 className="h-3.5 w-3.5 mr-1.5" />{t("Regras de configuração", "Configuration rules")}</TabsTrigger>
           <TabsTrigger value="examples"><Code2 className="h-3.5 w-3.5 mr-1.5" />{t("Exemplos", "Examples")}</TabsTrigger>
           <TabsTrigger value="link"><ExternalLink className="h-3.5 w-3.5 mr-1.5" />{t("Site oficial", "Official site")}</TabsTrigger>
         </TabsList>
-
-        <TabsContent value="about" className="mt-4 space-y-4">
-          <div className="rounded-xl border border-border/60 bg-card/60 p-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <p>{pick("Grafana é a plataforma open-source líder de visualização e alerting unificado para métricas, logs e traces, com integração nativa com Prometheus, Loki, Tempo, Elasticsearch, InfluxDB, Postgres, MySQL e dezenas de fontes adicionais.", "Grafana is the leading open-source platform for unified visualization and alerting on metrics, logs and traces, with native integration for Prometheus, Loki, Tempo, Elasticsearch, InfluxDB, Postgres, MySQL and many other sources.")}</p>
-            <p>{t(
-              "Este separador é educativo. Reúne boas práticas, configurações típicas e exemplos para acelerar a aprendizagem em ambiente de laboratório. Não substitui a documentação oficial do fabricante.",
-              "This tab is educational. It compiles best practices, typical configurations and examples to accelerate lab learning. It does not replace the vendor's official documentation."
-            )}</p>
-          </div>
-        </TabsContent>
 
         <TabsContent value="config" className="mt-4">
           <div className="rounded-xl border border-border/60 bg-card/60 p-5 space-y-3">
