@@ -120,7 +120,7 @@ export default function RedesPage() {
                   commands={linuxCmds}
                   titlePt="Comandos de Rede — Linux"
                   titleEn="Network Commands — Linux"
-                  showCount={50}
+                  showCount={300}
                   pdfTitlePt="Comandos de Rede Linux — Guia Completo"
                   pdfTitleEn="Linux Network Commands — Complete Guide"
                 />
