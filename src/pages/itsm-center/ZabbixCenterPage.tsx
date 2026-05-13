@@ -9,6 +9,12 @@ import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 import { ZABBIX_INTEGRATIONS, ZABBIX_SWITCHES } from "./zabbixIntegrations";
 import { buildRuleExplain } from "./ruleExplain";
+import {
+  filterIntegrations,
+  groupIntegrationsByCategory,
+  uniqueCategories,
+} from "./zabbixIntegrationFilters";
+import { IntegrationDetailDialog } from "./IntegrationDetailDialog";
 
 const RULES = [
   { pt: "Definir HostGroup por ambiente (Prod/Dev/DMZ)", en: "Define HostGroup per environment (Prod/Dev/DMZ)", descPt: "Serve para definir HostGroup por ambiente (Prod/Dev/DMZ). Em prática, eleva a maturidade operacional e reduz risco de falhas; quando aplicada num ambiente real, evita configurações por omissão e suporta auditorias internas e externas.", descEn: "Used to define HostGroup per environment (Prod/Dev/DMZ). In practice, raises operational maturity and reduces failure risk; when applied in a real environment, it removes default-only setups and supports internal/external audits." },
