@@ -132,7 +132,7 @@ export default function RedesPage() {
                   commands={winCmds}
                   titlePt="Comandos de Rede — Windows"
                   titleEn="Network Commands — Windows"
-                  showCount={50}
+                  showCount={300}
                   pdfTitlePt="Comandos de Rede Windows — Guia Completo"
                   pdfTitleEn="Windows Network Commands — Complete Guide"
                 />
