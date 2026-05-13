@@ -167,7 +167,7 @@ const EXAMPLES = [
 ];
 
 export default function GrafanaCenterPage() {
-  const { t, pick } = useLang();
+  const { t, pick, pickAny } = useLang();
   return (
     <ItsmShell>
       <header className="mb-6">
@@ -216,7 +216,7 @@ export default function GrafanaCenterPage() {
               <div>
                 <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-1">{t("Passo a passo", "Step by step")}</div>
                 <ol className="list-decimal pl-5 space-y-0.5 text-xs text-foreground/85">
-                  {(pick(e.stepsPt, e.stepsEn) as string[]).map((s, j) => <li key={j}>{s}</li>)}
+                  {pickAny<string[]>(e.stepsPt, e.stepsEn).map((s, j) => <li key={j}>{s}</li>)}
                 </ol>
               </div>
             </div>
