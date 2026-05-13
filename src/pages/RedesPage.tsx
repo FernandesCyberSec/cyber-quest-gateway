@@ -60,8 +60,10 @@ export default function RedesPage() {
   const [winCmds, setWinCmds] = useState<Command[]>([]);
 
   useEffect(() => {
-    fetch("/commands/network-linux.json").then((r) => r.json()).then(setLinuxCmds);
-    fetch("/commands/network-windows.json").then((r) => r.json()).then(setWinCmds);
+    let alive = true;
+    fetch("/commands/network-linux.json").then((r) => r.json()).then((d) => alive && setLinuxCmds(d)).catch(() => {});
+    fetch("/commands/network-windows.json").then((r) => r.json()).then((d) => alive && setWinCmds(d)).catch(() => {});
+    return () => { alive = false; };
   }, []);
 
   return (
