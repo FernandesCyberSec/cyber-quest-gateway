@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ExternalLink, ShieldAlert, BookOpen, Settings2, Code2, Plug, Network, Settings, HelpCircle, Search } from "lucide-react";
+import { ExternalLink, ShieldAlert, Settings2, Code2, Plug, Network, Settings, HelpCircle, Search } from "lucide-react";
 import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 import { ZABBIX_INTEGRATIONS, ZABBIX_SWITCHES } from "./zabbixIntegrations";
