@@ -167,7 +167,7 @@ const EXAMPLES = [
 ];
 
 export default function GrafanaCenterPage() {
-  const { t, pick } = useLang();
+  const { t, pick, pickAny } = useLang();
   return (
     <ItsmShell>
       <header className="mb-6">
