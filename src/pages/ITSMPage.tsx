@@ -733,6 +733,30 @@ export default function ITSMPage() {
         </div>
       </header>
 
+      <div className="grid gap-3 sm:grid-cols-3">
+        <a href="/itsm-center/zabbix" className="group rounded-xl border border-red-500/30 bg-gradient-to-br from-red-500/10 via-card to-card p-4 hover:border-red-400 transition-colors">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-red-300 font-mono">{t("Monitorização", "Monitoring", "Monitoring")}</span>
+          </div>
+          <div className="text-base font-semibold text-foreground">Zabbix</div>
+          <p className="text-xs text-muted-foreground mt-1">{t("105 regras de configuração, 50+ exemplos, site oficial e avisos legais.", "105 config rules, 50+ examples, official site and legal notices.")}</p>
+        </a>
+        <a href="/itsm-center/grafana" className="group rounded-xl border border-orange-500/30 bg-gradient-to-br from-orange-500/10 via-card to-card p-4 hover:border-orange-400 transition-colors">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-orange-300 font-mono">{t("Visualização", "Visualization", "Visualisation")}</span>
+          </div>
+          <div className="text-base font-semibold text-foreground">Grafana</div>
+          <p className="text-xs text-muted-foreground mt-1">{t("105 regras de configuração, 50+ exemplos, site oficial e avisos legais.", "105 config rules, 50+ examples, official site and legal notices.")}</p>
+        </a>
+        <a href="/itsm-center" className="group rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-card to-card p-4 hover:border-cyan-400 transition-colors">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-cyan-300 font-mono">{t("Hub", "Hub", "Hub")}</span>
+          </div>
+          <div className="text-base font-semibold text-foreground">{t("Centro ITSM", "ITSM Center", "Centre ITSM")}</div>
+          <p className="text-xs text-muted-foreground mt-1">{t("Normas, frameworks, SLA/KPIs, monitorização e estudo.", "Standards, frameworks, SLA/KPIs, monitoring and study.")}</p>
+        </a>
+      </div>
+
       <Tabs defaultValue="tools" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="tools">{t("Ferramentas Open-Source", "Open-Source Tools", "Outils Open-Source")}</TabsTrigger>
