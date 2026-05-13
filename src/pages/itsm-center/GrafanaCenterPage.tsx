@@ -177,6 +177,22 @@ const EXAMPLES = [
 
 export default function GrafanaCenterPage() {
   const { t, pick, pickAny } = useLang();
+  const integCategories = useMemo(() => uniqueCategories(GRAFANA_INTEGRATIONS as any), []);
+  const sortedSwitches = useMemo(
+    () => [...GRAFANA_SWITCHES].sort((a, b) => a.model.localeCompare(b.model, undefined, { sensitivity: "base" })),
+    []
+  );
+  const [integSearch, setIntegSearch] = useState("");
+  const [integCategory, setIntegCategory] = useState<string>("all");
+  const [integSystem, setIntegSystem] = useState<"all" | "linux" | "windows">("all");
+  const filteredIntegrations = useMemo(
+    () => filterIntegrations(GRAFANA_INTEGRATIONS as any, { query: integSearch, category: integCategory }),
+    [integSearch, integCategory]
+  );
+  const groupedIntegrations = useMemo(
+    () => groupIntegrationsByCategory(filteredIntegrations),
+    [filteredIntegrations]
+  );
   return (
     <ItsmShell>
       <header className="mb-6">
@@ -191,8 +207,11 @@ export default function GrafanaCenterPage() {
         <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="config"><Settings2 className="h-3.5 w-3.5 mr-1.5" />{t("Regras de configuração", "Configuration rules")}</TabsTrigger>
           <TabsTrigger value="examples"><Code2 className="h-3.5 w-3.5 mr-1.5" />{t("Exemplos", "Examples")}</TabsTrigger>
+          <TabsTrigger value="integrations"><Plug className="h-3.5 w-3.5 mr-1.5" />{t("Integração com outras ferramentas", "Integration with other tools")}</TabsTrigger>
+          <TabsTrigger value="switches"><Network className="h-3.5 w-3.5 mr-1.5" />{t("Configuração com Switchs", "Switch configuration")}</TabsTrigger>
           <TabsTrigger value="link"><ExternalLink className="h-3.5 w-3.5 mr-1.5" />{t("Site oficial", "Official site")}</TabsTrigger>
         </TabsList>
+
 
         <TabsContent value="config" className="mt-4">
           <div className="rounded-xl border border-border/60 bg-card/60 p-5 space-y-3">
