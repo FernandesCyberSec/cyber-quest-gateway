@@ -3798,6 +3798,3806 @@ export const ZABBIX_INTEGRATIONS = [
       "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Sophos XG / UTM'.",
       "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\\\\ProgramData\\\\Zabbix\\\\zabbix_agentd.log."
     ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "Airbrake",
+    "descPt": "Erros em produção.",
+    "descEn": "Production error tracking.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Airbrake no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Airbrake' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$AIRBRAKE_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Airbrake) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Airbrake'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Airbrake on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Airbrake' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$AIRBRAKE_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Airbrake) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Airbrake'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Airbrake (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Airbrake' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Airbrake (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Airbrake'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Airbrake (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Airbrake' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Airbrake credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Airbrake'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "On-call",
+    "name": "AlertOps",
+    "descPt": "Roteamento de alertas multi-equipa.",
+    "descEn": "Multi-team alert routing.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para AlertOps no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'AlertOps' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$ALERTOPS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (AlertOps) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'AlertOps'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for AlertOps on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'AlertOps' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$ALERTOPS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (AlertOps) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'AlertOps'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para AlertOps (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'AlertOps' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de AlertOps (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'AlertOps'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for AlertOps (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'AlertOps' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with AlertOps credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'AlertOps'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Web/Proxy",
+    "name": "Apache HTTPD",
+    "descPt": "Servidor web Apache.",
+    "descEn": "Apache web server.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Apache HTTPD no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Apache HTTPD' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$APACHE_HTTPD_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Apache HTTPD) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Apache HTTPD'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Apache HTTPD on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Apache HTTPD' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$APACHE_HTTPD_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Apache HTTPD) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Apache HTTPD'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Apache HTTPD (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Apache HTTPD' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Apache HTTPD (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Apache HTTPD'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Apache HTTPD (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Apache HTTPD' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Apache HTTPD credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Apache HTTPD'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "AppDynamics",
+    "descPt": "APM empresarial Cisco.",
+    "descEn": "Cisco enterprise APM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para AppDynamics no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'AppDynamics' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$APPDYNAMICS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (AppDynamics) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'AppDynamics'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for AppDynamics on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'AppDynamics' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$APPDYNAMICS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (AppDynamics) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'AppDynamics'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para AppDynamics (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'AppDynamics' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de AppDynamics (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'AppDynamics'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for AppDynamics (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'AppDynamics' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with AppDynamics credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'AppDynamics'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Atera",
+    "descPt": "RMM + helpdesk para MSP.",
+    "descEn": "RMM + MSP helpdesk.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Atera no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Atera' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$ATERA_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Atera) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Atera'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Atera on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Atera' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$ATERA_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Atera) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Atera'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Atera (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Atera' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Atera (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Atera'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Atera (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Atera' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Atera credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Atera'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Autotask PSA",
+    "descPt": "PSA Datto/Kaseya.",
+    "descEn": "Datto/Kaseya PSA.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Autotask PSA no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Autotask PSA' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$AUTOTASK_PSA_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Autotask PSA) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Autotask PSA'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Autotask PSA on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Autotask PSA' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$AUTOTASK_PSA_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Autotask PSA) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Autotask PSA'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Autotask PSA (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Autotask PSA' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Autotask PSA (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Autotask PSA'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Autotask PSA (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Autotask PSA' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Autotask PSA credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Autotask PSA'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Auvik",
+    "descPt": "Monitorização cloud-based para MSP.",
+    "descEn": "Cloud-based MSP monitoring.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Auvik no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Auvik' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$AUVIK_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Auvik) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Auvik'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Auvik on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Auvik' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$AUVIK_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Auvik) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Auvik'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Auvik (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Auvik' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Auvik (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Auvik'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Auvik (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Auvik' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Auvik credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Auvik'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "DevOps/SCM",
+    "name": "Azure DevOps",
+    "descPt": "ALM Azure DevOps.",
+    "descEn": "Azure DevOps ALM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Azure DevOps no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Azure DevOps' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$AZURE_DEVOPS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Azure DevOps) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Azure DevOps'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Azure DevOps on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Azure DevOps' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$AZURE_DEVOPS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Azure DevOps) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Azure DevOps'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Azure DevOps (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Azure DevOps' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Azure DevOps (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Azure DevOps'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Azure DevOps (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Azure DevOps' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Azure DevOps credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Azure DevOps'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Backup",
+    "name": "Bacula",
+    "descPt": "Backup empresarial open-source.",
+    "descEn": "Open-source enterprise backup.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Bacula no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Bacula' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$BACULA_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Bacula) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Bacula'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Bacula on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Bacula' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$BACULA_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Bacula) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Bacula'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Bacula (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Bacula' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Bacula (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Bacula'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Bacula (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Bacula' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Bacula credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Bacula'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Backup",
+    "name": "Bareos",
+    "descPt": "Fork do Bacula.",
+    "descEn": "Bacula fork.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Bareos no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Bareos' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$BAREOS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Bareos) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Bareos'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Bareos on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Bareos' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$BAREOS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Bareos) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Bareos'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Bareos (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Bareos' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Bareos (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Bareos'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Bareos (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Bareos' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Bareos credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Bareos'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "Bugsnag",
+    "descPt": "Erros em apps web/mobile.",
+    "descEn": "Web/mobile app errors.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Bugsnag no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Bugsnag' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$BUGSNAG_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Bugsnag) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Bugsnag'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Bugsnag on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Bugsnag' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$BUGSNAG_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Bugsnag) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Bugsnag'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Bugsnag (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Bugsnag' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Bugsnag (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Bugsnag'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Bugsnag (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Bugsnag' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Bugsnag credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Bugsnag'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Cacti",
+    "descPt": "Gráficos RRD/SNMP.",
+    "descEn": "RRD/SNMP graphing.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Cacti no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Cacti' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CACTI_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Cacti) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Cacti'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Cacti on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Cacti' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CACTI_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Cacti) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Cacti'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Cacti (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Cacti' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Cacti (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Cacti'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Cacti (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Cacti' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Cacti credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Cacti'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Web/Proxy",
+    "name": "Caddy",
+    "descPt": "Servidor web com TLS auto.",
+    "descEn": "Auto-TLS web server.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Caddy no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Caddy' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CADDY_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Caddy) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Caddy'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Caddy on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Caddy' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CADDY_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Caddy) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Caddy'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Caddy (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Caddy' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Caddy (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Caddy'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Caddy (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Caddy' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Caddy credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Caddy'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Centreon",
+    "descPt": "Monitor empresarial.",
+    "descEn": "Enterprise monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Centreon no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Centreon' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CENTREON_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Centreon) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Centreon'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Centreon on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Centreon' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CENTREON_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Centreon) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Centreon'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Centreon (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Centreon' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Centreon (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Centreon'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Centreon (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Centreon' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Centreon credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Centreon'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Storage/NAS",
+    "name": "Ceph",
+    "descPt": "Object/block/file storage.",
+    "descEn": "Object/block/file storage.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Ceph no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Ceph' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CEPH_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Ceph) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Ceph'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Ceph on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Ceph' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CEPH_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Ceph) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Ceph'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Ceph (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Ceph' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Ceph (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Ceph'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Ceph (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Ceph' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Ceph credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Ceph'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Firewall/Rede",
+    "name": "Check Point Quantum",
+    "descPt": "Firewalls Check Point.",
+    "descEn": "Check Point firewalls.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Check Point Quantum no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Check Point Quantum' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CHECK_POINT_QUANTUM_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Check Point Quantum) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Check Point Quantum'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Check Point Quantum on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Check Point Quantum' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CHECK_POINT_QUANTUM_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Check Point Quantum) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Check Point Quantum'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Check Point Quantum (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Check Point Quantum' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Check Point Quantum (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Check Point Quantum'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Check Point Quantum (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Check Point Quantum' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Check Point Quantum credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Check Point Quantum'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Cherwell",
+    "descPt": "ITSM low-code.",
+    "descEn": "Low-code ITSM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Cherwell no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Cherwell' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CHERWELL_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Cherwell) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Cherwell'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Cherwell on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Cherwell' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CHERWELL_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Cherwell) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Cherwell'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Cherwell (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Cherwell' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Cherwell (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Cherwell'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Cherwell (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Cherwell' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Cherwell credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Cherwell'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Bases de dados",
+    "name": "ClickHouse",
+    "descPt": "OLAP colunar.",
+    "descEn": "Columnar OLAP.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para ClickHouse no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'ClickHouse' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CLICKHOUSE_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (ClickHouse) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'ClickHouse'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for ClickHouse on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'ClickHouse' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CLICKHOUSE_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (ClickHouse) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'ClickHouse'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para ClickHouse (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'ClickHouse' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de ClickHouse (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'ClickHouse'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for ClickHouse (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'ClickHouse' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with ClickHouse credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'ClickHouse'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Produtividade",
+    "name": "ClickUp",
+    "descPt": "Gestão de projetos all-in-one.",
+    "descEn": "All-in-one PM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para ClickUp no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'ClickUp' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CLICKUP_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (ClickUp) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'ClickUp'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for ClickUp on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'ClickUp' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CLICKUP_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (ClickUp) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'ClickUp'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para ClickUp (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'ClickUp' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de ClickUp (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'ClickUp'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for ClickUp (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'ClickUp' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with ClickUp credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'ClickUp'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "ConnectWise Manage",
+    "descPt": "PSA para MSP.",
+    "descEn": "MSP PSA.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para ConnectWise Manage no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'ConnectWise Manage' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CONNECTWISE_MANAGE_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (ConnectWise Manage) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'ConnectWise Manage'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for ConnectWise Manage on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'ConnectWise Manage' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CONNECTWISE_MANAGE_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (ConnectWise Manage) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'ConnectWise Manage'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para ConnectWise Manage (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'ConnectWise Manage' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de ConnectWise Manage (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'ConnectWise Manage'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for ConnectWise Manage (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'ConnectWise Manage' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with ConnectWise Manage credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'ConnectWise Manage'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Cronitor",
+    "descPt": "Cron & uptime monitor.",
+    "descEn": "Cron & uptime monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Cronitor no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Cronitor' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$CRONITOR_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Cronitor) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Cronitor'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Cronitor on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Cronitor' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$CRONITOR_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Cronitor) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Cronitor'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Cronitor (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Cronitor' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Cronitor (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Cronitor'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Cronitor (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Cronitor' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Cronitor credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Cronitor'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "Datadog Cloud SIEM",
+    "descPt": "SIEM no Datadog.",
+    "descEn": "Datadog SIEM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Datadog Cloud SIEM no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Datadog Cloud SIEM' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$DATADOG_CLOUD_SIEM_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Datadog Cloud SIEM) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Datadog Cloud SIEM'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Datadog Cloud SIEM on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Datadog Cloud SIEM' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$DATADOG_CLOUD_SIEM_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Datadog Cloud SIEM) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Datadog Cloud SIEM'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Datadog Cloud SIEM (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Datadog Cloud SIEM' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Datadog Cloud SIEM (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Datadog Cloud SIEM'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Datadog Cloud SIEM (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Datadog Cloud SIEM' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Datadog Cloud SIEM credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Datadog Cloud SIEM'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Inventário/CMDB",
+    "name": "Device42",
+    "descPt": "CMDB e dependências.",
+    "descEn": "CMDB & dependencies.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Device42 no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Device42' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$DEVICE42_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Device42) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Device42'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Device42 on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Device42' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$DEVICE42_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Device42) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Device42'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Device42 (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Device42' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Device42 (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Device42'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Device42 (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Device42' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Device42 credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Device42'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Domotz",
+    "descPt": "Monitor remoto de redes.",
+    "descEn": "Remote network monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Domotz no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Domotz' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$DOMOTZ_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Domotz) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Domotz'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Domotz on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Domotz' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$DOMOTZ_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Domotz) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Domotz'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Domotz (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Domotz' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Domotz (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Domotz'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Domotz (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Domotz' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Domotz credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Domotz'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Backup",
+    "name": "Duplicati",
+    "descPt": "Backup cloud encriptado.",
+    "descEn": "Encrypted cloud backup.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Duplicati no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Duplicati' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$DUPLICATI_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Duplicati) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Duplicati'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Duplicati on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Duplicati' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$DUPLICATI_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Duplicati) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Duplicati'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Duplicati (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Duplicati' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Duplicati (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Duplicati'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Duplicati (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Duplicati' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Duplicati credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Duplicati'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "Dynatrace",
+    "descPt": "APM com Davis AI.",
+    "descEn": "Davis AI APM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Dynatrace no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Dynatrace' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$DYNATRACE_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Dynatrace) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Dynatrace'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Dynatrace on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Dynatrace' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$DYNATRACE_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Dynatrace) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Dynatrace'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Dynatrace (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Dynatrace' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Dynatrace (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Dynatrace'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Dynatrace (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Dynatrace' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Dynatrace credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Dynatrace'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "EasyVista",
+    "descPt": "ITSM modular europeu.",
+    "descEn": "European modular ITSM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para EasyVista no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'EasyVista' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$EASYVISTA_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (EasyVista) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'EasyVista'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for EasyVista on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'EasyVista' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$EASYVISTA_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (EasyVista) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'EasyVista'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para EasyVista (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'EasyVista' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de EasyVista (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'EasyVista'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for EasyVista (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'EasyVista' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with EasyVista credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'EasyVista'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "Elastic APM",
+    "descPt": "APM no stack Elastic.",
+    "descEn": "Elastic stack APM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Elastic APM no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Elastic APM' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$ELASTIC_APM_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Elastic APM) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Elastic APM'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Elastic APM on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Elastic APM' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$ELASTIC_APM_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Elastic APM) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Elastic APM'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Elastic APM (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Elastic APM' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Elastic APM (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Elastic APM'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Elastic APM (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Elastic APM' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Elastic APM credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Elastic APM'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Mensageria",
+    "name": "Element (Matrix)",
+    "descPt": "Notificações em rooms Matrix.",
+    "descEn": "Matrix room notifications.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Element (Matrix) no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Element (Matrix)' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$ELEMENT_MATRIX_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Element (Matrix)) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Element (Matrix)'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Element (Matrix) on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Element (Matrix)' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$ELEMENT_MATRIX_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Element (Matrix)) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Element (Matrix)'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Element (Matrix) (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Element (Matrix)' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Element (Matrix) (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Element (Matrix)'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Element (Matrix) (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Element (Matrix)' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Element (Matrix) credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Element (Matrix)'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "On-call",
+    "name": "FireHydrant",
+    "descPt": "Gestão de incidentes e on-call.",
+    "descEn": "Incident management & on-call.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para FireHydrant no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'FireHydrant' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$FIREHYDRANT_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (FireHydrant) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'FireHydrant'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for FireHydrant on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'FireHydrant' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$FIREHYDRANT_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (FireHydrant) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'FireHydrant'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para FireHydrant (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'FireHydrant' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de FireHydrant (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'FireHydrant'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for FireHydrant (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'FireHydrant' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with FireHydrant credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'FireHydrant'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "Fluent Bit",
+    "descPt": "Log forwarder leve.",
+    "descEn": "Lightweight log forwarder.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Fluent Bit no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Fluent Bit' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$FLUENT_BIT_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Fluent Bit) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Fluent Bit'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Fluent Bit on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Fluent Bit' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$FLUENT_BIT_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Fluent Bit) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Fluent Bit'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Fluent Bit (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Fluent Bit' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Fluent Bit (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Fluent Bit'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Fluent Bit (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Fluent Bit' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Fluent Bit credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Fluent Bit'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "Fluentd",
+    "descPt": "Unified logging layer.",
+    "descEn": "Unified logging layer.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Fluentd no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Fluentd' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$FLUENTD_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Fluentd) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Fluentd'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Fluentd on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Fluentd' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$FLUENTD_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Fluentd) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Fluentd'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Fluentd (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Fluentd' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Fluentd (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Fluentd'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Fluentd (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Fluentd' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Fluentd credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Fluentd'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Front",
+    "descPt": "Caixa partilhada e atribuição.",
+    "descEn": "Shared inbox & assignment.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Front no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Front' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$FRONT_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Front) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Front'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Front on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Front' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$FRONT_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Front) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Front'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Front (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Front' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Front (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Front'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Front (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Front' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Front credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Front'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "Graylog Operations",
+    "descPt": "Plataforma de logs comercial.",
+    "descEn": "Commercial log platform.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Graylog Operations no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Graylog Operations' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$GRAYLOG_OPERATIONS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Graylog Operations) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Graylog Operations'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Graylog Operations on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Graylog Operations' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$GRAYLOG_OPERATIONS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Graylog Operations) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Graylog Operations'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Graylog Operations (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Graylog Operations' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Graylog Operations (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Graylog Operations'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Graylog Operations (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Graylog Operations' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Graylog Operations credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Graylog Operations'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "HappyFox",
+    "descPt": "Suporte ao cliente e tickets.",
+    "descEn": "Customer support & tickets.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para HappyFox no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'HappyFox' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$HAPPYFOX_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (HappyFox) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'HappyFox'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for HappyFox on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'HappyFox' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$HAPPYFOX_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (HappyFox) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'HappyFox'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para HappyFox (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'HappyFox' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de HappyFox (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'HappyFox'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for HappyFox (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'HappyFox' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with HappyFox credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'HappyFox'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Healthchecks.io",
+    "descPt": "Cron job monitoring.",
+    "descEn": "Cron job monitoring.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Healthchecks.io no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Healthchecks.io' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$HEALTHCHECKS_IO_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Healthchecks.io) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Healthchecks.io'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Healthchecks.io on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Healthchecks.io' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$HEALTHCHECKS_IO_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Healthchecks.io) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Healthchecks.io'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Healthchecks.io (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Healthchecks.io' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Healthchecks.io (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Healthchecks.io'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Healthchecks.io (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Healthchecks.io' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Healthchecks.io credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Healthchecks.io'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Help Scout",
+    "descPt": "Suporte por e-mail e chat.",
+    "descEn": "Email & chat support.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Help Scout no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Help Scout' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$HELP_SCOUT_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Help Scout) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Help Scout'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Help Scout on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Help Scout' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$HELP_SCOUT_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Help Scout) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Help Scout'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Help Scout (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Help Scout' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Help Scout (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Help Scout'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Help Scout (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Help Scout' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Help Scout credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Help Scout'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Hiver",
+    "descPt": "Helpdesk dentro do Gmail.",
+    "descEn": "Gmail-native helpdesk.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Hiver no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Hiver' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$HIVER_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Hiver) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Hiver'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Hiver on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Hiver' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$HIVER_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Hiver) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Hiver'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Hiver (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Hiver' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Hiver (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Hiver'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Hiver (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Hiver' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Hiver credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Hiver'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "Honeycomb",
+    "descPt": "Observabilidade events-based.",
+    "descEn": "Event-based observability.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Honeycomb no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Honeycomb' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$HONEYCOMB_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Honeycomb) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Honeycomb'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Honeycomb on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Honeycomb' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$HONEYCOMB_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Honeycomb) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Honeycomb'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Honeycomb (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Honeycomb' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Honeycomb (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Honeycomb'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Honeycomb (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Honeycomb' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Honeycomb credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Honeycomb'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Status page",
+    "name": "Hund",
+    "descPt": "Status page corporativa.",
+    "descEn": "Corporate status page.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Hund no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Hund' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$HUND_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Hund) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Hund'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Hund on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Hund' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$HUND_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Hund) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Hund'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Hund (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Hund' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Hund (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Hund'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Hund (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Hund' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Hund credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Hund'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Inventário/CMDB",
+    "name": "i-doit",
+    "descPt": "CMDB modular.",
+    "descEn": "Modular CMDB.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para i-doit no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'i-doit' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$I_DOIT_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (i-doit) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'i-doit'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for i-doit on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'i-doit' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$I_DOIT_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (i-doit) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'i-doit'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para i-doit (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'i-doit' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de i-doit (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'i-doit'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for i-doit (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'i-doit' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with i-doit credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'i-doit'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "On-call",
+    "name": "incident.io",
+    "descPt": "Coordenação de incidentes em Slack.",
+    "descEn": "Slack-native incident coordination.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para incident.io no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'incident.io' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$INCIDENT_IO_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (incident.io) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'incident.io'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for incident.io on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'incident.io' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$INCIDENT_IO_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (incident.io) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'incident.io'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para incident.io (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'incident.io' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de incident.io (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'incident.io'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for incident.io (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'incident.io' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with incident.io credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'incident.io'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "Instana",
+    "descPt": "APM IBM.",
+    "descEn": "IBM APM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Instana no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Instana' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$INSTANA_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Instana) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Instana'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Instana on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Instana' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$INSTANA_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Instana) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Instana'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Instana (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Instana' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Instana (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Instana'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Instana (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Instana' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Instana credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Instana'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Status page",
+    "name": "Instatus",
+    "descPt": "Status page pública.",
+    "descEn": "Public status page.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Instatus no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Instatus' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$INSTATUS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Instatus) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Instatus'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Instatus on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Instatus' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$INSTATUS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Instatus) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Instatus'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Instatus (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Instatus' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Instatus (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Instatus'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Instatus (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Instatus' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Instatus credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Instatus'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Mensageria",
+    "name": "IRC (irssi/ZNC)",
+    "descPt": "Notificações em canais IRC.",
+    "descEn": "IRC channel notifications.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para IRC (irssi/ZNC) no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'IRC (irssi/ZNC)' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$IRC_IRSSI_ZNC_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (IRC (irssi/ZNC)) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'IRC (irssi/ZNC)'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for IRC (irssi/ZNC) on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'IRC (irssi/ZNC)' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$IRC_IRSSI_ZNC_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (IRC (irssi/ZNC)) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'IRC (irssi/ZNC)'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para IRC (irssi/ZNC) (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'IRC (irssi/ZNC)' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de IRC (irssi/ZNC) (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'IRC (irssi/ZNC)'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for IRC (irssi/ZNC) (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'IRC (irssi/ZNC)' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with IRC (irssi/ZNC) credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'IRC (irssi/ZNC)'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Ivanti Neurons ITSM",
+    "descPt": "ITSM com automação Neurons.",
+    "descEn": "Neurons-powered ITSM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Ivanti Neurons ITSM no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Ivanti Neurons ITSM' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$IVANTI_NEURONS_ITSM_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Ivanti Neurons ITSM) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Ivanti Neurons ITSM'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Ivanti Neurons ITSM on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Ivanti Neurons ITSM' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$IVANTI_NEURONS_ITSM_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Ivanti Neurons ITSM) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Ivanti Neurons ITSM'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Ivanti Neurons ITSM (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Ivanti Neurons ITSM' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Ivanti Neurons ITSM (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Ivanti Neurons ITSM'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Ivanti Neurons ITSM (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Ivanti Neurons ITSM' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Ivanti Neurons ITSM credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Ivanti Neurons ITSM'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Jitbit Helpdesk",
+    "descPt": "Tickets e SLA empresariais.",
+    "descEn": "Enterprise tickets & SLA.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Jitbit Helpdesk no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Jitbit Helpdesk' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$JITBIT_HELPDESK_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Jitbit Helpdesk) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Jitbit Helpdesk'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Jitbit Helpdesk on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Jitbit Helpdesk' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$JITBIT_HELPDESK_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Jitbit Helpdesk) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Jitbit Helpdesk'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Jitbit Helpdesk (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Jitbit Helpdesk' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Jitbit Helpdesk (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Jitbit Helpdesk'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Jitbit Helpdesk (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Jitbit Helpdesk' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Jitbit Helpdesk credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Jitbit Helpdesk'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Kayako",
+    "descPt": "Helpdesk multicanal.",
+    "descEn": "Multi-channel helpdesk.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Kayako no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Kayako' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$KAYAKO_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Kayako) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Kayako'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Kayako on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Kayako' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$KAYAKO_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Kayako) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Kayako'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Kayako (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Kayako' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Kayako (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Kayako'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Kayako (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Kayako' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Kayako credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Kayako'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Virtualização",
+    "name": "KVM/libvirt",
+    "descPt": "Virtualização Linux.",
+    "descEn": "Linux virtualization.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para KVM/libvirt no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'KVM/libvirt' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$KVM_LIBVIRT_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (KVM/libvirt) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'KVM/libvirt'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for KVM/libvirt on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'KVM/libvirt' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$KVM_LIBVIRT_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (KVM/libvirt) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'KVM/libvirt'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para KVM/libvirt (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'KVM/libvirt' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de KVM/libvirt (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'KVM/libvirt'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for KVM/libvirt (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'KVM/libvirt' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with KVM/libvirt credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'KVM/libvirt'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Inventário/CMDB",
+    "name": "Lansweeper",
+    "descPt": "Descoberta e inventário IT.",
+    "descEn": "IT discovery & inventory.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Lansweeper no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Lansweeper' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$LANSWEEPER_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Lansweeper) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Lansweeper'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Lansweeper on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Lansweeper' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$LANSWEEPER_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Lansweeper) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Lansweeper'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Lansweeper (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Lansweeper' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Lansweeper (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Lansweeper'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Lansweeper (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Lansweeper' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Lansweeper credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Lansweeper'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "LibreNMS",
+    "descPt": "Monitorização de rede SNMP.",
+    "descEn": "SNMP network monitoring.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para LibreNMS no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'LibreNMS' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$LIBRENMS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (LibreNMS) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'LibreNMS'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for LibreNMS on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'LibreNMS' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$LIBRENMS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (LibreNMS) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'LibreNMS'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para LibreNMS (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'LibreNMS' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de LibreNMS (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'LibreNMS'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for LibreNMS (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'LibreNMS' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with LibreNMS credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'LibreNMS'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "Lightstep",
+    "descPt": "Observabilidade distribuída.",
+    "descEn": "Distributed observability.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Lightstep no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Lightstep' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$LIGHTSTEP_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Lightstep) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Lightstep'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Lightstep on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Lightstep' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$LIGHTSTEP_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Lightstep) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Lightstep'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Lightstep (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Lightstep' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Lightstep (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Lightstep'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Lightstep (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Lightstep' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Lightstep credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Lightstep'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Cloud",
+    "name": "Linode (Akamai)",
+    "descPt": "Cloud Akamai/Linode.",
+    "descEn": "Akamai/Linode cloud.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Linode (Akamai) no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Linode (Akamai)' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$LINODE_AKAMAI_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Linode (Akamai)) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Linode (Akamai)'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Linode (Akamai) on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Linode (Akamai)' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$LINODE_AKAMAI_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Linode (Akamai)) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Linode (Akamai)'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Linode (Akamai) (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Linode (Akamai)' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Linode (Akamai) (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Linode (Akamai)'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Linode (Akamai) (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Linode (Akamai)' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Linode (Akamai) credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Linode (Akamai)'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "LogRhythm",
+    "descPt": "SIEM empresarial.",
+    "descEn": "Enterprise SIEM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para LogRhythm no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'LogRhythm' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$LOGRHYTHM_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (LogRhythm) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'LogRhythm'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for LogRhythm on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'LogRhythm' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$LOGRHYTHM_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (LogRhythm) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'LogRhythm'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para LogRhythm (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'LogRhythm' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de LogRhythm (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'LogRhythm'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for LogRhythm (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'LogRhythm' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with LogRhythm credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'LogRhythm'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "Logstash",
+    "descPt": "Pipeline ETL Elastic.",
+    "descEn": "Elastic ETL pipeline.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Logstash no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Logstash' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$LOGSTASH_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Logstash) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Logstash'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Logstash on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Logstash' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$LOGSTASH_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Logstash) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Logstash'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Logstash (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Logstash' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Logstash (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Logstash'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Logstash (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Logstash' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Logstash credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Logstash'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "ManageEngine OpManager",
+    "descPt": "Monitor de redes/servidores.",
+    "descEn": "Network/server monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para ManageEngine OpManager no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'ManageEngine OpManager' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$MANAGEENGINE_OPMANAGER_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (ManageEngine OpManager) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'ManageEngine OpManager'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for ManageEngine OpManager on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'ManageEngine OpManager' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$MANAGEENGINE_OPMANAGER_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (ManageEngine OpManager) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'ManageEngine OpManager'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para ManageEngine OpManager (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'ManageEngine OpManager' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de ManageEngine OpManager (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'ManageEngine OpManager'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for ManageEngine OpManager (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'ManageEngine OpManager' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with ManageEngine OpManager credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'ManageEngine OpManager'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Bases de dados",
+    "name": "MariaDB",
+    "descPt": "RDBMS open-source.",
+    "descEn": "Open-source RDBMS.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para MariaDB no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'MariaDB' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$MARIADB_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (MariaDB) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'MariaDB'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for MariaDB on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'MariaDB' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$MARIADB_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (MariaDB) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'MariaDB'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para MariaDB (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'MariaDB' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de MariaDB (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'MariaDB'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for MariaDB (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'MariaDB' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with MariaDB credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'MariaDB'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "Microsoft Sentinel",
+    "descPt": "Cloud SIEM Azure.",
+    "descEn": "Azure cloud SIEM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Microsoft Sentinel no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Microsoft Sentinel' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$MICROSOFT_SENTINEL_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Microsoft Sentinel) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Microsoft Sentinel'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Microsoft Sentinel on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Microsoft Sentinel' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$MICROSOFT_SENTINEL_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Microsoft Sentinel) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Microsoft Sentinel'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Microsoft Sentinel (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Microsoft Sentinel' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Microsoft Sentinel (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Microsoft Sentinel'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Microsoft Sentinel (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Microsoft Sentinel' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Microsoft Sentinel credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Microsoft Sentinel'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Bases de dados",
+    "name": "Microsoft SQL Server",
+    "descPt": "RDBMS Microsoft.",
+    "descEn": "Microsoft RDBMS.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Microsoft SQL Server no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Microsoft SQL Server' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$MICROSOFT_SQL_SERVER_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Microsoft SQL Server) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Microsoft SQL Server'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Microsoft SQL Server on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Microsoft SQL Server' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$MICROSOFT_SQL_SERVER_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Microsoft SQL Server) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Microsoft SQL Server'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Microsoft SQL Server (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Microsoft SQL Server' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Microsoft SQL Server (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Microsoft SQL Server'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Microsoft SQL Server (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Microsoft SQL Server' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Microsoft SQL Server credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Microsoft SQL Server'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Storage/NAS",
+    "name": "MinIO",
+    "descPt": "Object storage S3-compat.",
+    "descEn": "S3-compatible object storage.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para MinIO no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'MinIO' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$MINIO_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (MinIO) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'MinIO'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for MinIO on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'MinIO' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$MINIO_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (MinIO) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'MinIO'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para MinIO (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'MinIO' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de MinIO (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'MinIO'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for MinIO (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'MinIO' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with MinIO credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'MinIO'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Bases de dados",
+    "name": "MongoDB",
+    "descPt": "NoSQL document store.",
+    "descEn": "NoSQL document store.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para MongoDB no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'MongoDB' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$MONGODB_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (MongoDB) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'MongoDB'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for MongoDB on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'MongoDB' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$MONGODB_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (MongoDB) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'MongoDB'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para MongoDB (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'MongoDB' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de MongoDB (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'MongoDB'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for MongoDB (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'MongoDB' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with MongoDB credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'MongoDB'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Inventário/CMDB",
+    "name": "NetBox",
+    "descPt": "DCIM e IPAM.",
+    "descEn": "DCIM & IPAM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para NetBox no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'NetBox' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$NETBOX_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (NetBox) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'NetBox'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for NetBox on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'NetBox' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$NETBOX_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (NetBox) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'NetBox'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para NetBox (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'NetBox' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de NetBox (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'NetBox'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for NetBox (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'NetBox' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with NetBox credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'NetBox'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "NinjaOne",
+    "descPt": "RMM e ticketing.",
+    "descEn": "RMM & ticketing.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para NinjaOne no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'NinjaOne' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$NINJAONE_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (NinjaOne) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'NinjaOne'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for NinjaOne on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'NinjaOne' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$NINJAONE_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (NinjaOne) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'NinjaOne'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para NinjaOne (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'NinjaOne' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de NinjaOne (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'NinjaOne'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for NinjaOne (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'NinjaOne' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with NinjaOne credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'NinjaOne'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Observium",
+    "descPt": "Monitor de rede SNMP.",
+    "descEn": "SNMP network monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Observium no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Observium' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$OBSERVIUM_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Observium) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Observium'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Observium on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Observium' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$OBSERVIUM_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Observium) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Observium'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Observium (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Observium' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Observium (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Observium'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Observium (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Observium' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Observium credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Observium'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Inventário/CMDB",
+    "name": "OCS Inventory NG",
+    "descPt": "Inventário open-source.",
+    "descEn": "Open-source inventory.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para OCS Inventory NG no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'OCS Inventory NG' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$OCS_INVENTORY_NG_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (OCS Inventory NG) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'OCS Inventory NG'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for OCS Inventory NG on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'OCS Inventory NG' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$OCS_INVENTORY_NG_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (OCS Inventory NG) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'OCS Inventory NG'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para OCS Inventory NG (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'OCS Inventory NG' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de OCS Inventory NG (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'OCS Inventory NG'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for OCS Inventory NG (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'OCS Inventory NG' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with OCS Inventory NG credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'OCS Inventory NG'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "OpenNMS",
+    "descPt": "Monitor empresarial open-source.",
+    "descEn": "Open-source enterprise monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para OpenNMS no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'OpenNMS' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$OPENNMS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (OpenNMS) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'OpenNMS'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for OpenNMS on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'OpenNMS' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$OPENNMS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (OpenNMS) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'OpenNMS'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para OpenNMS (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'OpenNMS' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de OpenNMS (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'OpenNMS'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for OpenNMS (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'OpenNMS' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with OpenNMS credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'OpenNMS'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Firewall/Rede",
+    "name": "OPNsense",
+    "descPt": "Firewall open-source.",
+    "descEn": "Open-source firewall.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para OPNsense no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'OPNsense' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$OPNSENSE_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (OPNsense) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'OPNsense'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for OPNsense on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'OPNsense' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$OPNSENSE_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (OPNsense) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'OPNsense'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para OPNsense (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'OPNsense' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de OPNsense (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'OPNsense'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for OPNsense (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'OPNsense' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with OPNsense credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'OPNsense'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Bases de dados",
+    "name": "Oracle Database",
+    "descPt": "RDBMS Oracle.",
+    "descEn": "Oracle RDBMS.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Oracle Database no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Oracle Database' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$ORACLE_DATABASE_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Oracle Database) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Oracle Database'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Oracle Database on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Oracle Database' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$ORACLE_DATABASE_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Oracle Database) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Oracle Database'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Oracle Database (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Oracle Database' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Oracle Database (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Oracle Database'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Oracle Database (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Oracle Database' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Oracle Database credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Oracle Database'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Pandora FMS",
+    "descPt": "Monitor flexível.",
+    "descEn": "Flexible monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Pandora FMS no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Pandora FMS' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$PANDORA_FMS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Pandora FMS) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Pandora FMS'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Pandora FMS on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Pandora FMS' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$PANDORA_FMS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Pandora FMS) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Pandora FMS'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Pandora FMS (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Pandora FMS' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Pandora FMS (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Pandora FMS'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Pandora FMS (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Pandora FMS' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Pandora FMS credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Pandora FMS'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "CRM",
+    "name": "Pipedrive",
+    "descPt": "CRM de vendas PME.",
+    "descEn": "SMB sales CRM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Pipedrive no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Pipedrive' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$PIPEDRIVE_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Pipedrive) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Pipedrive'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Pipedrive on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Pipedrive' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$PIPEDRIVE_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Pipedrive) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Pipedrive'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Pipedrive (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Pipedrive' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Pipedrive (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Pipedrive'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Pipedrive (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Pipedrive' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Pipedrive credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Pipedrive'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Inventário/CMDB",
+    "name": "Ralph",
+    "descPt": "DCIM e gestão de ativos.",
+    "descEn": "DCIM & asset management.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Ralph no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Ralph' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$RALPH_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Ralph) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Ralph'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Ralph on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Ralph' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$RALPH_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Ralph) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Ralph'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Ralph (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Ralph' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Ralph (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Ralph'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Ralph (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Ralph' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Ralph credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Ralph'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "Raygun",
+    "descPt": "APM e crash reporting.",
+    "descEn": "APM & crash reporting.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Raygun no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Raygun' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$RAYGUN_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Raygun) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Raygun'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Raygun on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Raygun' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$RAYGUN_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Raygun) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Raygun'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Raygun (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Raygun' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Raygun (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Raygun'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Raygun (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Raygun' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Raygun credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Raygun'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Bases de dados",
+    "name": "Redis",
+    "descPt": "Cache in-memory.",
+    "descEn": "In-memory cache.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Redis no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Redis' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$REDIS_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Redis) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Redis'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Redis on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Redis' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$REDIS_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Redis) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Redis'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Redis (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Redis' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Redis (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Redis'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Redis (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Redis' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Redis credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Redis'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Backup",
+    "name": "Restic",
+    "descPt": "Backup encriptado moderno.",
+    "descEn": "Modern encrypted backup.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Restic no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Restic' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$RESTIC_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Restic) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Restic'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Restic on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Restic' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$RESTIC_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Restic) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Restic'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Restic (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Restic' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Restic (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Restic'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Restic (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Restic' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Restic credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Restic'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "APM/Erros",
+    "name": "Rollbar",
+    "descPt": "Tracking de erros aplicacionais.",
+    "descEn": "Application error tracking.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Rollbar no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Rollbar' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$ROLLBAR_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Rollbar) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Rollbar'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Rollbar on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Rollbar' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$ROLLBAR_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Rollbar) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Rollbar'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Rollbar (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Rollbar' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Rollbar (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Rollbar'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Rollbar (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Rollbar' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Rollbar credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Rollbar'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "On-call",
+    "name": "Rootly",
+    "descPt": "Resposta a incidentes automatizada.",
+    "descEn": "Automated incident response.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Rootly no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Rootly' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$ROOTLY_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Rootly) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Rootly'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Rootly on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Rootly' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$ROOTLY_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Rootly) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Rootly'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Rootly (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Rootly' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Rootly (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Rootly'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Rootly (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Rootly' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Rootly credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Rootly'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "Securonix",
+    "descPt": "Cloud SIEM/UEBA.",
+    "descEn": "Cloud SIEM/UEBA.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Securonix no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Securonix' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$SECURONIX_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Securonix) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Securonix'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Securonix on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Securonix' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$SECURONIX_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Securonix) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Securonix'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Securonix (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Securonix' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Securonix (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Securonix'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Securonix (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Securonix' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Securonix credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Securonix'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Sensu Go",
+    "descPt": "Event-driven monitoring.",
+    "descEn": "Event-driven monitoring.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Sensu Go no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Sensu Go' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$SENSU_GO_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Sensu Go) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Sensu Go'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Sensu Go on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Sensu Go' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$SENSU_GO_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Sensu Go) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Sensu Go'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Sensu Go (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Sensu Go' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Sensu Go (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Sensu Go'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Sensu Go (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Sensu Go' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Sensu Go credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Sensu Go'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Site24x7",
+    "descPt": "APM e infra cloud.",
+    "descEn": "Cloud APM & infra.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Site24x7 no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Site24x7' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$SITE24X7_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Site24x7) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Site24x7'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Site24x7 on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Site24x7' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$SITE24X7_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Site24x7) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Site24x7'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Site24x7 (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Site24x7' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Site24x7 (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Site24x7'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Site24x7 (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Site24x7' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Site24x7 credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Site24x7'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "SolarWinds NPM",
+    "descPt": "Network performance monitor.",
+    "descEn": "Network performance monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para SolarWinds NPM no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'SolarWinds NPM' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$SOLARWINDS_NPM_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (SolarWinds NPM) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'SolarWinds NPM'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for SolarWinds NPM on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'SolarWinds NPM' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$SOLARWINDS_NPM_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (SolarWinds NPM) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'SolarWinds NPM'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para SolarWinds NPM (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'SolarWinds NPM' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de SolarWinds NPM (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'SolarWinds NPM'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for SolarWinds NPM (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'SolarWinds NPM' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with SolarWinds NPM credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'SolarWinds NPM'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Firewall/Rede",
+    "name": "SonicWall",
+    "descPt": "UTM SonicWall.",
+    "descEn": "SonicWall UTM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para SonicWall no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'SonicWall' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$SONICWALL_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (SonicWall) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'SonicWall'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for SonicWall on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'SonicWall' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$SONICWALL_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (SonicWall) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'SonicWall'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para SonicWall (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'SonicWall' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de SonicWall (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'SonicWall'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for SonicWall (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'SonicWall' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with SonicWall credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'SonicWall'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "On-call",
+    "name": "Spike.sh",
+    "descPt": "Alerting on-call multicanal.",
+    "descEn": "Multi-channel on-call alerting.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Spike.sh no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Spike.sh' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$SPIKE_SH_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Spike.sh) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Spike.sh'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Spike.sh on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Spike.sh' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$SPIKE_SH_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Spike.sh) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Spike.sh'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Spike.sh (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Spike.sh' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Spike.sh (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Spike.sh'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Spike.sh (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Spike.sh' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Spike.sh credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Spike.sh'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Web/Proxy",
+    "name": "Squid Proxy",
+    "descPt": "Forward/cache proxy.",
+    "descEn": "Forward/cache proxy.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Squid Proxy no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Squid Proxy' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$SQUID_PROXY_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Squid Proxy) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Squid Proxy'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Squid Proxy on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Squid Proxy' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$SQUID_PROXY_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Squid Proxy) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Squid Proxy'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Squid Proxy (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Squid Proxy' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Squid Proxy (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Squid Proxy'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Squid Proxy (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Squid Proxy' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Squid Proxy credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Squid Proxy'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Statping-ng",
+    "descPt": "Status & uptime monitor.",
+    "descEn": "Status & uptime monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Statping-ng no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Statping-ng' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$STATPING_NG_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Statping-ng) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Statping-ng'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Statping-ng on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Statping-ng' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$STATPING_NG_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Statping-ng) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Statping-ng'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Statping-ng (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Statping-ng' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Statping-ng (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Statping-ng'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Statping-ng (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Statping-ng' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Statping-ng credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Statping-ng'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Status page",
+    "name": "StatusGator",
+    "descPt": "Agregador de status pages.",
+    "descEn": "Status page aggregator.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para StatusGator no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'StatusGator' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$STATUSGATOR_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (StatusGator) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'StatusGator'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for StatusGator on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'StatusGator' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$STATUSGATOR_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (StatusGator) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'StatusGator'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para StatusGator (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'StatusGator' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de StatusGator (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'StatusGator'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for StatusGator (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'StatusGator' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with StatusGator credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'StatusGator'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "Sumo Logic",
+    "descPt": "Cloud SIEM e logs.",
+    "descEn": "Cloud SIEM & logs.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Sumo Logic no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Sumo Logic' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$SUMO_LOGIC_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Sumo Logic) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Sumo Logic'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Sumo Logic on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Sumo Logic' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$SUMO_LOGIC_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Sumo Logic) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Sumo Logic'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Sumo Logic (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Sumo Logic' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Sumo Logic (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Sumo Logic'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Sumo Logic (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Sumo Logic' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Sumo Logic credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Sumo Logic'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "DevOps/SCM",
+    "name": "TeamCity",
+    "descPt": "CI/CD JetBrains.",
+    "descEn": "JetBrains CI/CD.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para TeamCity no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'TeamCity' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$TEAMCITY_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (TeamCity) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'TeamCity'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for TeamCity on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'TeamCity' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$TEAMCITY_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (TeamCity) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'TeamCity'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para TeamCity (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'TeamCity' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de TeamCity (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'TeamCity'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for TeamCity (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'TeamCity' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with TeamCity credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'TeamCity'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Mensageria",
+    "name": "Threema Broadcast",
+    "descPt": "Mensagens via API Threema.",
+    "descEn": "Threema API messages.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Threema Broadcast no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Threema Broadcast' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$THREEMA_BROADCAST_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Threema Broadcast) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Threema Broadcast'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Threema Broadcast on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Threema Broadcast' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$THREEMA_BROADCAST_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Threema Broadcast) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Threema Broadcast'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Threema Broadcast (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Threema Broadcast' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Threema Broadcast (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Threema Broadcast'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Threema Broadcast (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Threema Broadcast' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Threema Broadcast credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Threema Broadcast'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "TOPdesk",
+    "descPt": "ITSM/ESM com CMDB.",
+    "descEn": "ITSM/ESM with CMDB.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para TOPdesk no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'TOPdesk' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$TOPDESK_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (TOPdesk) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'TOPdesk'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for TOPdesk on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'TOPdesk' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$TOPDESK_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (TOPdesk) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'TOPdesk'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para TOPdesk (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'TOPdesk' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de TOPdesk (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'TOPdesk'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for TOPdesk (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'TOPdesk' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with TOPdesk credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'TOPdesk'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Web/Proxy",
+    "name": "Traefik",
+    "descPt": "Reverse-proxy moderno.",
+    "descEn": "Modern reverse-proxy.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Traefik no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Traefik' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$TRAEFIK_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Traefik) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Traefik'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Traefik on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Traefik' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$TRAEFIK_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Traefik) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Traefik'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Traefik (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Traefik' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Traefik (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Traefik'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Traefik (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Traefik' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Traefik credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Traefik'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Monitorização",
+    "name": "Uptime Kuma",
+    "descPt": "Self-hosted uptime monitor.",
+    "descEn": "Self-hosted uptime monitor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Uptime Kuma no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Uptime Kuma' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$UPTIME_KUMA_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Uptime Kuma) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Uptime Kuma'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Uptime Kuma on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Uptime Kuma' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$UPTIME_KUMA_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Uptime Kuma) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Uptime Kuma'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Uptime Kuma (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Uptime Kuma' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Uptime Kuma (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Uptime Kuma'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Uptime Kuma (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Uptime Kuma' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Uptime Kuma credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Uptime Kuma'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "SIEM/Logs",
+    "name": "Vector.dev",
+    "descPt": "Pipeline de logs/metrics.",
+    "descEn": "Logs/metrics pipeline.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Vector.dev no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Vector.dev' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$VECTOR_DEV_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Vector.dev) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Vector.dev'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Vector.dev on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Vector.dev' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$VECTOR_DEV_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Vector.dev) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Vector.dev'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Vector.dev (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Vector.dev' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Vector.dev (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Vector.dev'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Vector.dev (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Vector.dev' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Vector.dev credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Vector.dev'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "ITSM/Helpdesk",
+    "name": "Vivantio",
+    "descPt": "ITSM para PME e empresas.",
+    "descEn": "SMB/Enterprise ITSM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Vivantio no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Vivantio' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$VIVANTIO_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Vivantio) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Vivantio'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Vivantio on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Vivantio' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$VIVANTIO_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Vivantio) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Vivantio'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Vivantio (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Vivantio' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Vivantio (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Vivantio'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Vivantio (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Vivantio' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Vivantio credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Vivantio'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Cloud",
+    "name": "Vultr",
+    "descPt": "Cloud Vultr.",
+    "descEn": "Vultr cloud.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Vultr no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Vultr' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$VULTR_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Vultr) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Vultr'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Vultr on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Vultr' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$VULTR_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Vultr) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Vultr'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Vultr (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Vultr' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Vultr (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Vultr'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Vultr (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Vultr' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Vultr credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Vultr'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Firewall/Rede",
+    "name": "WatchGuard Firebox",
+    "descPt": "UTM WatchGuard.",
+    "descEn": "WatchGuard UTM.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para WatchGuard Firebox no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'WatchGuard Firebox' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$WATCHGUARD_FIREBOX_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (WatchGuard Firebox) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'WatchGuard Firebox'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for WatchGuard Firebox on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'WatchGuard Firebox' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$WATCHGUARD_FIREBOX_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (WatchGuard Firebox) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'WatchGuard Firebox'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para WatchGuard Firebox (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'WatchGuard Firebox' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de WatchGuard Firebox (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'WatchGuard Firebox'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for WatchGuard Firebox (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'WatchGuard Firebox' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with WatchGuard Firebox credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'WatchGuard Firebox'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Mensageria",
+    "name": "Wire",
+    "descPt": "Mensagens encriptadas E2E.",
+    "descEn": "End-to-end encrypted messages.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Wire no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Wire' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$WIRE_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Wire) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Wire'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Wire on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Wire' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$WIRE_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Wire) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Wire'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Wire (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Wire' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Wire (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Wire'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Wire (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Wire' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Wire credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Wire'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Mensageria",
+    "name": "Workplace by Meta",
+    "descPt": "Notificações em grupos Workplace.",
+    "descEn": "Workplace group notifications.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Workplace by Meta no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Workplace by Meta' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$WORKPLACE_BY_META_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Workplace by Meta) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Workplace by Meta'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Workplace by Meta on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Workplace by Meta' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$WORKPLACE_BY_META_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Workplace by Meta) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Workplace by Meta'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Workplace by Meta (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Workplace by Meta' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Workplace by Meta (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Workplace by Meta'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Workplace by Meta (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Workplace by Meta' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Workplace by Meta credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Workplace by Meta'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Virtualização",
+    "name": "XCP-ng",
+    "descPt": "Hypervisor open-source XAPI.",
+    "descEn": "Open-source XAPI hypervisor.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para XCP-ng no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'XCP-ng' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$XCP_NG_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (XCP-ng) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'XCP-ng'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for XCP-ng on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'XCP-ng' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$XCP_NG_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (XCP-ng) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'XCP-ng'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para XCP-ng (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'XCP-ng' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de XCP-ng (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'XCP-ng'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for XCP-ng (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'XCP-ng' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with XCP-ng credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'XCP-ng'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "On-call",
+    "name": "Zenduty",
+    "descPt": "Plataforma SRE de incidentes.",
+    "descEn": "SRE incident platform.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Zenduty no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Zenduty' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$ZENDUTY_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Zenduty) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Zenduty'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Zenduty on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Zenduty' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$ZENDUTY_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Zenduty) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Zenduty'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Zenduty (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Zenduty' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Zenduty (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Zenduty'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Zenduty (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Zenduty' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Zenduty credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Zenduty'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
+  },
+  {
+    "category": "Mensageria",
+    "name": "Zulip",
+    "descPt": "Mensagens em streams/topics.",
+    "descEn": "Streams/topics messaging.",
+    "linuxPt": [
+      "Instalar dependências/SDK necessárias para Zulip no servidor Zabbix (ex: pacotes via apt/yum, libs Python/CLI).",
+      "Em Administration → Media types, criar (ou importar template oficial) de 'Zulip' definindo tipo Webhook/Script com os parâmetros (token, URL, canal, destinatário).",
+      "Configurar variáveis sensíveis em Macros globais (ex: {$ZULIP_TOKEN}) em vez de hardcode no script.",
+      "Atribuir o media type ao utilizador em Users → Media → Add (Zulip) e definir filtros por severidade.",
+      "Criar Action em Configuration → Actions com operação 'Send message' usando o media 'Zulip'.",
+      "Disparar evento de teste (zabbix_get / trigger manual) e verificar entrega; consultar Reports → Action log para rastrear erros."
+    ],
+    "linuxEn": [
+      "Install dependencies/SDK required for Zulip on the Zabbix server (apt/yum packages, Python/CLI libs).",
+      "In Administration → Media types, create (or import official template) for 'Zulip' as Webhook/Script with parameters (token, URL, channel, recipient).",
+      "Store sensitive values in Global Macros (e.g. {$ZULIP_TOKEN}) instead of hardcoding in the script.",
+      "Assign the media type to the user in Users → Media → Add (Zulip) with severity filters.",
+      "Create an Action in Configuration → Actions with 'Send message' using media 'Zulip'.",
+      "Trigger a test event and verify delivery; check Reports → Action log to debug errors."
+    ],
+    "windowsPt": [
+      "No Windows Server com Zabbix, instalar PowerShell/SDK necessário para Zulip (ex: módulo, certificado, .NET runtime).",
+      "Copiar o script de integração para C:\Program Files\Zabbix Agent\scripts\ e dar permissão de execução à conta do serviço Zabbix.",
+      "No Frontend Zabbix, em Administration → Media types, criar entrada 'Zulip' do tipo Webhook/Script apontando para o ficheiro .ps1/.bat.",
+      "Adicionar Macros globais com credenciais de Zulip (token/URL) e referenciar no script via {$MACRO}.",
+      "Atribuir o media ao utilizador (Users → Media) e criar Action com operação 'Send message' para 'Zulip'.",
+      "Forçar trigger de teste (Set-Service / stop service) e validar entrega; rever logs em C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ],
+    "windowsEn": [
+      "On the Windows Server hosting Zabbix, install the PowerShell/SDK required for Zulip (module, certificate, .NET runtime).",
+      "Copy the integration script to C:\Program Files\Zabbix Agent\scripts\ and grant execute permission to the Zabbix service account.",
+      "In the Zabbix Frontend, Administration → Media types, create 'Zulip' as Webhook/Script pointing to the .ps1/.bat file.",
+      "Add Global Macros with Zulip credentials (token/URL) and reference them in the script via {$MACRO}.",
+      "Assign the media to the user (Users → Media) and create an Action with 'Send message' for 'Zulip'.",
+      "Force a test trigger (Set-Service / stop service) and validate delivery; review logs at C:\ProgramData\Zabbix\zabbix_agentd.log."
+    ]
   }
 ] as const;
 
