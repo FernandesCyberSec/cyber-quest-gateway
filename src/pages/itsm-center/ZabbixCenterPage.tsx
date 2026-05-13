@@ -9,6 +9,12 @@ import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 import { ZABBIX_INTEGRATIONS, ZABBIX_SWITCHES } from "./zabbixIntegrations";
 import { buildRuleExplain } from "./ruleExplain";
+import {
+  filterIntegrations,
+  groupIntegrationsByCategory,
+  uniqueCategories,
+} from "./zabbixIntegrationFilters";
+import { IntegrationDetailDialog } from "./IntegrationDetailDialog";
 
 const RULES = [
   { pt: "Definir HostGroup por ambiente (Prod/Dev/DMZ)", en: "Define HostGroup per environment (Prod/Dev/DMZ)", descPt: "Serve para definir HostGroup por ambiente (Prod/Dev/DMZ). Em prática, eleva a maturidade operacional e reduz risco de falhas; quando aplicada num ambiente real, evita configurações por omissão e suporta auditorias internas e externas.", descEn: "Used to define HostGroup per environment (Prod/Dev/DMZ). In practice, raises operational maturity and reduces failure risk; when applied in a real environment, it removes default-only setups and supports internal/external audits." },
@@ -173,7 +179,7 @@ const EXAMPLES = [
 
 export default function ZabbixCenterPage() {
   const { t, pick, pickAny } = useLang();
-  const integCategories = useMemo(() => Array.from(new Set(ZABBIX_INTEGRATIONS.map(i => i.category))).sort((a,b)=>a.localeCompare(b)), []);
+  const integCategories = useMemo(() => uniqueCategories(ZABBIX_INTEGRATIONS), []);
   const sortedSwitches = useMemo(
     () => [...ZABBIX_SWITCHES].sort((a, b) => a.model.localeCompare(b.model, undefined, { sensitivity: "base" })),
     []
@@ -181,30 +187,14 @@ export default function ZabbixCenterPage() {
   const [integSearch, setIntegSearch] = useState("");
   const [integCategory, setIntegCategory] = useState<string>("all");
   const [integSystem, setIntegSystem] = useState<"all" | "linux" | "windows">("all");
-  const filteredIntegrations = useMemo(() => {
-    const q = integSearch.trim().toLowerCase();
-    return ZABBIX_INTEGRATIONS.filter(i => {
-      if (integCategory !== "all" && i.category !== integCategory) return false;
-      if (!q) return true;
-      return (
-        i.name.toLowerCase().includes(q) ||
-        i.category.toLowerCase().includes(q) ||
-        (i.descPt || "").toLowerCase().includes(q) ||
-        (i.descEn || "").toLowerCase().includes(q)
-      );
-    });
-  }, [integSearch, integCategory]);
-  const groupedIntegrations = useMemo(() => {
-    const map = new Map<string, typeof ZABBIX_INTEGRATIONS[number][]>();
-    for (const i of filteredIntegrations) {
-      const arr = map.get(i.category) ?? [];
-      arr.push(i);
-      map.set(i.category, arr);
-    }
-    return Array.from(map.entries())
-      .sort(([a],[b]) => a.localeCompare(b))
-      .map(([cat, items]) => [cat, [...items].sort((a,b)=>a.name.localeCompare(b.name))] as const);
-  }, [filteredIntegrations]);
+  const filteredIntegrations = useMemo(
+    () => filterIntegrations(ZABBIX_INTEGRATIONS, { query: integSearch, category: integCategory }),
+    [integSearch, integCategory]
+  );
+  const groupedIntegrations = useMemo(
+    () => groupIntegrationsByCategory(filteredIntegrations),
+    [filteredIntegrations]
+  );
   return (
     <ItsmShell>
       <header className="mb-6">
@@ -331,105 +321,21 @@ export default function ZabbixCenterPage() {
             <div key={cat} className="rounded-xl border border-border/60 bg-card/60 p-4">
               <div className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: "#dc1a1a" }}>{cat}</div>
               <div className="grid gap-2 sm:grid-cols-2">
-                {items.map(item => (
+                {items.map((item) => (
                   <div key={item.name} className="flex items-center justify-between gap-2 rounded-md border border-border/40 bg-background/40 px-3 py-2">
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold text-foreground truncate">{item.name}</div>
                       <div className="text-[11px] text-muted-foreground truncate">{pick(item.descPt, item.descEn)}</div>
                     </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button size="sm" variant="outline" className="h-8 gap-1.5">
-                            <Settings className="h-3.5 w-3.5" />{t("Configuração", "Configuration")}
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
-                          <DialogHeader>
-                            <DialogTitle>{t("Integração Zabbix", "Zabbix integration")} · {item.name}</DialogTitle>
-                            <DialogDescription>{pick(item.descPt, item.descEn)}</DialogDescription>
-                          </DialogHeader>
-                          {(integSystem === "all" || integSystem === "linux") && (
-                            <section className="mt-3">
-                              <h4 className="text-sm font-semibold text-foreground mb-2">{t("Linux — passo a passo", "Linux — step by step")}</h4>
-                              <ol className="list-decimal pl-5 space-y-1 text-xs text-foreground/85">
-                                {pickAny<readonly string[]>(item.linuxPt, item.linuxEn).map((s, j) => <li key={j}>{s}</li>)}
-                              </ol>
-                            </section>
-                          )}
-                          {(integSystem === "all" || integSystem === "windows") && (
-                            <section className="mt-4">
-                              <h4 className="text-sm font-semibold text-foreground mb-2">{t("Windows — passo a passo", "Windows — step by step")}</h4>
-                              <ol className="list-decimal pl-5 space-y-1 text-xs text-foreground/85">
-                                {pickAny<readonly string[]>(item.windowsPt, item.windowsEn).map((s, j) => <li key={j}>{s}</li>)}
-                              </ol>
-                            </section>
-                          )}
-                          <p className="mt-4 text-[11px] text-muted-foreground">{t("Conteúdo educativo. Consulte sempre a documentação oficial do fabricante antes de aplicar em produção.", "Educational content. Always consult the vendor's official documentation before applying in production.")}</p>
-                        </DialogContent>
-                      </Dialog>
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button size="sm" variant="outline" className="h-8 gap-1.5">
-                            <HelpCircle className="h-3.5 w-3.5" />{t("Explicação", "Explanation")}
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
-                          <DialogHeader>
-                            <DialogTitle>{t("Explicação", "Explanation")} · {item.name}</DialogTitle>
-                            <DialogDescription>{pick(item.descPt, item.descEn)}</DialogDescription>
-                          </DialogHeader>
-                          <section className="mt-3">
-                            <h4 className="text-sm font-semibold text-foreground mb-2">{t("Para que serve esta integração", "What this integration is for")}</h4>
-                            <p className="text-xs text-foreground/85 leading-relaxed">
-                              {t(
-                                `Liga o Zabbix a ${item.name} (${item.category}) para automatizar notificações, partilhar contexto operacional e correlacionar eventos com a stack já existente. Reduz o tempo médio de resposta (MTTR) ao colocar o alerta no canal/ferramenta onde a equipa já trabalha.`,
-                                `Connects Zabbix to ${item.name} (${item.category}) to automate notifications, share operational context and correlate events with the existing stack. Reduces mean time to respond (MTTR) by delivering alerts on the channel/tool the team already uses.`
-                              )}
-                            </p>
-                          </section>
-                          <section className="mt-4">
-                            <h4 className="text-sm font-semibold text-foreground mb-2">{t("Passos de configuração", "Configuration steps")}</h4>
-                            <ol className="list-decimal pl-5 space-y-1 text-xs text-foreground/85">
-                              <li>{t(`Criar credenciais/API token em ${item.name} com privilégio mínimo (apenas envio/escrita necessária).`, `Create credentials/API token in ${item.name} with least privilege (write/send only).`)}</li>
-                              <li>{t("Guardar o token e endpoint em Macros globais do Zabbix (ex.: {$INTEG_TOKEN}, {$INTEG_URL}).", "Store token and endpoint in Zabbix Global Macros (e.g. {$INTEG_TOKEN}, {$INTEG_URL}).")}</li>
-                              <li>{t("Em Administration → Media types criar um Webhook que faça POST do payload para o endpoint.", "Under Administration → Media types create a Webhook that POSTs the payload to the endpoint.")}</li>
-                              <li>{t("Atribuir o media type a um utilizador/grupo e definir filtros por severidade.", "Assign the media type to a user/group and define severity filters.")}</li>
-                              <li>{t("Criar Action com operação 'Send message' e testar com um trigger manual.", "Create an Action with 'Send message' and test with a manual trigger.")}</li>
-                              <li>{t("Validar entrega em Reports → Action log e ajustar payload/headers conforme necessário.", "Validate delivery in Reports → Action log and tune payload/headers as needed.")}</li>
-                            </ol>
-                          </section>
-                          <section className="mt-4">
-                            <h4 className="text-sm font-semibold text-foreground mb-2">{t("Exemplo passo a passo (Webhook)", "Step-by-step example (Webhook)")}</h4>
-                            <pre className="text-[11px] bg-muted/40 border border-border/40 rounded-md p-3 overflow-x-auto"><code>{`# 1) Macro global no Zabbix
-{$INTEG_URL} = https://api.example.com/${item.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}/notify
-{$INTEG_TOKEN} = <token-com-privilegio-minimo>
-
-# 2) Webhook (Media type → Script JS)
-var req = new HttpRequest();
-req.addHeader('Authorization: Bearer ' + '{$INTEG_TOKEN}');
-req.addHeader('Content-Type: application/json');
-var body = JSON.stringify({
-  source: 'zabbix',
-  host:    '{HOST.NAME}',
-  trigger: '{TRIGGER.NAME}',
-  severity:'{TRIGGER.SEVERITY}',
-  status:  '{TRIGGER.STATUS}',
-  url:     '{TRIGGER.URL}'
-});
-var resp = req.post('{$INTEG_URL}', body);
-return JSON.stringify({ http: req.getStatus(), body: resp });
-
-# 3) Teste rápido (curl)
-curl -X POST -H "Authorization: Bearer $TOKEN" \\
-     -H "Content-Type: application/json" \\
-     -d '{"source":"zabbix","trigger":"TEST"}' \\
-     "$INTEG_URL"`}</code></pre>
-                          </section>
-                          <p className="mt-4 text-[11px] text-muted-foreground">{t("Exemplo educativo. Adapte campos e autenticação à API oficial de ", "Educational example. Adapt fields and authentication to the official API of ")}{item.name}.</p>
-                        </DialogContent>
-                      </Dialog>
-                    </div>
+                    <IntegrationDetailDialog
+                      item={item}
+                      defaultTab={integSystem === "linux" ? "linux" : integSystem === "windows" ? "windows" : "summary"}
+                      trigger={
+                        <Button size="sm" variant="outline" className="shrink-0 h-8 gap-1.5">
+                          <HelpCircle className="h-3.5 w-3.5" />{t("Abrir", "Open")}
+                        </Button>
+                      }
+                    />
                   </div>
                 ))}
               </div>
