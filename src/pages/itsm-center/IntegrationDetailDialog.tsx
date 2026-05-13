@@ -17,7 +17,7 @@ interface Props {
   item: ZabbixIntegration;
   trigger: ReactNode;
   /** Initial tab to focus when the dialog opens. */
-  defaultTab?: "summary" | "linux" | "windows" | "example";
+  defaultTab?: "summary" | "linux" | "windows";
 }
 
 /**
