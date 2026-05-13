@@ -186,6 +186,8 @@ export default function ZabbixCenterPage() {
           <TabsTrigger value="about"><BookOpen className="h-3.5 w-3.5 mr-1.5" />{t("Sobre", "About")}</TabsTrigger>
           <TabsTrigger value="config"><Settings2 className="h-3.5 w-3.5 mr-1.5" />{t("Regras de configuração", "Configuration rules")}</TabsTrigger>
           <TabsTrigger value="examples"><Code2 className="h-3.5 w-3.5 mr-1.5" />{t("Exemplos", "Examples")}</TabsTrigger>
+          <TabsTrigger value="integrations"><Plug className="h-3.5 w-3.5 mr-1.5" />{t("Integração com outras ferramentas", "Integration with other tools")}</TabsTrigger>
+          <TabsTrigger value="switches"><Network className="h-3.5 w-3.5 mr-1.5" />{t("Configuração com Switchs", "Switch configuration")}</TabsTrigger>
           <TabsTrigger value="link"><ExternalLink className="h-3.5 w-3.5 mr-1.5" />{t("Site oficial", "Official site")}</TabsTrigger>
         </TabsList>
 
