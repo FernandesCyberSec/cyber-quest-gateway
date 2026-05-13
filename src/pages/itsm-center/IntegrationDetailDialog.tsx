@@ -10,7 +10,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/contexts/LanguageContext";
-import { ChevronRight, FileText, Settings, Code2, BookOpen } from "lucide-react";
+import { ChevronRight, FileText, Settings, BookOpen } from "lucide-react";
 import type { ZabbixIntegration } from "./zabbixIntegrationFilters";
 
 interface Props {
