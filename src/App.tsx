@@ -85,6 +85,18 @@ const SocSlaReportPage = lazy(() => import("./pages/reports/SocSlaReportPage"));
 const Iec62443RiskAssessmentReportPage = lazy(() => import("./pages/reports/Iec62443RiskAssessmentReportPage"));
 const Iec62443SystemSecurityReportPage = lazy(() => import("./pages/reports/Iec62443SystemSecurityReportPage"));
 const Iec62443ComponentRequirementsReportPage = lazy(() => import("./pages/reports/Iec62443ComponentRequirementsReportPage"));
+const Iec62443CsmsReportPage = lazy(() => import("./pages/reports/Iec62443CsmsReportPage"));
+const Iec62443PatchMgmtReportPage = lazy(() => import("./pages/reports/Iec62443PatchMgmtReportPage"));
+const Iec62443ServiceProvidersReportPage = lazy(() => import("./pages/reports/Iec62443ServiceProvidersReportPage"));
+const Iec62443SdlReportPage = lazy(() => import("./pages/reports/Iec62443SdlReportPage"));
+const Iec62443OtIncidentResponseReportPage = lazy(() => import("./pages/reports/Iec62443OtIncidentResponseReportPage"));
+const Iec62443OtMonitoringReportPage = lazy(() => import("./pages/reports/Iec62443OtMonitoringReportPage"));
+const Iec62443NetworkSegmentationReportPage = lazy(() => import("./pages/reports/Iec62443NetworkSegmentationReportPage"));
+const Iec62443OtAssetInventoryReportPage = lazy(() => import("./pages/reports/Iec62443OtAssetInventoryReportPage"));
+const Iec62443ProcurementReportPage = lazy(() => import("./pages/reports/Iec62443ProcurementReportPage"));
+const Iec62443RemoteAccessReportPage = lazy(() => import("./pages/reports/Iec62443RemoteAccessReportPage"));
+const ZabbixCenterPage = lazy(() => import("./pages/itsm-center/ZabbixCenterPage"));
+const GrafanaCenterPage = lazy(() => import("./pages/itsm-center/GrafanaCenterPage"));
 
 const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
 const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
