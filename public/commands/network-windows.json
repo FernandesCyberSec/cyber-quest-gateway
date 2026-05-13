@@ -1,72 +1,1677 @@
 [
-  { "cmd": "ping <host>", "descPt": "Testar conectividade ICMP", "descEn": "Test ICMP connectivity" },
-  { "cmd": "ping -t <host>", "descPt": "Ping contínuo", "descEn": "Continuous ping" },
-  { "cmd": "ping -n 10 <host>", "descPt": "10 pings ao host", "descEn": "10 pings to host" },
-  { "cmd": "tracert <host>", "descPt": "Traçar rota de pacotes", "descEn": "Trace packet route" },
-  { "cmd": "pathping <host>", "descPt": "Tracert + estatísticas", "descEn": "Tracert with statistics" },
-  { "cmd": "nslookup <domain>", "descPt": "Consulta DNS", "descEn": "DNS lookup" },
-  { "cmd": "nslookup <domain> 8.8.8.8", "descPt": "DNS via servidor específico", "descEn": "DNS via specific server" },
-  { "cmd": "ipconfig", "descPt": "Configuração IP básica", "descEn": "Basic IP configuration" },
-  { "cmd": "ipconfig /all", "descPt": "Configuração IP completa", "descEn": "Full IP configuration" },
-  { "cmd": "ipconfig /release", "descPt": "Libertar IP DHCP", "descEn": "Release DHCP IP" },
-  { "cmd": "ipconfig /renew", "descPt": "Renovar IP DHCP", "descEn": "Renew DHCP IP" },
-  { "cmd": "ipconfig /flushdns", "descPt": "Limpar cache DNS", "descEn": "Flush DNS cache" },
-  { "cmd": "ipconfig /displaydns", "descPt": "Ver cache DNS", "descEn": "Display DNS cache" },
-  { "cmd": "ipconfig /registerdns", "descPt": "Registar DNS", "descEn": "Register DNS" },
-  { "cmd": "arp -a", "descPt": "Tabela ARP", "descEn": "ARP table" },
-  { "cmd": "arp -d *", "descPt": "Limpar cache ARP", "descEn": "Clear ARP cache" },
-  { "cmd": "getmac /v", "descPt": "Endereços MAC", "descEn": "MAC addresses" },
-  { "cmd": "route print", "descPt": "Tabela de routing", "descEn": "Routing table" },
-  { "cmd": "route add 10.0.0.0 mask 255.0.0.0 192.168.1.1", "descPt": "Adicionar rota", "descEn": "Add route" },
-  { "cmd": "route delete 10.0.0.0", "descPt": "Apagar rota", "descEn": "Delete route" },
-  { "cmd": "netstat -an", "descPt": "Todas as conexões e portas", "descEn": "All connections and ports" },
-  { "cmd": "netstat -ano", "descPt": "Conexões com PID", "descEn": "Connections with PID" },
-  { "cmd": "netstat -b", "descPt": "Conexões com executável (admin)", "descEn": "Connections with executable (admin)" },
-  { "cmd": "netstat -r", "descPt": "Tabela de routing", "descEn": "Routing table" },
-  { "cmd": "netstat -e -s", "descPt": "Estatísticas Ethernet", "descEn": "Ethernet statistics" },
-  { "cmd": "netsh interface show interface", "descPt": "Listar interfaces", "descEn": "List interfaces" },
-  { "cmd": "netsh interface ip show config", "descPt": "Configuração IP detalhada", "descEn": "Detailed IP configuration" },
-  { "cmd": "netsh interface ip set address \"Ethernet\" static 192.168.1.10 255.255.255.0 192.168.1.1", "descPt": "Definir IP estático", "descEn": "Set static IP" },
-  { "cmd": "netsh interface ip set dns \"Ethernet\" static 8.8.8.8", "descPt": "Definir DNS", "descEn": "Set DNS" },
-  { "cmd": "netsh wlan show profiles", "descPt": "Listar perfis WiFi", "descEn": "List WiFi profiles" },
-  { "cmd": "netsh wlan show profile name=\"SSID\" key=clear", "descPt": "Mostrar password WiFi", "descEn": "Show WiFi password" },
-  { "cmd": "netsh wlan show networks mode=bssid", "descPt": "Redes WiFi disponíveis", "descEn": "Available WiFi networks" },
-  { "cmd": "netsh wlan disconnect", "descPt": "Desconectar WiFi", "descEn": "Disconnect WiFi" },
-  { "cmd": "netsh advfirewall show allprofiles", "descPt": "Estado da firewall", "descEn": "Firewall state" },
-  { "cmd": "netsh advfirewall set allprofiles state on", "descPt": "Ativar firewall", "descEn": "Enable firewall" },
-  { "cmd": "netsh advfirewall firewall add rule name=\"Block IP\" dir=in action=block remoteip=<ip>", "descPt": "Bloquear IP na firewall", "descEn": "Block IP in firewall" },
-  { "cmd": "netsh advfirewall firewall show rule name=all", "descPt": "Listar regras firewall", "descEn": "List firewall rules" },
-  { "cmd": "netsh int ip reset", "descPt": "Reset stack TCP/IP", "descEn": "Reset TCP/IP stack" },
-  { "cmd": "netsh winsock reset", "descPt": "Reset Winsock", "descEn": "Reset Winsock" },
-  { "cmd": "tasklist", "descPt": "Listar processos", "descEn": "List processes" },
-  { "cmd": "tasklist /svc", "descPt": "Processos com serviços", "descEn": "Processes with services" },
-  { "cmd": "taskkill /PID <pid> /F", "descPt": "Terminar processo", "descEn": "Kill process" },
-  { "cmd": "telnet <host> <port>", "descPt": "Testar porta TCP", "descEn": "Test TCP port" },
-  { "cmd": "Test-NetConnection -ComputerName <host> -Port 443", "descPt": "Testar porta (PowerShell)", "descEn": "Test port (PowerShell)" },
-  { "cmd": "Test-Connection <host>", "descPt": "Ping em PowerShell", "descEn": "Ping in PowerShell" },
-  { "cmd": "Resolve-DnsName <domain>", "descPt": "DNS em PowerShell", "descEn": "DNS in PowerShell" },
-  { "cmd": "Get-NetIPAddress", "descPt": "IPs (PowerShell)", "descEn": "IPs (PowerShell)" },
-  { "cmd": "Get-NetIPConfiguration", "descPt": "Configuração IP (PowerShell)", "descEn": "IP configuration (PowerShell)" },
-  { "cmd": "Get-NetAdapter", "descPt": "Adaptadores de rede", "descEn": "Network adapters" },
-  { "cmd": "Get-NetRoute", "descPt": "Tabela de routing (PowerShell)", "descEn": "Routing table (PowerShell)" },
-  { "cmd": "Get-NetTCPConnection", "descPt": "Conexões TCP ativas", "descEn": "Active TCP connections" },
-  { "cmd": "Get-NetUDPEndpoint", "descPt": "Endpoints UDP", "descEn": "UDP endpoints" },
-  { "cmd": "Get-NetFirewallRule", "descPt": "Regras de firewall", "descEn": "Firewall rules" },
-  { "cmd": "New-NetFirewallRule -DisplayName \"Block\" -Direction Inbound -RemoteAddress <ip> -Action Block", "descPt": "Criar regra de bloqueio", "descEn": "Create block rule" },
-  { "cmd": "Get-DnsClientCache", "descPt": "Cache DNS (PowerShell)", "descEn": "DNS cache (PowerShell)" },
-  { "cmd": "Clear-DnsClientCache", "descPt": "Limpar cache DNS", "descEn": "Clear DNS cache" },
-  { "cmd": "Get-SmbShare", "descPt": "Partilhas SMB locais", "descEn": "Local SMB shares" },
-  { "cmd": "net view \\\\<host>", "descPt": "Listar partilhas remotas", "descEn": "List remote shares" },
-  { "cmd": "net use Z: \\\\<host>\\share", "descPt": "Mapear unidade de rede", "descEn": "Map network drive" },
-  { "cmd": "net session", "descPt": "Sessões SMB ativas", "descEn": "Active SMB sessions" },
-  { "cmd": "net user", "descPt": "Listar utilizadores", "descEn": "List users" },
-  { "cmd": "net localgroup administrators", "descPt": "Membros do grupo admin", "descEn": "Admin group members" },
-  { "cmd": "nbtstat -A <ip>", "descPt": "NetBIOS de host remoto", "descEn": "NetBIOS of remote host" },
-  { "cmd": "nbtstat -n", "descPt": "Tabela NetBIOS local", "descEn": "Local NetBIOS table" },
-  { "cmd": "systeminfo | findstr /B /C:\"OS\"", "descPt": "Versão do SO", "descEn": "OS version" },
-  { "cmd": "wmic nic get name,macaddress", "descPt": "MACs dos adaptadores", "descEn": "Adapter MACs" },
-  { "cmd": "wmic process get name,processid", "descPt": "Listar processos", "descEn": "List processes" },
-  { "cmd": "powershell Invoke-WebRequest <url>", "descPt": "HTTP request (PowerShell)", "descEn": "HTTP request (PowerShell)" },
-  { "cmd": "powershell Invoke-RestMethod <url>", "descPt": "REST API (PowerShell)", "descEn": "REST API (PowerShell)" },
-  { "cmd": "Get-WindowsFirewall", "descPt": "Estado da firewall Windows", "descEn": "Windows firewall state" }
+ {
+  "cmd": "ping <host>",
+  "descPt": "Testar conectividade ICMP",
+  "descEn": "Test ICMP connectivity"
+ },
+ {
+  "cmd": "ping -t <host>",
+  "descPt": "Ping contínuo",
+  "descEn": "Continuous ping"
+ },
+ {
+  "cmd": "ping -n 10 <host>",
+  "descPt": "10 pings ao host",
+  "descEn": "10 pings to host"
+ },
+ {
+  "cmd": "tracert <host>",
+  "descPt": "Traçar rota de pacotes",
+  "descEn": "Trace packet route"
+ },
+ {
+  "cmd": "pathping <host>",
+  "descPt": "Tracert + estatísticas",
+  "descEn": "Tracert with statistics"
+ },
+ {
+  "cmd": "nslookup <domain>",
+  "descPt": "Consulta DNS",
+  "descEn": "DNS lookup"
+ },
+ {
+  "cmd": "nslookup <domain> 8.8.8.8",
+  "descPt": "DNS via servidor específico",
+  "descEn": "DNS via specific server"
+ },
+ {
+  "cmd": "ipconfig",
+  "descPt": "Configuração IP básica",
+  "descEn": "Basic IP configuration"
+ },
+ {
+  "cmd": "ipconfig /all",
+  "descPt": "Configuração IP completa",
+  "descEn": "Full IP configuration"
+ },
+ {
+  "cmd": "ipconfig /release",
+  "descPt": "Libertar IP DHCP",
+  "descEn": "Release DHCP IP"
+ },
+ {
+  "cmd": "ipconfig /renew",
+  "descPt": "Renovar IP DHCP",
+  "descEn": "Renew DHCP IP"
+ },
+ {
+  "cmd": "ipconfig /flushdns",
+  "descPt": "Limpar cache DNS",
+  "descEn": "Flush DNS cache"
+ },
+ {
+  "cmd": "ipconfig /displaydns",
+  "descPt": "Ver cache DNS",
+  "descEn": "Display DNS cache"
+ },
+ {
+  "cmd": "ipconfig /registerdns",
+  "descPt": "Registar DNS",
+  "descEn": "Register DNS"
+ },
+ {
+  "cmd": "arp -a",
+  "descPt": "Tabela ARP",
+  "descEn": "ARP table"
+ },
+ {
+  "cmd": "arp -d *",
+  "descPt": "Limpar cache ARP",
+  "descEn": "Clear ARP cache"
+ },
+ {
+  "cmd": "getmac /v",
+  "descPt": "Endereços MAC",
+  "descEn": "MAC addresses"
+ },
+ {
+  "cmd": "route print",
+  "descPt": "Tabela de routing",
+  "descEn": "Routing table"
+ },
+ {
+  "cmd": "route add 10.0.0.0 mask 255.0.0.0 192.168.1.1",
+  "descPt": "Adicionar rota",
+  "descEn": "Add route"
+ },
+ {
+  "cmd": "route delete 10.0.0.0",
+  "descPt": "Apagar rota",
+  "descEn": "Delete route"
+ },
+ {
+  "cmd": "netstat -an",
+  "descPt": "Todas as conexões e portas",
+  "descEn": "All connections and ports"
+ },
+ {
+  "cmd": "netstat -ano",
+  "descPt": "Conexões com PID",
+  "descEn": "Connections with PID"
+ },
+ {
+  "cmd": "netstat -b",
+  "descPt": "Conexões com executável (admin)",
+  "descEn": "Connections with executable (admin)"
+ },
+ {
+  "cmd": "netstat -r",
+  "descPt": "Tabela de routing",
+  "descEn": "Routing table"
+ },
+ {
+  "cmd": "netstat -e -s",
+  "descPt": "Estatísticas Ethernet",
+  "descEn": "Ethernet statistics"
+ },
+ {
+  "cmd": "netsh interface show interface",
+  "descPt": "Listar interfaces",
+  "descEn": "List interfaces"
+ },
+ {
+  "cmd": "netsh interface ip show config",
+  "descPt": "Configuração IP detalhada",
+  "descEn": "Detailed IP configuration"
+ },
+ {
+  "cmd": "netsh interface ip set address \"Ethernet\" static 192.168.1.10 255.255.255.0 192.168.1.1",
+  "descPt": "Definir IP estático",
+  "descEn": "Set static IP"
+ },
+ {
+  "cmd": "netsh interface ip set dns \"Ethernet\" static 8.8.8.8",
+  "descPt": "Definir DNS",
+  "descEn": "Set DNS"
+ },
+ {
+  "cmd": "netsh wlan show profiles",
+  "descPt": "Listar perfis WiFi",
+  "descEn": "List WiFi profiles"
+ },
+ {
+  "cmd": "netsh wlan show profile name=\"SSID\" key=clear",
+  "descPt": "Mostrar password WiFi",
+  "descEn": "Show WiFi password"
+ },
+ {
+  "cmd": "netsh wlan show networks mode=bssid",
+  "descPt": "Redes WiFi disponíveis",
+  "descEn": "Available WiFi networks"
+ },
+ {
+  "cmd": "netsh wlan disconnect",
+  "descPt": "Desconectar WiFi",
+  "descEn": "Disconnect WiFi"
+ },
+ {
+  "cmd": "netsh advfirewall show allprofiles",
+  "descPt": "Estado da firewall",
+  "descEn": "Firewall state"
+ },
+ {
+  "cmd": "netsh advfirewall set allprofiles state on",
+  "descPt": "Ativar firewall",
+  "descEn": "Enable firewall"
+ },
+ {
+  "cmd": "netsh advfirewall firewall add rule name=\"Block IP\" dir=in action=block remoteip=<ip>",
+  "descPt": "Bloquear IP na firewall",
+  "descEn": "Block IP in firewall"
+ },
+ {
+  "cmd": "netsh advfirewall firewall show rule name=all",
+  "descPt": "Listar regras firewall",
+  "descEn": "List firewall rules"
+ },
+ {
+  "cmd": "netsh int ip reset",
+  "descPt": "Reset stack TCP/IP",
+  "descEn": "Reset TCP/IP stack"
+ },
+ {
+  "cmd": "netsh winsock reset",
+  "descPt": "Reset Winsock",
+  "descEn": "Reset Winsock"
+ },
+ {
+  "cmd": "tasklist",
+  "descPt": "Listar processos",
+  "descEn": "List processes"
+ },
+ {
+  "cmd": "tasklist /svc",
+  "descPt": "Processos com serviços",
+  "descEn": "Processes with services"
+ },
+ {
+  "cmd": "taskkill /PID <pid> /F",
+  "descPt": "Terminar processo",
+  "descEn": "Kill process"
+ },
+ {
+  "cmd": "telnet <host> <port>",
+  "descPt": "Testar porta TCP",
+  "descEn": "Test TCP port"
+ },
+ {
+  "cmd": "Test-NetConnection -ComputerName <host> -Port 443",
+  "descPt": "Testar porta (PowerShell)",
+  "descEn": "Test port (PowerShell)"
+ },
+ {
+  "cmd": "Test-Connection <host>",
+  "descPt": "Ping em PowerShell",
+  "descEn": "Ping in PowerShell"
+ },
+ {
+  "cmd": "Resolve-DnsName <domain>",
+  "descPt": "DNS em PowerShell",
+  "descEn": "DNS in PowerShell"
+ },
+ {
+  "cmd": "Get-NetIPAddress",
+  "descPt": "IPs (PowerShell)",
+  "descEn": "IPs (PowerShell)"
+ },
+ {
+  "cmd": "Get-NetIPConfiguration",
+  "descPt": "Configuração IP (PowerShell)",
+  "descEn": "IP configuration (PowerShell)"
+ },
+ {
+  "cmd": "Get-NetAdapter",
+  "descPt": "Adaptadores de rede",
+  "descEn": "Network adapters"
+ },
+ {
+  "cmd": "Get-NetRoute",
+  "descPt": "Tabela de routing (PowerShell)",
+  "descEn": "Routing table (PowerShell)"
+ },
+ {
+  "cmd": "Get-NetTCPConnection",
+  "descPt": "Conexões TCP ativas",
+  "descEn": "Active TCP connections"
+ },
+ {
+  "cmd": "Get-NetUDPEndpoint",
+  "descPt": "Endpoints UDP",
+  "descEn": "UDP endpoints"
+ },
+ {
+  "cmd": "Get-NetFirewallRule",
+  "descPt": "Regras de firewall",
+  "descEn": "Firewall rules"
+ },
+ {
+  "cmd": "New-NetFirewallRule -DisplayName \"Block\" -Direction Inbound -RemoteAddress <ip> -Action Block",
+  "descPt": "Criar regra de bloqueio",
+  "descEn": "Create block rule"
+ },
+ {
+  "cmd": "Get-DnsClientCache",
+  "descPt": "Cache DNS (PowerShell)",
+  "descEn": "DNS cache (PowerShell)"
+ },
+ {
+  "cmd": "Clear-DnsClientCache",
+  "descPt": "Limpar cache DNS",
+  "descEn": "Clear DNS cache"
+ },
+ {
+  "cmd": "Get-SmbShare",
+  "descPt": "Partilhas SMB locais",
+  "descEn": "Local SMB shares"
+ },
+ {
+  "cmd": "net view \\\\<host>",
+  "descPt": "Listar partilhas remotas",
+  "descEn": "List remote shares"
+ },
+ {
+  "cmd": "net use Z: \\\\<host>\\share",
+  "descPt": "Mapear unidade de rede",
+  "descEn": "Map network drive"
+ },
+ {
+  "cmd": "net session",
+  "descPt": "Sessões SMB ativas",
+  "descEn": "Active SMB sessions"
+ },
+ {
+  "cmd": "net user",
+  "descPt": "Listar utilizadores",
+  "descEn": "List users"
+ },
+ {
+  "cmd": "net localgroup administrators",
+  "descPt": "Membros do grupo admin",
+  "descEn": "Admin group members"
+ },
+ {
+  "cmd": "nbtstat -A <ip>",
+  "descPt": "NetBIOS de host remoto",
+  "descEn": "NetBIOS of remote host"
+ },
+ {
+  "cmd": "nbtstat -n",
+  "descPt": "Tabela NetBIOS local",
+  "descEn": "Local NetBIOS table"
+ },
+ {
+  "cmd": "systeminfo | findstr /B /C:\"OS\"",
+  "descPt": "Versão do SO",
+  "descEn": "OS version"
+ },
+ {
+  "cmd": "wmic nic get name,macaddress",
+  "descPt": "MACs dos adaptadores",
+  "descEn": "Adapter MACs"
+ },
+ {
+  "cmd": "wmic process get name,processid",
+  "descPt": "Listar processos",
+  "descEn": "List processes"
+ },
+ {
+  "cmd": "powershell Invoke-WebRequest <url>",
+  "descPt": "HTTP request (PowerShell)",
+  "descEn": "HTTP request (PowerShell)"
+ },
+ {
+  "cmd": "powershell Invoke-RestMethod <url>",
+  "descPt": "REST API (PowerShell)",
+  "descEn": "REST API (PowerShell)"
+ },
+ {
+  "cmd": "Get-WindowsFirewall",
+  "descPt": "Estado da firewall Windows",
+  "descEn": "Windows firewall state"
+ },
+ {
+  "cmd": "netsh interface ipv4 show config",
+  "descPt": "Configuração IPv4 detalhada",
+  "descEn": "Detailed IPv4 configuration"
+ },
+ {
+  "cmd": "netsh interface ipv6 show interfaces",
+  "descPt": "Interfaces IPv6",
+  "descEn": "IPv6 interfaces"
+ },
+ {
+  "cmd": "netsh interface ipv6 show neighbors",
+  "descPt": "Vizinhos IPv6 (NDP)",
+  "descEn": "IPv6 neighbors (NDP)"
+ },
+ {
+  "cmd": "netsh interface ipv4 show neighbors",
+  "descPt": "Vizinhos IPv4 (ARP)",
+  "descEn": "IPv4 neighbors (ARP)"
+ },
+ {
+  "cmd": "netsh interface ipv4 show route",
+  "descPt": "Tabela de routing IPv4",
+  "descEn": "IPv4 routing table"
+ },
+ {
+  "cmd": "netsh interface ipv6 show route",
+  "descPt": "Tabela de routing IPv6",
+  "descEn": "IPv6 routing table"
+ },
+ {
+  "cmd": "netsh interface tcp show global",
+  "descPt": "Parâmetros globais TCP",
+  "descEn": "Global TCP parameters"
+ },
+ {
+  "cmd": "netsh interface tcp set global autotuninglevel=normal",
+  "descPt": "Tuning automático TCP",
+  "descEn": "TCP autotuning"
+ },
+ {
+  "cmd": "netsh interface portproxy show all",
+  "descPt": "Port proxies configurados",
+  "descEn": "Configured port proxies"
+ },
+ {
+  "cmd": "netsh interface portproxy add v4tov4 listenport=8080 connectaddress=10.0.0.5 connectport=80",
+  "descPt": "Port forward v4 to v4",
+  "descEn": "Port forward v4 to v4"
+ },
+ {
+  "cmd": "netsh interface portproxy delete v4tov4 listenport=8080",
+  "descPt": "Remover port proxy",
+  "descEn": "Delete port proxy"
+ },
+ {
+  "cmd": "netsh interface ipv4 add dnsservers \"Ethernet\" 1.1.1.1 index=1",
+  "descPt": "Definir DNS primário",
+  "descEn": "Set primary DNS"
+ },
+ {
+  "cmd": "netsh interface ipv4 set address \"Ethernet\" dhcp",
+  "descPt": "Voltar a DHCP",
+  "descEn": "Switch back to DHCP"
+ },
+ {
+  "cmd": "netsh interface ipv4 show interfaces",
+  "descPt": "Listar interfaces IPv4",
+  "descEn": "List IPv4 interfaces"
+ },
+ {
+  "cmd": "netsh wlan connect name=\"SSID\"",
+  "descPt": "Ligar a perfil WiFi",
+  "descEn": "Connect to WiFi profile"
+ },
+ {
+  "cmd": "netsh wlan delete profile name=\"SSID\"",
+  "descPt": "Remover perfil WiFi",
+  "descEn": "Remove WiFi profile"
+ },
+ {
+  "cmd": "netsh wlan export profile name=\"SSID\" key=clear folder=C:\\",
+  "descPt": "Exportar perfil WiFi",
+  "descEn": "Export WiFi profile"
+ },
+ {
+  "cmd": "netsh wlan show drivers",
+  "descPt": "Drivers WiFi",
+  "descEn": "WiFi drivers"
+ },
+ {
+  "cmd": "netsh wlan show interfaces",
+  "descPt": "Estado WiFi atual",
+  "descEn": "Current WiFi status"
+ },
+ {
+  "cmd": "netsh wlan show settings",
+  "descPt": "Definições WiFi globais",
+  "descEn": "Global WiFi settings"
+ },
+ {
+  "cmd": "netsh wlan show wirelesscapabilities",
+  "descPt": "Capacidades wireless",
+  "descEn": "Wireless capabilities"
+ },
+ {
+  "cmd": "netsh wlan stop hostednetwork",
+  "descPt": "Parar AP virtual",
+  "descEn": "Stop virtual AP"
+ },
+ {
+  "cmd": "netsh wlan start hostednetwork",
+  "descPt": "Iniciar AP virtual",
+  "descEn": "Start virtual AP"
+ },
+ {
+  "cmd": "netsh wlan set hostednetwork mode=allow ssid=Test key=Pass1234",
+  "descPt": "Configurar AP virtual",
+  "descEn": "Configure virtual AP"
+ },
+ {
+  "cmd": "netsh advfirewall reset",
+  "descPt": "Reset firewall ao default",
+  "descEn": "Reset firewall to default"
+ },
+ {
+  "cmd": "netsh advfirewall set currentprofile logging filename %systemroot%\\system32\\LogFiles\\Firewall\\pfirewall.log",
+  "descPt": "Ativar log firewall",
+  "descEn": "Enable firewall log"
+ },
+ {
+  "cmd": "netsh advfirewall set allprofiles logging maxfilesize 10240",
+  "descPt": "Limitar tamanho log",
+  "descEn": "Limit log size"
+ },
+ {
+  "cmd": "netsh advfirewall firewall show rule name=all dir=in",
+  "descPt": "Regras inbound",
+  "descEn": "Inbound rules"
+ },
+ {
+  "cmd": "netsh advfirewall firewall add rule name=\"Allow RDP\" dir=in action=allow protocol=TCP localport=3389",
+  "descPt": "Permitir RDP",
+  "descEn": "Allow RDP"
+ },
+ {
+  "cmd": "netsh advfirewall firewall delete rule name=\"Block IP\"",
+  "descPt": "Apagar regra",
+  "descEn": "Delete rule"
+ },
+ {
+  "cmd": "netsh advfirewall monitor show consec",
+  "descPt": "Conexões IPsec atuais",
+  "descEn": "Current IPsec connections"
+ },
+ {
+  "cmd": "netsh ipsec dynamic show all",
+  "descPt": "Políticas IPsec",
+  "descEn": "IPsec policies"
+ },
+ {
+  "cmd": "netsh http show urlacl",
+  "descPt": "ACLs URL",
+  "descEn": "URL ACLs"
+ },
+ {
+  "cmd": "netsh http add urlacl url=http://+:8080/ user=Everyone",
+  "descPt": "Permitir bind a porta",
+  "descEn": "Allow port binding"
+ },
+ {
+  "cmd": "netsh http show sslcert",
+  "descPt": "Certificados SSL bound",
+  "descEn": "Bound SSL certs"
+ },
+ {
+  "cmd": "netsh http add sslcert ipport=0.0.0.0:443 certhash=<hash> appid={GUID}",
+  "descPt": "Bind SSL cert",
+  "descEn": "Bind SSL cert"
+ },
+ {
+  "cmd": "netsh trace start capture=yes tracefile=c:\\trace.etl",
+  "descPt": "Iniciar captura ETW",
+  "descEn": "Start ETW capture"
+ },
+ {
+  "cmd": "netsh trace stop",
+  "descPt": "Parar captura",
+  "descEn": "Stop capture"
+ },
+ {
+  "cmd": "netsh interface ipv4 show dynamicport tcp",
+  "descPt": "Range portas dinâmicas",
+  "descEn": "Dynamic port range"
+ },
+ {
+  "cmd": "netsh interface ipv4 set dynamicport tcp start=10000 num=55535",
+  "descPt": "Alterar range portas",
+  "descEn": "Change port range"
+ },
+ {
+  "cmd": "netsh dhcp show server",
+  "descPt": "Servidores DHCP autorizados",
+  "descEn": "Authorized DHCP servers"
+ },
+ {
+  "cmd": "netsh winhttp show proxy",
+  "descPt": "Proxy WinHTTP",
+  "descEn": "WinHTTP proxy"
+ },
+ {
+  "cmd": "netsh winhttp set proxy proxy-server=\"http=proxy:8080\"",
+  "descPt": "Definir proxy WinHTTP",
+  "descEn": "Set WinHTTP proxy"
+ },
+ {
+  "cmd": "netsh winhttp reset proxy",
+  "descPt": "Reset proxy WinHTTP",
+  "descEn": "Reset WinHTTP proxy"
+ },
+ {
+  "cmd": "netsh interface teredo show state",
+  "descPt": "Estado Teredo",
+  "descEn": "Teredo state"
+ },
+ {
+  "cmd": "netsh int ipv6 show prefixpolicies",
+  "descPt": "Políticas de prefixo",
+  "descEn": "Prefix policies"
+ },
+ {
+  "cmd": "Get-NetIPInterface",
+  "descPt": "Interfaces IP detalhadas",
+  "descEn": "Detailed IP interfaces"
+ },
+ {
+  "cmd": "Get-NetNeighbor",
+  "descPt": "Tabela ARP/NDP",
+  "descEn": "ARP/NDP table"
+ },
+ {
+  "cmd": "Get-DnsClient",
+  "descPt": "Definições DNS por interface",
+  "descEn": "DNS settings per interface"
+ },
+ {
+  "cmd": "Get-DnsClientServerAddress",
+  "descPt": "Servidores DNS",
+  "descEn": "DNS servers"
+ },
+ {
+  "cmd": "Set-DnsClientServerAddress -InterfaceIndex 12 -ServerAddresses 1.1.1.1,1.0.0.1",
+  "descPt": "Definir DNS",
+  "descEn": "Set DNS"
+ },
+ {
+  "cmd": "Get-DnsClientGlobalSetting",
+  "descPt": "Configuração DNS global",
+  "descEn": "Global DNS settings"
+ },
+ {
+  "cmd": "Resolve-DnsName <domain> -Type MX",
+  "descPt": "DNS MX",
+  "descEn": "DNS MX"
+ },
+ {
+  "cmd": "Resolve-DnsName <domain> -Server 8.8.8.8",
+  "descPt": "DNS via servidor específico",
+  "descEn": "DNS via specific server"
+ },
+ {
+  "cmd": "Get-NetTCPConnection -State Listen",
+  "descPt": "TCP a escutar",
+  "descEn": "Listening TCP"
+ },
+ {
+  "cmd": "Get-NetTCPConnection -State Established | Sort RemoteAddress",
+  "descPt": "TCP estabelecidos",
+  "descEn": "Established TCP"
+ },
+ {
+  "cmd": "Test-NetConnection <host> -TraceRoute",
+  "descPt": "Trace route PowerShell",
+  "descEn": "PowerShell trace route"
+ },
+ {
+  "cmd": "Test-NetConnection <host> -InformationLevel Detailed",
+  "descPt": "Diagnóstico completo",
+  "descEn": "Full diagnostic"
+ },
+ {
+  "cmd": "Test-NetConnection -Port 443 <host>",
+  "descPt": "Testar porta 443",
+  "descEn": "Test port 443"
+ },
+ {
+  "cmd": "New-NetIPAddress -InterfaceIndex 12 -IPAddress 10.0.0.5 -PrefixLength 24 -DefaultGateway 10.0.0.1",
+  "descPt": "Definir IP estático",
+  "descEn": "Set static IP"
+ },
+ {
+  "cmd": "Remove-NetIPAddress -IPAddress 10.0.0.5",
+  "descPt": "Remover IP",
+  "descEn": "Remove IP"
+ },
+ {
+  "cmd": "New-NetRoute -DestinationPrefix 10.10.0.0/16 -InterfaceIndex 12 -NextHop 10.0.0.1",
+  "descPt": "Adicionar rota",
+  "descEn": "Add route"
+ },
+ {
+  "cmd": "Remove-NetRoute -DestinationPrefix 10.10.0.0/16 -Confirm:$false",
+  "descPt": "Remover rota",
+  "descEn": "Remove route"
+ },
+ {
+  "cmd": "Get-NetAdapter | Format-List Name,Status,LinkSpeed,MacAddress",
+  "descPt": "Detalhes de adaptadores",
+  "descEn": "Adapter details"
+ },
+ {
+  "cmd": "Disable-NetAdapter -Name Ethernet -Confirm:$false",
+  "descPt": "Desativar adaptador",
+  "descEn": "Disable adapter"
+ },
+ {
+  "cmd": "Enable-NetAdapter -Name Ethernet",
+  "descPt": "Ativar adaptador",
+  "descEn": "Enable adapter"
+ },
+ {
+  "cmd": "Restart-NetAdapter -Name Ethernet",
+  "descPt": "Reiniciar adaptador",
+  "descEn": "Restart adapter"
+ },
+ {
+  "cmd": "Set-NetAdapterAdvancedProperty -Name Ethernet -DisplayName 'Speed & Duplex' -DisplayValue '1.0 Gbps Full Duplex'",
+  "descPt": "Forçar speed/duplex",
+  "descEn": "Force speed/duplex"
+ },
+ {
+  "cmd": "Get-NetAdapterStatistics",
+  "descPt": "Estatísticas de adaptadores",
+  "descEn": "Adapter statistics"
+ },
+ {
+  "cmd": "Get-NetAdapterBinding -Name Ethernet",
+  "descPt": "Bindings da interface",
+  "descEn": "Interface bindings"
+ },
+ {
+  "cmd": "Get-NetAdapterRdma",
+  "descPt": "RDMA habilitado",
+  "descEn": "RDMA enabled"
+ },
+ {
+  "cmd": "Get-NetAdapterChecksumOffload",
+  "descPt": "Offload de checksum",
+  "descEn": "Checksum offload"
+ },
+ {
+  "cmd": "Get-NetAdapterRsc",
+  "descPt": "RSC habilitado",
+  "descEn": "RSC enabled"
+ },
+ {
+  "cmd": "Get-NetAdapterVmq",
+  "descPt": "VMQ status",
+  "descEn": "VMQ status"
+ },
+ {
+  "cmd": "Get-NetAdapterIPsecOffload",
+  "descPt": "IPsec offload",
+  "descEn": "IPsec offload"
+ },
+ {
+  "cmd": "Get-NetFirewallProfile",
+  "descPt": "Perfis de firewall",
+  "descEn": "Firewall profiles"
+ },
+ {
+  "cmd": "Set-NetFirewallProfile -Profile Public -Enabled True",
+  "descPt": "Ativar firewall pública",
+  "descEn": "Enable public firewall"
+ },
+ {
+  "cmd": "Get-NetFirewallRule | Where-Object Enabled -eq True",
+  "descPt": "Regras ativas",
+  "descEn": "Active rules"
+ },
+ {
+  "cmd": "New-NetFirewallRule -DisplayName 'Allow HTTPS' -Direction Inbound -Protocol TCP -LocalPort 443 -Action Allow",
+  "descPt": "Permitir HTTPS",
+  "descEn": "Allow HTTPS"
+ },
+ {
+  "cmd": "Remove-NetFirewallRule -DisplayName 'Allow HTTPS'",
+  "descPt": "Remover regra HTTPS",
+  "descEn": "Remove HTTPS rule"
+ },
+ {
+  "cmd": "Enable-NetFirewallRule -DisplayName 'Allow HTTPS'",
+  "descPt": "Ativar regra",
+  "descEn": "Enable rule"
+ },
+ {
+  "cmd": "Disable-NetFirewallRule -DisplayName 'Allow HTTPS'",
+  "descPt": "Desativar regra",
+  "descEn": "Disable rule"
+ },
+ {
+  "cmd": "Get-NetFirewallPortFilter",
+  "descPt": "Filtros de porta",
+  "descEn": "Port filters"
+ },
+ {
+  "cmd": "Get-NetFirewallAddressFilter",
+  "descPt": "Filtros de endereço",
+  "descEn": "Address filters"
+ },
+ {
+  "cmd": "Get-NetFirewallApplicationFilter",
+  "descPt": "Filtros por app",
+  "descEn": "App filters"
+ },
+ {
+  "cmd": "Get-VpnConnection",
+  "descPt": "Conexões VPN",
+  "descEn": "VPN connections"
+ },
+ {
+  "cmd": "Add-VpnConnection -Name MyVPN -ServerAddress vpn.example.com -TunnelType Ikev2",
+  "descPt": "Adicionar VPN IKEv2",
+  "descEn": "Add IKEv2 VPN"
+ },
+ {
+  "cmd": "rasdial MyVPN user pass",
+  "descPt": "Conectar VPN",
+  "descEn": "Connect VPN"
+ },
+ {
+  "cmd": "rasdial MyVPN /disconnect",
+  "descPt": "Desconectar VPN",
+  "descEn": "Disconnect VPN"
+ },
+ {
+  "cmd": "Get-SmbConnection",
+  "descPt": "Conexões SMB ativas",
+  "descEn": "Active SMB connections"
+ },
+ {
+  "cmd": "Get-SmbSession",
+  "descPt": "Sessões SMB no servidor",
+  "descEn": "Server SMB sessions"
+ },
+ {
+  "cmd": "Get-SmbOpenFile",
+  "descPt": "Ficheiros SMB abertos",
+  "descEn": "Open SMB files"
+ },
+ {
+  "cmd": "New-SmbShare -Name Data -Path C:\\Data -FullAccess Admins",
+  "descPt": "Criar partilha SMB",
+  "descEn": "Create SMB share"
+ },
+ {
+  "cmd": "Remove-SmbShare -Name Data -Force",
+  "descPt": "Remover partilha",
+  "descEn": "Remove share"
+ },
+ {
+  "cmd": "Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force",
+  "descPt": "Desativar SMBv1",
+  "descEn": "Disable SMBv1"
+ },
+ {
+  "cmd": "Get-SmbServerConfiguration",
+  "descPt": "Config do servidor SMB",
+  "descEn": "SMB server config"
+ },
+ {
+  "cmd": "Get-SmbClientConfiguration",
+  "descPt": "Config do cliente SMB",
+  "descEn": "SMB client config"
+ },
+ {
+  "cmd": "Test-SmbConnection -ComputerName host",
+  "descPt": "Testar SMB",
+  "descEn": "Test SMB"
+ },
+ {
+  "cmd": "Get-ADDomain",
+  "descPt": "Info do domínio AD",
+  "descEn": "AD domain info"
+ },
+ {
+  "cmd": "Get-ADDomainController -Filter *",
+  "descPt": "Controladores de domínio",
+  "descEn": "Domain controllers"
+ },
+ {
+  "cmd": "Get-ADReplicationPartnerMetadata -Target *",
+  "descPt": "Estado de replicação",
+  "descEn": "Replication status"
+ },
+ {
+  "cmd": "dcdiag /v",
+  "descPt": "Diagnóstico DC",
+  "descEn": "DC diagnostic"
+ },
+ {
+  "cmd": "repadmin /replsummary",
+  "descPt": "Resumo replicação",
+  "descEn": "Replication summary"
+ },
+ {
+  "cmd": "repadmin /showrepl",
+  "descPt": "Detalhe replicação",
+  "descEn": "Replication detail"
+ },
+ {
+  "cmd": "nltest /dsgetdc:<domain>",
+  "descPt": "Localizar DC",
+  "descEn": "Locate DC"
+ },
+ {
+  "cmd": "nltest /sc_query:<domain>",
+  "descPt": "Estado canal seguro",
+  "descEn": "Secure channel status"
+ },
+ {
+  "cmd": "klist",
+  "descPt": "Tickets Kerberos",
+  "descEn": "Kerberos tickets"
+ },
+ {
+  "cmd": "klist purge",
+  "descPt": "Limpar tickets",
+  "descEn": "Purge tickets"
+ },
+ {
+  "cmd": "setspn -L <user>",
+  "descPt": "SPNs do utilizador",
+  "descEn": "User SPNs"
+ },
+ {
+  "cmd": "setspn -Q HTTP/host",
+  "descPt": "Procurar SPN",
+  "descEn": "Query SPN"
+ },
+ {
+  "cmd": "Get-CimInstance Win32_NetworkAdapterConfiguration -Filter 'IPEnabled=True'",
+  "descPt": "Config IP via CIM",
+  "descEn": "IP config via CIM"
+ },
+ {
+  "cmd": "Get-CimInstance Win32_PerfFormattedData_Tcpip_NetworkInterface",
+  "descPt": "Counters de rede",
+  "descEn": "Network counters"
+ },
+ {
+  "cmd": "Get-CimInstance Win32_PingStatus -Filter \"Address='8.8.8.8'\"",
+  "descPt": "Ping via WMI",
+  "descEn": "Ping via WMI"
+ },
+ {
+  "cmd": "route -p add 10.10.0.0 mask 255.255.0.0 192.168.1.1",
+  "descPt": "Rota persistente",
+  "descEn": "Persistent route"
+ },
+ {
+  "cmd": "route change 10.10.0.0 mask 255.255.0.0 192.168.1.2",
+  "descPt": "Alterar rota",
+  "descEn": "Change route"
+ },
+ {
+  "cmd": "route monitor",
+  "descPt": "Monitor de rotas",
+  "descEn": "Route monitor"
+ },
+ {
+  "cmd": "Get-Website",
+  "descPt": "Sites IIS",
+  "descEn": "IIS sites"
+ },
+ {
+  "cmd": "Get-WebBinding -Name 'Default Web Site'",
+  "descPt": "Bindings IIS",
+  "descEn": "IIS bindings"
+ },
+ {
+  "cmd": "New-WebBinding -Name 'Default Web Site' -Protocol https -Port 443 -SslFlags 1",
+  "descPt": "Criar binding HTTPS",
+  "descEn": "Create HTTPS binding"
+ },
+ {
+  "cmd": "Get-IISConfigSection -SectionPath system.webServer/security/authentication/anonymousAuthentication",
+  "descPt": "Anon auth",
+  "descEn": "Anon auth"
+ },
+ {
+  "cmd": "Get-EventLog -LogName Security -Newest 50 -InstanceId 4624",
+  "descPt": "Logons recentes",
+  "descEn": "Recent logons"
+ },
+ {
+  "cmd": "Get-EventLog -LogName System -Source Tcpip -Newest 50",
+  "descPt": "Eventos TCP/IP",
+  "descEn": "TCP/IP events"
+ },
+ {
+  "cmd": "Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625} -MaxEvents 50",
+  "descPt": "Logon falhados",
+  "descEn": "Failed logons"
+ },
+ {
+  "cmd": "Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-WLAN-AutoConfig/Operational'}",
+  "descPt": "Logs WiFi",
+  "descEn": "WiFi logs"
+ },
+ {
+  "cmd": "Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-DNSClient/Operational'}",
+  "descPt": "Logs DNS cliente",
+  "descEn": "DNS client logs"
+ },
+ {
+  "cmd": "Get-MpComputerStatus",
+  "descPt": "Estado Defender",
+  "descEn": "Defender status"
+ },
+ {
+  "cmd": "Get-MpThreatDetection",
+  "descPt": "Ameaças detetadas",
+  "descEn": "Detected threats"
+ },
+ {
+  "cmd": "Update-MpSignature",
+  "descPt": "Atualizar assinaturas",
+  "descEn": "Update signatures"
+ },
+ {
+  "cmd": "Start-MpScan -ScanType QuickScan",
+  "descPt": "Quick scan Defender",
+  "descEn": "Defender quick scan"
+ },
+ {
+  "cmd": "Set-MpPreference -DisableRealtimeMonitoring $false",
+  "descPt": "Garantir realtime ativo",
+  "descEn": "Ensure realtime on"
+ },
+ {
+  "cmd": "Get-MpPreference",
+  "descPt": "Preferências Defender",
+  "descEn": "Defender preferences"
+ },
+ {
+  "cmd": "Get-VMSwitch",
+  "descPt": "vSwitches Hyper-V",
+  "descEn": "Hyper-V vSwitches"
+ },
+ {
+  "cmd": "New-VMSwitch -Name External -NetAdapterName Ethernet -AllowManagementOS $true",
+  "descPt": "Criar vSwitch externo",
+  "descEn": "Create external vSwitch"
+ },
+ {
+  "cmd": "Get-VMNetworkAdapter -All",
+  "descPt": "Adapters VM",
+  "descEn": "VM adapters"
+ },
+ {
+  "cmd": "Set-VMNetworkAdapterVlan -VMName VM1 -Access -VlanId 10",
+  "descPt": "Atribuir VLAN a VM",
+  "descEn": "Assign VLAN to VM"
+ },
+ {
+  "cmd": "Get-WindowsUpdateLog",
+  "descPt": "Logs Windows Update",
+  "descEn": "Windows Update logs"
+ },
+ {
+  "cmd": "usoclient StartScan",
+  "descPt": "Iniciar scan WU",
+  "descEn": "Start WU scan"
+ },
+ {
+  "cmd": "wuauclt /detectnow",
+  "descPt": "Forçar deteção updates",
+  "descEn": "Force WU detection"
+ },
+ {
+  "cmd": "typeperf '\\Network Interface(*)\\Bytes Total/sec'",
+  "descPt": "Counter de bandwidth",
+  "descEn": "Bandwidth counter"
+ },
+ {
+  "cmd": "perfmon",
+  "descPt": "Abrir Performance Monitor",
+  "descEn": "Open Performance Monitor"
+ },
+ {
+  "cmd": "netstat -nao | findstr :443",
+  "descPt": "TCP a porta 443",
+  "descEn": "TCP on port 443"
+ },
+ {
+  "cmd": "netstat -p tcp -b",
+  "descPt": "TCP com executável",
+  "descEn": "TCP with executable"
+ },
+ {
+  "cmd": "netstat -anob | more",
+  "descPt": "Conexões com binário",
+  "descEn": "Connections with binary"
+ },
+ {
+  "cmd": "netstat -e -t 5",
+  "descPt": "Estatísticas a cada 5s",
+  "descEn": "Stats every 5s"
+ },
+ {
+  "cmd": "ping -a <ip>",
+  "descPt": "Resolver nome no ping",
+  "descEn": "Resolve name in ping"
+ },
+ {
+  "cmd": "ping -f -l 1472 <host>",
+  "descPt": "Ping com DF para MTU",
+  "descEn": "Ping with DF for MTU"
+ },
+ {
+  "cmd": "ping -S <src> <dst>",
+  "descPt": "Ping de IP de origem",
+  "descEn": "Ping from source IP"
+ },
+ {
+  "cmd": "ping ::1",
+  "descPt": "Ping IPv6 loopback",
+  "descEn": "IPv6 loopback ping"
+ },
+ {
+  "cmd": "tracert -d <host>",
+  "descPt": "Tracert sem DNS",
+  "descEn": "Tracert without DNS"
+ },
+ {
+  "cmd": "tracert -h 30 <host>",
+  "descPt": "Tracert max 30 hops",
+  "descEn": "Tracert max 30 hops"
+ },
+ {
+  "cmd": "tracert -6 <host>",
+  "descPt": "Tracert IPv6",
+  "descEn": "IPv6 tracert"
+ },
+ {
+  "cmd": "pathping -p 50 -q 50 <host>",
+  "descPt": "Pathping com mais probes",
+  "descEn": "More-probes pathping"
+ },
+ {
+  "cmd": "nslookup -type=AAAA <domain>",
+  "descPt": "DNS AAAA (IPv6)",
+  "descEn": "DNS AAAA (IPv6)"
+ },
+ {
+  "cmd": "nslookup -type=ANY <domain>",
+  "descPt": "DNS ANY",
+  "descEn": "DNS ANY"
+ },
+ {
+  "cmd": "nbtstat -c",
+  "descPt": "Cache NetBIOS",
+  "descEn": "NetBIOS cache"
+ },
+ {
+  "cmd": "nbtstat -s",
+  "descPt": "Sessões NetBIOS",
+  "descEn": "NetBIOS sessions"
+ },
+ {
+  "cmd": "nbtstat -RR",
+  "descPt": "Limpar e refrescar nomes",
+  "descEn": "Flush and refresh names"
+ },
+ {
+  "cmd": "net statistics workstation",
+  "descPt": "Estatísticas workstation",
+  "descEn": "Workstation statistics"
+ },
+ {
+  "cmd": "net statistics server",
+  "descPt": "Estatísticas server",
+  "descEn": "Server statistics"
+ },
+ {
+  "cmd": "net config workstation",
+  "descPt": "Config workstation",
+  "descEn": "Workstation config"
+ },
+ {
+  "cmd": "net accounts",
+  "descPt": "Política de password",
+  "descEn": "Password policy"
+ },
+ {
+  "cmd": "net use * /delete",
+  "descPt": "Desconectar todas as drives",
+  "descEn": "Disconnect all drives"
+ },
+ {
+  "cmd": "net group /domain",
+  "descPt": "Grupos do domínio",
+  "descEn": "Domain groups"
+ },
+ {
+  "cmd": "net user /domain",
+  "descPt": "Utilizadores do domínio",
+  "descEn": "Domain users"
+ },
+ {
+  "cmd": "whoami /all",
+  "descPt": "Token do utilizador",
+  "descEn": "User token"
+ },
+ {
+  "cmd": "whoami /priv",
+  "descPt": "Privilégios",
+  "descEn": "Privileges"
+ },
+ {
+  "cmd": "whoami /groups",
+  "descPt": "Grupos",
+  "descEn": "Groups"
+ },
+ {
+  "cmd": "gpresult /R /SCOPE:USER",
+  "descPt": "GP do utilizador",
+  "descEn": "User GP"
+ },
+ {
+  "cmd": "gpupdate /force",
+  "descPt": "Atualizar GP",
+  "descEn": "Update GP"
+ },
+ {
+  "cmd": "auditpol /get /category:*",
+  "descPt": "Política de auditoria",
+  "descEn": "Audit policy"
+ },
+ {
+  "cmd": "auditpol /set /category:'Logon/Logoff' /success:enable /failure:enable",
+  "descPt": "Auditar logons",
+  "descEn": "Audit logons"
+ },
+ {
+  "cmd": "certutil -store My",
+  "descPt": "Listar certificados My",
+  "descEn": "List My certs"
+ },
+ {
+  "cmd": "certutil -store Root",
+  "descPt": "Listar Root",
+  "descEn": "List Root"
+ },
+ {
+  "cmd": "certutil -urlcache *",
+  "descPt": "Cache de URLs",
+  "descEn": "URL cache"
+ },
+ {
+  "cmd": "certutil -hashfile file SHA256",
+  "descPt": "Hash SHA256 ficheiro",
+  "descEn": "SHA256 file hash"
+ },
+ {
+  "cmd": "dism /online /get-features",
+  "descPt": "Listar features Windows",
+  "descEn": "List Windows features"
+ },
+ {
+  "cmd": "dism /online /enable-feature /featurename:OpenSSH.Client",
+  "descPt": "Instalar OpenSSH client",
+  "descEn": "Install OpenSSH client"
+ },
+ {
+  "cmd": "Get-WindowsOptionalFeature -Online | Where State -eq 'Enabled'",
+  "descPt": "Features ativas",
+  "descEn": "Enabled features"
+ },
+ {
+  "cmd": "sfc /scannow",
+  "descPt": "Verificação integridade SO",
+  "descEn": "OS integrity scan"
+ },
+ {
+  "cmd": "Get-Process -IncludeUserName",
+  "descPt": "Processos com utilizador",
+  "descEn": "Processes with user"
+ },
+ {
+  "cmd": "Stop-Process -Name notepad -Force",
+  "descPt": "Terminar processo",
+  "descEn": "Kill process"
+ },
+ {
+  "cmd": "Get-Service | Where Status -eq Running",
+  "descPt": "Serviços a correr",
+  "descEn": "Running services"
+ },
+ {
+  "cmd": "sc.exe queryex type= service",
+  "descPt": "Listar serviços",
+  "descEn": "List services"
+ },
+ {
+  "cmd": "sc.exe stop spooler",
+  "descPt": "Parar Spooler",
+  "descEn": "Stop Spooler"
+ },
+ {
+  "cmd": "sc.exe config spooler start= disabled",
+  "descPt": "Desativar Spooler",
+  "descEn": "Disable Spooler"
+ },
+ {
+  "cmd": "PsLoggedOn \\\\<host>",
+  "descPt": "Utilizadores ligados",
+  "descEn": "Logged users"
+ },
+ {
+  "cmd": "PsExec \\\\<host> -s cmd",
+  "descPt": "Comando como SYSTEM remoto",
+  "descEn": "Remote command as SYSTEM"
+ },
+ {
+  "cmd": "PsList \\\\<host>",
+  "descPt": "Processos remotos",
+  "descEn": "Remote processes"
+ },
+ {
+  "cmd": "PsKill \\\\<host> <pid>",
+  "descPt": "Matar processo remoto",
+  "descEn": "Kill remote process"
+ },
+ {
+  "cmd": "PsService \\\\<host> query",
+  "descPt": "Serviços remotos",
+  "descEn": "Remote services"
+ },
+ {
+  "cmd": "AccessChk -wuc \"Authenticated Users\" c:\\windows",
+  "descPt": "ACLs sensíveis",
+  "descEn": "Sensitive ACLs"
+ },
+ {
+  "cmd": "AccessEnum c:\\",
+  "descPt": "Auditar permissões",
+  "descEn": "Audit permissions"
+ },
+ {
+  "cmd": "Autoruns",
+  "descPt": "GUI: persistência ASEPs",
+  "descEn": "GUI: persistence ASEPs"
+ },
+ {
+  "cmd": "Autorunsc -a *",
+  "descPt": "Autoruns CLI",
+  "descEn": "Autoruns CLI"
+ },
+ {
+  "cmd": "TCPView",
+  "descPt": "GUI: ligações TCP/UDP",
+  "descEn": "GUI: TCP/UDP connections"
+ },
+ {
+  "cmd": "Procmon",
+  "descPt": "GUI: file/registry monitor",
+  "descEn": "GUI: file/registry monitor"
+ },
+ {
+  "cmd": "ProcExp",
+  "descPt": "GUI: process explorer",
+  "descEn": "GUI: process explorer"
+ },
+ {
+  "cmd": "Sysmon -i sysmon.xml",
+  "descPt": "Instalar Sysmon",
+  "descEn": "Install Sysmon"
+ },
+ {
+  "cmd": "Sysmon -c sysmon.xml",
+  "descPt": "Atualizar config Sysmon",
+  "descEn": "Update Sysmon config"
+ },
+ {
+  "cmd": "WinDump -i 1 -w cap.pcap",
+  "descPt": "Tcpdump em Windows",
+  "descEn": "tcpdump on Windows"
+ },
+ {
+  "cmd": "wmic startup list full",
+  "descPt": "Programas no arranque",
+  "descEn": "Startup programs"
+ },
+ {
+  "cmd": "wmic qfe list brief",
+  "descPt": "Patches instalados",
+  "descEn": "Installed patches"
+ },
+ {
+  "cmd": "wmic os get caption,version,osarchitecture",
+  "descPt": "Versão SO",
+  "descEn": "OS version"
+ },
+ {
+  "cmd": "wmic computersystem get manufacturer,model",
+  "descPt": "Hardware",
+  "descEn": "Hardware"
+ },
+ {
+  "cmd": "wmic logicaldisk get name,freespace,size",
+  "descPt": "Discos",
+  "descEn": "Disks"
+ },
+ {
+  "cmd": "ssh user@host",
+  "descPt": "Cliente SSH nativo",
+  "descEn": "Native SSH client"
+ },
+ {
+  "cmd": "Get-Service sshd",
+  "descPt": "Estado servidor SSH",
+  "descEn": "SSH server status"
+ },
+ {
+  "cmd": "Start-Service sshd",
+  "descPt": "Iniciar servidor SSH",
+  "descEn": "Start SSH server"
+ },
+ {
+  "cmd": "curl.exe -I https://<host>",
+  "descPt": "Headers HTTP",
+  "descEn": "HTTP headers"
+ },
+ {
+  "cmd": "Invoke-WebRequest <url> -OutFile out.html",
+  "descPt": "Download HTTP",
+  "descEn": "HTTP download"
+ },
+ {
+  "cmd": "Invoke-RestMethod <url> -Method POST -Body $json -ContentType 'application/json'",
+  "descPt": "POST JSON",
+  "descEn": "POST JSON"
+ },
+ {
+  "cmd": "Invoke-RestMethod <url> -Headers @{Authorization='Bearer <t>'}",
+  "descPt": "Bearer token",
+  "descEn": "Bearer token"
+ },
+ {
+  "cmd": "arp -s <ip> <mac>",
+  "descPt": "Adicionar entrada ARP estática",
+  "descEn": "Add static ARP entry"
+ },
+ {
+  "cmd": "arp -d <ip>",
+  "descPt": "Remover entrada ARP",
+  "descEn": "Remove ARP entry"
+ },
+ {
+  "cmd": "getmac /S <host> /U user /P pass",
+  "descPt": "MAC remoto",
+  "descEn": "Remote MAC"
+ },
+ {
+  "cmd": "hostname",
+  "descPt": "Mostrar hostname",
+  "descEn": "Show hostname"
+ },
+ {
+  "cmd": "Rename-Computer -NewName NEW -Restart",
+  "descPt": "Renomear computador",
+  "descEn": "Rename computer"
+ },
+ {
+  "cmd": "Add-Computer -DomainName corp.local -Restart",
+  "descPt": "Juntar a domínio",
+  "descEn": "Join domain"
+ },
+ {
+  "cmd": "Remove-Computer -Restart",
+  "descPt": "Sair do domínio",
+  "descEn": "Leave domain"
+ },
+ {
+  "cmd": "Test-WSMan <host>",
+  "descPt": "Testar WinRM",
+  "descEn": "Test WinRM"
+ },
+ {
+  "cmd": "Enable-PSRemoting -Force",
+  "descPt": "Ativar PS Remoting",
+  "descEn": "Enable PS Remoting"
+ },
+ {
+  "cmd": "Enter-PSSession <host>",
+  "descPt": "Sessão remota PS",
+  "descEn": "Remote PS session"
+ },
+ {
+  "cmd": "Invoke-Command -ComputerName host -ScriptBlock { Get-Process }",
+  "descPt": "Executar remoto",
+  "descEn": "Remote execution"
+ },
+ {
+  "cmd": "New-PSSession -ComputerName host",
+  "descPt": "Criar sessão persistente",
+  "descEn": "Create persistent session"
+ },
+ {
+  "cmd": "Set-Item WSMan:\\localhost\\Client\\TrustedHosts -Value '*'",
+  "descPt": "TrustedHosts (lab)",
+  "descEn": "TrustedHosts (lab)"
+ },
+ {
+  "cmd": "Get-NetLbfoTeam",
+  "descPt": "Teams NIC",
+  "descEn": "NIC teams"
+ },
+ {
+  "cmd": "New-NetLbfoTeam -Name Team0 -TeamMembers Eth1,Eth2 -TeamingMode SwitchIndependent -Confirm:$false",
+  "descPt": "Criar team SwitchIndependent",
+  "descEn": "Create SwitchIndependent team"
+ },
+ {
+  "cmd": "Get-ClusterNetwork",
+  "descPt": "Redes do cluster",
+  "descEn": "Cluster networks"
+ },
+ {
+  "cmd": "Get-NetConnectionProfile",
+  "descPt": "Perfil de rede atual",
+  "descEn": "Current network profile"
+ },
+ {
+  "cmd": "Set-NetConnectionProfile -InterfaceIndex 12 -NetworkCategory Private",
+  "descPt": "Mudar para Privada",
+  "descEn": "Switch to Private"
+ },
+ {
+  "cmd": "Get-DnsServerCache",
+  "descPt": "Cache DNS server",
+  "descEn": "DNS server cache"
+ },
+ {
+  "cmd": "Clear-DnsServerCache -Force",
+  "descPt": "Limpar cache DNS server",
+  "descEn": "Clear DNS server cache"
+ },
+ {
+  "cmd": "Get-DnsServerForwarder",
+  "descPt": "Forwarders DNS",
+  "descEn": "DNS forwarders"
+ },
+ {
+  "cmd": "Add-DnsServerForwarder -IPAddress 1.1.1.1",
+  "descPt": "Adicionar forwarder",
+  "descEn": "Add forwarder"
+ },
+ {
+  "cmd": "Get-DnsServerZone",
+  "descPt": "Zonas DNS",
+  "descEn": "DNS zones"
+ },
+ {
+  "cmd": "Add-DnsServerPrimaryZone -Name corp.local -ZoneFile corp.local.dns",
+  "descPt": "Criar zona primária",
+  "descEn": "Create primary zone"
+ },
+ {
+  "cmd": "Get-DhcpServerInDC",
+  "descPt": "DHCPs no DC",
+  "descEn": "DHCPs in DC"
+ },
+ {
+  "cmd": "Get-DhcpServerv4Scope",
+  "descPt": "Scopes DHCP v4",
+  "descEn": "v4 DHCP scopes"
+ },
+ {
+  "cmd": "Add-DhcpServerv4Scope -Name LAN -StartRange 10.0.0.10 -EndRange 10.0.0.200 -SubnetMask 255.255.255.0",
+  "descPt": "Criar scope DHCP",
+  "descEn": "Create DHCP scope"
+ },
+ {
+  "cmd": "Get-DhcpServerv4Lease -ScopeId 10.0.0.0",
+  "descPt": "Leases DHCP",
+  "descEn": "DHCP leases"
+ },
+ {
+  "cmd": "Get-NetIPHttpsConfiguration",
+  "descPt": "Config IP-HTTPS",
+  "descEn": "IP-HTTPS config"
+ },
+ {
+  "cmd": "Get-NetIPv4Protocol",
+  "descPt": "Parâmetros IPv4",
+  "descEn": "IPv4 parameters"
+ },
+ {
+  "cmd": "Get-NetIPv6Protocol",
+  "descPt": "Parâmetros IPv6",
+  "descEn": "IPv6 parameters"
+ },
+ {
+  "cmd": "Set-NetIPv6Protocol -RandomizeIdentifiers Disabled",
+  "descPt": "Desativar randomização IPv6",
+  "descEn": "Disable IPv6 randomization"
+ },
+ {
+  "cmd": "Get-NetOffloadGlobalSetting",
+  "descPt": "Offload global",
+  "descEn": "Global offload"
+ },
+ {
+  "cmd": "Set-NetOffloadGlobalSetting -ReceiveSegmentCoalescing Disabled",
+  "descPt": "Desativar RSC",
+  "descEn": "Disable RSC"
+ },
+ {
+  "cmd": "Get-NetQosPolicy",
+  "descPt": "Políticas QoS",
+  "descEn": "QoS policies"
+ },
+ {
+  "cmd": "New-NetQosPolicy -Name 'Voice' -DSCPAction 46 -IPProtocolMatchCondition UDP",
+  "descPt": "QoS para voz",
+  "descEn": "Voice QoS"
+ },
+ {
+  "cmd": "Get-WindowsFirewallProfile",
+  "descPt": "Perfis (alias)",
+  "descEn": "Profiles (alias)"
+ },
+ {
+  "cmd": "netsh advfirewall export 'C:\\fw.wfw'",
+  "descPt": "Exportar firewall",
+  "descEn": "Export firewall"
+ },
+ {
+  "cmd": "netsh advfirewall import 'C:\\fw.wfw'",
+  "descPt": "Importar firewall",
+  "descEn": "Import firewall"
+ },
+ {
+  "cmd": "net localgroup 'Remote Desktop Users' user /add",
+  "descPt": "Adicionar a RDP",
+  "descEn": "Add to RDP group"
+ },
+ {
+  "cmd": "query user",
+  "descPt": "Sessões RDP locais",
+  "descEn": "Local RDP sessions"
+ },
+ {
+  "cmd": "query session /server:<host>",
+  "descPt": "Sessões RDP remoto",
+  "descEn": "Remote RDP sessions"
+ },
+ {
+  "cmd": "logoff <id>",
+  "descPt": "Encerrar sessão",
+  "descEn": "Log off session"
+ },
+ {
+  "cmd": "mstsc /v:host /admin",
+  "descPt": "RDP modo admin",
+  "descEn": "RDP admin mode"
+ },
+ {
+  "cmd": "cmdkey /list",
+  "descPt": "Credenciais guardadas",
+  "descEn": "Saved credentials"
+ },
+ {
+  "cmd": "cmdkey /add:host /user:user /pass:pwd",
+  "descPt": "Guardar credencial",
+  "descEn": "Save credential"
+ },
+ {
+  "cmd": "cmdkey /delete:host",
+  "descPt": "Apagar credencial",
+  "descEn": "Delete credential"
+ },
+ {
+  "cmd": "Get-StartApps",
+  "descPt": "Apps no menu",
+  "descEn": "Apps in menu"
+ },
+ {
+  "cmd": "Get-NetAdapterEncapsulatedPacketTaskOffload",
+  "descPt": "NVGRE/VXLAN offload",
+  "descEn": "NVGRE/VXLAN offload"
+ },
+ {
+  "cmd": "Get-NetAdapterSriov",
+  "descPt": "SR-IOV status",
+  "descEn": "SR-IOV status"
+ },
+ {
+  "cmd": "Get-NetAdapterRdmaCounters",
+  "descPt": "Contadores RDMA",
+  "descEn": "RDMA counters"
+ },
+ {
+  "cmd": "Get-NetAdapterPowerManagement",
+  "descPt": "Power management",
+  "descEn": "Power management"
+ },
+ {
+  "cmd": "Disable-NetAdapterPowerManagement -Name Ethernet -SelectiveSuspend Disable",
+  "descPt": "Desativar selective suspend",
+  "descEn": "Disable selective suspend"
+ }
 ]
