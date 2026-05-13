@@ -132,7 +132,17 @@ export type ReportTemplate =
   // IEC 62443 (OT/ICS)
   | "iec62443_risk_assessment"
   | "iec62443_system_security"
-  | "iec62443_component_requirements";
+  | "iec62443_component_requirements"
+  | "iec62443_csms"
+  | "iec62443_patch_mgmt"
+  | "iec62443_service_providers"
+  | "iec62443_sdl"
+  | "iec62443_ot_ir"
+  | "iec62443_ot_monitoring"
+  | "iec62443_segmentation"
+  | "iec62443_ot_assets"
+  | "iec62443_procurement"
+  | "iec62443_remote_access";
 
 export interface ReportDraft<T = Record<string, unknown>> {
   id: string;
