@@ -1,7 +1,10 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ExternalLink, ShieldAlert, BookOpen, Settings2, Code2 } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { ExternalLink, ShieldAlert, BookOpen, Settings2, Code2, HelpCircle } from "lucide-react";
 import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
+import { buildRuleExplain } from "./ruleExplain";
 
 const RULES = [
   { pt: "Activar Grafana Enterprise/OSS com TLS no listener", en: "Enable Grafana OSS/Enterprise with TLS on listener", descPt: "Serve para activar Grafana Enterprise/OSS com TLS no listener. Em prática, reforça criptografia em trânsito e impede interceção/MITM; quando aplicada num ambiente real, evita configurações por omissão e suporta auditorias internas e externas.", descEn: "Used to enable Grafana OSS/Enterprise with TLS on listener. In practice, hardens transport encryption and blocks MITM/interception; when applied in a real environment, it removes default-only setups and supports internal/external audits." },
