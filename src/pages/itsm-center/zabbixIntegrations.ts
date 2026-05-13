@@ -3051,5 +3051,97 @@ export const ZABBIX_SWITCHES = [
       "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
       "Optional: forward SNMP traps from Extreme Networks X440 to snmptrapd integrated with Zabbix (`snmptrapd.conf` + traps.cfg)."
     ]
+  },
+  {
+    "model": "MikroTik RB5009UG+S+IN",
+    "stepsPt": [
+      "Aceder ao MikroTik RB5009UG+S+IN via WinBox/SSH e ativar SNMP: `/snmp set enabled=yes` (preferir SNMPv3 com `/snmp community add` em modo authPriv).",
+      "Criar utilizador SNMPv3: `/snmp community add name=zbx security=private authentication-protocol=SHA1 encryption-protocol=AES authentication-password=PASS encryption-password=PASS2`.",
+      "Restringir acesso por firewall: `/ip firewall filter add chain=input protocol=udp dst-port=161 src-address=<ZBX_IP> action=accept` e drop do restante.",
+      "No Frontend Zabbix, criar Host com nome 'MikroTik RB5009UG+S+IN', Interface tipo SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'MikroTik by SNMP' (ou 'Generic SNMP') disponível em share.zabbix.com.",
+      "Aguardar LLD descobrir interfaces SFP+/Ethernet; validar items em Latest data e ajustar triggers (link down, CPU, temperatura, PoE).",
+      "Opcional: enviar SNMP traps do MikroTik RB5009UG+S+IN para snmptrapd integrado com Zabbix (`/snmp set trap-target=<ZBX_IP> trap-version=3`)."
+    ],
+    "stepsEn": [
+      "Access the MikroTik RB5009UG+S+IN via WinBox/SSH and enable SNMP: `/snmp set enabled=yes` (prefer SNMPv3 via `/snmp community add` in authPriv).",
+      "Create SNMPv3 user: `/snmp community add name=zbx security=private authentication-protocol=SHA1 encryption-protocol=AES authentication-password=PASS encryption-password=PASS2`.",
+      "Restrict access via firewall: `/ip firewall filter add chain=input protocol=udp dst-port=161 src-address=<ZBX_IP> action=accept` and drop the rest.",
+      "In Zabbix Frontend, create Host 'MikroTik RB5009UG+S+IN', SNMP interface, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'MikroTik by SNMP' template (or 'Generic SNMP') from share.zabbix.com.",
+      "Wait for LLD to discover SFP+/Ethernet interfaces; validate items in Latest data and tune triggers (link down, CPU, temperature, PoE).",
+      "Optional: forward SNMP traps from MikroTik RB5009UG+S+IN to snmptrapd integrated with Zabbix (`/snmp set trap-target=<ZBX_IP> trap-version=3`)."
+    ]
+  },
+  {
+    "model": "Huawei CloudEngine S5735-L-V2",
+    "stepsPt": [
+      "Aceder ao Huawei CloudEngine S5735-L-V2 via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Criar grupo e utilizador SNMPv3: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restringir acesso por ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` e aplicar `snmp-agent acl 2010`.",
+      "No Frontend Zabbix, criar Host 'Huawei CloudEngine S5735-L-V2', Interface SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Huawei by SNMP' (CloudEngine) ou 'Generic SNMP' a partir de share.zabbix.com.",
+      "Aguardar LLD descobrir interfaces; validar items em Latest data e ajustar triggers (link down, CRC, broadcast storms, CPU, temperatura).",
+      "Opcional: enviar SNMP traps do Huawei CloudEngine S5735-L-V2 para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ],
+    "stepsEn": [
+      "Access the Huawei CloudEngine S5735-L-V2 via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Create SNMPv3 group and user: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restrict access with ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` then apply `snmp-agent acl 2010`.",
+      "In Zabbix Frontend, create Host 'Huawei CloudEngine S5735-L-V2', SNMP interface, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Huawei by SNMP' (CloudEngine) template or 'Generic SNMP' from share.zabbix.com.",
+      "Wait for LLD to discover interfaces; validate items in Latest data and tune triggers (link down, CRC, broadcast storms, CPU, temperature).",
+      "Optional: forward SNMP traps from Huawei CloudEngine S5735-L-V2 to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ]
+  },
+  {
+    "model": "Huawei CloudEngine 6820H",
+    "stepsPt": [
+      "Aceder ao Huawei CloudEngine 6820H via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Criar grupo e utilizador SNMPv3: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restringir acesso por ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` e aplicar `snmp-agent acl 2010`.",
+      "No Frontend Zabbix, criar Host 'Huawei CloudEngine 6820H', Interface SNMP, IP do equipamento e porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Huawei by SNMP' (CloudEngine 6820) ou 'Generic SNMP' a partir de share.zabbix.com.",
+      "Aguardar LLD descobrir interfaces 25/100GE; validar items em Latest data e ajustar triggers (link down, óptica, CPU, ventilação).",
+      "Opcional: enviar SNMP traps do Huawei CloudEngine 6820H para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ],
+    "stepsEn": [
+      "Access the Huawei CloudEngine 6820H via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Create SNMPv3 group and user: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restrict access with ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` then apply `snmp-agent acl 2010`.",
+      "In Zabbix Frontend, create Host 'Huawei CloudEngine 6820H', SNMP interface, device IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Huawei by SNMP' (CloudEngine 6820) template or 'Generic SNMP' from share.zabbix.com.",
+      "Wait for LLD to discover 25/100GE interfaces; validate items in Latest data and tune triggers (link down, optics, CPU, fans).",
+      "Optional: forward SNMP traps from Huawei CloudEngine 6820H to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ]
+  },
+  {
+    "model": "Huawei S6700-H Series",
+    "stepsPt": [
+      "Aceder a um switch da gama Huawei S6700-H via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Criar grupo e utilizador SNMPv3: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restringir acesso por ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` e aplicar `snmp-agent acl 2010`.",
+      "No Frontend Zabbix, criar Host por modelo da gama (ex.: 'Huawei S6720-30C-EI-24S-AC'), Interface SNMP, IP, porta 161.",
+      "Adicionar macros do host {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} com SecurityLevel=authPriv.",
+      "Aplicar template oficial 'Huawei by SNMP' a todos os modelos da gama S6700-H e versionar em Git.",
+      "Aguardar LLD descobrir interfaces 10/40GE; validar items em Latest data e ajustar triggers (link down, óptica, CPU, temperatura).",
+      "Opcional: enviar SNMP traps de cada equipamento Huawei S6700-H para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ],
+    "stepsEn": [
+      "Access a switch from the Huawei S6700-H range via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Create SNMPv3 group and user: `snmp-agent group v3 zbxgrp privacy` / `snmp-agent usm-user v3 zbx zbxgrp authentication-mode sha cipher PASS privacy-mode aes128 cipher PASS2`.",
+      "Restrict access with ACL: `acl number 2010` → `rule 5 permit source <ZBX_IP> 0` then apply `snmp-agent acl 2010`.",
+      "In Zabbix Frontend, create one Host per model in the range (e.g. 'Huawei S6720-30C-EI-24S-AC'), SNMP interface, IP, port 161.",
+      "Add host macros {$SNMP_USERNAME}=zbx, {$SNMP_AUTH_PASSPHRASE}, {$SNMP_PRIV_PASSPHRASE} with SecurityLevel=authPriv.",
+      "Apply the official 'Huawei by SNMP' template to every model in the S6700-H range and version it in Git.",
+      "Wait for LLD to discover 10/40GE interfaces; validate items in Latest data and tune triggers (link down, optics, CPU, temperature).",
+      "Optional: forward SNMP traps from each Huawei S6700-H device to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ]
   }
 ] as const;
