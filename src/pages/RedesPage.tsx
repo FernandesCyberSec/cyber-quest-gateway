@@ -60,8 +60,10 @@ export default function RedesPage() {
   const [winCmds, setWinCmds] = useState<Command[]>([]);
 
   useEffect(() => {
-    fetch("/commands/network-linux.json").then((r) => r.json()).then(setLinuxCmds);
-    fetch("/commands/network-windows.json").then((r) => r.json()).then(setWinCmds);
+    let alive = true;
+    fetch("/commands/network-linux.json").then((r) => r.json()).then((d) => alive && setLinuxCmds(d)).catch(() => {});
+    fetch("/commands/network-windows.json").then((r) => r.json()).then((d) => alive && setWinCmds(d)).catch(() => {});
+    return () => { alive = false; };
   }, []);
 
   return (
@@ -120,7 +122,7 @@ export default function RedesPage() {
                   commands={linuxCmds}
                   titlePt="Comandos de Rede — Linux"
                   titleEn="Network Commands — Linux"
-                  showCount={50}
+                  showCount={300}
                   pdfTitlePt="Comandos de Rede Linux — Guia Completo"
                   pdfTitleEn="Linux Network Commands — Complete Guide"
                 />
@@ -132,7 +134,7 @@ export default function RedesPage() {
                   commands={winCmds}
                   titlePt="Comandos de Rede — Windows"
                   titleEn="Network Commands — Windows"
-                  showCount={50}
+                  showCount={300}
                   pdfTitlePt="Comandos de Rede Windows — Guia Completo"
                   pdfTitleEn="Windows Network Commands — Complete Guide"
                 />
