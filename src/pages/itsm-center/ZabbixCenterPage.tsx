@@ -173,11 +173,38 @@ const EXAMPLES = [
 
 export default function ZabbixCenterPage() {
   const { t, pick, pickAny } = useLang();
-  const integCategories = useMemo(() => Array.from(new Set(ZABBIX_INTEGRATIONS.map(i => i.category))), []);
+  const integCategories = useMemo(() => Array.from(new Set(ZABBIX_INTEGRATIONS.map(i => i.category))).sort((a,b)=>a.localeCompare(b)), []);
   const sortedSwitches = useMemo(
     () => [...ZABBIX_SWITCHES].sort((a, b) => a.model.localeCompare(b.model, undefined, { sensitivity: "base" })),
     []
   );
+  const [integSearch, setIntegSearch] = useState("");
+  const [integCategory, setIntegCategory] = useState<string>("all");
+  const [integSystem, setIntegSystem] = useState<"all" | "linux" | "windows">("all");
+  const filteredIntegrations = useMemo(() => {
+    const q = integSearch.trim().toLowerCase();
+    return ZABBIX_INTEGRATIONS.filter(i => {
+      if (integCategory !== "all" && i.category !== integCategory) return false;
+      if (!q) return true;
+      return (
+        i.name.toLowerCase().includes(q) ||
+        i.category.toLowerCase().includes(q) ||
+        (i.descPt || "").toLowerCase().includes(q) ||
+        (i.descEn || "").toLowerCase().includes(q)
+      );
+    });
+  }, [integSearch, integCategory]);
+  const groupedIntegrations = useMemo(() => {
+    const map = new Map<string, typeof ZABBIX_INTEGRATIONS[number][]>();
+    for (const i of filteredIntegrations) {
+      const arr = map.get(i.category) ?? [];
+      arr.push(i);
+      map.set(i.category, arr);
+    }
+    return Array.from(map.entries())
+      .sort(([a],[b]) => a.localeCompare(b))
+      .map(([cat, items]) => [cat, [...items].sort((a,b)=>a.name.localeCompare(b.name))] as const);
+  }, [filteredIntegrations]);
   return (
     <ItsmShell>
       <header className="mb-6">
