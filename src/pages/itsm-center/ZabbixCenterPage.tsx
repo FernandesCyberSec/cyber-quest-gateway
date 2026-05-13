@@ -1,8 +1,10 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, ShieldAlert, BookOpen, Settings2, Code2, Plug, Network, Settings, HelpCircle } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ExternalLink, ShieldAlert, BookOpen, Settings2, Code2, Plug, Network, Settings, HelpCircle, Search } from "lucide-react";
 import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 import { ZABBIX_INTEGRATIONS, ZABBIX_SWITCHES } from "./zabbixIntegrations";
