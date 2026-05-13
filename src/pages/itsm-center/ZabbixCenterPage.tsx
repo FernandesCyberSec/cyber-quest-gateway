@@ -172,6 +172,10 @@ const EXAMPLES = [
 export default function ZabbixCenterPage() {
   const { t, pick, pickAny } = useLang();
   const integCategories = useMemo(() => Array.from(new Set(ZABBIX_INTEGRATIONS.map(i => i.category))), []);
+  const sortedSwitches = useMemo(
+    () => [...ZABBIX_SWITCHES].sort((a, b) => a.model.localeCompare(b.model, undefined, { sensitivity: "base" })),
+    []
+  );
   return (
     <ItsmShell>
       <header className="mb-6">
