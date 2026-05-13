@@ -59,7 +59,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \\
   const windowsSteps = pickAny<readonly string[]>(item.windowsPt, item.windowsEn);
 
   return (
-    <Dialog onOpenChange={(open) => { if (open) setTab("summary"); }}>
+    <Dialog onOpenChange={(open) => { if (open) setTab(defaultTab); }}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="max-w-3xl max-h-[88vh] overflow-y-auto">
         <DialogHeader>
