@@ -278,12 +278,12 @@ function ToolCard({ tool }: { tool: Tool }) {
 
 export default function SmartCitiesPage() {
   const { t, pick } = useLang();
-  const [tab, setTab] = useState<"all" | (typeof CATEGORIES)[number]["id"]>("all");
+  const [tab, setTab] = useState<(typeof CATEGORIES)[number]["id"]>(CATEGORIES[0].id);
   const [q, setQ] = useState("");
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return TOOLS.filter((t2) => (tab === "all" || t2.category === tab))
+    return TOOLS.filter((t2) => t2.category === tab)
       .filter((t2) => {
         if (!term) return true;
         return [t2.name, t2.ptWhat, t2.enWhat, ...t2.tags].join(" ").toLowerCase().includes(term);
