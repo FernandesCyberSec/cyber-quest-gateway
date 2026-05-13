@@ -122,17 +122,6 @@ Get-WinEvent -LogName Application -MaxEvents 50 |
               </p>
             </section>
             <section>
-              <h4 className="text-sm font-semibold text-foreground mb-1">{t("Próximos passos", "Next steps")}</h4>
-              <div className="grid sm:grid-cols-2 gap-2">
-                <Button variant="outline" size="sm" className="justify-start gap-1.5" onClick={() => setTab("linux")}>
-                  <ChevronRight className="h-3.5 w-3.5" />{t("Configurar em Linux", "Configure on Linux")}
-                </Button>
-                <Button variant="outline" size="sm" className="justify-start gap-1.5" onClick={() => setTab("windows")}>
-                  <ChevronRight className="h-3.5 w-3.5" />{t("Configurar em Windows", "Configure on Windows")}
-                </Button>
-              </div>
-            </section>
-            <section>
               <h4 className="text-sm font-semibold text-foreground mb-1">{t("Pré-requisitos", "Prerequisites")}</h4>
               <ul className="list-disc pl-5 text-xs text-foreground/85 space-y-0.5">
                 <li>{t(`Conta/credencial em ${item.name} com privilégio mínimo (apenas envio/escrita).`, `Account/credential in ${item.name} with least privilege (write/send only).`)}</li>
