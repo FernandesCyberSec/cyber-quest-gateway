@@ -60,7 +60,40 @@ export default function HomePage() {
 
       <ToolFinder />
 
-      {/* SOC Dashboard — full-width featured card ABOVE SecOps/GRC/OSINT */}
+      {/* Kordelio — moved ABOVE SOC Dashboard */}
+      <Link
+        to="/kordelio"
+        className="group relative block mb-4 overflow-hidden rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 via-card to-card p-5 md:p-6 card-hover"
+        style={{ minHeight: 100 }}
+        aria-label={t("Abrir IA Kordelio", "Open AI Kordelio", "Ouvrir IA Kordelio")}
+      >
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-accent/15 to-transparent" />
+        <div className="relative flex items-center gap-4">
+          <div className="rounded-lg bg-accent/15 p-3 ring-1 ring-accent/30 shrink-0">
+            <img src="/icons/kordelio-helmet-48.webp" alt="" width={24} height={24} className="h-6 w-6" loading="lazy" decoding="async" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-accent font-mono">
+                {t("Assistente IA", "AI Assistant", "Assistant IA")}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono">
+                <Activity className="h-2.5 w-2.5" /> ONLINE
+              </span>
+            </div>
+            <h2 className="text-lg md:text-xl font-bold text-foreground">Kordelio</h2>
+            <p className="text-sm text-muted-foreground">
+              {t(
+                "Assistente de IA especializado em cibersegurança — pergunta sobre EDR, OSINT, GRC e mais.",
+                "AI assistant specialized in cybersecurity — ask about EDR, OSINT, GRC and more.",
+              )}
+            </p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-accent group-hover:translate-x-1 transition-transform shrink-0" />
+        </div>
+      </Link>
+
+      {/* SOC Dashboard — full-width featured card */}
       <Link
         to="/soc"
         className="group relative block mb-4 overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-card to-card p-5 md:p-6 card-hover"
