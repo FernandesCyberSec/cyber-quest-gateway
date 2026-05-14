@@ -243,14 +243,35 @@ const xdrPlatforms: ToolDef[] = [
 ];
 
 
+const TOOL_CENTER_ROUTES: Record<string, string> = {
+  "Splunk": "/siem-center/splunk",
+  "Wazuh": "/siem-center/wazuh",
+  "IBM QRadar": "/siem-center/qradar",
+  "Elastic SIEM (ELK)": "/siem-center/elastic-siem",
+  "Elastic Security": "/siem-center/elastic-security",
+  "OSSEC": "/siem-center/ossec",
+  "OpenXDR": "/siem-center/openxdr",
+};
+
 function ToolCard({ tool, commandsData, t }: { tool: ToolDef; commandsData: Record<string, Command[]>; t: (pt: string, en: string) => string }) {
+  const centerHref = TOOL_CENTER_ROUTES[tool.name];
   return (
     <div className="rounded-lg border border-border bg-card p-5">
-      <div className="flex items-center justify-between mb-2">
+      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
         <h3 className="font-mono font-semibold text-cyber-blue text-lg">{tool.name}</h3>
-        {commandsData[tool.cmdFile] && (
-          <ConfigPdfButton data={{ toolName: tool.name, configSections: tool.configPt, commands: commandsData[tool.cmdFile] }} />
-        )}
+        <div className="flex items-center gap-2">
+          {centerHref && (
+            <a
+              href={centerHref}
+              className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md border border-primary/40 text-primary hover:bg-primary/10 transition-colors"
+            >
+              {t("Abrir Centro", "Open Center")} →
+            </a>
+          )}
+          {commandsData[tool.cmdFile] && (
+            <ConfigPdfButton data={{ toolName: tool.name, configSections: tool.configPt, commands: commandsData[tool.cmdFile] }} />
+          )}
+        </div>
       </div>
       <p className="text-sm text-muted-foreground mb-4">{t(tool.descPt, tool.descEn)}</p>
       <h4 className="font-mono text-xs text-primary font-semibold mb-2 uppercase tracking-wider">
