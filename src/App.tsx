@@ -97,6 +97,13 @@ const Iec62443ProcurementReportPage = lazy(() => import("./pages/reports/Iec6244
 const Iec62443RemoteAccessReportPage = lazy(() => import("./pages/reports/Iec62443RemoteAccessReportPage"));
 const ZabbixCenterPage = lazy(() => import("./pages/itsm-center/ZabbixCenterPage"));
 const GrafanaCenterPage = lazy(() => import("./pages/itsm-center/GrafanaCenterPage"));
+const SplunkCenterPage = lazy(() => import("./pages/itsm-center/SplunkCenterPage"));
+const WazuhCenterPage = lazy(() => import("./pages/itsm-center/WazuhCenterPage"));
+const QradarCenterPage = lazy(() => import("./pages/itsm-center/QradarCenterPage"));
+const ElasticSiemCenterPage = lazy(() => import("./pages/itsm-center/ElasticSiemCenterPage"));
+const ElasticSecurityCenterPage = lazy(() => import("./pages/itsm-center/ElasticSecurityCenterPage"));
+const OssecCenterPage = lazy(() => import("./pages/itsm-center/OssecCenterPage"));
+const OpenxdrCenterPage = lazy(() => import("./pages/itsm-center/OpenxdrCenterPage"));
 
 const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
 const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
@@ -507,6 +514,13 @@ const App = () => (
                   <Route path="/itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
                   <Route path="/itsm-center/zabbix" element={<ZabbixCenterPage />} />
                   <Route path="/itsm-center/grafana" element={<GrafanaCenterPage />} />
+                  <Route path="/siem-center/splunk" element={<SplunkCenterPage />} />
+                  <Route path="/siem-center/wazuh" element={<WazuhCenterPage />} />
+                  <Route path="/siem-center/qradar" element={<QradarCenterPage />} />
+                  <Route path="/siem-center/elastic-siem" element={<ElasticSiemCenterPage />} />
+                  <Route path="/siem-center/elastic-security" element={<ElasticSecurityCenterPage />} />
+                  <Route path="/siem-center/ossec" element={<OssecCenterPage />} />
+                  <Route path="/siem-center/openxdr" element={<OpenxdrCenterPage />} />
                   <Route path="/itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
                   <Route path="/itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="/reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
