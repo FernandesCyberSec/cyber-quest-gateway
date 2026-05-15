@@ -53,6 +53,10 @@ export interface ToolCenterPageProps {
   examples: readonly ToolExample[];
   integrations: readonly ZabbixIntegration[];
   switches: readonly ToolSwitch[];
+  /** Optional study deck for this SIEM (rendered in the "Estudo" tab). */
+  flashcards?: readonly Flashcard[];
+  /** Optional quiz questions for this SIEM (rendered in the "Estudo" tab). */
+  quizQuestions?: readonly QuizQuestion[];
 }
 
 /**
