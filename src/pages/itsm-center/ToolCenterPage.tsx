@@ -313,6 +313,34 @@ export function ToolCenterPage({ meta, rules, examples, integrations, switches, 
             <div className="text-sm text-muted-foreground mt-1 break-all">{meta.officialUrl}</div>
           </a>
         </TabsContent>
+
+        {(flashcards?.length || quizQuestions?.length) ? (
+          <TabsContent value="study" className="mt-4 space-y-4">
+            <div className="text-xs text-muted-foreground">
+              {t(
+                `Sessão de estudo dedicada a ${meta.name}: revê conceitos com flashcards e testa o que aprendeste com perguntas de escolha múltipla.`,
+                `Dedicated ${meta.name} study session: review concepts with flashcards and test yourself with multiple-choice questions.`,
+              )}
+            </div>
+            <div className="grid gap-4 lg:grid-cols-2">
+              {flashcards && flashcards.length > 0 && (
+                <FlashcardDeck
+                  cards={[...flashcards]}
+                  titlePt={`Flashcards · ${meta.name}`}
+                  titleEn={`Flashcards · ${meta.name}`}
+                />
+              )}
+              {quizQuestions && quizQuestions.length > 0 && (
+                <QuizCard
+                  questions={[...quizQuestions]}
+                  titlePt={`Quiz · ${meta.name}`}
+                  titleEn={`Quiz · ${meta.name}`}
+                  sessionSize={Math.min(quizQuestions.length, 10)}
+                />
+              )}
+            </div>
+          </TabsContent>
+        ) : null}
       </Tabs>
 
       <div className="mt-6 rounded-xl border border-warning/30 bg-warning/5 p-4 text-xs leading-relaxed flex gap-3">
