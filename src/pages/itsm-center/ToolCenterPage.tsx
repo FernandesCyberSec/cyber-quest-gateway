@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ExternalLink, ShieldAlert, Settings2, Code2, Plug, Network, Settings, HelpCircle, Search } from "lucide-react";
+import { ExternalLink, ShieldAlert, Settings2, Code2, Plug, Network, Settings, HelpCircle, Search, GraduationCap } from "lucide-react";
 import { ItsmShell } from "./ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 import {
@@ -14,6 +14,8 @@ import {
   type ZabbixIntegration,
 } from "./zabbixIntegrationFilters";
 import { IntegrationDetailDialog } from "./IntegrationDetailDialog";
+import { FlashcardDeck, type Flashcard } from "@/components/FlashcardDeck";
+import { QuizCard, type QuizQuestion } from "@/components/QuizCard";
 
 export type ToolMeta = {
   key: string;
