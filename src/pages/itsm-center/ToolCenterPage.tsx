@@ -65,7 +65,7 @@ export interface ToolCenterPageProps {
  * OpenXDR) so they share the exact same UX (Configuration rules · Examples ·
  * Integration with other tools · Switch configuration · Official site).
  */
-export function ToolCenterPage({ meta, rules, examples, integrations, switches }: ToolCenterPageProps) {
+export function ToolCenterPage({ meta, rules, examples, integrations, switches, flashcards, quizQuestions }: ToolCenterPageProps) {
   const { t, pick, pickAny } = useLang();
   const integCategories = useMemo(() => uniqueCategories(integrations), [integrations]);
   const sortedSwitches = useMemo(
