@@ -86,7 +86,11 @@ export function ToolCenterPage({ meta, rules, examples, integrations, switches, 
 
   return (
     <ItsmShell>
-      <header className="mb-6">
+      <header className="mb-6 relative">
+        <div className="absolute right-0 top-0 hidden md:flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-3 py-1 text-[11px] font-medium text-warning">
+          <ShieldAlert className="h-3.5 w-3.5" />
+          {t("Conteúdo educativo · Validar antes de produção", "Educational content · Validate before production")}
+        </div>
         <div className="text-[10px] uppercase tracking-[0.18em] font-mono mb-1" style={{ color: meta.color }}>
           SIEM · {meta.name}
         </div>
@@ -99,6 +103,10 @@ export function ToolCenterPage({ meta, rules, examples, integrations, switches, 
             "This tab is educational. It compiles best practices, typical configurations and examples to accelerate lab learning. It does not replace the vendor's official documentation.",
           )}
         </p>
+        <div className="md:hidden mt-2 inline-flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-3 py-1 text-[11px] font-medium text-warning">
+          <ShieldAlert className="h-3.5 w-3.5" />
+          {t("Conteúdo educativo · Validar antes de produção", "Educational content · Validate before production")}
+        </div>
       </header>
 
       <Tabs defaultValue="config" className="w-full">
