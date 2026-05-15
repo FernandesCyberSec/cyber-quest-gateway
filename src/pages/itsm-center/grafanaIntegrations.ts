@@ -8628,5 +8628,43 @@ export const GRAFANA_SWITCHES = [
       "Create a dedicated Folder (Network/Switches), apply RBAC permissions (Team Network: Edit; Team Dev: View) and version the dashboard in Git via Grafonnet.",
       "Define Alert rules under Alerting (link down ifOperStatus, CRC errors, CPU>80%, temperature) for the Huawei S6700-H Series and bind to a Contact point (Slack/Teams/PagerDuty)."
     ]
-  }
+  },
+  {
+    "model": "Huawei S6730",
+    "stepsPt": [
+      "No Huawei S6730, ativar SNMPv3 com utilizador read-only e ACL ao IP do snmp-exporter/Telegraf que alimenta o Prometheus/InfluxDB usado pelo Grafana.",
+      "Configurar exporter (snmp_exporter Prometheus ou Telegraf [[inputs.snmp]]) com módulo Huawei VRP a apontar para o Huawei S6730.",
+      "No Grafana, em Connections → Data sources, validar Prometheus/InfluxDB com métricas SNMP do Huawei S6730.",
+      "Importar dashboard oficial para o vendor do Huawei S6730 (ex.: grafana.com/grafana/dashboards SNMP/Cisco/Aruba/Juniper/MikroTik/Huawei) e selecionar o data source correto.",
+      "Criar Alert rule em Alerting (link down, ifInErrors, CPU/RAM) com Notification policy por equipa.",
+      "Opcional: enviar syslog do Huawei S6730 para Loki via promtail e cruzar com métricas no painel."
+    ],
+    "stepsEn": [
+      "On Huawei S6730, enable SNMPv3 with a read-only user and ACL pinned to the snmp-exporter/Telegraf IP feeding the Prometheus/InfluxDB used by Grafana.",
+      "Configure the exporter (Prometheus snmp_exporter or Telegraf [[inputs.snmp]]) with Huawei VRP module pointing at the Huawei S6730.",
+      "In Grafana, under Connections → Data sources, validate Prometheus/InfluxDB with SNMP metrics from the Huawei S6730.",
+      "Import the official dashboard for the Huawei S6730 vendor (e.g. grafana.com/grafana/dashboards SNMP/Cisco/Aruba/Juniper/MikroTik/Huawei) and pick the correct data source.",
+      "Create an Alert rule under Alerting (link down, ifInErrors, CPU/RAM) with a per-team Notification policy.",
+      "Optional: forward syslog from Huawei S6730 to Loki via promtail and correlate with metrics in the dashboard."
+    ]
+  },
+  {
+    "model": "Huawei S5735",
+    "stepsPt": [
+      "No Huawei S5735, ativar SNMPv3 com utilizador read-only e ACL ao IP do snmp-exporter/Telegraf que alimenta o Prometheus/InfluxDB usado pelo Grafana.",
+      "Configurar exporter (snmp_exporter Prometheus ou Telegraf [[inputs.snmp]]) com módulo Huawei VRP a apontar para o Huawei S5735.",
+      "No Grafana, em Connections → Data sources, validar Prometheus/InfluxDB com métricas SNMP do Huawei S5735.",
+      "Importar dashboard oficial para o vendor do Huawei S5735 (ex.: grafana.com/grafana/dashboards SNMP/Cisco/Aruba/Juniper/MikroTik/Huawei) e selecionar o data source correto.",
+      "Criar Alert rule em Alerting (link down, ifInErrors, CPU/RAM) com Notification policy por equipa.",
+      "Opcional: enviar syslog do Huawei S5735 para Loki via promtail e cruzar com métricas no painel."
+    ],
+    "stepsEn": [
+      "On Huawei S5735, enable SNMPv3 with a read-only user and ACL pinned to the snmp-exporter/Telegraf IP feeding the Prometheus/InfluxDB used by Grafana.",
+      "Configure the exporter (Prometheus snmp_exporter or Telegraf [[inputs.snmp]]) with Huawei VRP module pointing at the Huawei S5735.",
+      "In Grafana, under Connections → Data sources, validate Prometheus/InfluxDB with SNMP metrics from the Huawei S5735.",
+      "Import the official dashboard for the Huawei S5735 vendor (e.g. grafana.com/grafana/dashboards SNMP/Cisco/Aruba/Juniper/MikroTik/Huawei) and pick the correct data source.",
+      "Create an Alert rule under Alerting (link down, ifInErrors, CPU/RAM) with a per-team Notification policy.",
+      "Optional: forward syslog from Huawei S5735 to Loki via promtail and correlate with metrics in the dashboard."
+    ]
+  },
 ] as const;

@@ -8843,5 +8843,43 @@ export const ZABBIX_SWITCHES = [
       "Wait for LLD to discover 10/40GE interfaces; validate items in Latest data and tune triggers (link down, optics, CPU, temperature).",
       "Optional: forward SNMP traps from each Huawei S6700-H device to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
     ]
-  }
+  },
+  {
+    "model": "Huawei S6730",
+    "stepsPt": [
+      "Aceder ao Huawei S6730 via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Criar utilizador SNMPv3 com privilégio mínimo (read-only) e restringir por ACL ao IP do Zabbix Server/Proxy.",
+      "No Frontend Zabbix, criar Host 'Huawei S6730', Interface SNMP, IP do equipamento e porta 161.",
+      "Aplicar template oficial 'Huawei by SNMP' (S5735/S6730) ou 'Generic SNMP' a partir de share.zabbix.com.",
+      "Validar Items/Discovery em Latest data e ajustar Macros {$SNMP_COMMUNITY}/{$SNMP_USER}/{$SNMP_AUTH}/{$SNMP_PRIV}.",
+      "Opcional: enviar SNMP traps do Huawei S6730 para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ],
+    "stepsEn": [
+      "Access the Huawei S6730 via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Create a least-privilege (read-only) SNMPv3 user and restrict via ACL to the Zabbix Server/Proxy IP.",
+      "In Zabbix Frontend, create Host 'Huawei S6730', SNMP interface, device IP, port 161.",
+      "Apply the official 'Huawei by SNMP' template (S5735/S6730) or 'Generic SNMP' from share.zabbix.com.",
+      "Validate Items/Discovery in Latest data and tune Macros {$SNMP_COMMUNITY}/{$SNMP_USER}/{$SNMP_AUTH}/{$SNMP_PRIV}.",
+      "Optional: forward SNMP traps from Huawei S6730 to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ]
+  },
+  {
+    "model": "Huawei S5735",
+    "stepsPt": [
+      "Aceder ao Huawei S5735 via console/SSH e ativar SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Criar utilizador SNMPv3 com privilégio mínimo (read-only) e restringir por ACL ao IP do Zabbix Server/Proxy.",
+      "No Frontend Zabbix, criar Host 'Huawei S5735', Interface SNMP, IP do equipamento e porta 161.",
+      "Aplicar template oficial 'Huawei by SNMP' (S5735/S6730) ou 'Generic SNMP' a partir de share.zabbix.com.",
+      "Validar Items/Discovery em Latest data e ajustar Macros {$SNMP_COMMUNITY}/{$SNMP_USER}/{$SNMP_AUTH}/{$SNMP_PRIV}.",
+      "Opcional: enviar SNMP traps do Huawei S5735 para snmptrapd integrado com Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ],
+    "stepsEn": [
+      "Access the Huawei S5735 via console/SSH and enable SNMPv3: `snmp-agent` / `snmp-agent sys-info version v3`.",
+      "Create a least-privilege (read-only) SNMPv3 user and restrict via ACL to the Zabbix Server/Proxy IP.",
+      "In Zabbix Frontend, create Host 'Huawei S5735', SNMP interface, device IP, port 161.",
+      "Apply the official 'Huawei by SNMP' template (S5735/S6730) or 'Generic SNMP' from share.zabbix.com.",
+      "Validate Items/Discovery in Latest data and tune Macros {$SNMP_COMMUNITY}/{$SNMP_USER}/{$SNMP_AUTH}/{$SNMP_PRIV}.",
+      "Optional: forward SNMP traps from Huawei S5735 to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
+    ]
+  },
 ] as const;
