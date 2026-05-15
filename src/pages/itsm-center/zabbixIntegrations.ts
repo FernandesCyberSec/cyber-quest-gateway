@@ -8843,7 +8843,7 @@ export const ZABBIX_SWITCHES = [
       "Wait for LLD to discover 10/40GE interfaces; validate items in Latest data and tune triggers (link down, optics, CPU, temperature).",
       "Optional: forward SNMP traps from each Huawei S6700-H device to snmptrapd integrated with Zabbix (`snmp-agent target-host trap address udp-domain <ZBX_IP> params securityname zbx v3 privacy`)."
     ]
-  }
+  },
   {
     "model": "Huawei S6730",
     "stepsPt": [

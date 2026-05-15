@@ -8628,7 +8628,7 @@ export const GRAFANA_SWITCHES = [
       "Create a dedicated Folder (Network/Switches), apply RBAC permissions (Team Network: Edit; Team Dev: View) and version the dashboard in Git via Grafonnet.",
       "Define Alert rules under Alerting (link down ifOperStatus, CRC errors, CPU>80%, temperature) for the Huawei S6700-H Series and bind to a Contact point (Slack/Teams/PagerDuty)."
     ]
-  }
+  },
   {
     "model": "Huawei S6730",
     "stepsPt": [
