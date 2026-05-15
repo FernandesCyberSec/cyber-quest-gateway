@@ -116,6 +116,9 @@ export function ToolCenterPage({ meta, rules, examples, integrations, switches, 
           <TabsTrigger value="integrations"><Plug className="h-3.5 w-3.5 mr-1.5" />{t("Integração com outras ferramentas", "Integration with other tools")}</TabsTrigger>
           <TabsTrigger value="switches"><Network className="h-3.5 w-3.5 mr-1.5" />{t("Configuração com Switchs", "Switch configuration")}</TabsTrigger>
           <TabsTrigger value="link"><ExternalLink className="h-3.5 w-3.5 mr-1.5" />{t("Site oficial", "Official site")}</TabsTrigger>
+          {(flashcards?.length || quizQuestions?.length) ? (
+            <TabsTrigger value="study"><GraduationCap className="h-3.5 w-3.5 mr-1.5" />{t("Estudo", "Study")}</TabsTrigger>
+          ) : null}
         </TabsList>
 
         <TabsContent value="config" className="mt-4">
@@ -137,11 +140,40 @@ export function ToolCenterPage({ meta, rules, examples, integrations, switches, 
                       <DialogTitle>{i + 1}. {pick(r.pt, r.en)}</DialogTitle>
                       <DialogDescription>{pick(r.descPt, r.descEn)}</DialogDescription>
                     </DialogHeader>
-                    <section className="mt-3">
-                      <h4 className="text-sm font-semibold text-foreground mb-2">{t("Como aplicar — passo a passo", "How to apply — step by step")}</h4>
-                      <ol className="list-decimal pl-5 space-y-1 text-xs text-foreground/85">
-                        {pickAny<readonly string[]>(r.explain.stepsPt, r.explain.stepsEn).map((s, j) => <li key={j}>{s}</li>)}
-                      </ol>
+                    <section className="mt-3 space-y-2">
+                      <h4 className="text-sm font-semibold text-foreground">{t("Como aplicar — passo a passo", "How to apply — step by step")}</h4>
+                      {(() => {
+                        const steps = pickAny<readonly string[]>(r.explain.stepsPt, r.explain.stepsEn);
+                        const anchor = (j: number) => `rule-${i}-step-${j + 1}`;
+                        return (
+                          <>
+                            <nav className="flex flex-wrap gap-1.5" aria-label={t("Saltar para passo", "Jump to step")}>
+                              <span className="text-[11px] text-muted-foreground mr-1 self-center">{t("Saltar para:", "Jump to:")}</span>
+                              {steps.map((_, j) => (
+                                <a
+                                  key={j}
+                                  href={`#${anchor(j)}`}
+                                  className="inline-flex items-center justify-center h-6 min-w-[1.5rem] px-1.5 rounded-md border border-border/60 bg-background/60 text-[11px] font-medium text-foreground/80 hover:bg-primary/10 hover:text-primary hover:border-primary/40 transition-colors"
+                                >
+                                  {j + 1}
+                                </a>
+                              ))}
+                            </nav>
+                            <ol className="space-y-2">
+                              {steps.map((s, j) => (
+                                <li
+                                  key={j}
+                                  id={anchor(j)}
+                                  className="flex gap-2.5 rounded-md border border-border/40 bg-background/40 px-3 py-2 scroll-mt-16"
+                                >
+                                  <span className="shrink-0 w-6 h-6 rounded-full bg-primary/15 text-primary text-[11px] font-semibold flex items-center justify-center">{j + 1}</span>
+                                  <span className="text-xs text-foreground/85 leading-relaxed">{s}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          </>
+                        );
+                      })()}
                     </section>
                     <p className="mt-4 text-[11px] text-muted-foreground">{t("Conteúdo educativo. Validar em laboratório antes de aplicar em produção.", "Educational content. Validate in lab before applying in production.")}</p>
                   </DialogContent>
