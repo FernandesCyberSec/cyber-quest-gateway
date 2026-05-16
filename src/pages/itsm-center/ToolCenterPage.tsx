@@ -16,6 +16,8 @@ import {
 import { IntegrationDetailDialog } from "./IntegrationDetailDialog";
 import { FlashcardDeck, type Flashcard } from "@/components/FlashcardDeck";
 import { QuizCard, type QuizQuestion } from "@/components/QuizCard";
+import { ExplanationSteps } from "./components/ExplanationSteps";
+import { StudyProgress } from "./components/StudyProgress";
 
 export type ToolMeta = {
   key: string;
