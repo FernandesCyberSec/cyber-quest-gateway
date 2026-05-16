@@ -105,14 +105,20 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
   const handleSelect = useCallback((i: number) => {
     if (selected !== null) return;
     setSelected(i);
-    if (q && i === q.correctIndex) {
+    const correct = !!q && i === q.correctIndex;
+    if (correct) {
       setScore((s) => s + 1);
       // Notify global UI (e.g. KordelioWink) that the user got it right.
       try {
         window.dispatchEvent(new CustomEvent("kordelio:correct"));
       } catch { /* ignore */ }
     }
-  }, [selected, q]);
+    if (progressKey) {
+      try {
+        window.dispatchEvent(new CustomEvent("siem:quiz-answer", { detail: { toolKey: progressKey, correct } }));
+      } catch { /* ignore */ }
+    }
+  }, [selected, q, progressKey]);
 
   const next = () => {
     if (current + 1 >= questions.length) {
