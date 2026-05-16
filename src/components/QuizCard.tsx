@@ -17,6 +17,8 @@ interface QuizCardProps {
   titlePt: string;
   titleEn: string;
   sessionSize?: number;
+  /** Optional progress key — emits `siem:quiz-answer` events when set. */
+  progressKey?: string;
 }
 
 const quizDataCache = new Map<string, Promise<QuizQuestion[]>>();
