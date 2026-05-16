@@ -14,6 +14,8 @@ interface FlashcardDeckProps {
   jsonPath?: string;
   titlePt: string;
   titleEn: string;
+  /** Optional progress key — emits `siem:card-seen` events when set. */
+  progressKey?: string;
 }
 
 const flashcardDataCache = new Map<string, Promise<Flashcard[]>>();
