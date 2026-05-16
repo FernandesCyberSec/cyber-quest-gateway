@@ -296,12 +296,19 @@ export function ToolCenterPage({ meta, rules, examples, integrations, switches, 
                 `Dedicated ${meta.name} study session: review concepts with flashcards and test yourself with multiple-choice questions.`,
               )}
             </div>
+            <StudyProgress
+              toolKey={meta.key}
+              toolName={meta.name}
+              flashcardsTotal={flashcards?.length ?? 0}
+              quizTotal={quizQuestions?.length ?? 0}
+            />
             <div className="grid gap-4 lg:grid-cols-2">
               {flashcards && flashcards.length > 0 && (
                 <FlashcardDeck
                   cards={[...flashcards]}
                   titlePt={`Flashcards · ${meta.name}`}
                   titleEn={`Flashcards · ${meta.name}`}
+                  progressKey={meta.key}
                 />
               )}
               {quizQuestions && quizQuestions.length > 0 && (
@@ -310,6 +317,7 @@ export function ToolCenterPage({ meta, rules, examples, integrations, switches, 
                   titlePt={`Quiz · ${meta.name}`}
                   titleEn={`Quiz · ${meta.name}`}
                   sessionSize={Math.min(quizQuestions.length, 10)}
+                  progressKey={meta.key}
                 />
               )}
             </div>
