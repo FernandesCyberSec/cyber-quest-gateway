@@ -57,7 +57,7 @@ function validateQuestion(q: unknown): q is QuizQuestion {
   );
 }
 
-export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 40 }: QuizCardProps) {
+export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 40, progressKey }: QuizCardProps) {
   const { t, pick } = useLang();
   const [allQuestions, setAllQuestions] = useState<QuizQuestion[]>(inlineQuestions || []);
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);
