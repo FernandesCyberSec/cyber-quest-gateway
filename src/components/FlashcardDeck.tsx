@@ -85,7 +85,15 @@ export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn, pr
       </div>
       
       <button
-        onClick={() => setFlipped(!flipped)}
+        onClick={() => {
+          const next = !flipped;
+          setFlipped(next);
+          if (next && progressKey) {
+            try {
+              window.dispatchEvent(new CustomEvent("siem:card-seen", { detail: { toolKey: progressKey, index } }));
+            } catch { /* ignore */ }
+          }
+        }}
         className="w-full min-h-[180px] rounded-xl border border-border/40 bg-gradient-to-br from-muted/50 to-secondary/50 flex flex-col items-center justify-center p-6 cursor-pointer hover:border-accent/40 transition-all duration-300 group"
       >
         <p className="text-center text-foreground font-medium leading-relaxed">
