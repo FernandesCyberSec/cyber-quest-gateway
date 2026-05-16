@@ -37,7 +37,7 @@ function shuffleArray<T>(arr: T[]): T[] {
   return a;
 }
 
-export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn }: FlashcardDeckProps) {
+export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn, progressKey }: FlashcardDeckProps) {
   const { t, pick } = useLang();
   const [allCards, setAllCards] = useState<Flashcard[]>(propCards || []);
   const [cards, setCards] = useState<Flashcard[]>([]);
