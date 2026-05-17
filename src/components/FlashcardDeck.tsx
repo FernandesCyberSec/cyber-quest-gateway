@@ -41,11 +41,11 @@ function shuffleArray<T>(arr: T[]): T[] {
   return a;
 }
 
-export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn, progressKey }: FlashcardDeckProps) {
+export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn, progressKey, noShuffle, initialIndex }: FlashcardDeckProps) {
   const { t, pick } = useLang();
   const [allCards, setAllCards] = useState<Flashcard[]>(propCards || []);
   const [cards, setCards] = useState<Flashcard[]>([]);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(initialIndex ?? 0);
   const [flipped, setFlipped] = useState(false);
 
   useEffect(() => {
@@ -53,14 +53,14 @@ export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn, pr
       loadFlashcards(jsonPath)
         .then((data: Flashcard[]) => {
           setAllCards(data);
-          setCards(shuffleArray(data).slice(0, 20));
+          setCards(noShuffle ? data : shuffleArray(data).slice(0, 20));
         })
         .catch(() => {});
     } else if (propCards) {
       setAllCards(propCards);
-      setCards(propCards);
+      setCards(noShuffle ? [...propCards] : propCards);
     }
-  }, [jsonPath, propCards]);
+  }, [jsonPath, propCards, noShuffle]);
 
   const handleShuffle = () => {
     setCards(shuffleArray(allCards).slice(0, 20));
