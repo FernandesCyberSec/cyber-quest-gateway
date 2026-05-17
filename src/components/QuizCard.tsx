@@ -19,6 +19,10 @@ interface QuizCardProps {
   sessionSize?: number;
   /** Optional progress key — emits `siem:quiz-answer` events when set. */
   progressKey?: string;
+  /** When true, keep order (don't shuffle / don't slice). */
+  noShuffle?: boolean;
+  /** Initial question index (default 0). */
+  initialIndex?: number;
 }
 
 const quizDataCache = new Map<string, Promise<QuizQuestion[]>>();
@@ -57,12 +61,12 @@ function validateQuestion(q: unknown): q is QuizQuestion {
   );
 }
 
-export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 40, progressKey }: QuizCardProps) {
+export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleEn, sessionSize = 40, progressKey, noShuffle, initialIndex }: QuizCardProps) {
   const { t, pick } = useLang();
   const [allQuestions, setAllQuestions] = useState<QuizQuestion[]>(inlineQuestions || []);
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);
   const [loading, setLoading] = useState(false);
-  const [current, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(initialIndex ?? 0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -74,7 +78,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
         .then((data: unknown[]) => {
           const valid = data.filter(validateQuestion) as QuizQuestion[];
           setAllQuestions(valid);
-          setSessionQuestions(shuffleArray(valid).slice(0, sessionSize));
+          setSessionQuestions(noShuffle ? valid : shuffleArray(valid).slice(0, sessionSize));
           setLoading(false);
         })
         .catch(() => setLoading(false));
@@ -82,10 +86,10 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
       const valid = inlineQuestions.filter(validateQuestion);
       setAllQuestions(valid);
       setSessionQuestions(
-        valid.length > sessionSize ? shuffleArray(valid).slice(0, sessionSize) : valid
+        noShuffle ? valid : (valid.length > sessionSize ? shuffleArray(valid).slice(0, sessionSize) : valid)
       );
     }
-  }, [jsonPath, sessionSize]);
+  }, [jsonPath, sessionSize, noShuffle]);
 
   useEffect(() => {
     if (inlineQuestions && inlineQuestions.length > 0) {
@@ -93,7 +97,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
       setAllQuestions(valid);
       if (sessionQuestions.length === 0) {
         setSessionQuestions(
-          valid.length > sessionSize ? shuffleArray(valid).slice(0, sessionSize) : valid
+          noShuffle ? valid : (valid.length > sessionSize ? shuffleArray(valid).slice(0, sessionSize) : valid)
         );
       }
     }
@@ -115,7 +119,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
     }
     if (progressKey) {
       try {
-        window.dispatchEvent(new CustomEvent("siem:quiz-answer", { detail: { toolKey: progressKey, correct } }));
+        window.dispatchEvent(new CustomEvent("siem:quiz-answer", { detail: { toolKey: progressKey, correct, questionKey: q?.questionPt } }));
       } catch { /* ignore */ }
     }
   }, [selected, q, progressKey]);

@@ -14,10 +14,10 @@ import {
   type ZabbixIntegration,
 } from "./zabbixIntegrationFilters";
 import { IntegrationDetailDialog } from "./IntegrationDetailDialog";
-import { FlashcardDeck, type Flashcard } from "@/components/FlashcardDeck";
-import { QuizCard, type QuizQuestion } from "@/components/QuizCard";
+import { type Flashcard } from "@/components/FlashcardDeck";
+import { type QuizQuestion } from "@/components/QuizCard";
 import { ExplanationSteps } from "./components/ExplanationSteps";
-import { StudyProgress } from "./components/StudyProgress";
+import { StudyController } from "./components/StudyController";
 
 export type ToolMeta = {
   key: string;
@@ -296,31 +296,12 @@ export function ToolCenterPage({ meta, rules, examples, integrations, switches, 
                 `Dedicated ${meta.name} study session: review concepts with flashcards and test yourself with multiple-choice questions.`,
               )}
             </div>
-            <StudyProgress
+            <StudyController
               toolKey={meta.key}
               toolName={meta.name}
-              flashcardsTotal={flashcards?.length ?? 0}
-              quizTotal={quizQuestions?.length ?? 0}
+              flashcards={flashcards ?? []}
+              quizQuestions={quizQuestions ?? []}
             />
-            <div className="grid gap-4 lg:grid-cols-2">
-              {flashcards && flashcards.length > 0 && (
-                <FlashcardDeck
-                  cards={[...flashcards]}
-                  titlePt={`Flashcards · ${meta.name}`}
-                  titleEn={`Flashcards · ${meta.name}`}
-                  progressKey={meta.key}
-                />
-              )}
-              {quizQuestions && quizQuestions.length > 0 && (
-                <QuizCard
-                  questions={[...quizQuestions]}
-                  titlePt={`Quiz · ${meta.name}`}
-                  titleEn={`Quiz · ${meta.name}`}
-                  sessionSize={Math.min(quizQuestions.length, 10)}
-                  progressKey={meta.key}
-                />
-              )}
-            </div>
           </TabsContent>
         ) : null}
       </Tabs>

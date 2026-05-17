@@ -80,6 +80,27 @@ export type Database = {
         }
         Relationships: []
       }
+      study_progress: {
+        Row: {
+          state: Json
+          tool_key: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          state?: Json
+          tool_key: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          state?: Json
+          tool_key?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       tool_explanations: {
         Row: {
           created_at: string
