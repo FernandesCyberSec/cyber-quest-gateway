@@ -119,7 +119,7 @@ export function QuizCard({ questions: inlineQuestions, jsonPath, titlePt, titleE
     }
     if (progressKey) {
       try {
-        window.dispatchEvent(new CustomEvent("siem:quiz-answer", { detail: { toolKey: progressKey, correct } }));
+        window.dispatchEvent(new CustomEvent("siem:quiz-answer", { detail: { toolKey: progressKey, correct, questionKey: q?.questionPt } }));
       } catch { /* ignore */ }
     }
   }, [selected, q, progressKey]);
