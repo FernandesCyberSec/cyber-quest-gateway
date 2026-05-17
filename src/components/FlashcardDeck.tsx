@@ -94,7 +94,7 @@ export function FlashcardDeck({ cards: propCards, jsonPath, titlePt, titleEn, pr
           setFlipped(next);
           if (next && progressKey) {
             try {
-              window.dispatchEvent(new CustomEvent("siem:card-seen", { detail: { toolKey: progressKey, index } }));
+              window.dispatchEvent(new CustomEvent("siem:card-seen", { detail: { toolKey: progressKey, index, cardKey: card.frontPt } }));
             } catch { /* ignore */ }
           }
         }}
