@@ -14,10 +14,10 @@ import {
   type ZabbixIntegration,
 } from "./zabbixIntegrationFilters";
 import { IntegrationDetailDialog } from "./IntegrationDetailDialog";
-import { FlashcardDeck, type Flashcard } from "@/components/FlashcardDeck";
-import { QuizCard, type QuizQuestion } from "@/components/QuizCard";
+import { type Flashcard } from "@/components/FlashcardDeck";
+import { type QuizQuestion } from "@/components/QuizCard";
 import { ExplanationSteps } from "./components/ExplanationSteps";
-import { StudyProgress } from "./components/StudyProgress";
+import { StudyController } from "./components/StudyController";
 
 export type ToolMeta = {
   key: string;
