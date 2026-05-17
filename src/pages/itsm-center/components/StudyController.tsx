@@ -148,9 +148,9 @@ export function StudyController({ toolKey, toolName, flashcards, quizQuestions }
     if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
     saveTimerRef.current = window.setTimeout(async () => {
       setSyncStatus("syncing");
-      const { error } = await supabase
-        .from("study_progress" as never)
-        .upsert({ user_id: user.id, tool_key: toolKey, state: state as unknown as object } as never, { onConflict: "user_id,tool_key" } as never);
+      const { error } = await (supabase as any)
+        .from("study_progress")
+        .upsert({ user_id: user.id, tool_key: toolKey, state }, { onConflict: "user_id,tool_key" });
       setSyncStatus(error ? "offline" : "synced");
     }, 800);
     return () => { if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current); };
