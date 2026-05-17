@@ -19,6 +19,10 @@ interface QuizCardProps {
   sessionSize?: number;
   /** Optional progress key — emits `siem:quiz-answer` events when set. */
   progressKey?: string;
+  /** When true, keep order (don't shuffle / don't slice). */
+  noShuffle?: boolean;
+  /** Initial question index (default 0). */
+  initialIndex?: number;
 }
 
 const quizDataCache = new Map<string, Promise<QuizQuestion[]>>();
