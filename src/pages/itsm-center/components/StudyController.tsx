@@ -212,7 +212,7 @@ export function StudyController({ toolKey, toolName, flashcards, quizQuestions }
     setState(next);
     saveLocal(toolKey, next);
     if (user) {
-      await supabase.from("study_progress" as never).delete().eq("user_id", user.id).eq("tool_key", toolKey);
+      await (supabase as any).from("study_progress").delete().eq("user_id", user.id).eq("tool_key", toolKey);
     }
     setDeckEpoch(e => e + 1); setQuizEpoch(e => e + 1);
   }, [toolKey, user]);
