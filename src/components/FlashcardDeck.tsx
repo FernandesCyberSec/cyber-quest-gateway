@@ -16,6 +16,10 @@ interface FlashcardDeckProps {
   titleEn: string;
   /** Optional progress key — emits `siem:card-seen` events when set. */
   progressKey?: string;
+  /** When true, keep card order; do not shuffle on mount. */
+  noShuffle?: boolean;
+  /** Initial card index (default 0). */
+  initialIndex?: number;
 }
 
 const flashcardDataCache = new Map<string, Promise<Flashcard[]>>();
