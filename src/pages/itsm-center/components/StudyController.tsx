@@ -120,8 +120,8 @@ export function StudyController({ toolKey, toolName, flashcards, quizQuestions }
     let cancelled = false;
     (async () => {
       setSyncStatus("syncing");
-      const { data, error } = await supabase
-        .from("study_progress" as never)
+      const { data, error } = await (supabase as any)
+        .from("study_progress")
         .select("state, updated_at")
         .eq("user_id", user.id)
         .eq("tool_key", toolKey)
