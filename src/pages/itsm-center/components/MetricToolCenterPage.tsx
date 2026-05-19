@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  ArrowLeft, BookOpen, Calculator, Code2, FileText, HelpCircle, Info,
+  ArrowLeft, BookOpen, Calculator as CalculatorIcon, Code2, FileText, HelpCircle, Info,
   Plug, ScrollText, ShieldAlert, Terminal, Wrench,
 } from "lucide-react";
 import { ItsmShell } from "../ItsmLayout";
