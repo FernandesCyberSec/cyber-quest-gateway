@@ -75,6 +75,21 @@ export function subscribeToolExplanations(cb: () => void): () => void {
 }
 
 /**
+ * Merge additional explanations into the runtime catalogue at module-load time.
+ * Used by Metric tool centres to register their own keys without touching
+ * the bundled JSON. Idempotent — calling twice with the same key is harmless.
+ */
+export function addToolExplanations(extra: ToolExplanationCatalog): void {
+  let mutated = false;
+  for (const [key, val] of Object.entries(extra)) {
+    if (runtimeCatalog[key]) continue;
+    runtimeCatalog[key] = val;
+    mutated = true;
+  }
+  if (mutated) listeners.forEach((cb) => cb());
+}
+
+/**
  * Fetch the latest catalogue from `/tool-explanations.json` with a cache-busting
  * query string. Falls back silently to the existing runtime catalogue on error.
  *

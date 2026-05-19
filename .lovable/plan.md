@@ -1,76 +1,87 @@
-# Plano de implementação
+# Plano — Esquema completo Zabbix/Grafana nas 20 ferramentas SLA/KPI
 
-Vou entregar este pedido em 6 blocos. Tudo é frontend + ficheiros JSON estáticos (sem alterações de schema na base de dados). Os relatórios usarão a infraestrutura existente em `src/pages/reports/SimpleReportPage.tsx` (PDF + CSV já suportados pelo padrão atual).
+## Estado atual
+- `ItsmSlaToolsPage.tsx` (12 ferramentas, lista única com `<Tabs>` simples).
+- `ItsmKpiToolsPage.tsx` (vai ser auditado e fixado em 10).
+- Zabbix/Grafana já têm: separadores **Resumo · Linux · Windows · Setup · Regras · Templates · Integrações · Switches**, flashcards/quizzes, disclaimer, `ToolExplainer`, `IntegrationDetailDialog`.
 
-## Bloco 1 — Playbook de Evidências por SLA (Cyber)
-Nova aba **"Playbook & Evidências"** dentro de `ItsmSlaToolsPage.tsx`:
-- Checklist por SLA: NIS2 (24h/72h/1mês), IR por severidade (P1–P4 NIST 800-61), CVSS Remediation (Critical/High/Med/Low) e Patching (CIS-7).
-- Cada item tem: evidência exigida, formato aceite (log, ticket, e-mail, screenshot), responsável e referência normativa.
-- Botão "Marcar como recolhido" com persistência em `localStorage` + barra de progresso para auditorias.
+## Estratégia
+Como uma calculadora de SLA/KPI não tem "instalação Linux" nem "switches de rede", vou criar um **shell genérico `MetricToolCenterPage`** que reproduz fielmente o layout do Zabbix mas adapta os separadores ao contexto de uma ferramenta de SLA/KPI:
 
-## Bloco 2 — Matriz de Severidade Configurável
-Nova aba **"Severity Matrix"**:
-- Inputs: CVSS score (0–10), tipo de incidente (phishing, ransomware, DDoS, data breach, OT/ICS, insider), cobertura ATT&CK (técnicas detetadas/total).
-- Lógica de scoring combinada → sugere automaticamente: severidade final, SLA de resposta, SLA de resolução e KPIs aplicáveis (MTTD/MTTR/MTTC alvo).
-- Configuração editável (pesos) guardada em `localStorage`.
+| Separador Zabbix/Grafana | Adaptação para SLA/KPI |
+|---|---|
+| Resumo | **Resumo** (descrição, normas, quando usar) |
+| Linux | **Exemplo Linux** (CLI, scripts bash/awk para calcular a métrica em sistemas Linux) |
+| Windows | **Exemplo Windows** (PowerShell para calcular a métrica) |
+| Setup | **Setup** (pré-requisitos: dados, fontes, fórmulas) |
+| Regras | **Regras & Boas práticas** (≥30 regras pedagógicas, igual ao formato Zabbix) |
+| Templates | **Modelo de Relatório** (form web editável + export PDF + CSV via `SimpleReportPage`) |
+| Integrações | **Integrações** (como alimentar a métrica a partir de Zabbix/Grafana/Splunk/QRadar/Wazuh) |
+| Switches | **Calculadora ao vivo** (o widget interativo atual já existente — IR matrix, CVSS→prazo, etc.) |
 
-## Bloco 3 — Exportação Relatório SLA SOC (PDF + CSV)
-- Criar `src/pages/reports/SocSlaReportPage.tsx` baseado em `ItsmSlaReportPage.tsx`.
-- Inclui: organização, período, métricas calculadas (MTTD/MTTR/MTTC/FPR/Patch%), tabela de incidentes, bloco "Evidências anexas" (lista de artefactos), conformidade NIS2.
-- O `SimpleReportPage` já gera PDF; adiciono botão **Exportar CSV** que serializa todos os campos + tabelas.
-- Registar rota `/reports/soc-sla` em `App.tsx` e em `reportDrafts.ts`.
+Cada separador terá:
+- `ToolExplainer` no topo direito ("Sobre esta ferramenta")
+- Disclaimer no canto superior direito
+- Conteúdo PT/EN paralelo
+- Numbered explanation steps com scroll-spy (componente `ExplanationSteps` já existente)
 
-## Bloco 4 — Dashboard de KPIs com Gráficos
-Nova página `src/pages/itsm-center/SocKpiDashboardPage.tsx` (Recharts já está no projeto):
-- Linha temporal MTTD/MTTR (últimos 30 dias, dados editáveis).
-- Barra de volume de incidentes por severidade.
-- Gauge/donut de conformidade NIS2 (%).
-- Barra de patching compliance por criticidade.
-- Resumo automático **diário** e **semanal** (texto gerado a partir dos dados) para SOC e IR, com botão copiar.
-- Rota `/itsm-center/soc-dashboard` + entrada na sidebar ITSM e card no índice.
+## Inventário final
+**SLA (10):** IR por severidade, NIS2 24h/72h/1m, CVSS→prazo, Triagem SOC, Phishing takedown, Patch SLA, MTTD/MTTC/MTTR, RTO/RPO, CTI freshness, Severity Matrix. (Removo os 2 a mais do atual: Report generator e Playbook ficam dentro de "Modelo de Relatório".)
 
-## Bloco 5 — Completar 10 Ferramentas SLA Cyber
-Auditar `ItsmSlaToolsPage.tsx` e garantir que estas 10 abas existem:
-1. NIS2 Deadlines (24h/72h/1m)
-2. IR Severity SLA (P1–P4)
-3. CVSS Remediation SLA
-4. Patching Compliance (CIS-7)
-5. Phishing Takedown Tracker
-6. RTO/RPO Ransomware
-7. **MTTD / MTTC / MTTR** (calculadora unificada)
-8. **Threat Intel Freshness** (idade de feeds, IoCs, regras)
-9. Playbook & Evidências (Bloco 1)
-10. Severity Matrix (Bloco 2)
+**KPI (10):** Disponibilidade, MTBF, MTTR ops, Taxa de incidentes, % SLA cumprido, Backlog de tickets, FCR (First Call Resolution), CSAT, Custo por incidente, Aderência a runbook. (A auditar contra o ficheiro existente.)
 
-## Bloco 6 — IEC 62443 Center (modelo ISO 27001)
-Estrutura espelhada em `Iso27001CenterPage.tsx`:
+## Ficheiros a criar/alterar
 
-### Conteúdo
-- `public/legislation-summaries/iec62443.json` — resumo PT/EN da norma (partes 1-1, 2-1, 3-2, 3-3, 4-1, 4-2; conceitos: zonas/conduits, SL-T/SL-A/SL-C, FRs, CRs).
-- `public/flashcard-data/iec62443.json` — ~30 flashcards bilingues.
-- `public/quiz-data/iec62443.json` — ~30 perguntas bilingues.
+### Novos componentes partilhados
+1. `src/pages/itsm-center/components/MetricToolCenterPage.tsx` — shell genérico (~400 linhas) com os 8 separadores acima, igual à estrutura visual do `ZabbixCenterPage`.
+2. `src/pages/itsm-center/components/MetricReportTemplate.tsx` — form editável bilingue com export PDF/CSV (reutiliza `renderReportPdf` e `csvExport`).
+3. `src/pages/itsm-center/components/MetricLinuxExample.tsx` e `MetricWindowsExample.tsx` — blocos de código bash/PowerShell com sintaxe destacada.
 
-### Páginas
-- `src/pages/grc-center/Iec62443CenterPage.tsx` — hub com tabs: Visão Geral, Zonas & Conduits, Security Levels, FRs/CRs, Ciclo de Vida, Aplicação Smart Cities/OT.
-- `src/pages/grc-center/Iec62443AuditKitPage.tsx` — checklists para auditoria OT (estilo `Iso27001AuditKitPage`).
+### Dados por ferramenta
+Para cada uma das 20 ferramentas:
+- `src/pages/itsm-center/data/sla/<id>.ts` ou `data/kpi/<id>.ts` contendo:
+  ```ts
+  export const meta = {
+    key, titlePt, titleEn, normsPt, normsEn,
+    summaryPt, summaryEn,
+    linuxExample: { steps: [...], code: "..." },
+    windowsExample: { steps: [...], code: "..." },
+    setup: { prereqsPt, prereqsEn, fields: [...] },
+    rules: [{pt, en, descPt, descEn}, ...],   // ≥30
+    integrations: [...],                       // como Zabbix integrations
+    reportTemplate: { fields: [...], tables: [...], pdfSections: [...] },
+    flashcards: [...],
+    quizQuestions: [...],
+    toolExplanation: { whatPt/En, preventsPt/En, howToPt/En },
+  };
+  ```
 
-### Relatórios (3 novos)
-- `src/pages/reports/Iec62443RiskAssessmentReportPage.tsx` (Part 3-2 — ZCR).
-- `src/pages/reports/Iec62443SystemSecurityReportPage.tsx` (Part 3-3 — SR/RE por SL).
-- `src/pages/reports/Iec62443ComponentRequirementsReportPage.tsx` (Part 4-2 — CR).
+### Páginas wrapper
+- `src/pages/itsm-center/sla/<id>CenterPage.tsx` × 10
+- `src/pages/itsm-center/kpi/<id>CenterPage.tsx` × 10
+- Cada uma é um shim de 5 linhas: `<MetricToolCenterPage meta={meta} CalculatorTab={ExistingWidget} />`.
 
-### Integrações
-- Adicionar entrada em `LegislacaoPage.tsx` (resumo + dialog).
-- Adicionar a `Iec62443CenterPage` no `GrcLayout.tsx` sidebar e no `GrcCenterIndex.tsx`.
-- Registar todas as rotas em `App.tsx` (lazy).
-- Acrescentar drafts em `reportDrafts.ts`.
-- Adicionar quizzes/flashcards à `CursosPage.tsx` se aplicável.
+### Routing & navegação
+- `src/App.tsx`: adicionar 20 rotas (`/itsm-center/sla/<id>` e `/itsm-center/kpi/<id>`).
+- `ItsmSlaToolsPage.tsx` e `ItsmKpiToolsPage.tsx`: transformar em **índice** estilo `ItsmCenterIndex`, com cards que linkam para cada centro (já não é só `<Tabs>`).
 
-## Notas técnicas
-- Tudo usa tokens semânticos do design system existente (cyan accent ITSM, accent verde GRC).
-- Persistência via `localStorage` (sem migrações de DB).
-- CSV export: helper utilitário `src/shared/lib/csvExport.ts` reutilizável.
-- I18N: usar `useLang()` / `pick(pt, en)` em todos os textos novos.
-- Sem alterações em ficheiros auto-gerados (`supabase/client.ts`, `types.ts`, `.env`).
+### Disclaimer
+- Reutilizar `DisclaimerGate` existente; aplicar no `MetricToolCenterPage`.
 
-Confirmas que avanço com este plano completo?
+## Volume estimado
+- ~3 componentes shell novos (~800 linhas)
+- 20 ficheiros de dados (~250 linhas cada = 5000 linhas, mas grande parte é texto)
+- 20 wrappers de 5 linhas
+- 1 edição em `App.tsx`
+- 2 edições em índices
+
+Total: ~25-30 ficheiros novos, ~6000 linhas (a maioria conteúdo PT/EN de regras e exemplos).
+
+## Confirmação antes de prosseguir
+Dada a dimensão (e o facto de muito conteúdo ter de ser inventado pedagogicamente, tipo "Active Agent SNMPv3" para uma calculadora de RTO), **proponho fazer em 2 fases**:
+
+**Fase 1 (este turno):** Construo o shell `MetricToolCenterPage` + a primeira ferramenta SLA completa (IR por severidade) como referência. Validas o resultado visual.
+
+**Fase 2 (turnos seguintes):** Replico para as restantes 19 ferramentas em lotes de 4-5 por turno.
+
+Avanço com a Fase 1?

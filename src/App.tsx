@@ -180,6 +180,7 @@ const ItsmStudyPage = lazy(() => import("./pages/itsm-center/ItsmStudyPage"));
 const ItsmSlaToolsPage = lazy(() => import("./pages/itsm-center/ItsmSlaToolsPage"));
 const ItsmKpiToolsPage = lazy(() => import("./pages/itsm-center/ItsmKpiToolsPage"));
 const SocKpiDashboardPage = lazy(() => import("./pages/itsm-center/SocKpiDashboardPage"));
+const IrSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/IrSlaCenterPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
@@ -512,6 +513,7 @@ const App = () => (
                   <Route path="/itsm-center/flashcards" element={<ItsmStudyPage />} />
                   <Route path="/itsm-center/sla-tools" element={<ItsmSlaToolsPage />} />
                   <Route path="/itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
+                  <Route path="/itsm-center/sla/ir" element={<IrSlaCenterPage />} />
                   <Route path="/itsm-center/zabbix" element={<ZabbixCenterPage />} />
                   <Route path="/itsm-center/grafana" element={<GrafanaCenterPage />} />
                   <Route path="/siem-center/splunk" element={<SplunkCenterPage />} />
