@@ -54,7 +54,7 @@ export function MetricReportTemplate({ spec, accent }: { spec: ReportTemplateSpe
   const { t, pick } = useLang();
   const [data, setData] = useState<Data>(() => buildEmpty(spec));
 
-  const set = (patch: Partial<Data>) => setData((d) => ({ ...d, ...patch }));
+  const set = (patch: Partial<Data>) => setData((d) => ({ ...d, ...patch } as Data));
 
   const hasContent = useMemo(
     () => Object.values(data).some((v) => (Array.isArray(v) ? v.length > 0 : (v as string).trim().length > 0)),
