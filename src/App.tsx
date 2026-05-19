@@ -513,6 +513,7 @@ const App = () => (
                   <Route path="/itsm-center/flashcards" element={<ItsmStudyPage />} />
                   <Route path="/itsm-center/sla-tools" element={<ItsmSlaToolsPage />} />
                   <Route path="/itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
+                  <Route path="/itsm-center/sla/ir" element={<IrSlaCenterPage />} />
                   <Route path="/itsm-center/zabbix" element={<ZabbixCenterPage />} />
                   <Route path="/itsm-center/grafana" element={<GrafanaCenterPage />} />
                   <Route path="/siem-center/splunk" element={<SplunkCenterPage />} />
