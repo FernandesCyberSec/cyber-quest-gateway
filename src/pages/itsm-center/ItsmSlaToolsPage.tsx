@@ -523,6 +523,9 @@ export default function ItsmSlaToolsPage() {
             "10 utilities aligned with SOC, IR, Vuln Mgmt and NIS2 — 24h/72h/1m notification windows, IR by severity, CVSS→deadline, MTTD/MTTC/MTTR, ransomware RTO/RPO and phishing takedown.",
           )}
         </p>
+        <a href="/itsm-center/sla/ir" className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors">
+          {t("Abrir centro completo: IR SLA por severidade →", "Open full centre: IR SLA by severity →")}
+        </a>
       </header>
 
       <Tabs value={tool} onValueChange={setTool} className="w-full">
