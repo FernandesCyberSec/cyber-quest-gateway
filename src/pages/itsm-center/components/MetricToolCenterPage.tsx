@@ -119,7 +119,7 @@ export default function MetricToolCenterPage({ meta, Calculator, backHref }: Pro
       <Tabs value={tab} onValueChange={setTab} className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="summary"><BookOpen className="h-3.5 w-3.5 mr-1.5" />{t("Resumo", "Summary")}</TabsTrigger>
-          <TabsTrigger value="calc"><Calculator className="h-3.5 w-3.5 mr-1.5" />{t("Calculadora", "Calculator")}</TabsTrigger>
+          <TabsTrigger value="calc"><CalculatorIcon className="h-3.5 w-3.5 mr-1.5" />{t("Calculadora", "Calculator")}</TabsTrigger>
           <TabsTrigger value="setup"><Wrench className="h-3.5 w-3.5 mr-1.5" />{t("Setup", "Setup")}</TabsTrigger>
           <TabsTrigger value="rules"><ScrollText className="h-3.5 w-3.5 mr-1.5" />{t("Regras & boas práticas", "Rules & best practices")}</TabsTrigger>
           <TabsTrigger value="linux"><Terminal className="h-3.5 w-3.5 mr-1.5" />Linux</TabsTrigger>
