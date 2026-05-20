@@ -384,32 +384,32 @@ export default function KordelioPage() {
   const suggestions = pickAny(currentCategory.questionsPt, currentCategory.questionsEn);
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col" style={{ height: "calc(100vh - 8rem)" }}>
+    <div className="max-w-4xl mx-auto flex flex-col px-1 sm:px-0" style={{ height: "calc(100dvh - 6rem)" }}>
       {/* Hero header */}
-      <header className="relative mb-4 overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/15 via-card/70 to-violet-500/15 backdrop-blur p-5 shadow-[0_0_40px_-10px_hsl(var(--primary)/0.3)]">
+      <header className="relative mb-3 sm:mb-4 overflow-hidden rounded-xl sm:rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/15 via-card/70 to-violet-500/15 backdrop-blur p-3 sm:p-5 shadow-[0_0_40px_-10px_hsl(var(--primary)/0.3)]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.2),transparent_60%)] pointer-events-none" aria-hidden="true" />
         <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-violet-500/10 blur-3xl pointer-events-none" aria-hidden="true" />
-        <div className="relative flex items-start justify-between gap-4 flex-wrap">
-          <div className="flex items-center gap-6">
-            <div className="relative h-[7.8rem] w-[7.8rem] rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 ring-2 ring-primary/40 flex items-center justify-center overflow-visible shrink-0 shadow-[0_0_25px_-5px_hsl(var(--primary)/0.5)]">
+        <div className="relative flex items-start justify-between gap-3 sm:gap-4 flex-wrap">
+          <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+            <div className="relative h-14 w-14 sm:h-[7.8rem] sm:w-[7.8rem] rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 ring-2 ring-primary/40 flex items-center justify-center overflow-visible shrink-0 shadow-[0_0_25px_-5px_hsl(var(--primary)/0.5)]">
               <img
                 src="/icons/kordelio-helmet-96.webp"
                 alt={t("Capacete do Kordelio com chapéu de estudante", "Kordelio helmet with student cap")}
-                className="h-[6.85rem] w-[6.85rem] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
+                className="h-12 w-12 sm:h-[6.85rem] sm:w-[6.85rem] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
                 width={110}
                 height={110}
                 loading="eager"
               />
-              <span className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-emerald-500 ring-2 ring-background" aria-label={t("Disponível", "Online")} title={t("Disponível", "Online")} />
+              <span className="absolute -bottom-1 -right-1 h-3 w-3 sm:h-4 sm:w-4 rounded-full bg-emerald-500 ring-2 ring-background" aria-label={t("Disponível", "Online")} title={t("Disponível", "Online")} />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-4xl font-bold text-foreground tracking-tight">Kordelio</h1>
-                <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[12px] font-mono uppercase tracking-wider text-primary">
-                  <Sparkles className="h-3.5 w-3.5" /> AI · 5.2
+                <h1 className="text-2xl sm:text-4xl font-bold text-foreground tracking-tight">Kordelio</h1>
+                <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[10px] sm:text-[12px] font-mono uppercase tracking-wider text-primary">
+                  <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> AI · 5.2
                 </span>
               </div>
-              <p className="text-lg text-muted-foreground mt-2 max-w-md leading-snug">
+              <p className="text-xs sm:text-lg text-muted-foreground mt-1 sm:mt-2 max-w-md leading-snug">
                 {t("O teu mentor de cibersegurança 24/7 — pergunta-me sobre RGPD, NIS2, OSINT, SecOps ou pentest e muito mais.",
                    "Your 24/7 cybersecurity mentor — ask me about GDPR, NIS2, OSINT, SecOps, pentest and much more.")}
               </p>
@@ -649,9 +649,9 @@ export default function KordelioPage() {
                   </div>
                 )}
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm ${
+                  className={`max-w-[92%] sm:max-w-[85%] rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm shadow-sm ${
                     m.role === "user"
-                      ? "bg-primary text-primary-foreground whitespace-pre-wrap rounded-br-sm"
+                      ? "bg-primary text-primary-foreground whitespace-pre-wrap rounded-br-sm break-words"
                       : "bg-muted/80 text-foreground border border-border/40 rounded-bl-sm"
                   }`}
                 >

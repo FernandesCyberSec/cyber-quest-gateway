@@ -50,9 +50,9 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="disclaimer-title"
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-background/85 backdrop-blur-sm p-1 sm:p-4"
+        className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-background/85 backdrop-blur-sm p-0 sm:p-4"
       >
-        <div className="w-full max-w-2xl max-h-[100dvh] sm:max-h-[95vh] flex flex-col rounded-none sm:rounded-2xl border border-warning/40 bg-card shadow-2xl overflow-hidden">
+        <div className="w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col rounded-none sm:rounded-2xl border border-warning/40 bg-card shadow-2xl overflow-hidden">
           {/* Header — flags wrap to a 2nd row on small screens */}
           <div className="border-b border-warning/30 bg-warning/5 px-3 sm:px-5 py-2.5 sm:py-4">
             <div className="flex items-start gap-2 sm:gap-3">
@@ -113,7 +113,7 @@ export function DisclaimerGate({ children }: { children: ReactNode }) {
           </div>
 
           {/* Scrollable body */}
-          <div className="flex-1 overflow-y-auto px-3 sm:px-5 py-3 sm:py-4 space-y-2.5 sm:space-y-3 text-[13px] sm:text-sm text-muted-foreground leading-relaxed">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-3 sm:px-5 py-3 sm:py-4 space-y-2 sm:space-y-3 text-[12px] sm:text-sm text-muted-foreground leading-relaxed">
             {lang === "pt" && (
               <>
                 <p><strong className="text-foreground">1. Finalidade exclusivamente educativa.</strong> O CyberPro Student é uma plataforma de estudo, formação e investigação académica em cibersegurança, GRC, OSINT e ITSM. Todos os conteúdos, ferramentas, comandos, scripts, payloads, indicadores e técnicas aqui apresentados destinam-se exclusivamente a fins educativos, demonstrativos e de consciencialização.</p>
