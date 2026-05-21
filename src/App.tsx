@@ -181,6 +181,11 @@ const ItsmSlaToolsPage = lazy(() => import("./pages/itsm-center/ItsmSlaToolsPage
 const ItsmKpiToolsPage = lazy(() => import("./pages/itsm-center/ItsmKpiToolsPage"));
 const SocKpiDashboardPage = lazy(() => import("./pages/itsm-center/SocKpiDashboardPage"));
 const IrSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/IrSlaCenterPage"));
+const Nis2SlaCenterPage = lazy(() => import("./pages/itsm-center/sla/Nis2SlaCenterPage"));
+const VulnSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/VulnSlaCenterPage"));
+const SocSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/SocSlaCenterPage"));
+const PhishSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/PhishSlaCenterPage"));
+const PatchSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/PatchSlaCenterPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
@@ -514,6 +519,11 @@ const App = () => (
                   <Route path="/itsm-center/sla-tools" element={<ItsmSlaToolsPage />} />
                   <Route path="/itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
                   <Route path="/itsm-center/sla/ir" element={<IrSlaCenterPage />} />
+                  <Route path="/itsm-center/sla/nis2" element={<Nis2SlaCenterPage />} />
+                  <Route path="/itsm-center/sla/vuln" element={<VulnSlaCenterPage />} />
+                  <Route path="/itsm-center/sla/soc" element={<SocSlaCenterPage />} />
+                  <Route path="/itsm-center/sla/phish" element={<PhishSlaCenterPage />} />
+                  <Route path="/itsm-center/sla/patch" element={<PatchSlaCenterPage />} />
                   <Route path="/itsm-center/zabbix" element={<ZabbixCenterPage />} />
                   <Route path="/itsm-center/grafana" element={<GrafanaCenterPage />} />
                   <Route path="/siem-center/splunk" element={<SplunkCenterPage />} />
