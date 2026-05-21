@@ -523,9 +523,20 @@ export default function ItsmSlaToolsPage() {
             "10 utilities aligned with SOC, IR, Vuln Mgmt and NIS2 — 24h/72h/1m notification windows, IR by severity, CVSS→deadline, MTTD/MTTC/MTTR, ransomware RTO/RPO and phishing takedown.",
           )}
         </p>
-        <a href="/itsm-center/sla/ir" className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors">
-          {t("Abrir centro completo: IR SLA por severidade →", "Open full centre: IR SLA by severity →")}
-        </a>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {[
+            { href: "/itsm-center/sla/ir", pt: "IR SLA", en: "IR SLA" },
+            { href: "/itsm-center/sla/nis2", pt: "NIS2", en: "NIS2" },
+            { href: "/itsm-center/sla/vuln", pt: "CVSS→prazo", en: "CVSS→deadline" },
+            { href: "/itsm-center/sla/soc", pt: "Triagem SOC", en: "SOC triage" },
+            { href: "/itsm-center/sla/phish", pt: "Phishing takedown", en: "Phishing takedown" },
+            { href: "/itsm-center/sla/patch", pt: "Patch SLA", en: "Patch SLA" },
+          ].map((l) => (
+            <a key={l.href} href={l.href} className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors">
+              {pick(l.pt, l.en)} →
+            </a>
+          ))}
+        </div>
       </header>
 
       <Tabs value={tool} onValueChange={setTool} className="w-full">
