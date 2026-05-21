@@ -181,6 +181,11 @@ const ItsmSlaToolsPage = lazy(() => import("./pages/itsm-center/ItsmSlaToolsPage
 const ItsmKpiToolsPage = lazy(() => import("./pages/itsm-center/ItsmKpiToolsPage"));
 const SocKpiDashboardPage = lazy(() => import("./pages/itsm-center/SocKpiDashboardPage"));
 const IrSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/IrSlaCenterPage"));
+const Nis2SlaCenterPage = lazy(() => import("./pages/itsm-center/sla/Nis2SlaCenterPage"));
+const VulnSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/VulnSlaCenterPage"));
+const SocSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/SocSlaCenterPage"));
+const PhishSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/PhishSlaCenterPage"));
+const PatchSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/PatchSlaCenterPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
