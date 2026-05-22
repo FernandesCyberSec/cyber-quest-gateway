@@ -1,0 +1,58 @@
+[
+  {
+    "questionPt": "Qual a faixa CVSS v3.1 para severidade Critical?",
+    "questionEn": "CVSS v3.1 range for Critical?",
+    "options": [{ "pt": "≥7.0", "en": "≥7.0" }, { "pt": "≥8.5", "en": "≥8.5" }, { "pt": "9.0–10.0", "en": "9.0–10.0" }, { "pt": "10.0 only", "en": "10.0 only" }],
+    "correctIndex": 2,
+    "explanationPt": "Critical = 9.0–10.0; High = 7.0–8.9.",
+    "explanationEn": "Critical = 9.0–10.0; High = 7.0–8.9."
+  },
+  {
+    "questionPt": "SLA típico para uma vulnerabilidade CVSS 9.8?",
+    "questionEn": "Typical SLA for a CVSS 9.8 vulnerability?",
+    "options": [{ "pt": "≤7 dias", "en": "≤7 days" }, { "pt": "≤30 dias", "en": "≤30 days" }, { "pt": "≤90 dias", "en": "≤90 days" }, { "pt": "≤180 dias", "en": "≤180 days" }],
+    "correctIndex": 0,
+    "explanationPt": "Critical → ≤7 dias.",
+    "explanationEn": "Critical → ≤7 days."
+  },
+  {
+    "questionPt": "Uma CVE com CVSS 7.5 entra no KEV. Qual o prazo aplicável segundo BOD 22-01?",
+    "questionEn": "A CVE with CVSS 7.5 is listed in KEV. Applicable BOD 22-01 deadline?",
+    "options": [{ "pt": "30 dias", "en": "30 days" }, { "pt": "14 dias", "en": "14 days" }, { "pt": "7 dias", "en": "7 days" }, { "pt": "90 dias", "en": "90 days" }],
+    "correctIndex": 1,
+    "explanationPt": "KEV impõe ≤14 dias, mesmo para High (sobrepõe-se ao SLA padrão de 30d).",
+    "explanationEn": "KEV mandates ≤14 days even for High (overrides standard 30-day SLA)."
+  },
+  {
+    "questionPt": "O que mede o EPSS?",
+    "questionEn": "What does EPSS measure?",
+    "options": [{ "pt": "Severidade técnica", "en": "Technical severity" }, { "pt": "Probabilidade de exploração em 30 dias", "en": "Probability of exploitation in 30 days" }, { "pt": "Impacto financeiro", "en": "Financial impact" }, { "pt": "Tempo médio de patch", "en": "Mean time to patch" }],
+    "correctIndex": 1,
+    "explanationPt": "EPSS = Exploit Prediction Scoring System — probabilidade de exploração nos próximos 30 dias.",
+    "explanationEn": "EPSS = Exploit Prediction Scoring System — probability of exploitation in the next 30 days."
+  },
+  {
+    "questionPt": "CVSS 5.4 não-KEV: qual o SLA típico?",
+    "questionEn": "CVSS 5.4 non-KEV: typical SLA?",
+    "options": [{ "pt": "≤7 dias", "en": "≤7 days" }, { "pt": "≤14 dias", "en": "≤14 days" }, { "pt": "≤90 dias (Medium)", "en": "≤90 days (Medium)" }, { "pt": "≤365 dias", "en": "≤365 days" }],
+    "correctIndex": 2,
+    "explanationPt": "Medium (4.0–6.9) → 90 dias. KEV não se aplica a Medium pelo BOD 22-01.",
+    "explanationEn": "Medium (4.0–6.9) → 90 days. KEV cap doesn't apply to Medium under BOD 22-01."
+  },
+  {
+    "questionPt": "Que vetor CVSS indica exploração remota pela rede?",
+    "questionEn": "Which CVSS vector indicates remote network exploitation?",
+    "options": [{ "pt": "AV:L", "en": "AV:L" }, { "pt": "AV:A", "en": "AV:A" }, { "pt": "AV:N", "en": "AV:N" }, { "pt": "AV:P", "en": "AV:P" }],
+    "correctIndex": 2,
+    "explanationPt": "AV:N = Network (remoto via rede).",
+    "explanationEn": "AV:N = Network (remote via network)."
+  },
+  {
+    "questionPt": "Onde consultas oficialmente o catálogo KEV?",
+    "questionEn": "Where is the official KEV catalog?",
+    "options": [{ "pt": "nvd.nist.gov", "en": "nvd.nist.gov" }, { "pt": "cisa.gov", "en": "cisa.gov" }, { "pt": "owasp.org", "en": "owasp.org" }, { "pt": "first.org", "en": "first.org" }],
+    "correctIndex": 1,
+    "explanationPt": "CISA — cisa.gov/known-exploited-vulnerabilities-catalog.",
+    "explanationEn": "CISA — cisa.gov/known-exploited-vulnerabilities-catalog."
+  }
+]

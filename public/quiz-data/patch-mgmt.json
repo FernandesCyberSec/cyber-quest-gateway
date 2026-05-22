@@ -1,0 +1,50 @@
+[
+  {
+    "questionPt": "Alvo típico de compliance de patching?",
+    "questionEn": "Typical patch compliance target?",
+    "options": [{ "pt": "≥70%", "en": "≥70%" }, { "pt": "≥85%", "en": "≥85%" }, { "pt": "≥95%", "en": "≥95%" }, { "pt": "100%", "en": "100%" }],
+    "correctIndex": 2,
+    "explanationPt": "Boas práticas: ≥95% dos ativos dentro do SLA.",
+    "explanationEn": "Best practice: ≥95% of assets within SLA."
+  },
+  {
+    "questionPt": "Prazo para patches Críticos KEV (BOD 22-01)?",
+    "questionEn": "Deadline for Critical KEV patches (BOD 22-01)?",
+    "options": [{ "pt": "≤7 dias", "en": "≤7 days" }, { "pt": "≤14 dias", "en": "≤14 days" }, { "pt": "≤30 dias", "en": "≤30 days" }, { "pt": "≤90 dias", "en": "≤90 days" }],
+    "correctIndex": 1,
+    "explanationPt": "CISA BOD 22-01: ≤14 dias para KEV.",
+    "explanationEn": "CISA BOD 22-01: ≤14 days for KEV."
+  },
+  {
+    "questionPt": "Quando ocorre o Patch Tuesday Microsoft?",
+    "questionEn": "When is Microsoft Patch Tuesday?",
+    "options": [{ "pt": "1.ª terça do mês", "en": "1st Tuesday of the month" }, { "pt": "2.ª terça do mês", "en": "2nd Tuesday of the month" }, { "pt": "Última terça", "en": "Last Tuesday" }, { "pt": "Diariamente", "en": "Daily" }],
+    "correctIndex": 1,
+    "explanationPt": "Microsoft lança updates de segurança na 2.ª terça-feira.",
+    "explanationEn": "Microsoft releases security updates on the 2nd Tuesday."
+  },
+  {
+    "questionPt": "Estratégia recomendada para rollout?",
+    "questionEn": "Recommended rollout strategy?",
+    "options": [{ "pt": "Diretamente em produção", "en": "Direct to production" }, { "pt": "Ring-based: Lab → Pilot → Broad → Full", "en": "Ring-based: Lab → Pilot → Broad → Full" }, { "pt": "Apenas servidores críticos", "en": "Critical servers only" }, { "pt": "Manual em cada máquina", "en": "Manual on each machine" }],
+    "correctIndex": 1,
+    "explanationPt": "Reduz risco de regressões em produção.",
+    "explanationEn": "Reduces regression risk in production."
+  },
+  {
+    "questionPt": "Que CIS Control trata vulnerabilities/patching?",
+    "questionEn": "Which CIS Control covers vulnerabilities/patching?",
+    "options": [{ "pt": "CIS 1", "en": "CIS 1" }, { "pt": "CIS 5", "en": "CIS 5" }, { "pt": "CIS 7", "en": "CIS 7" }, { "pt": "CIS 18", "en": "CIS 18" }],
+    "correctIndex": 2,
+    "explanationPt": "CIS Control 7 — Continuous Vulnerability Management.",
+    "explanationEn": "CIS Control 7 — Continuous Vulnerability Management."
+  },
+  {
+    "questionPt": "Se 38/42 patches Críticos foram aplicados no SLA, qual o compliance?",
+    "questionEn": "If 38/42 Critical patches met SLA, what's the compliance %?",
+    "options": [{ "pt": "~80%", "en": "~80%" }, { "pt": "~90.5%", "en": "~90.5%" }, { "pt": "~95%", "en": "~95%" }, { "pt": "100%", "en": "100%" }],
+    "correctIndex": 1,
+    "explanationPt": "38/42 = 90.48% — abaixo do alvo de 95%.",
+    "explanationEn": "38/42 = 90.48% — below the 95% target."
+  }
+]
