@@ -186,6 +186,7 @@ const VulnSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/VulnSlaCent
 const SocSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/SocSlaCenterPage"));
 const PhishSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/PhishSlaCenterPage"));
 const PatchSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/PatchSlaCenterPage"));
+const SlaStudyPage = lazy(() => import("./pages/itsm-center/sla/SlaStudyPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
