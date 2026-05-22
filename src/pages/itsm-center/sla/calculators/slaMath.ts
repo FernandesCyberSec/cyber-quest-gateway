@@ -53,8 +53,8 @@ export function pct(part: number, total: number): number {
     throw new Error("Valores inválidos");
   }
   if (part < 0 || total < 0) throw new Error("Valores não podem ser negativos");
-  if (part > total) throw new Error("Parte > total");
   if (total === 0) return 0;
+  if (part > total) throw new Error("Parte > total");
   return (part / total) * 100;
 }
 
