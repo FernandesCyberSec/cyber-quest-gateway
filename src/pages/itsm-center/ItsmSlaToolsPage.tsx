@@ -531,6 +531,7 @@ export default function ItsmSlaToolsPage() {
             { href: "/itsm-center/sla/soc", pt: "Triagem SOC", en: "SOC triage" },
             { href: "/itsm-center/sla/phish", pt: "Phishing takedown", en: "Phishing takedown" },
             { href: "/itsm-center/sla/patch", pt: "Patch SLA", en: "Patch SLA" },
+            { href: "/itsm-center/sla/study", pt: "📚 Estudar (Quizzes + Flashcards)", en: "📚 Study (Quizzes + Flashcards)" },
           ].map((l) => (
             <a key={l.href} href={l.href} className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors">
               {pick(l.pt, l.en)} →
