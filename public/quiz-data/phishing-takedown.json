@@ -1,0 +1,42 @@
+[
+  {
+    "questionPt": "Qual o tempo médio de takedown alvo para phishing?",
+    "questionEn": "Target average phishing takedown time?",
+    "options": [{ "pt": "≤4 horas", "en": "≤4 hours" }, { "pt": "≤24 horas", "en": "≤24 hours" }, { "pt": "≤7 dias", "en": "≤7 days" }, { "pt": "≤1 hora", "en": "≤1 hour" }],
+    "correctIndex": 0,
+    "explanationPt": "Best-in-class: ≤4h. Aceitável: ≤12h.",
+    "explanationEn": "Best-in-class: ≤4h. Acceptable: ≤12h."
+  },
+  {
+    "questionPt": "Que serviço portuguesa apoia takedown de URLs?",
+    "questionEn": "Which Portuguese service supports URL takedown?",
+    "options": [{ "pt": "CNPD", "en": "CNPD" }, { "pt": "CERT.PT", "en": "CERT.PT" }, { "pt": "ANACOM", "en": "ANACOM" }, { "pt": "PJ", "en": "PJ" }],
+    "correctIndex": 1,
+    "explanationPt": "CERT.PT (parte do CNCS) coordena takedowns em Portugal.",
+    "explanationEn": "CERT.PT (part of CNCS) coordinates takedowns in Portugal."
+  },
+  {
+    "questionPt": "Taxa de takedown alvo numa campanha contínua?",
+    "questionEn": "Target takedown rate on continuous campaigns?",
+    "options": [{ "pt": "≥60%", "en": "≥60%" }, { "pt": "≥75%", "en": "≥75%" }, { "pt": "≥90%", "en": "≥90%" }, { "pt": "100%", "en": "100%" }],
+    "correctIndex": 2,
+    "explanationPt": "Mature programs achieve ≥90% takedown rate.",
+    "explanationEn": "Mature programs achieve ≥90% takedown rate."
+  },
+  {
+    "questionPt": "Onde reportar para fazer block-listing de URLs maliciosos?",
+    "questionEn": "Where to report for malicious URL block-listing?",
+    "options": [{ "pt": "Google Safe Browsing, Microsoft SmartScreen, APWG", "en": "Google Safe Browsing, Microsoft SmartScreen, APWG" }, { "pt": "Apenas WHOIS", "en": "WHOIS only" }, { "pt": "Wikipedia", "en": "Wikipedia" }, { "pt": "Stack Overflow", "en": "Stack Overflow" }],
+    "correctIndex": 0,
+    "explanationPt": "Estes ecossistemas reduzem rapidamente a exposição do URL.",
+    "explanationEn": "These ecosystems quickly reduce URL exposure."
+  },
+  {
+    "questionPt": "KPI ‘report rate’ numa simulação de phishing — o que mede?",
+    "questionEn": "What does 'report rate' measure in a phishing simulation?",
+    "options": [{ "pt": "% que clicou", "en": "% who clicked" }, { "pt": "% que reportou o email ao SOC", "en": "% who reported the email to SOC" }, { "pt": "% que ignorou", "en": "% who ignored" }, { "pt": "Latência de SMTP", "en": "SMTP latency" }],
+    "correctIndex": 1,
+    "explanationPt": "Quanto maior, mais forte a cultura de segurança.",
+    "explanationEn": "The higher, the stronger the security culture."
+  }
+]

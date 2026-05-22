@@ -186,6 +186,7 @@ const VulnSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/VulnSlaCent
 const SocSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/SocSlaCenterPage"));
 const PhishSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/PhishSlaCenterPage"));
 const PatchSlaCenterPage = lazy(() => import("./pages/itsm-center/sla/PatchSlaCenterPage"));
+const SlaStudyPage = lazy(() => import("./pages/itsm-center/sla/SlaStudyPage"));
 
 /* New top-level modules */
 const SOCDashboardPage = lazy(() => import("./pages/SOCDashboardPage"));
@@ -524,6 +525,7 @@ const App = () => (
                   <Route path="/itsm-center/sla/soc" element={<SocSlaCenterPage />} />
                   <Route path="/itsm-center/sla/phish" element={<PhishSlaCenterPage />} />
                   <Route path="/itsm-center/sla/patch" element={<PatchSlaCenterPage />} />
+                  <Route path="/itsm-center/sla/study" element={<SlaStudyPage />} />
                   <Route path="/itsm-center/zabbix" element={<ZabbixCenterPage />} />
                   <Route path="/itsm-center/grafana" element={<GrafanaCenterPage />} />
                   <Route path="/siem-center/splunk" element={<SplunkCenterPage />} />

@@ -1,0 +1,12 @@
+[
+  { "frontPt": "O que é Patch Management?", "frontEn": "What is Patch Management?", "backPt": "Processo de identificar, testar e aplicar atualizações de segurança a sistemas operativos e aplicações.", "backEn": "Identifying, testing and rolling out security updates to OS and applications." },
+  { "frontPt": "SLA típico para patches Críticos", "frontEn": "Typical SLA for Critical patches", "backPt": "Aplicar em ≤7 dias após release. CISA recomenda ≤14 dias para KEV.", "backEn": "Apply within ≤7 days of release. CISA requires ≤14 days for KEV." },
+  { "frontPt": "SLA típico para patches High", "frontEn": "Typical SLA for High patches", "backPt": "Aplicar em ≤30 dias.", "backEn": "Apply within ≤30 days." },
+  { "frontPt": "Patch Tuesday", "frontEn": "Patch Tuesday", "backPt": "Microsoft lança updates de segurança na 2.ª terça-feira de cada mês.", "backEn": "Microsoft releases security updates on the second Tuesday of each month." },
+  { "frontPt": "Métrica de compliance de patching", "frontEn": "Patch compliance metric", "backPt": "% de ativos com todos os patches obrigatórios aplicados dentro do SLA (alvo ≥95%).", "backEn": "% of assets with all required patches applied within SLA (target ≥95%)." },
+  { "frontPt": "Ring-based deployment", "frontEn": "Ring-based deployment", "backPt": "Lab → Pilot (10%) → Broad (50%) → Full — minimiza impacto em produção.", "backEn": "Lab → Pilot (10%) → Broad (50%) → Full — minimises production impact." },
+  { "frontPt": "CIS Control aplicável", "frontEn": "Applicable CIS Control", "backPt": "CIS Control 7 — Continuous Vulnerability Management.", "backEn": "CIS Control 7 — Continuous Vulnerability Management." },
+  { "frontPt": "Janela de manutenção", "frontEn": "Maintenance window", "backPt": "Período acordado para reboots/upgrades — define-se no SLA com o negócio.", "backEn": "Agreed period for reboots/upgrades — defined in the SLA with the business." },
+  { "frontPt": "Diferença patch vs hotfix", "frontEn": "Patch vs hotfix", "backPt": "Patch: pacote regular; Hotfix: correção urgente fora do ciclo normal.", "backEn": "Patch: regular package; Hotfix: urgent fix outside the regular cycle." },
+  { "frontPt": "Riscos de não fazer patching", "frontEn": "Risks of not patching", "backPt": "Exploração de CVEs conhecidas (ex.: WannaCry MS17-010, Log4Shell CVE-2021-44228).", "backEn": "Exploitation of known CVEs (e.g. WannaCry MS17-010, Log4Shell CVE-2021-44228)." }
+]

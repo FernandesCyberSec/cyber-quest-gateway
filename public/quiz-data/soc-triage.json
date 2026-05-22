@@ -1,0 +1,50 @@
+[
+  {
+    "questionPt": "O que mede o TTT (Time to Triage)?",
+    "questionEn": "What does TTT (Time to Triage) measure?",
+    "options": [{ "pt": "Tempo desde criação do alerta até 1.ª avaliação humana", "en": "Time from alert creation to first human assessment" }, { "pt": "Tempo total de resposta", "en": "Total response time" }, { "pt": "Tempo de recuperação", "en": "Recovery time" }, { "pt": "Tempo de eradicação", "en": "Eradication time" }],
+    "correctIndex": 0,
+    "explanationPt": "TTT mede a latência entre alerta gerado e a 1.ª triagem do L1.",
+    "explanationEn": "TTT is latency between alert creation and L1 first triage."
+  },
+  {
+    "questionPt": "Para P1 (IOC confirmado), qual o SLA típico de triagem?",
+    "questionEn": "Typical triage SLA for P1 (confirmed IOC)?",
+    "options": [{ "pt": "10 min", "en": "10 min" }, { "pt": "30 min", "en": "30 min" }, { "pt": "120 min", "en": "120 min" }, { "pt": "1 dia", "en": "1 day" }],
+    "correctIndex": 0,
+    "explanationPt": "P1 = 10 min triage, 60 min initial response, on-call 24/7.",
+    "explanationEn": "P1 = 10 min triage, 60 min initial response, 24/7 on-call."
+  },
+  {
+    "questionPt": "O que faz o L4 num SOC moderno?",
+    "questionEn": "What does L4 do in a modern SOC?",
+    "options": [{ "pt": "Triage de alertas", "en": "Alert triage" }, { "pt": "Atendimento ao cliente", "en": "Customer support" }, { "pt": "Detection engineering (detection-as-code)", "en": "Detection engineering (detection-as-code)" }, { "pt": "Compliance reporting", "en": "Compliance reporting" }],
+    "correctIndex": 2,
+    "explanationPt": "L4 = engineering: regras, parsers, integrações SIEM/SOAR.",
+    "explanationEn": "L4 = engineering: rules, parsers, SIEM/SOAR integrations."
+  },
+  {
+    "questionPt": "Qual ferramenta automatiza playbooks de resposta?",
+    "questionEn": "Which tool automates response playbooks?",
+    "options": [{ "pt": "SIEM", "en": "SIEM" }, { "pt": "SOAR", "en": "SOAR" }, { "pt": "EDR", "en": "EDR" }, { "pt": "DLP", "en": "DLP" }],
+    "correctIndex": 1,
+    "explanationPt": "SOAR = Security Orchestration, Automation & Response.",
+    "explanationEn": "SOAR = Security Orchestration, Automation & Response."
+  },
+  {
+    "questionPt": "Métrica que indica fadiga de alertas no SOC?",
+    "questionEn": "Metric indicating SOC alert fatigue?",
+    "options": [{ "pt": "MTTR baixo", "en": "Low MTTR" }, { "pt": "Alta taxa de false positives", "en": "High false positive rate" }, { "pt": "Coverage ATT&CK alto", "en": "High ATT&CK coverage" }, { "pt": "EPS estável", "en": "Stable EPS" }],
+    "correctIndex": 1,
+    "explanationPt": "FP rate alto satura analistas e baixa qualidade da triagem.",
+    "explanationEn": "High FP rate saturates analysts and lowers triage quality."
+  },
+  {
+    "questionPt": "Para um alerta P4 informativo, quando se responde?",
+    "questionEn": "For an informational P4 alert, when to respond?",
+    "options": [{ "pt": "Imediatamente 24/7", "en": "Immediately 24/7" }, { "pt": "1h", "en": "1h" }, { "pt": "Próximo dia útil", "en": "Next business day" }, { "pt": "Nunca", "en": "Never" }],
+    "correctIndex": 2,
+    "explanationPt": "P4 normalmente fecha-se no próximo dia útil.",
+    "explanationEn": "P4 typically closes next business day."
+  }
+]

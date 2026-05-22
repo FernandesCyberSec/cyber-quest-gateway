@@ -1,0 +1,12 @@
+[
+  { "frontPt": "O que é triagem no SOC?", "frontEn": "What is SOC triage?", "backPt": "Processo de classificar um alerta (true/false positive, severidade, prioridade) antes do response.", "backEn": "Classifying an alert (TP/FP, severity, priority) before response." },
+  { "frontPt": "TTT — Time to Triage", "frontEn": "TTT — Time to Triage", "backPt": "Tempo entre o alerta gerado e a 1.ª avaliação humana. Métrica chave do L1.", "backEn": "Time between alert creation and first human assessment. Key L1 metric." },
+  { "frontPt": "Prioridade P1 típica", "frontEn": "Typical P1 priority", "backPt": "Crítico — IOC confirmado; triagem em 10 min e resposta inicial em 60 min.", "backEn": "Critical — confirmed IOC; triage in 10 min, initial response in 60 min." },
+  { "frontPt": "Prioridade P4 típica", "frontEn": "Typical P4 priority", "backPt": "Informativo — triagem até 240 min, resposta no próximo dia útil.", "backEn": "Informational — triage within 240 min, response next business day." },
+  { "frontPt": "MTTD vs MTTC vs MTTR", "frontEn": "MTTD vs MTTC vs MTTR", "backPt": "Mean Time to Detect / Contain / Respond. KPIs centrais do SOC.", "backEn": "Mean Time to Detect / Contain / Respond. Core SOC KPIs." },
+  { "frontPt": "SOAR — para que serve?", "frontEn": "What is SOAR for?", "backPt": "Orquestração e automação de playbooks que reduzem TTT/MTTC drasticamente.", "backEn": "Orchestration and automation of playbooks that drastically reduce TTT/MTTC." },
+  { "frontPt": "Modelo SOC tier-based", "frontEn": "Tier-based SOC model", "backPt": "L1 triagem · L2 investigação · L3 threat hunting/IR · L4 engineering (detection-as-code).", "backEn": "L1 triage · L2 investigation · L3 hunting/IR · L4 engineering (detection-as-code)." },
+  { "frontPt": "False Positive Rate alvo", "frontEn": "Target false positive rate", "backPt": "<20% para alertas P1/P2 num SOC maduro — caso contrário gera alert fatigue.", "backEn": "<20% for P1/P2 alerts in a mature SOC — otherwise causes alert fatigue." },
+  { "frontPt": "Coverage MITRE ATT&CK", "frontEn": "MITRE ATT&CK coverage", "backPt": "% das técnicas adversariais que têm pelo menos uma detection rule.", "backEn": "% of adversary techniques with at least one detection rule." },
+  { "frontPt": "Quando escalar P1?", "frontEn": "When to escalate P1?", "backPt": "Imediatamente, 24/7, via pager/on-call ao L2 e ao IR manager.", "backEn": "Immediately, 24/7, via pager/on-call to L2 and the IR manager." }
+]
