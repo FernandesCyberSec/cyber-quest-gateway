@@ -1,4 +1,4 @@
-import { ComponentType, useState } from "react";
+import { ComponentType, useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -6,13 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
   ArrowLeft, BookOpen, Calculator as CalculatorIcon, Code2, FileText, HelpCircle, Info,
-  Plug, ScrollText, ShieldAlert, Terminal, Wrench,
+  Plug, Printer, ScrollText, ShieldAlert, Terminal, Wrench,
 } from "lucide-react";
 import { ItsmShell } from "../ItsmLayout";
 import { useLang } from "@/contexts/LanguageContext";
 import { ToolExplainer } from "@/shared/components/ToolExplainer";
 import { addToolExplanations } from "@/shared/lib/toolExplanations";
 import { MetricReportTemplate, type ReportTemplateSpec } from "./MetricReportTemplate";
+import { ExplanationSteps } from "./ExplanationSteps";
 
 /* ───────────────────── Types ─────────────────────── */
 export type BiText = { pt: string; en: string };
