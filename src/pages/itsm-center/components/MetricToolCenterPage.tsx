@@ -326,8 +326,34 @@ export default function MetricToolCenterPage({ meta, Calculator, backHref }: Pro
         </TabsContent>
       </Tabs>
 
+      {/* ───────── Print-only export (toggled by Print/PDF button) ─────────
+           Hidden by default; the `body.sla-print-mode` class + @media print
+           rules in index.css reveal it during the print dialog. Reuses the
+           same rule data as the on-screen tab so PT/EN content stays in sync. */}
+      <section className="sla-print-only hidden mt-6 text-black" aria-label={t("Resumo imprimível", "Printable summary")}>
+        <h2 className="text-base font-semibold mb-2">{t("Resumo da ferramenta", "Tool summary")}</h2>
+        <p className="text-sm whitespace-pre-line mb-4">{pick(meta.summaryPt, meta.summaryEn)}</p>
+        <h3 className="text-base font-semibold mb-2">{t("Regras & passo a passo", "Rules & step-by-step")}</h3>
+        <ol className="space-y-3 list-none p-0">
+          {meta.rules.map((r, i) => {
+            const steps = pickAny<string[]>(r.stepsPt ?? [], r.stepsEn ?? []);
+            return (
+              <li key={i} className="sla-print-rule">
+                <div className="font-semibold text-sm">{i + 1}. {pick(r.pt, r.en)}</div>
+                <div className="text-xs mb-1">{pick(r.descPt, r.descEn)}</div>
+                {steps.length > 0 && (
+                  <ol className="list-decimal pl-5 text-xs space-y-0.5">
+                    {steps.map((s, j) => <li key={j}>{s}</li>)}
+                  </ol>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
       {/* Footer legal */}
-      <div className="mt-6 rounded-xl border border-warning/30 bg-warning/5 p-4 text-xs leading-relaxed flex gap-3">
+      <div className="mt-6 rounded-xl border border-warning/30 bg-warning/5 p-4 text-xs leading-relaxed flex gap-3 no-print">
         <ShieldAlert className="h-4 w-4 text-warning shrink-0 mt-0.5" />
         <div>
           <div className="font-semibold text-warning mb-1">{t("Aviso legal · Educativo", "Legal notice · Educational")}</div>
@@ -338,6 +364,7 @@ export default function MetricToolCenterPage({ meta, Calculator, backHref }: Pro
           </ul>
         </div>
       </div>
+      </div>{/* /data-sla-printable */}
     </ItsmShell>
   );
 }
