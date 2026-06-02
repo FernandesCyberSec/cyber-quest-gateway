@@ -279,6 +279,20 @@
 
   /* Force-show all annex groups when printing */
   .audit-section [class*="hidden"] { display: block !important; }
+
+  /* ───────── SLA tool — print layout ───────── */
+  body.sla-print-mode [data-sla-printable] { display: block !important; }
+  body.sla-print-mode [data-sla-printable] [role="tablist"] { display: none !important; }
+  body.sla-print-mode [data-sla-printable] [role="tabpanel"][data-sla-print="visible"] { display: block !important; }
+  body.sla-print-mode [data-sla-printable] [role="tabpanel"][data-sla-print="hidden"] { display: none !important; }
+  body.sla-print-mode .sla-print-only { display: block !important; }
+  body.sla-print-mode [data-sla-printable] h1 { color: #000 !important; font-size: 18pt; }
+  body.sla-print-mode [data-sla-printable] h2,
+  body.sla-print-mode [data-sla-printable] h3,
+  body.sla-print-mode [data-sla-printable] h4 { color: #000 !important; }
+  body.sla-print-mode .sla-print-only ol,
+  body.sla-print-mode .sla-print-only ul { color: #000 !important; }
+  body.sla-print-mode .sla-print-rule { page-break-inside: avoid; border-top: 1px solid #999; padding: 6pt 0; }
 }
 
 /* Reduced motion — respect user preferences */
