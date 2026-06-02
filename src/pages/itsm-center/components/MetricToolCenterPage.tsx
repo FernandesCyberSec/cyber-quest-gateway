@@ -191,8 +191,15 @@ export default function MetricToolCenterPage({ meta, Calculator, backHref }: Pro
           </div>
         </TabsContent>
 
-        {/* ───────── Calculator ───────── */}
-        <TabsContent value="calc" className="mt-4">
+        {/* ───────── Calculator ─────────
+             forceMount keeps the live calculator in the DOM so it can be
+             included in the print output regardless of the active tab. */}
+        <TabsContent
+          value="calc"
+          forceMount
+          data-sla-print="visible"
+          className="mt-4 data-[state=inactive]:hidden"
+        >
           <div className="rounded-xl border border-border/60 bg-card/60 p-5">
             <Calculator />
           </div>
