@@ -86,16 +86,48 @@ export default function MetricToolCenterPage({ meta, Calculator, backHref }: Pro
 
   const back = backHref ?? (meta.family === "sla" ? "/itsm-center/sla-tools" : "/itsm-center/kpi-tools");
 
+  /**
+   * Print/PDF export — toggles a body class that drives @media print rules:
+   * the active calculator tab + the dedicated `.sla-print-only` section are
+   * shown, while the sidebar/tabs/navigation are hidden. Cleans up after the
+   * print dialog closes (afterprint) so the UI returns to normal.
+   */
+  const handlePrint = useCallback(() => {
+    if (typeof window === "undefined") return;
+    document.body.classList.add("sla-print-mode");
+    const cleanup = () => {
+      document.body.classList.remove("sla-print-mode");
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    // Give Radix forceMount a tick to render the hidden tab content.
+    window.setTimeout(() => window.print(), 80);
+  }, []);
+
+  useEffect(() => () => document.body.classList.remove("sla-print-mode"), []);
+
   return (
     <ItsmShell>
+      <div data-sla-printable>
       {/* Top bar: back + disclaimer */}
-      <div className="mb-4 flex items-start justify-between gap-3">
+      <div className="mb-4 flex items-start justify-between gap-3 no-print">
         <Link to={back} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
           <ArrowLeft className="h-3.5 w-3.5" />
           {t("Voltar ao índice", "Back to index")}
         </Link>
         <div className="flex items-center gap-2 max-w-md">
           <ToolExplainer toolKey={meta.key} />
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={handlePrint}
+            aria-label={t("Imprimir ou exportar para PDF", "Print or export to PDF")}
+            className="h-8 gap-1.5 min-h-9"
+          >
+            <Printer className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">{t("Imprimir / PDF", "Print / PDF")}</span>
+          </Button>
           <div className="rounded-md border border-warning/40 bg-warning/10 px-2.5 py-1 text-[10px] leading-snug text-warning-foreground/90 flex items-center gap-1.5">
             <ShieldAlert className="h-3 w-3 text-warning shrink-0" />
             <span>{t("Conteúdo educativo. Validar antes de aplicar em produção.", "Educational content. Validate before applying in production.")}</span>
