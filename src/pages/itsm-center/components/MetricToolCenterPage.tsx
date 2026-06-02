@@ -232,39 +232,60 @@ export default function MetricToolCenterPage({ meta, Calculator, backHref }: Pro
         {/* ───────── Rules ───────── */}
         <TabsContent value="rules" className="mt-4">
           <div className="rounded-xl border border-border/60 bg-card/60 p-5 space-y-3">
-            {meta.rules.map((r, i) => (
-              <div key={i} className="border-l-2 pl-3 flex items-start justify-between gap-3" style={{ borderColor: meta.accentColor }}>
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm font-semibold text-foreground">{i + 1}. {pick(r.pt, r.en)}</div>
-                  <div className="text-xs text-muted-foreground mt-1 leading-relaxed">{pick(r.descPt, r.descEn)}</div>
+            {meta.rules.map((r, i) => {
+              const steps = pickAny<string[]>(r.stepsPt ?? [], r.stepsEn ?? []);
+              const hasSteps = steps.length > 0;
+              const ruleTitle = pick(r.pt, r.en);
+              const explanationLabel = t(
+                `Abrir explicação passo a passo da regra ${i + 1}: ${ruleTitle}`,
+                `Open step-by-step explanation for rule ${i + 1}: ${ruleTitle}`,
+              );
+              return (
+                <div
+                  key={i}
+                  className="border-l-2 pl-3 flex flex-col sm:flex-row items-start sm:justify-between gap-3"
+                  style={{ borderColor: meta.accentColor }}
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold text-foreground">{i + 1}. {ruleTitle}</div>
+                    <div className="text-xs text-muted-foreground mt-1 leading-relaxed">{pick(r.descPt, r.descEn)}</div>
+                  </div>
+                  {hasSteps && (
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="shrink-0 h-9 min-h-11 sm:min-h-9 gap-1.5 self-stretch sm:self-auto"
+                          aria-label={explanationLabel}
+                        >
+                          <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{t("Explicação", "Explanation")}</span>
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent
+                        className="max-w-2xl max-h-[85vh] overflow-y-auto"
+                        aria-labelledby={`rule-${i}-title`}
+                        aria-describedby={`rule-${i}-desc`}
+                      >
+                        <DialogHeader>
+                          <DialogTitle id={`rule-${i}-title`}>{i + 1}. {ruleTitle}</DialogTitle>
+                          <DialogDescription id={`rule-${i}-desc`}>{pick(r.descPt, r.descEn)}</DialogDescription>
+                        </DialogHeader>
+                        <section className="mt-3" aria-label={t("Passos da explicação", "Explanation steps")}>
+                          <h4 className="text-sm font-semibold text-foreground mb-2">
+                            {t("Como aplicar — passo a passo", "How to apply — step by step")}
+                          </h4>
+                          <ExplanationSteps steps={steps} ruleIndex={i} />
+                        </section>
+                      </DialogContent>
+                    </Dialog>
+                  )}
                 </div>
-                {(r.stepsPt?.length || r.stepsEn?.length) && (
-                  <Dialog>
-                    <DialogTrigger asChild>
-                      <Button size="sm" variant="outline" className="shrink-0 h-8 gap-1.5">
-                        <HelpCircle className="h-3.5 w-3.5" />{t("Explicação", "Explanation")}
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
-                      <DialogHeader>
-                        <DialogTitle>{i + 1}. {pick(r.pt, r.en)}</DialogTitle>
-                        <DialogDescription>{pick(r.descPt, r.descEn)}</DialogDescription>
-                      </DialogHeader>
-                      <section className="mt-3">
-                        <h4 className="text-sm font-semibold text-foreground mb-2">{t("Como aplicar — passo a passo", "How to apply — step by step")}</h4>
-                        <ol className="list-decimal pl-5 space-y-1 text-xs text-foreground/85">
-                          {pickAny<string[]>(r.stepsPt ?? [], r.stepsEn ?? []).map((s, j) => <li key={j}>{s}</li>)}
-                        </ol>
-                      </section>
-                    </DialogContent>
-                  </Dialog>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </div>
         </TabsContent>
-
-        {/* ───────── Linux example ───────── */}
         <TabsContent value="linux" className="mt-4">
           <ExampleCard ex={meta.linuxExample} accent={meta.accentColor} />
         </TabsContent>
