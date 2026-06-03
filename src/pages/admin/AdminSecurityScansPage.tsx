@@ -77,8 +77,8 @@ export default function AdminSecurityScansPage() {
       supabase.from("security_memory_drafts").select("*").order("created_at", { ascending: false }).limit(50),
     ]);
     if (e1 || e2) toast({ title: "Failed to load", description: e1?.message ?? e2?.message, variant: "destructive" });
-    setScans((scanData ?? []) as ScanRow[]);
-    setDrafts((draftData ?? []) as DraftRow[]);
+    setScans((scanData ?? []) as unknown as ScanRow[]);
+    setDrafts((draftData ?? []) as unknown as DraftRow[]);
     setLoading(false);
   }
 
