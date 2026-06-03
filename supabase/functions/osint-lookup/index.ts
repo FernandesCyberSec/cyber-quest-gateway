@@ -1,5 +1,7 @@
 // OSINT lookup edge function — DNS over HTTPS (Google) + RDAP (IANA)
-// No API keys required. Read-only public sources.
+// No API keys required. Read-only public sources. Requires a signed-in user.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -65,6 +67,19 @@ async function rdapIp(ip: string) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+
+  // --- Authentication: require a valid signed-in user JWT ---
+  const authHeader = req.headers.get("Authorization") ?? "";
+  const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+  if (!token) return json({ error: "Unauthorized" }, 401);
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL") ?? "",
+    Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+  );
+  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+  if (claimsError || !claimsData?.claims?.sub) {
+    return json({ error: "Unauthorized" }, 401);
+  }
 
   let body: { target?: string; kind?: "domain" | "ip" };
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, 400); }
