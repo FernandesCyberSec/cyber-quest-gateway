@@ -1,5 +1,7 @@
 // OSINT lookup edge function — DNS over HTTPS (Google) + RDAP (IANA)
-// No API keys required. Read-only public sources.
+// No API keys required. Read-only public sources. Requires a signed-in user.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
