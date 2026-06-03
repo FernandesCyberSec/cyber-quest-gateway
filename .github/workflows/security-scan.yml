@@ -1,0 +1,87 @@
+name: Security Scan Snapshot
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # daily at 06:00 UTC
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  scan:
+    name: Run scans and post snapshot
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # 1. Dependency vulnerability scan (bun audit → JSON)
+      - name: Run bun audit
+        id: audit
+        continue-on-error: true
+        run: |
+          bun audit --json > audit.json 2>/dev/null || echo "{}" > audit.json
+          cat audit.json | head -200
+
+      # 2. Transform into the ingest payload shape
+      - name: Build scan payload
+        id: payload
+        run: |
+          node - <<'JS' > payload.json
+          const fs = require("fs");
+          let audit = {};
+          try { audit = JSON.parse(fs.readFileSync("audit.json","utf8")); } catch {}
+          const findings = [];
+          // bun audit JSON shape: { advisories: { id: { ... } } } or { vulnerabilities: [...] }
+          const advisories = audit.advisories || {};
+          for (const [id, a] of Object.entries(advisories)) {
+            findings.push({
+              id: `npm-${id}`,
+              scanner: "bun_audit",
+              name: a.title || a.module_name || `Advisory ${id}`,
+              severity: (a.severity || "info").toLowerCase(),
+              description: a.overview || a.recommendation || "",
+              location: a.module_name || "",
+            });
+          }
+          const vulns = audit.vulnerabilities || [];
+          for (const v of vulns) {
+            findings.push({
+              id: `npm-${v.id || v.name}`,
+              scanner: "bun_audit",
+              name: v.title || v.name || "Vulnerability",
+              severity: (v.severity || "info").toLowerCase(),
+              description: v.description || "",
+              location: v.name || "",
+            });
+          }
+          const out = {
+            source: "github_actions",
+            scanner: "ci_composite",
+            scan_run_at: new Date().toISOString(),
+            findings,
+            raw: { audit_summary: { count: findings.length } },
+          };
+          fs.writeFileSync("payload.json", JSON.stringify(out));
+          console.error(`payload findings=${findings.length}`);
+          JS
+
+      # 3. Ship to the ingest edge function
+      - name: Post snapshot to Lovable Cloud
+        env:
+          SUPABASE_FUNCTION_URL: ${{ secrets.SUPABASE_FUNCTION_URL }}
+          INGEST_SECRET: ${{ secrets.SECURITY_SCAN_INGEST_SECRET }}
+        run: |
+          if [ -z "$SUPABASE_FUNCTION_URL" ] || [ -z "$INGEST_SECRET" ]; then
+            echo "Skipping: SUPABASE_FUNCTION_URL or SECURITY_SCAN_INGEST_SECRET not set"
+            exit 0
+          fi
+          curl -fsS -X POST "$SUPABASE_FUNCTION_URL/security-scan-ingest" \
+            -H "Content-Type: application/json" \
+            -H "X-Ingest-Secret: $INGEST_SECRET" \
+            --data-binary @payload.json
