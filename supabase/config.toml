@@ -1,1 +1,4 @@
 project_id = "shgsrjrgmsyinurpjxiy"
+
+[functions.security-scan-ingest]
+verify_jwt = false
