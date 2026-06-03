@@ -126,7 +126,11 @@ export default function MasterAuditorToolsPage() {
         }
       }
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : t("Erro a gerar análise.", "Error generating analysis."));
+      const raw = e instanceof Error ? e.message : "";
+      const msg = raw === "auth_required"
+        ? t("Inicia sessão para usar esta análise.", "Sign in to use this analysis.")
+        : (raw || t("Erro a gerar análise.", "Error generating analysis."));
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
