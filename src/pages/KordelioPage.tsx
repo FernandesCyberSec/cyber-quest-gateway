@@ -313,14 +313,17 @@ export default function KordelioPage() {
     setIsAuthenticatingAdmin(true);
     try {
       const candidate = passwordInput;
+      const authz = await getAuthHeader();
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          Authorization: authz,
         },
         body: JSON.stringify({ action: "validate_admin_password", adminPassword: candidate }),
       });
+
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || !data.isAdmin) {
         throw new Error(t("Password de autorização incorreta.", "Incorrect authorization password."));
