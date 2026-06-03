@@ -197,14 +197,17 @@ export default function KordelioPage() {
         body.mode = "interview";
       }
 
+      const authz = await getAuthHeader();
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          Authorization: authz,
         },
         body: JSON.stringify(body),
       });
+
 
       if (!resp.ok) {
         const err = await resp.json().catch(() => ({}));
