@@ -27,6 +27,7 @@ const InstallPage = lazy(() => import("./pages/InstallPage"));
 const KordelioPage = lazy(() => import("./pages/KordelioPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
+const AdminSecurityScansPage = lazy(() => import("./pages/admin/AdminSecurityScansPage"));
 
 /* Reports */
 const ReportsHubPage = lazy(() => import("./pages/reports/ReportsHubPage"));
@@ -557,6 +558,15 @@ const App = () => (
                   <Route path="/reports/iec62443-ot-assets/:draftId?" element={<Iec62443OtAssetInventoryReportPage />} />
                   <Route path="/reports/iec62443-procurement/:draftId?" element={<Iec62443ProcurementReportPage />} />
                   <Route path="/reports/iec62443-remote-access/:draftId?" element={<Iec62443RemoteAccessReportPage />} />
+
+                  <Route
+                    path="/admin/security-scans"
+                    element={
+                      <RequireAuth requireAdmin>
+                        <AdminSecurityScansPage />
+                      </RequireAuth>
+                    }
+                  />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
