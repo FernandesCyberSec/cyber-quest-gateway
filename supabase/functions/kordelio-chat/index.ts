@@ -1,4 +1,10 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const MAX_MESSAGES = 40;
+const MAX_CONTENT_LEN = 8000;
+const ALLOWED_ROLES = new Set(["user", "assistant"]);
+
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -252,8 +258,23 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
+    // --- Authentication: require a valid signed-in user JWT ---
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+    if (!token) {
+      return jsonResponse({ error: "Unauthorized" }, 401, { "X-Kordelio-Admin": "false" });
+    }
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    );
+    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims?.sub) {
+      return jsonResponse({ error: "Unauthorized" }, 401, { "X-Kordelio-Admin": "false" });
+    }
+
     const payload = (await req.json().catch(() => ({}))) as KordelioRequest;
-    const messages = Array.isArray(payload.messages) ? payload.messages : [];
+    const rawMessages = Array.isArray(payload.messages) ? payload.messages : [];
     const adminPassword = typeof payload.adminPassword === "string" ? payload.adminPassword : undefined;
     const isAdmin = ADMIN_PASSWORD.length > 0 && adminPassword === ADMIN_PASSWORD;
 
@@ -265,13 +286,33 @@ serve(async (req) => {
       );
     }
 
-    if (!Array.isArray(payload.messages) || messages.length === 0) {
+    if (rawMessages.length === 0) {
       return jsonResponse(
         { error: "A valid messages array is required" },
         400,
         { "X-Kordelio-Admin": String(isAdmin) },
       );
     }
+
+    // --- Payload size / shape guards (prevent AI cost amplification) ---
+    if (rawMessages.length > MAX_MESSAGES) {
+      return jsonResponse({ error: "Too many messages" }, 400, { "X-Kordelio-Admin": String(isAdmin) });
+    }
+    const messages: ChatMessage[] = [];
+    for (const m of rawMessages) {
+      if (!m || typeof m.content !== "string" || typeof m.role !== "string") {
+        return jsonResponse({ error: "Invalid message" }, 400, { "X-Kordelio-Admin": String(isAdmin) });
+      }
+      if (m.content.length > MAX_CONTENT_LEN) {
+        return jsonResponse({ error: "Message too large" }, 400, { "X-Kordelio-Admin": String(isAdmin) });
+      }
+      if (!ALLOWED_ROLES.has(m.role)) continue; // strip system/other roles injected by client
+      messages.push({ role: m.role as "user" | "assistant", content: m.content });
+    }
+    if (messages.length === 0) {
+      return jsonResponse({ error: "No valid messages" }, 400, { "X-Kordelio-Admin": String(isAdmin) });
+    }
+
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");

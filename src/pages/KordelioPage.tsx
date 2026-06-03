@@ -2,6 +2,15 @@ import { useState, useRef, useEffect, useCallback, useMemo, lazy, Suspense } fro
 import { useLang } from "@/contexts/LanguageContext";
 import { Send, Download, Trash2, Loader2, Shield, ShieldCheck, Sparkles, AlertTriangle, X, GraduationCap, Briefcase, BookOpen, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+
+async function getAuthHeader(): Promise<string> {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new Error("auth_required");
+  return `Bearer ${token}`;
+}
+
 
 const ReactMarkdown = lazy(() => import("react-markdown"));
 
@@ -188,14 +197,17 @@ export default function KordelioPage() {
         body.mode = "interview";
       }
 
+      const authz = await getAuthHeader();
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          Authorization: authz,
         },
         body: JSON.stringify(body),
       });
+
 
       if (!resp.ok) {
         const err = await resp.json().catch(() => ({}));
@@ -248,7 +260,10 @@ export default function KordelioPage() {
         }
       }
     } catch (e) {
-      const msg = e instanceof Error ? e.message : t("Erro ao contactar o Kordelio.", "Error contacting Kordelio.");
+      const raw = e instanceof Error ? e.message : "";
+      const msg = raw === "auth_required"
+        ? t("Inicia sessão para usar o Kordelio.", "Sign in to use Kordelio.")
+        : (raw || t("Erro ao contactar o Kordelio.", "Error contacting Kordelio."));
       toast.error(msg);
     } finally {
       setIsLoading(false);
@@ -301,14 +316,17 @@ export default function KordelioPage() {
     setIsAuthenticatingAdmin(true);
     try {
       const candidate = passwordInput;
+      const authz = await getAuthHeader();
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          Authorization: authz,
         },
         body: JSON.stringify({ action: "validate_admin_password", adminPassword: candidate }),
       });
+
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || !data.isAdmin) {
         throw new Error(t("Password de autorização incorreta.", "Incorrect authorization password."));
@@ -319,7 +337,11 @@ export default function KordelioPage() {
       toast.success(t("Modo administrador ativado.", "Admin mode activated."));
     } catch (e) {
       setAdminPassword(null);
-      toast.error(e instanceof Error ? e.message : t("Falha ao validar a password.", "Failed to validate password."));
+      const raw = e instanceof Error ? e.message : "";
+      const msg = raw === "auth_required"
+        ? t("Inicia sessão para usar o Kordelio.", "Sign in to use Kordelio.")
+        : (raw || t("Falha ao validar a password.", "Failed to validate password."));
+      toast.error(msg);
     } finally {
       setIsAuthenticatingAdmin(false);
     }

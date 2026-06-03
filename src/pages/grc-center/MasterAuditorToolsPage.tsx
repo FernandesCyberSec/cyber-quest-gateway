@@ -8,6 +8,7 @@ import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { LegalNotice } from "../portfolio/components/LegalNotice";
 import { useLang } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 const ReactMarkdown = lazy(() => import("react-markdown"));
 
@@ -75,11 +76,15 @@ export default function MasterAuditorToolsPage() {
     setAnalysis("");
     setLoading(true);
     try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData.session?.access_token;
+      if (!token) throw new Error("auth_required");
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           mode: "tool-analysis",
@@ -121,7 +126,11 @@ export default function MasterAuditorToolsPage() {
         }
       }
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : t("Erro a gerar análise.", "Error generating analysis."));
+      const raw = e instanceof Error ? e.message : "";
+      const msg = raw === "auth_required"
+        ? t("Inicia sessão para usar esta análise.", "Sign in to use this analysis.")
+        : (raw || t("Erro a gerar análise.", "Error generating analysis."));
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
