@@ -260,7 +260,10 @@ export default function KordelioPage() {
         }
       }
     } catch (e) {
-      const msg = e instanceof Error ? e.message : t("Erro ao contactar o Kordelio.", "Error contacting Kordelio.");
+      const raw = e instanceof Error ? e.message : "";
+      const msg = raw === "auth_required"
+        ? t("Inicia sessão para usar o Kordelio.", "Sign in to use Kordelio.")
+        : (raw || t("Erro ao contactar o Kordelio.", "Error contacting Kordelio."));
       toast.error(msg);
     } finally {
       setIsLoading(false);
