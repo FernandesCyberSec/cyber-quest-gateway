@@ -80,6 +80,92 @@ export type Database = {
         }
         Relationships: []
       }
+      security_memory_drafts: {
+        Row: {
+          created_at: string
+          diff_summary: Json
+          id: string
+          proposed_markdown: string
+          reason: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          scan_id: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          diff_summary?: Json
+          id?: string
+          proposed_markdown?: string
+          reason?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          scan_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          diff_summary?: Json
+          id?: string
+          proposed_markdown?: string
+          reason?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          scan_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "security_memory_drafts_scan_id_fkey"
+            columns: ["scan_id"]
+            isOneToOne: false
+            referencedRelation: "security_scans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      security_scans: {
+        Row: {
+          by_severity: Json
+          created_at: string
+          diff_vs_previous: Json
+          findings: Json
+          id: string
+          raw: Json
+          scan_run_at: string
+          scanner: string
+          source: string
+          total_findings: number
+        }
+        Insert: {
+          by_severity?: Json
+          created_at?: string
+          diff_vs_previous?: Json
+          findings?: Json
+          id?: string
+          raw?: Json
+          scan_run_at?: string
+          scanner?: string
+          source: string
+          total_findings?: number
+        }
+        Update: {
+          by_severity?: Json
+          created_at?: string
+          diff_vs_previous?: Json
+          findings?: Json
+          id?: string
+          raw?: Json
+          scan_run_at?: string
+          scanner?: string
+          source?: string
+          total_findings?: number
+        }
+        Relationships: []
+      }
       study_progress: {
         Row: {
           state: Json
