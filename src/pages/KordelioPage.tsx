@@ -337,7 +337,11 @@ export default function KordelioPage() {
       toast.success(t("Modo administrador ativado.", "Admin mode activated."));
     } catch (e) {
       setAdminPassword(null);
-      toast.error(e instanceof Error ? e.message : t("Falha ao validar a password.", "Failed to validate password."));
+      const raw = e instanceof Error ? e.message : "";
+      const msg = raw === "auth_required"
+        ? t("Inicia sessão para usar o Kordelio.", "Sign in to use Kordelio.")
+        : (raw || t("Falha ao validar a password.", "Failed to validate password."));
+      toast.error(msg);
     } finally {
       setIsAuthenticatingAdmin(false);
     }
