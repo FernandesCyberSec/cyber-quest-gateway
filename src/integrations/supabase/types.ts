@@ -80,6 +80,93 @@ export type Database = {
         }
         Relationships: []
       }
+      security_alert_config: {
+        Row: {
+          created_at: string
+          email_enabled: boolean
+          frequency: string
+          id: string
+          inapp_enabled: boolean
+          min_severity: string
+          recipients: string[]
+          singleton: boolean
+          updated_at: string
+          updated_by: string | null
+          webhook_enabled: boolean
+        }
+        Insert: {
+          created_at?: string
+          email_enabled?: boolean
+          frequency?: string
+          id?: string
+          inapp_enabled?: boolean
+          min_severity?: string
+          recipients?: string[]
+          singleton?: boolean
+          updated_at?: string
+          updated_by?: string | null
+          webhook_enabled?: boolean
+        }
+        Update: {
+          created_at?: string
+          email_enabled?: boolean
+          frequency?: string
+          id?: string
+          inapp_enabled?: boolean
+          min_severity?: string
+          recipients?: string[]
+          singleton?: boolean
+          updated_at?: string
+          updated_by?: string | null
+          webhook_enabled?: boolean
+        }
+        Relationships: []
+      }
+      security_alert_webhooks: {
+        Row: {
+          active: boolean
+          created_at: string
+          created_by: string | null
+          id: string
+          label: string
+          last_delivered_at: string | null
+          last_error: string | null
+          last_status: number | null
+          min_severity: string
+          secret: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          label: string
+          last_delivered_at?: string | null
+          last_error?: string | null
+          last_status?: number | null
+          min_severity?: string
+          secret: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          label?: string
+          last_delivered_at?: string | null
+          last_error?: string | null
+          last_status?: number | null
+          min_severity?: string
+          secret?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       security_memory_drafts: {
         Row: {
           created_at: string
@@ -126,6 +213,65 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      security_notification_reads: {
+        Row: {
+          notification_id: string
+          read_at: string
+          user_id: string
+        }
+        Insert: {
+          notification_id: string
+          read_at?: string
+          user_id: string
+        }
+        Update: {
+          notification_id?: string
+          read_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "security_notification_reads_notification_id_fkey"
+            columns: ["notification_id"]
+            isOneToOne: false
+            referencedRelation: "security_notifications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      security_notifications: {
+        Row: {
+          body: string
+          created_at: string
+          finding_id: string
+          id: string
+          scan_id: string | null
+          scanner: string
+          severity: string
+          title: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          finding_id: string
+          id?: string
+          scan_id?: string | null
+          scanner: string
+          severity: string
+          title: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          finding_id?: string
+          id?: string
+          scan_id?: string | null
+          scanner?: string
+          severity?: string
+          title?: string
+        }
+        Relationships: []
       }
       security_scans: {
         Row: {
