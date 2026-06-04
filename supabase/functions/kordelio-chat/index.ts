@@ -207,7 +207,10 @@ const TOOL_INFO: Record<string, { name: string; norm: string }> = {
 };
 
 function buildToolAnalysisPrompt(toolId: string, nonce: string): string {
-  const info = TOOL_INFO[toolId] ?? { name: toolId, norm: "ISO 27001, NIST CSF" };
+  // Strict allowlist: only known tool keys flow into the system prompt.
+  // Prevents prompt-injection via the user-supplied `tool` field.
+  const safeId = Object.prototype.hasOwnProperty.call(TOOL_INFO, toolId) ? toolId : "risk-matrix";
+  const info = TOOL_INFO[safeId];
   return `Tu és o Kordelio Master Auditor. Vais gerar a "Análise do Master Auditor" para a ferramenta: ${info.name}.
 
 ## Variação obrigatória
@@ -249,7 +252,10 @@ function pickSystemPrompt(payload: KordelioRequest, isAdmin: boolean): string {
   switch (payload.mode) {
     case "study":         return buildStudyPrompt(payload.topic ?? "iso27001", nonce);
     case "interview":     return buildInterviewPrompt(nonce);
-    case "tool-analysis": return buildToolAnalysisPrompt(payload.tool ?? "risk-matrix", nonce);
+    case "tool-analysis": {
+      const raw = typeof payload.tool === "string" ? payload.tool.slice(0, 64) : "risk-matrix";
+      return buildToolAnalysisPrompt(raw, nonce);
+    }
     default:              return DEFAULT_PROMPT;
   }
 }
