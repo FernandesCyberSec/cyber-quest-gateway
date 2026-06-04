@@ -28,6 +28,7 @@ const KordelioPage = lazy(() => import("./pages/KordelioPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
 const AdminSecurityScansPage = lazy(() => import("./pages/admin/AdminSecurityScansPage"));
+const AdminSecurityAlertsPage = lazy(() => import("./pages/admin/AdminSecurityAlertsPage"));
 
 /* Reports */
 const ReportsHubPage = lazy(() => import("./pages/reports/ReportsHubPage"));
@@ -564,6 +565,14 @@ const App = () => (
                     element={
                       <RequireAuth requireAdmin>
                         <AdminSecurityScansPage />
+                      </RequireAuth>
+                    }
+                  />
+                  <Route
+                    path="/admin/security-alerts"
+                    element={
+                      <RequireAuth requireAdmin>
+                        <AdminSecurityAlertsPage />
                       </RequireAuth>
                     }
                   />
