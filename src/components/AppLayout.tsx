@@ -13,6 +13,7 @@ import { loadToolExplanations } from "@/shared/lib/toolExplanations";
 import { GlobalFooter } from "@/components/GlobalFooter";
 import { DisclaimerGate } from "@/components/DisclaimerGate";
 import { KordelioWink } from "@/components/KordelioWink";
+import { SecurityNotificationsBell } from "@/components/SecurityNotificationsBell";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
@@ -109,6 +110,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               </button>
             </div>
             <div className="flex items-center gap-2">
+              <SecurityNotificationsBell />
               <Link
                 to="/install"
                 className="flex items-center gap-1.5 rounded-lg border border-accent/20 bg-accent/5 px-2.5 py-1.5 text-xs font-medium text-accent hover:bg-accent/10 transition-all duration-200"
