@@ -13,6 +13,7 @@ import { loadToolExplanations } from "@/shared/lib/toolExplanations";
 import { GlobalFooter } from "@/components/GlobalFooter";
 import { DisclaimerGate } from "@/components/DisclaimerGate";
 import { KordelioWink } from "@/components/KordelioWink";
+import { SecurityNotificationsBell } from "@/components/SecurityNotificationsBell";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
