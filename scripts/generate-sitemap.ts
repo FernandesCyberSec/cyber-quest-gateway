@@ -21,6 +21,7 @@ const entries: SitemapEntry[] = [
   { path: "/ferramentas-gratuitas", changefreq: "monthly", priority: "0.8" },
   { path: "/kali-parrot", changefreq: "monthly", priority: "0.7" },
   { path: "/redes", changefreq: "monthly", priority: "0.8" },
+  { path: "/windows-server", changefreq: "monthly", priority: "0.8" },
   { path: "/cursos", changefreq: "monthly", priority: "0.9" },
   { path: "/certificacoes", changefreq: "monthly", priority: "0.9" },
   { path: "/osint", changefreq: "monthly", priority: "0.9" },

@@ -55,6 +55,10 @@ const ROUTE_META: Array<[string, MetaDef]> = [
     title: "Redes para Cibersegurança — VLANs, Subnetting, Port Security",
     description: "Fundamentos de redes para segurança: VLANs, subnetting, port security, comandos CLI Cisco/Linux e hardening de switches e routers.",
   }],
+  ["/windows-server", {
+    title: "Windows Server — AD, DNS, DHCP, IIS, GPO numa pequena rede",
+    description: "Guia prático para montar uma pequena rede Windows Server: Active Directory, OUs, utilizadores, DNS, DHCP, IIS, GPOs, File Server com PowerShell.",
+  }],
   ["/cursos", {
     title: "Cursos Gratuitos de Cibersegurança",
     description: "Cursos gratuitos e planos de estudo de cibersegurança em PT e EN: fundamentos, blue team, red team, GRC, OSINT e SIEM.",
