@@ -1,4 +1,4 @@
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase, Building2 } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase, Building2, Server } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
@@ -50,6 +50,7 @@ export function AppSidebar() {
     { title: t("Ferramentas", "Tools", "Outils"), url: "/ferramentas", icon: Terminal },
     { title: "Kali & Parrot", url: "/kali-parrot", icon: Laptop },
     { title: t("Redes", "Networks", "Réseaux"), url: "/redes", icon: Wifi },
+    { title: t("Windows Server", "Windows Server", "Windows Server"), url: "/windows-server", icon: Server },
     { title: t("OSINT Ferramentas", "OSINT Tools", "Outils OSINT"), url: "/osint", icon: Search },
     { title: t("GRC Ferramentas", "GRC Tools", "Outils GRC"), url: "/grc", icon: ClipboardCheck },
   ];
