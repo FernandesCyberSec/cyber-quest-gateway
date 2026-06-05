@@ -1,0 +1,27 @@
+# CyberPro Student
+
+> Portuguese/English cybersecurity learning platform for students: legislation, SIEM, OSINT, GRC, networking, programming, free tools, courses, and certifications.
+
+CyberPro Student is a free study hub built for entry-level and intermediate cybersecurity learners. It groups reference material, interactive labs (SIEM, OSINT, GRC), exam prep, and curated open-source tools in one place. Content is bilingual (PT/EN).
+
+## Pages
+
+- [Home](/): Overview of all learning tracks and tools.
+- [Legislation](/legislacao): EU and Portuguese cybersecurity laws — GDPR, NIS2, DORA, ISO 27001.
+- [SIEM](/siem): Splunk, Wazuh, Elastic, QRadar, OSSEC, OpenXDR study centers.
+- [OSINT](/osint): Open-source intelligence reference and labs (DNS, Shodan, breach data, MISP, MITRE).
+- [GRC](/grc): Governance, risk and compliance: ISO 27001, NIST CSF, NIS2, IEC 62443, GDPR.
+- [Networking](/redes): Network fundamentals, VLANs, subnetting, port hardening.
+- [Programming](/programacao): Python, Bash, PowerShell, SQL, Go, Rust for security work.
+- [Free tools](/ferramentas-gratuitas): Curated free cybersecurity tooling by category.
+- [Tool catalogue](/ferramentas): Searchable catalogue of pentest, blue team, and OSINT tools.
+- [Kali / Parrot](/kali-parrot): Distro guide and tool maps.
+- [Courses](/cursos): Free cybersecurity courses, training paths, study plans.
+- [Certifications](/certificacoes): Roadmap of industry certifications (CompTIA, ISC2, ISACA, Offensive Security).
+- [SOC dashboard](/soc): Simulated SOC tooling and KPIs.
+- [Kordelio AI](/kordelio): AI study assistant for cybersecurity questions.
+- [Portfolio](/portfolio): Hands-on security operations demo pages.
+
+## Optional
+
+- [Install](/install): How to add the site as a PWA.
