@@ -14,6 +14,7 @@ import { GlobalFooter } from "@/components/GlobalFooter";
 import { DisclaimerGate } from "@/components/DisclaimerGate";
 import { KordelioWink } from "@/components/KordelioWink";
 import { SecurityNotificationsBell } from "@/components/SecurityNotificationsBell";
+import { RouteMeta } from "@/shared/components/RouteMeta";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLang();
@@ -79,6 +80,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider>
       <DisclaimerGate>
+        <RouteMeta />
         <SkipLink />
         <div className="min-h-screen flex w-full bg-background watermark-shield">
           <AppSidebar />
