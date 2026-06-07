@@ -1,8 +1,11 @@
 import { useLang } from "@/contexts/LanguageContext";
 import { CommandList, type Command } from "@/components/CommandList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToolExplainer } from "@/shared/components/ToolExplainer";
+import type { ToolExplanation } from "@/shared/lib/toolExplanations";
 import {
   Server, Users, Network, Globe, ShieldCheck, FolderTree, BookOpen, Workflow,
+  Lightbulb, type LucideIcon,
 } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
@@ -31,15 +34,18 @@ const SCENARIO = {
 /* -------------------------------------------------------------------------- */
 
 interface DocCard {
-  icon: typeof Server;
+  key: string;
+  icon: LucideIcon;
   titlePt: string;
   titleEn: string;
   bodyPt: string[];
   bodyEn: string[];
+  explain: ToolExplanation;
 }
 
 const DOCS: DocCard[] = [
   {
+    key: "winsrv-prepare",
     icon: Server, titlePt: "Preparar o Windows Server", titleEn: "Prepare Windows Server",
     bodyPt: [
       "Instala Windows Server 2022 em modo Desktop Experience (mais simples para aprender).",
@@ -55,8 +61,29 @@ const DOCS: DocCard[] = [
       "Enable Remote Desktop, set timezone, Windows Update and a backup before promoting.",
       "Server Manager → Add Roles and Features adds AD DS, DNS, DHCP and Web Server (IIS).",
     ],
+    explain: {
+      whatPt: "Preparar o sistema operativo base do servidor antes de qualquer role. É a fundação onde tudo o resto vai assentar (AD, DNS, DHCP, IIS).",
+      whatEn: "Prepare the server base OS before installing any role. It is the foundation everything else will sit on (AD, DNS, DHCP, IIS).",
+      preventsPt: "Evita problemas crónicos como hostnames duplicados, IPs dinâmicos no DC, falhas de replicação por hora errada e janelas de manutenção descontroladas.",
+      preventsEn: "Avoids chronic issues like duplicate hostnames, DHCP-assigned IPs on the DC, replication failures from time skew and uncontrolled maintenance windows.",
+      howToPt: "Documenta a configuração antes de promover o DC. Um servidor mal preparado custa muito mais a corrigir depois.",
+      howToEn: "Document the configuration before promoting the DC. A poorly prepared server is far more painful to fix later.",
+      howToBulletsPt: [
+        "IP estático com gateway e DNS correctos antes de instalar AD DS.",
+        "Hostname final e fuso horário definidos antes do reboot de promoção.",
+        "Patches, antivírus e backup em vigor desde o dia 1.",
+        "Desactiva IPv6 só se a tua rede não o usar (caso contrário deixa ligado).",
+      ],
+      howToBulletsEn: [
+        "Static IP with correct gateway and DNS before installing AD DS.",
+        "Final hostname and timezone set before the promotion reboot.",
+        "Patching, antivirus and backup in place from day 1.",
+        "Disable IPv6 only if your network does not use it (otherwise leave it on).",
+      ],
+    },
   },
   {
+    key: "winsrv-adds",
     icon: ShieldCheck, titlePt: "Active Directory Domain Services (AD DS)", titleEn: "Active Directory Domain Services (AD DS)",
     bodyPt: [
       "Promove o servidor a Domain Controller: cria nova floresta corp.local.",
@@ -72,8 +99,29 @@ const DOCS: DocCard[] = [
       "Best practice: never keep objects under CN=Users/CN=Computers (no GPO scope).",
       "Create a root OU per purpose (e.g. OU=Corp) with child OUs: Users, Groups, Computers, Servers.",
     ],
+    explain: {
+      whatPt: "O AD DS é a base de identidade e autenticação da rede Windows. Guarda utilizadores, computadores, grupos e políticas num directório distribuído com Kerberos.",
+      whatEn: "AD DS is the identity and authentication backbone of a Windows network. It holds users, computers, groups and policies in a distributed directory backed by Kerberos.",
+      preventsPt: "Evita gestão local descentralizada (cada PC com utilizadores próprios), passwords inconsistentes, falta de auditoria e impossibilidade de aplicar políticas em massa.",
+      preventsEn: "Avoids decentralised local management (each PC with its own users), inconsistent passwords, no auditing and inability to apply policies at scale.",
+      howToPt: "Trata o domínio como infraestrutura crítica: 2 DCs no mínimo, backup do System State e separação clara entre contas administrativas e contas de utilizador.",
+      howToEn: "Treat the domain as critical infrastructure: 2 DCs minimum, System State backup and clear separation between admin accounts and user accounts.",
+      howToBulletsPt: [
+        "Mínimo 2 Domain Controllers para tolerância a falhas.",
+        "Sincronização horária via PDC Emulator → fonte NTP externa fiável.",
+        "Tier model: contas de admin separadas das contas de utilizador.",
+        "Backup do System State diário, testado regularmente.",
+      ],
+      howToBulletsEn: [
+        "At least 2 Domain Controllers for fault tolerance.",
+        "Time sync via PDC Emulator → trusted external NTP source.",
+        "Tier model: admin accounts separated from user accounts.",
+        "Daily System State backup, regularly tested for restore.",
+      ],
+    },
   },
   {
+    key: "winsrv-ou",
     icon: FolderTree, titlePt: "Organizational Units (OUs) e delegação", titleEn: "Organizational Units (OUs) and delegation",
     bodyPt: [
       "OUs servem para organizar objectos e aplicar GPOs — não são grupos de segurança.",
@@ -89,8 +137,29 @@ const DOCS: DocCard[] = [
       "Avoid nesting OUs more than 3 levels deep — GPO troubleshooting becomes painful.",
       "Move users and computers into the new OUs so they receive the correct GPOs.",
     ],
+    explain: {
+      whatPt: "As OUs são contentores lógicos do AD. Servem dois propósitos: organizar objectos por departamento/função e ser o ponto onde se ligam GPOs e delegações.",
+      whatEn: "OUs are logical AD containers with two purposes: organising objects by department/function and serving as the link point for GPOs and delegations.",
+      preventsPt: "Sem OUs próprias, as GPOs aplicam-se a todo o domínio ou a nada. Também impede que helpdesk reset passwords sem ser Domain Admin.",
+      preventsEn: "Without proper OUs, GPOs either apply to the whole domain or to nothing. It also prevents helpdesk from resetting passwords without becoming a Domain Admin.",
+      howToPt: "Desenha primeiro a estrutura no papel. Pensa por GPO (quem precisa de quê) e por delegação (quem administra o quê).",
+      howToEn: "Sketch the structure on paper first. Think by GPO (who needs what) and by delegation (who administers what).",
+      howToBulletsPt: [
+        "Uma OU raiz por organização — nunca uses CN=Users.",
+        "Sub-OUs por tipo de objecto: Users, Groups, Computers, Servers.",
+        "Activa 'Protect from accidental deletion' em todas as OUs.",
+        "Delega permissões a grupos, nunca a utilizadores individuais.",
+      ],
+      howToBulletsEn: [
+        "One root OU per organisation — never use CN=Users.",
+        "Child OUs by object type: Users, Groups, Computers, Servers.",
+        "Enable 'Protect from accidental deletion' on every OU.",
+        "Delegate permissions to groups, never to individual users.",
+      ],
+    },
   },
   {
+    key: "winsrv-users",
     icon: Users, titlePt: "Utilizadores e grupos", titleEn: "Users and groups",
     bodyPt: [
       "Convenção sAMAccountName: primeiro nome.último apelido (ex.: ana.silva), tudo minúsculas.",
@@ -106,8 +175,29 @@ const DOCS: DocCard[] = [
       "Never use the built-in domain Administrator for daily work — use a separate account with Run as Administrator.",
       "Enable MFA / smart card on privileged accounts and add them to the Protected Users group.",
     ],
+    explain: {
+      whatPt: "Utilizadores são contas de autenticação; grupos são contentores de permissões. Bem desenhados, simplificam drasticamente a gestão de acesso.",
+      whatEn: "Users are authentication accounts; groups are permission containers. Designed well, they dramatically simplify access management.",
+      preventsPt: "Evita permissões atribuídas directamente a utilizadores (impossível de auditar), explosão de exceções e contas órfãs com acesso indevido.",
+      preventsEn: "Avoids permissions granted directly to users (impossible to audit), exception sprawl and orphaned accounts with excessive access.",
+      howToPt: "Aplica o princípio do menor privilégio. Tudo é negado por defeito; o acesso vem só por pertencer a um grupo.",
+      howToEn: "Apply least privilege. Everything is denied by default; access comes only from group membership.",
+      howToBulletsPt: [
+        "Modelo AGDLP — sempre, sem excepções.",
+        "Convenção de nomenclatura consistente (sAMAccountName, prefixos de grupos).",
+        "Revisão trimestral de grupos privilegiados (Domain Admins, Schema Admins).",
+        "Desactiva contas em vez de eliminar — preserva histórico SID.",
+      ],
+      howToBulletsEn: [
+        "AGDLP model — always, no exceptions.",
+        "Consistent naming convention (sAMAccountName, group prefixes).",
+        "Quarterly review of privileged groups (Domain Admins, Schema Admins).",
+        "Disable accounts instead of deleting — preserves SID history.",
+      ],
+    },
   },
   {
+    key: "winsrv-dns",
     icon: Globe, titlePt: "DNS", titleEn: "DNS",
     bodyPt: [
       "AD DS instala automaticamente uma zona DNS integrada para corp.local (replica entre DCs).",
@@ -123,8 +213,29 @@ const DOCS: DocCard[] = [
       "Scavenging: enable stale-record cleanup (7-day no-refresh + 7-day refresh) to prune old records.",
       "Never point clients directly at public DNS — they must use the DC.",
     ],
+    explain: {
+      whatPt: "DNS resolve nomes em IPs. Para o AD é crítico: sem DNS interno correcto, Kerberos falha, GPOs não aplicam e o domain join é impossível.",
+      whatEn: "DNS resolves names to IPs. For AD it is critical: without correct internal DNS, Kerberos fails, GPOs do not apply and domain join is impossible.",
+      preventsPt: "Evita falhas de autenticação intermitentes, GPO inconsistente, lentidão em logon e fugas de informação interna por DNS público.",
+      preventsEn: "Avoids intermittent auth failures, inconsistent GPO, slow logons and leaks of internal info to public DNS.",
+      howToPt: "DNS interno tem de ser autoritativo para o domínio AD. Clientes resolvem só pelo DC, que reencaminha o resto.",
+      howToEn: "Internal DNS must be authoritative for the AD domain. Clients resolve only through the DC, which forwards the rest.",
+      howToBulletsPt: [
+        "Zonas AD-integradas (não primárias de ficheiro) para replicação multi-master.",
+        "Sempre 2 servidores DNS configurados nos clientes (DC1, DC2).",
+        "Forwarders explícitos para a Internet — nunca root hints em produção.",
+        "Activa DNSSEC nas zonas críticas externas.",
+      ],
+      howToBulletsEn: [
+        "AD-integrated zones (not file-based primary) for multi-master replication.",
+        "Always 2 DNS servers configured on clients (DC1, DC2).",
+        "Explicit Internet forwarders — never root hints in production.",
+        "Enable DNSSEC on critical external zones.",
+      ],
+    },
   },
   {
+    key: "winsrv-dhcp",
     icon: Network, titlePt: "DHCP", titleEn: "DHCP",
     bodyPt: [
       "Autoriza o servidor DHCP no AD antes de criar scopes (Server Manager → DHCP → Authorize).",
@@ -140,8 +251,29 @@ const DOCS: DocCard[] = [
       "Reservations for printers, switches and servers (by MAC) so they get static IPs managed centrally.",
       "DHCP Failover between two servers (Hot Standby or Load Balance) for high availability.",
     ],
+    explain: {
+      whatPt: "DHCP distribui IPs, gateway, DNS e sufixo DNS automaticamente. É o que permite a um portátil novo ligar-se à rede e funcionar imediatamente.",
+      whatEn: "DHCP automatically hands out IPs, gateway, DNS and DNS suffix. It is what lets a new laptop join the network and work immediately.",
+      preventsPt: "Evita conflitos de IP, configuração manual em cada PC e clientes sem suffix DNS (que falham domain join).",
+      preventsEn: "Avoids IP conflicts, manual per-PC configuration and clients without DNS suffix (which break domain join).",
+      howToPt: "Centraliza tudo no DHCP. Servidores e equipamentos de rede ficam com reservas (não estáticos manuais).",
+      howToEn: "Centralise everything on DHCP. Servers and network gear use reservations (not manually static).",
+      howToBulletsPt: [
+        "Autoriza sempre o DHCP no AD antes de activar.",
+        "DHCP Failover entre 2 servidores (Hot Standby para sites simples).",
+        "Reservas por MAC para impressoras, APs e servidores.",
+        "Logs de DHCP retidos ≥ 30 dias para forense.",
+      ],
+      howToBulletsEn: [
+        "Always authorize DHCP in AD before activating.",
+        "DHCP Failover between 2 servers (Hot Standby for simple sites).",
+        "MAC-based reservations for printers, APs and servers.",
+        "Retain DHCP logs ≥ 30 days for forensics.",
+      ],
+    },
   },
   {
+    key: "winsrv-iis",
     icon: Server, titlePt: "IIS — Servidor Web", titleEn: "IIS — Web server",
     bodyPt: [
       "Add Roles → Web Server (IIS). Activa também URL Rewrite e HTTP Redirection para HTTPS.",
@@ -157,8 +289,29 @@ const DOCS: DocCard[] = [
       "TLS: generate CSR, import the cert (internal ADCS or Let's Encrypt via win-acme) and bind it on 443.",
       "Hardening: strip the server banner (Response Headers), enable HSTS, disable TLS 1.0/1.1.",
     ],
+    explain: {
+      whatPt: "IIS é o servidor web da Microsoft. Hospeda intranets, APIs ASP.NET, portais SharePoint e aplicações web internas com integração nativa com AD.",
+      whatEn: "IIS is Microsoft's web server. It hosts intranets, ASP.NET APIs, SharePoint portals and internal web apps with native AD integration.",
+      preventsPt: "Bem configurado evita TLS fraco, fuga de versão do server, sites partilhando App Pool (uma falha derruba todos) e logs no disco do SO.",
+      preventsEn: "Properly configured it avoids weak TLS, server version leakage, sites sharing App Pools (one crash kills all) and logs on the OS disk.",
+      howToPt: "Trata o IIS como qualquer outro web server público: hardening de TLS, separação de pools e logs centralizados.",
+      howToEn: "Treat IIS like any public web server: TLS hardening, pool separation and centralised logging.",
+      howToBulletsPt: [
+        "Um Application Pool por site, com identidade dedicada.",
+        "TLS 1.2/1.3 apenas; desactiva SSL 3, TLS 1.0 e TLS 1.1 via IISCrypto.",
+        "Headers de segurança: HSTS, X-Content-Type-Options, CSP.",
+        "Logs IIS num volume separado, com rotação e envio para SIEM.",
+      ],
+      howToBulletsEn: [
+        "One Application Pool per site, with dedicated identity.",
+        "TLS 1.2/1.3 only; disable SSL 3, TLS 1.0 and TLS 1.1 via IISCrypto.",
+        "Security headers: HSTS, X-Content-Type-Options, CSP.",
+        "IIS logs on a separate volume, with rotation and SIEM forwarding.",
+      ],
+    },
   },
   {
+    key: "winsrv-gpo",
     icon: Workflow, titlePt: "GPOs essenciais", titleEn: "Essential GPOs",
     bodyPt: [
       "Default Domain Policy: apenas para password / account-lockout / Kerberos.",
@@ -174,8 +327,29 @@ const DOCS: DocCard[] = [
       "GPO 'Audit Policy': enable Audit Logon, Audit Account Management, Audit Object Access.",
       "Link GPOs to the correct OU and use Security Filtering to scope them to specific groups.",
     ],
+    explain: {
+      whatPt: "Group Policy aplica configurações e restrições centralizadas a utilizadores e computadores membros do domínio (do papel de parede ao BitLocker).",
+      whatEn: "Group Policy centrally applies configurations and restrictions to domain-joined users and computers (from wallpaper to BitLocker).",
+      preventsPt: "Evita configuração manual em cada PC, drift de segurança e utilizadores a desactivar protecções (firewall, antivírus, USB).",
+      preventsEn: "Avoids per-PC manual config, security drift and users turning off protections (firewall, antivirus, USB).",
+      howToPt: "Usa baselines oficiais (Microsoft SCT, CIS) como ponto de partida. Não edites a Default Domain Policy excepto para password/Kerberos.",
+      howToEn: "Use official baselines (Microsoft SCT, CIS) as a starting point. Do not edit Default Domain Policy except for password/Kerberos.",
+      howToBulletsPt: [
+        "1 GPO = 1 propósito (não junta TLS, papel de parede e drives na mesma).",
+        "Nomenclatura: <Scope>-<Tipo>-<Descrição> (ex.: WKS-SEC-Baseline).",
+        "Backup-GPO semanal automatizado.",
+        "Testa em OU de piloto antes de aplicar em produção.",
+      ],
+      howToBulletsEn: [
+        "1 GPO = 1 purpose (do not mix TLS, wallpaper and drives in one).",
+        "Naming: <Scope>-<Type>-<Description> (e.g. WKS-SEC-Baseline).",
+        "Automated weekly Backup-GPO.",
+        "Test in a pilot OU before rolling out to production.",
+      ],
+    },
   },
   {
+    key: "winsrv-fs",
     icon: FolderTree, titlePt: "File Server e partilhas", titleEn: "File server and shares",
     bodyPt: [
       "Add Roles → File and Storage Services → File Server + File Server Resource Manager (quotas).",
@@ -191,6 +365,26 @@ const DOCS: DocCard[] = [
       "DFS Namespaces presents every share as \\\\corp.local\\Shares (location-independent).",
       "Back up with Windows Server Backup or Veeam to a destination outside the DC.",
     ],
+    explain: {
+      whatPt: "Centraliza ficheiros em servidores em vez de cada PC. Com DFS e FSRM dá quotas, replicação entre sites e abstracção do servidor físico.",
+      whatEn: "Centralises files on servers instead of every PC. With DFS and FSRM it provides quotas, cross-site replication and abstraction of the physical server.",
+      preventsPt: "Evita ficheiros 'no PC do João' (perdidos se o disco morre), backups dispersos, ransomware sem ponto único de detecção e quotas inexistentes.",
+      preventsEn: "Avoids files 'on John's PC' (lost if the disk dies), scattered backups, ransomware without a single detection point and missing quotas.",
+      howToPt: "Aplica AGDLP às pastas, activa Shadow Copies (VSS) para auto-restore de utilizador e ativa file screening para bloquear extensões de ransomware.",
+      howToEn: "Apply AGDLP on folders, enable Shadow Copies (VSS) for user self-restore and turn on file screening to block ransomware extensions.",
+      howToBulletsPt: [
+        "Permissões NTFS sempre via grupos (AGDLP).",
+        "Shadow Copies activas — 2 snapshots por dia.",
+        "FSRM File Screen a bloquear .lock, .crypt, .encrypted, etc.",
+        "Backup 3-2-1 com cópia offline/imutável.",
+      ],
+      howToBulletsEn: [
+        "NTFS permissions always via groups (AGDLP).",
+        "Shadow Copies enabled — 2 snapshots per day.",
+        "FSRM File Screen blocking .lock, .crypt, .encrypted, etc.",
+        "3-2-1 backup strategy with offline / immutable copy.",
+      ],
+    },
   },
 ];
 
@@ -264,55 +458,240 @@ const CMDS_FS: Command[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
+/* Practical examples — real SMB scenarios end-to-end                         */
+/* -------------------------------------------------------------------------- */
+
+interface Example {
+  titlePt: string;
+  titleEn: string;
+  scenarioPt: string;
+  scenarioEn: string;
+  stepsPt: string[];
+  stepsEn: string[];
+  scriptTitlePt: string;
+  scriptTitleEn: string;
+  script: string;
+  resultPt: string;
+  resultEn: string;
+}
+
+const EXAMPLES: Example[] = [
+  {
+    titlePt: "Exemplo 1 — Onboarding de novo colaborador (Vendas)",
+    titleEn: "Example 1 — New hire onboarding (Sales)",
+    scenarioPt: "A Ana Silva entrou para o departamento de Vendas. Precisa de conta AD, e-mail UPN, acesso à partilha do departamento e drive H: mapeada para a home.",
+    scenarioEn: "Ana Silva just joined the Sales department. She needs an AD account, UPN email, access to the Sales share and an H: drive mapped to her home folder.",
+    stepsPt: [
+      "1. Criar utilizador ana.silva na OU=Users,OU=Corp.",
+      "2. Adicionar ao grupo global G-Sales (que já tem acesso à partilha).",
+      "3. Criar pasta home em \\\\srv01\\Home$\\ana.silva com permissões NTFS exclusivas.",
+      "4. GPO 'Mapped Drives' liga automaticamente H: e S: no próximo logon.",
+      "5. Validar: gpresult /R no PC dela mostra que as GPOs aplicaram.",
+    ],
+    stepsEn: [
+      "1. Create user ana.silva in OU=Users,OU=Corp.",
+      "2. Add to the global group G-Sales (which already has share access).",
+      "3. Create home folder \\\\srv01\\Home$\\ana.silva with exclusive NTFS permissions.",
+      "4. The 'Mapped Drives' GPO will auto-mount H: and S: on next logon.",
+      "5. Validate: gpresult /R on her PC shows the GPOs were applied.",
+    ],
+    scriptTitlePt: "Script de onboarding (PowerShell)",
+    scriptTitleEn: "Onboarding script (PowerShell)",
+    script: `# Onboarding — Ana Silva (Vendas)
+$user = "ana.silva"
+$pwd  = Read-Host "Password inicial" -AsSecureString
+
+New-ADUser \`
+  -Name "Ana Silva" -GivenName Ana -Surname Silva \`
+  -SamAccountName $user \`
+  -UserPrincipalName "$user@corp.local" \`
+  -Path "OU=Users,OU=Corp,DC=corp,DC=local" \`
+  -AccountPassword $pwd \`
+  -Enabled $true \`
+  -ChangePasswordAtLogon $true \`
+  -HomeDirectory "\\\\srv01\\Home$\\$user" \`
+  -HomeDrive "H:"
+
+Add-ADGroupMember -Identity "G-Sales" -Members $user
+
+New-Item "\\\\srv01\\Home$\\$user" -ItemType Directory | Out-Null
+icacls "\\\\srv01\\Home$\\$user" /inheritance:r \`
+  /grant "CORP\\$user:(OI)(CI)M" "CORP\\Domain Admins:(OI)(CI)F"`,
+    resultPt: "Ana faz login pela primeira vez, recebe drives mapeadas H: (home pessoal) e S: (partilha Vendas), e é forçada a mudar a password.",
+    resultEn: "Ana logs in for the first time, sees drives H: (personal home) and S: (Sales share) mapped, and is forced to change her password.",
+  },
+  {
+    titlePt: "Exemplo 2 — Publicar a intranet em https://intranet.corp.local",
+    titleEn: "Example 2 — Publish the intranet at https://intranet.corp.local",
+    scenarioPt: "O SRV01 vai hospedar uma intranet ASP.NET. Os utilizadores devem aceder por nome amigável, com HTTPS, sem aviso de certificado e com SSO via Windows Authentication.",
+    scenarioEn: "SRV01 will host an ASP.NET intranet. Users should reach it via a friendly name over HTTPS, with no certificate warning and SSO via Windows Authentication.",
+    stepsPt: [
+      "1. Criar registo DNS A: intranet.corp.local → 10.0.0.11.",
+      "2. Emitir certificado interno (ADCS) para o CN intranet.corp.local.",
+      "3. Instalar IIS + Web-Windows-Auth no SRV01.",
+      "4. Criar site na 443 com o certificado + Windows Authentication, desactivar Anonymous.",
+      "5. SPN para Kerberos: setspn -S HTTP/intranet.corp.local CORP\\SRV01$.",
+    ],
+    stepsEn: [
+      "1. Create DNS A record: intranet.corp.local → 10.0.0.11.",
+      "2. Issue an internal certificate (ADCS) for CN intranet.corp.local.",
+      "3. Install IIS + Web-Windows-Auth on SRV01.",
+      "4. Create the site on 443 with the cert + Windows Authentication, disable Anonymous.",
+      "5. SPN for Kerberos: setspn -S HTTP/intranet.corp.local CORP\\SRV01$.",
+    ],
+    scriptTitlePt: "Publicação do site (PowerShell)",
+    scriptTitleEn: "Site publishing (PowerShell)",
+    script: `# 1) Registo DNS A no DC01
+Add-DnsServerResourceRecordA -ZoneName corp.local \`
+  -Name intranet -IPv4Address 10.0.0.11 -CreatePtr
+
+# 2) No SRV01 — instalar IIS com Windows Auth
+Install-WindowsFeature Web-Server,Web-Mgmt-Console, \`
+  Web-Windows-Auth,Web-Asp-Net45 -IncludeManagementTools
+Import-Module WebAdministration
+
+# 3) Pasta + App Pool + Site
+New-Item D:\\inetpub\\sites\\intranet -ItemType Directory
+New-WebAppPool -Name "intranetPool"
+New-Website -Name intranet -Port 80 \`
+  -HostHeader intranet.corp.local \`
+  -PhysicalPath D:\\inetpub\\sites\\intranet \`
+  -ApplicationPool intranetPool
+
+# 4) HTTPS com certificado emitido por ADCS
+$cert = Get-ChildItem Cert:\\LocalMachine\\My | \`
+        Where-Object Subject -match "intranet.corp.local"
+New-WebBinding -Name intranet -Protocol https \`
+  -Port 443 -HostHeader intranet.corp.local -SslFlags 1
+New-Item "IIS:\\SslBindings\\!443!intranet.corp.local" \`
+  -Thumbprint $cert.Thumbprint -SSLFlags 1
+
+# 5) Activar Windows Authentication, desactivar Anonymous
+Set-WebConfigurationProperty -Location intranet \`
+  -Filter "system.webServer/security/authentication/windowsAuthentication" \`
+  -Name enabled -Value true
+Set-WebConfigurationProperty -Location intranet \`
+  -Filter "system.webServer/security/authentication/anonymousAuthentication" \`
+  -Name enabled -Value false
+
+# 6) SPN para Kerberos
+setspn -S HTTP/intranet.corp.local CORP\\SRV01$`,
+    resultPt: "Qualquer cliente do domínio abre https://intranet.corp.local e entra sem prompts (Kerberos), com cadeado verde porque a CA é confiada via GPO.",
+    resultEn: "Any domain client opens https://intranet.corp.local and signs in with no prompt (Kerberos), with a valid padlock because the CA is trusted via GPO.",
+  },
+  {
+    titlePt: "Exemplo 3 — Partilha departamental com permissões AGDLP",
+    titleEn: "Example 3 — Department share with AGDLP permissions",
+    scenarioPt: "Criar a partilha \\\\corp.local\\Shares\\Vendas com leitura para todos os comerciais (G-Sales) e escrita para os gestores (G-Sales-Managers), seguindo o modelo AGDLP.",
+    scenarioEn: "Create the share \\\\corp.local\\Shares\\Vendas with read access for all sales reps (G-Sales) and write access for managers (G-Sales-Managers), following the AGDLP model.",
+    stepsPt: [
+      "1. Criar pasta D:\\Shares\\Vendas no SRV01.",
+      "2. Criar grupos Domain Local: DL-Vendas-R (read) e DL-Vendas-RW (write).",
+      "3. Aninhar os grupos globais: G-Sales ∈ DL-Vendas-R, G-Sales-Managers ∈ DL-Vendas-RW.",
+      "4. Aplicar NTFS aos DL (nunca aos utilizadores nem aos Globais).",
+      "5. Publicar no DFS Namespace \\\\corp.local\\Shares.",
+    ],
+    stepsEn: [
+      "1. Create folder D:\\Shares\\Vendas on SRV01.",
+      "2. Create Domain Local groups: DL-Vendas-R (read) and DL-Vendas-RW (write).",
+      "3. Nest the global groups: G-Sales ∈ DL-Vendas-R, G-Sales-Managers ∈ DL-Vendas-RW.",
+      "4. Apply NTFS to the DL groups (never to users or Global groups).",
+      "5. Publish on the DFS Namespace \\\\corp.local\\Shares.",
+    ],
+    scriptTitlePt: "Partilha AGDLP (PowerShell)",
+    scriptTitleEn: "AGDLP share (PowerShell)",
+    script: `# 1) Pasta + Share oculta
+New-Item D:\\Shares\\Vendas -ItemType Directory
+New-SmbShare -Name "Vendas$" -Path "D:\\Shares\\Vendas" \`
+  -ChangeAccess "Authenticated Users"
+
+# 2) Domain Local groups na OU Groups
+New-ADGroup -Name "DL-Vendas-R"  -GroupScope DomainLocal \`
+  -Path "OU=Groups,OU=Corp,DC=corp,DC=local"
+New-ADGroup -Name "DL-Vendas-RW" -GroupScope DomainLocal \`
+  -Path "OU=Groups,OU=Corp,DC=corp,DC=local"
+
+# 3) AGDLP: aninhar Globais nos Domain Local
+Add-ADGroupMember -Identity DL-Vendas-R  -Members G-Sales
+Add-ADGroupMember -Identity DL-Vendas-RW -Members G-Sales-Managers
+
+# 4) NTFS — só aos Domain Local
+icacls D:\\Shares\\Vendas /inheritance:r \`
+  /grant "CORP\\DL-Vendas-R:(OI)(CI)RX" \`
+         "CORP\\DL-Vendas-RW:(OI)(CI)M"  \`
+         "CORP\\Domain Admins:(OI)(CI)F"
+
+# 5) Publicar no DFS-N
+New-DfsnFolder -Path "\\\\corp.local\\Shares\\Vendas" \`
+  -TargetPath "\\\\srv01\\Vendas$" -EnableTargetFailback $true`,
+    resultPt: "Comerciais vêem a pasta como \\\\corp.local\\Shares\\Vendas com permissão de leitura; os gestores podem editar. Adicionar um novo comercial requer apenas pô-lo no G-Sales.",
+    resultEn: "Reps see the folder as \\\\corp.local\\Shares\\Vendas with read access; managers can edit. Adding a new rep only requires placing them in G-Sales.",
+  },
+  {
+    titlePt: "Exemplo 4 — GPO de baseline de segurança para estações de trabalho",
+    titleEn: "Example 4 — Security baseline GPO for workstations",
+    scenarioPt: "Forçar bloqueio automático após 10 min de inactividade, desactivar SMBv1, exigir BitLocker, impedir USB de massa em estações comuns.",
+    scenarioEn: "Force auto-lock after 10 min idle, disable SMBv1, require BitLocker and block USB mass storage on standard workstations.",
+    stepsPt: [
+      "1. Criar GPO 'WKS-SEC-Baseline' e ligar à OU=Computers,OU=Corp.",
+      "2. Activar Screen Saver com timeout 600s e password required.",
+      "3. Desactivar SMBv1 client/server via registry.",
+      "4. Activar BitLocker em modo TPM + PIN, com escrow das chaves no AD.",
+      "5. Bloquear USBSTOR via Device Installation Restrictions.",
+    ],
+    stepsEn: [
+      "1. Create GPO 'WKS-SEC-Baseline' and link to OU=Computers,OU=Corp.",
+      "2. Enable Screen Saver with 600s timeout and password required.",
+      "3. Disable SMBv1 client/server via registry.",
+      "4. Enable BitLocker in TPM + PIN mode, with key escrow to AD.",
+      "5. Block USBSTOR via Device Installation Restrictions.",
+    ],
+    scriptTitlePt: "Aplicação automatizada da baseline",
+    scriptTitleEn: "Automated baseline application",
+    script: `# Criar e ligar a GPO
+$gpo = New-GPO -Name "WKS-SEC-Baseline" -Comment "CIS-aligned baseline"
+New-GPLink -Name $gpo.DisplayName \`
+  -Target "OU=Computers,OU=Corp,DC=corp,DC=local" -LinkEnabled Yes
+
+# 1) Auto-lock após 10 min
+Set-GPRegistryValue -Name $gpo.DisplayName \`
+  -Key "HKCU\\Control Panel\\Desktop" \`
+  -ValueName ScreenSaveTimeOut -Type String -Value "600"
+Set-GPRegistryValue -Name $gpo.DisplayName \`
+  -Key "HKCU\\Control Panel\\Desktop" \`
+  -ValueName ScreenSaverIsSecure -Type String -Value "1"
+
+# 2) Desactivar SMBv1
+Set-GPRegistryValue -Name $gpo.DisplayName \`
+  -Key "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters" \`
+  -ValueName SMB1 -Type DWord -Value 0
+
+# 3) Bloquear USB mass storage
+Set-GPRegistryValue -Name $gpo.DisplayName \`
+  -Key "HKLM\\SYSTEM\\CurrentControlSet\\Services\\USBSTOR" \`
+  -ValueName Start -Type DWord -Value 4
+
+# 4) Forçar aplicação imediata no piloto
+Invoke-Command -ComputerName PC-PILOT01 -ScriptBlock { gpupdate /force }`,
+    resultPt: "Em ≤ 90 minutos todas as estações na OU recebem a baseline. gpresult /h prova a aplicação e o Event Log regista a alteração de política.",
+    resultEn: "Within ≤ 90 minutes every workstation in the OU receives the baseline. gpresult /h proves application and the Event Log records the policy change.",
+  },
+];
+
+/* -------------------------------------------------------------------------- */
 /* Lab — step-by-step bring-up                                                */
 /* -------------------------------------------------------------------------- */
 
 const LAB_STEPS = [
-  {
-    titlePt: "1. Preparar DC01", titleEn: "1. Prepare DC01",
-    bodyPt: "IP estático 10.0.0.10 /24, gateway 10.0.0.1, DNS 127.0.0.1. Renomeia para DC01 e reinicia.",
-    bodyEn: "Static IP 10.0.0.10 /24, gateway 10.0.0.1, DNS 127.0.0.1. Rename to DC01 and reboot.",
-  },
-  {
-    titlePt: "2. Instalar AD DS + DNS", titleEn: "2. Install AD DS + DNS",
-    bodyPt: "Install-WindowsFeature AD-Domain-Services -IncludeManagementTools  →  Install-ADDSForest -DomainName 'corp.local' -InstallDns.",
-    bodyEn: "Install-WindowsFeature AD-Domain-Services -IncludeManagementTools  →  Install-ADDSForest -DomainName 'corp.local' -InstallDns.",
-  },
-  {
-    titlePt: "3. Criar OUs e grupos", titleEn: "3. Create OUs and groups",
-    bodyPt: "Cria OU=Corp, sub-OUs Users/Groups/Computers/Servers, e grupos globais G-IT e G-Sales.",
-    bodyEn: "Create OU=Corp with child OUs Users/Groups/Computers/Servers, and global groups G-IT and G-Sales.",
-  },
-  {
-    titlePt: "4. Criar utilizadores", titleEn: "4. Create users",
-    bodyPt: "New-ADUser para o admin (sec-admin) e contas de utilizador. Adiciona ao grupo certo.",
-    bodyEn: "New-ADUser for the admin (sec-admin) plus user accounts. Add each to the right group.",
-  },
-  {
-    titlePt: "5. DHCP", titleEn: "5. DHCP",
-    bodyPt: "Install-WindowsFeature DHCP  →  Add-DhcpServerInDC  →  Add-DhcpServerv4Scope (10.0.0.100-200).",
-    bodyEn: "Install-WindowsFeature DHCP  →  Add-DhcpServerInDC  →  Add-DhcpServerv4Scope (10.0.0.100-200).",
-  },
-  {
-    titlePt: "6. SRV01 — File Server + IIS", titleEn: "6. SRV01 — File Server + IIS",
-    bodyPt: "Join no domínio, instala File Server + FSRM + IIS. Cria partilha Departamentos$ e o site intranet.",
-    bodyEn: "Join the domain, install File Server + FSRM + IIS. Create the Departamentos$ share and the intranet site.",
-  },
-  {
-    titlePt: "7. GPOs", titleEn: "7. GPOs",
-    bodyPt: "Cria GPO Baseline (LAPS, BitLocker), GPO Mapped Drives e GPO Audit Policy. Liga às OUs respectivas.",
-    bodyEn: "Create a Baseline GPO (LAPS, BitLocker), a Mapped Drives GPO and an Audit Policy GPO. Link them to the right OUs.",
-  },
-  {
-    titlePt: "8. Cliente Windows 10/11", titleEn: "8. Windows 10/11 client",
-    bodyPt: "DHCP automático → recebe IP, DNS e suffix. Add-Computer -DomainName corp.local -Restart. Login com ana.silva.",
-    bodyEn: "DHCP picks up IP, DNS and suffix automatically. Add-Computer -DomainName corp.local -Restart. Sign in as ana.silva.",
-  },
-  {
-    titlePt: "9. Validação", titleEn: "9. Validation",
-    bodyPt: "dcdiag /v, repadmin /replsummary, Get-DhcpServerv4Statistics, Test-NetConnection intranet.corp.local -Port 443.",
-    bodyEn: "dcdiag /v, repadmin /replsummary, Get-DhcpServerv4Statistics, Test-NetConnection intranet.corp.local -Port 443.",
-  },
+  { titlePt: "1. Preparar DC01", titleEn: "1. Prepare DC01", bodyPt: "IP estático 10.0.0.10 /24, gateway 10.0.0.1, DNS 127.0.0.1. Renomeia para DC01 e reinicia.", bodyEn: "Static IP 10.0.0.10 /24, gateway 10.0.0.1, DNS 127.0.0.1. Rename to DC01 and reboot." },
+  { titlePt: "2. Instalar AD DS + DNS", titleEn: "2. Install AD DS + DNS", bodyPt: "Install-WindowsFeature AD-Domain-Services -IncludeManagementTools  →  Install-ADDSForest -DomainName 'corp.local' -InstallDns.", bodyEn: "Install-WindowsFeature AD-Domain-Services -IncludeManagementTools  →  Install-ADDSForest -DomainName 'corp.local' -InstallDns." },
+  { titlePt: "3. Criar OUs e grupos", titleEn: "3. Create OUs and groups", bodyPt: "Cria OU=Corp, sub-OUs Users/Groups/Computers/Servers, e grupos globais G-IT e G-Sales.", bodyEn: "Create OU=Corp with child OUs Users/Groups/Computers/Servers, and global groups G-IT and G-Sales." },
+  { titlePt: "4. Criar utilizadores", titleEn: "4. Create users", bodyPt: "New-ADUser para o admin (sec-admin) e contas de utilizador. Adiciona ao grupo certo.", bodyEn: "New-ADUser for the admin (sec-admin) plus user accounts. Add each to the right group." },
+  { titlePt: "5. DHCP", titleEn: "5. DHCP", bodyPt: "Install-WindowsFeature DHCP  →  Add-DhcpServerInDC  →  Add-DhcpServerv4Scope (10.0.0.100-200).", bodyEn: "Install-WindowsFeature DHCP  →  Add-DhcpServerInDC  →  Add-DhcpServerv4Scope (10.0.0.100-200)." },
+  { titlePt: "6. SRV01 — File Server + IIS", titleEn: "6. SRV01 — File Server + IIS", bodyPt: "Join no domínio, instala File Server + FSRM + IIS. Cria partilha Departamentos$ e o site intranet.", bodyEn: "Join the domain, install File Server + FSRM + IIS. Create the Departamentos$ share and the intranet site." },
+  { titlePt: "7. GPOs", titleEn: "7. GPOs", bodyPt: "Cria GPO Baseline (LAPS, BitLocker), GPO Mapped Drives e GPO Audit Policy. Liga às OUs respectivas.", bodyEn: "Create a Baseline GPO (LAPS, BitLocker), a Mapped Drives GPO and an Audit Policy GPO. Link them to the right OUs." },
+  { titlePt: "8. Cliente Windows 10/11", titleEn: "8. Windows 10/11 client", bodyPt: "DHCP automático → recebe IP, DNS e suffix. Add-Computer -DomainName corp.local -Restart. Login com ana.silva.", bodyEn: "DHCP picks up IP, DNS and suffix automatically. Add-Computer -DomainName corp.local -Restart. Sign in as ana.silva." },
+  { titlePt: "9. Validação", titleEn: "9. Validation", bodyPt: "dcdiag /v, repadmin /replsummary, Get-DhcpServerv4Statistics, Test-NetConnection intranet.corp.local -Port 443.", bodyEn: "dcdiag /v, repadmin /replsummary, Get-DhcpServerv4Statistics, Test-NetConnection intranet.corp.local -Port 443." },
 ];
 
 const RESOURCES = [
@@ -331,19 +710,19 @@ export default function WindowsServerPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
-      <div>
+      <header>
         <h1 className="text-2xl md:text-3xl font-mono font-bold text-foreground mb-2">
           {t("Windows Server — Pequena Rede", "Windows Server — Small Network")}
         </h1>
-        <p className="text-muted-foreground">
+        <p className="text-muted-foreground leading-relaxed">
           {t(
-            "Guia prático para montar uma pequena rede Windows Server: Active Directory, OUs, utilizadores, DNS, DHCP, IIS, GPOs e File Server. Inclui exemplos PowerShell e um laboratório passo-a-passo.",
-            "Practical guide for building a small Windows Server network: Active Directory, OUs, users, DNS, DHCP, IIS, GPOs and File Server. Includes PowerShell examples and a step-by-step lab.",
+            "Guia prático para montar uma pequena rede Windows Server: Active Directory, OUs, utilizadores, DNS, DHCP, IIS, GPOs e File Server. Inclui exemplos PowerShell, casos práticos end-to-end e um laboratório passo-a-passo.",
+            "Practical guide for building a small Windows Server network: Active Directory, OUs, users, DNS, DHCP, IIS, GPOs and File Server. Includes PowerShell examples, end-to-end practical scenarios and a step-by-step lab.",
           )}
         </p>
-      </div>
+      </header>
 
-      <div className="rounded-lg border border-primary/30 bg-primary/5 p-5">
+      <section className="rounded-lg border border-primary/30 bg-primary/5 p-5">
         <div className="flex items-center gap-2 mb-3">
           <BookOpen className="h-5 w-5 text-primary" />
           <h2 className="font-mono font-semibold text-primary">
@@ -352,16 +731,17 @@ export default function WindowsServerPage() {
         </div>
         <ul className="space-y-1.5">
           {(t(SCENARIO.pt.join("||"), SCENARIO.en.join("||"))).split("||").map((line, i) => (
-            <li key={i} className="text-sm text-muted-foreground bg-muted rounded px-3 py-1.5 font-mono">
+            <li key={i} className="text-sm text-foreground/90 bg-background/60 border border-border/50 rounded px-3 py-1.5 leading-relaxed">
               {line}
             </li>
           ))}
         </ul>
-      </div>
+      </section>
 
       <Tabs defaultValue="docs" className="w-full">
         <TabsList className="bg-secondary flex-wrap h-auto">
           <TabsTrigger value="docs">{t("Documentação", "Documentation")}</TabsTrigger>
+          <TabsTrigger value="examples">{t("Exemplos práticos", "Practical examples")}</TabsTrigger>
           <TabsTrigger value="ad">AD / OUs</TabsTrigger>
           <TabsTrigger value="users">{t("Utilizadores", "Users")}</TabsTrigger>
           <TabsTrigger value="dns">DNS</TabsTrigger>
@@ -374,55 +754,108 @@ export default function WindowsServerPage() {
         </TabsList>
 
         <TabsContent value="docs" className="space-y-6 mt-6">
-          {DOCS.map((card, idx) => (
-            <div key={idx} className="rounded-lg border border-border bg-card p-5">
-              <div className="flex items-center gap-2 mb-3">
-                <card.icon className="h-5 w-5 text-primary" />
-                <h3 className="font-mono font-semibold text-primary text-lg">
-                  {t(card.titlePt, card.titleEn)}
-                </h3>
-              </div>
-              <div className="space-y-1.5">
+          {DOCS.map((card) => (
+            <article key={card.key} className="rounded-lg border border-border bg-card p-5">
+              <header className="flex items-center justify-between gap-3 mb-3 flex-wrap">
+                <div className="flex items-center gap-2 min-w-0">
+                  <card.icon className="h-5 w-5 text-primary shrink-0" />
+                  <h3 className="font-mono font-semibold text-primary text-lg truncate">
+                    {t(card.titlePt, card.titleEn)}
+                  </h3>
+                </div>
+                <ToolExplainer toolKey={card.key} explanation={card.explain} />
+              </header>
+              <ul className="space-y-1.5 list-none">
                 {(t(card.bodyPt.join("||"), card.bodyEn.join("||"))).split("||").map((line, i) => (
-                  <div key={i} className="text-sm text-muted-foreground bg-muted rounded px-3 py-1.5 font-mono">
-                    {line}
-                  </div>
+                  <li key={i} className="text-sm text-foreground/90 leading-relaxed flex gap-2">
+                    <span className="text-primary/60 select-none">•</span>
+                    <span>{line}</span>
+                  </li>
                 ))}
+              </ul>
+            </article>
+          ))}
+        </TabsContent>
+
+        <TabsContent value="examples" className="space-y-6 mt-6">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            {t(
+              "Casos práticos end-to-end — cada exemplo descreve o cenário, os passos lógicos, o script PowerShell completo e o resultado esperado.",
+              "End-to-end practical scenarios — each example describes the scenario, the logical steps, the full PowerShell script and the expected result.",
+            )}
+          </p>
+          {EXAMPLES.map((ex, idx) => (
+            <article key={idx} className="rounded-lg border border-border bg-card p-5 space-y-4">
+              <header className="flex items-center gap-2">
+                <Lightbulb className="h-5 w-5 text-warning shrink-0" />
+                <h3 className="font-mono font-semibold text-primary text-lg">
+                  {t(ex.titlePt, ex.titleEn)}
+                </h3>
+              </header>
+
+              <div className="rounded-md border border-primary/20 bg-primary/5 p-3">
+                <div className="text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
+                  {t("Cenário", "Scenario")}
+                </div>
+                <p className="text-sm text-foreground/90 leading-relaxed">
+                  {t(ex.scenarioPt, ex.scenarioEn)}
+                </p>
               </div>
-            </div>
+
+              <div>
+                <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
+                  {t("Passos", "Steps")}
+                </div>
+                <ol className="space-y-1.5 list-none">
+                  {(t(ex.stepsPt.join("||"), ex.stepsEn.join("||"))).split("||").map((line, i) => (
+                    <li key={i} className="text-sm text-foreground/90 leading-relaxed">{line}</li>
+                  ))}
+                </ol>
+              </div>
+
+              <div>
+                <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-2">
+                  {t(ex.scriptTitlePt, ex.scriptTitleEn)}
+                </div>
+                <pre className="rounded-md border border-border/60 bg-background/80 p-3 text-[12px] font-mono text-foreground/90 overflow-x-auto whitespace-pre"><code>{ex.script}</code></pre>
+              </div>
+
+              <div className="rounded-md border border-accent/20 bg-accent/5 p-3">
+                <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
+                  {t("Resultado esperado", "Expected result")}
+                </div>
+                <p className="text-sm text-foreground/90 leading-relaxed">
+                  {t(ex.resultPt, ex.resultEn)}
+                </p>
+              </div>
+            </article>
           ))}
         </TabsContent>
 
         <TabsContent value="ad" className="mt-6">
           <CommandList commands={CMDS_AD} titlePt="PowerShell — AD DS e OUs" titleEn="PowerShell — AD DS and OUs" />
         </TabsContent>
-
         <TabsContent value="users" className="mt-6">
           <CommandList commands={CMDS_USERS} titlePt="PowerShell — Utilizadores e grupos" titleEn="PowerShell — Users and groups" />
         </TabsContent>
-
         <TabsContent value="dns" className="mt-6">
           <CommandList commands={CMDS_DNS} titlePt="PowerShell — DNS" titleEn="PowerShell — DNS" />
         </TabsContent>
-
         <TabsContent value="dhcp" className="mt-6">
           <CommandList commands={CMDS_DHCP} titlePt="PowerShell — DHCP" titleEn="PowerShell — DHCP" />
         </TabsContent>
-
         <TabsContent value="iis" className="mt-6">
           <CommandList commands={CMDS_IIS} titlePt="PowerShell — IIS" titleEn="PowerShell — IIS" />
         </TabsContent>
-
         <TabsContent value="gpo" className="mt-6">
           <CommandList commands={CMDS_GPO} titlePt="PowerShell — GPOs" titleEn="PowerShell — GPOs" />
         </TabsContent>
-
         <TabsContent value="fs" className="mt-6">
           <CommandList commands={CMDS_FS} titlePt="PowerShell — File Server" titleEn="PowerShell — File Server" />
         </TabsContent>
 
         <TabsContent value="lab" className="space-y-3 mt-6">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground leading-relaxed">
             {t(
               "Sequência recomendada para ter uma rede funcional em ~2 horas num lab Hyper-V / VMware / VirtualBox.",
               "Recommended sequence for a working network in ~2 hours on a Hyper-V / VMware / VirtualBox lab.",
@@ -433,7 +866,7 @@ export default function WindowsServerPage() {
               <div className="font-mono font-semibold text-primary mb-1">
                 {t(step.titlePt, step.titleEn)}
               </div>
-              <div className="text-sm text-muted-foreground font-mono">
+              <div className="text-sm text-foreground/90 leading-relaxed">
                 {t(step.bodyPt, step.bodyEn)}
               </div>
             </div>
