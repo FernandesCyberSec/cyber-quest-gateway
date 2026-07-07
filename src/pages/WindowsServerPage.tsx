@@ -934,8 +934,8 @@ function ExampleCard({ ex, idx }: { ex: Example; idx: number }) {
     try { localStorage.setItem(storageKey, JSON.stringify(checked)); } catch { /* ignore */ }
   }, [checked, storageKey]);
 
-  const checklist = pick(ex.checklistPt, ex.checklistEn);
-  const steps = pick(ex.stepsPt, ex.stepsEn);
+  const checklist = pickAny(ex.checklistPt, ex.checklistEn);
+  const steps = pickAny(ex.stepsPt, ex.stepsEn);
   const title = pick(ex.titlePt, ex.titleEn);
   const scenario = pick(ex.scenarioPt, ex.scenarioEn);
   const result = pick(ex.resultPt, ex.resultEn);
