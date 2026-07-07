@@ -1162,8 +1162,8 @@ export default function WindowsServerPage() {
               "End-to-end practical scenarios — each example shows the scenario, steps, PowerShell script, an interactive validation checklist, expected output and result. Export to PDF or download the .ps1 to run in your lab.",
             )}
           </p>
-          {EXAMPLES.map((ex, idx) => (
-            <ExampleCard key={ex.id} ex={ex} idx={idx} />
+          {EXAMPLES.map((ex) => (
+            <ExampleCard key={ex.id} ex={ex} />
           ))}
         </TabsContent>
 
