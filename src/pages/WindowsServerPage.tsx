@@ -781,6 +781,38 @@ Set-GPRegistryValue -Name $gpo.DisplayName \`
 Invoke-Command -ComputerName PC-PILOT01 -ScriptBlock { gpupdate /force }`,
     resultPt: "Em ≤ 90 minutos todas as estações na OU recebem a baseline. gpresult /h prova a aplicação e o Event Log regista a alteração de política.",
     resultEn: "Within ≤ 90 minutes every workstation in the OU receives the baseline. gpresult /h proves application and the Event Log records the policy change.",
+    expectedOutput: `PS C:\\> Get-GPO -Name "WKS-SEC-Baseline" | ft DisplayName,GpoStatus
+
+DisplayName          GpoStatus
+-----------          ---------
+WKS-SEC-Baseline     AllSettingsEnabled
+
+PS C:\\> Get-GPInheritance -Target "OU=Computers,OU=Corp,DC=corp,DC=local" | Select -Expand GpoLinks | ft DisplayName,Enabled
+DisplayName        Enabled
+-----------        -------
+WKS-SEC-Baseline   True
+
+C:\\> gpresult /R /SCOPE COMPUTER
+Applied Group Policy Objects
+    WKS-SEC-Baseline
+    Default Domain Policy
+
+C:\\> reg query "HKLM\\SYSTEM\\CurrentControlSet\\Services\\USBSTOR" /v Start
+    Start    REG_DWORD    0x4`,
+    checklistPt: [
+      "Get-GPO devolve GpoStatus=AllSettingsEnabled.",
+      "Get-GPInheritance confirma link à OU=Computers,OU=Corp.",
+      "gpresult /R num cliente lista a GPO WKS-SEC-Baseline.",
+      "reg query USBSTOR retorna Start=0x4 (bloqueado).",
+      "SMBv1 já não aparece em Get-WindowsOptionalFeature nas estações.",
+    ],
+    checklistEn: [
+      "Get-GPO returns GpoStatus=AllSettingsEnabled.",
+      "Get-GPInheritance confirms link to OU=Computers,OU=Corp.",
+      "gpresult /R on a client lists the WKS-SEC-Baseline GPO.",
+      "reg query USBSTOR returns Start=0x4 (blocked).",
+      "SMBv1 no longer appears in Get-WindowsOptionalFeature on workstations.",
+    ],
   },
 ];
 
