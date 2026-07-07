@@ -529,10 +529,35 @@ icacls "\\\\srv01\\Home$\\$user" /inheritance:r \`
   /grant "CORP\\$user:(OI)(CI)M" "CORP\\Domain Admins:(OI)(CI)F"`,
     resultPt: "Ana faz login pela primeira vez, recebe drives mapeadas H: (home pessoal) e S: (partilha Vendas), e é forçada a mudar a password.",
     resultEn: "Ana logs in for the first time, sees drives H: (personal home) and S: (Sales share) mapped, and is forced to change her password.",
+    expectedOutput: `PS C:\\> Get-ADUser ana.silva -Properties HomeDirectory,HomeDrive | ft Name,Enabled,HomeDrive,HomeDirectory
+
+Name       Enabled HomeDrive HomeDirectory
+----       ------- --------- -------------
+Ana Silva     True H:        \\\\srv01\\Home$\\ana.silva
+
+PS C:\\> Get-ADPrincipalGroupMembership ana.silva | Select -Expand Name
+Domain Users
+G-Sales
+
+PS C:\\> Test-Path \\\\srv01\\Home$\\ana.silva
+True`,
+    checklistPt: [
+      "Get-ADUser ana.silva devolve Enabled=True e HomeDrive=H:.",
+      "Ana pertence ao grupo G-Sales (Get-ADPrincipalGroupMembership).",
+      "Pasta \\\\srv01\\Home$\\ana.silva existe e tem NTFS restrito.",
+      "No primeiro logon, drives H: e S: aparecem em File Explorer.",
+      "Password foi obrigatoriamente alterada (ChangePasswordAtLogon).",
+    ],
+    checklistEn: [
+      "Get-ADUser ana.silva returns Enabled=True and HomeDrive=H:.",
+      "Ana is a member of group G-Sales (Get-ADPrincipalGroupMembership).",
+      "Folder \\\\srv01\\Home$\\ana.silva exists with restricted NTFS.",
+      "On first sign-in, drives H: and S: appear in File Explorer.",
+      "Password was forced to change (ChangePasswordAtLogon).",
+    ],
   },
   {
-    titlePt: "Exemplo 2 — Publicar a intranet em https://intranet.corp.local",
-    titleEn: "Example 2 — Publish the intranet at https://intranet.corp.local",
+    id: "intranet-https",
     scenarioPt: "O SRV01 vai hospedar uma intranet ASP.NET. Os utilizadores devem aceder por nome amigável, com HTTPS, sem aviso de certificado e com SSO via Windows Authentication.",
     scenarioEn: "SRV01 will host an ASP.NET intranet. Users should reach it via a friendly name over HTTPS, with no certificate warning and SSO via Windows Authentication.",
     stepsPt: [
