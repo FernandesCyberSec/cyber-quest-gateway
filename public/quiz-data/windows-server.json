@@ -1,0 +1,158 @@
+[
+  {
+    "questionPt": "Qual o comando PowerShell correcto para promover um servidor a Domain Controller de uma nova floresta?",
+    "questionEn": "Which PowerShell cmdlet promotes a server to Domain Controller of a new forest?",
+    "options": [
+      { "pt": "Install-ADDSForest -DomainName 'corp.local' -InstallDns", "en": "Install-ADDSForest -DomainName 'corp.local' -InstallDns" },
+      { "pt": "New-ADForest -Name corp.local", "en": "New-ADForest -Name corp.local" },
+      { "pt": "Add-Computer -DomainName corp.local", "en": "Add-Computer -DomainName corp.local" },
+      { "pt": "Promote-ADDomainController -Forest", "en": "Promote-ADDomainController -Forest" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Install-ADDSForest promove o servidor a DC e cria a floresta. Deve ser executado após Install-WindowsFeature AD-Domain-Services.",
+    "explanationEn": "Install-ADDSForest promotes the server to DC and creates the forest. Run it after Install-WindowsFeature AD-Domain-Services."
+  },
+  {
+    "questionPt": "Onde NÃO se devem colocar objectos de utilizador num domínio AD bem desenhado?",
+    "questionEn": "Where should user objects NOT be placed in a well-designed AD?",
+    "options": [
+      { "pt": "OU=Users,OU=Corp", "en": "OU=Users,OU=Corp" },
+      { "pt": "CN=Users (contentor por defeito)", "en": "CN=Users (default container)" },
+      { "pt": "OU específica por departamento", "en": "Department-specific OU" },
+      { "pt": "OU protegida contra eliminação", "en": "OU protected from deletion" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "CN=Users é um contentor, não uma OU, e não permite ligar GPOs. Os utilizadores devem estar em OUs criadas para o efeito.",
+    "explanationEn": "CN=Users is a container, not an OU, and cannot have GPOs linked. Users belong in purpose-built OUs."
+  },
+  {
+    "questionPt": "No modelo AGDLP, onde se aplicam as permissões NTFS?",
+    "questionEn": "In the AGDLP model, where are NTFS permissions applied?",
+    "options": [
+      { "pt": "Directamente nos utilizadores", "en": "Directly on users" },
+      { "pt": "Nos grupos Global", "en": "On Global groups" },
+      { "pt": "Nos grupos Domain Local", "en": "On Domain Local groups" },
+      { "pt": "Nos grupos Universal", "en": "On Universal groups" }
+    ],
+    "correctIndex": 2,
+    "explanationPt": "AGDLP: Account → Global → Domain Local → Permission. As permissões NTFS aplicam-se sempre aos Domain Local.",
+    "explanationEn": "AGDLP: Account → Global → Domain Local → Permission. NTFS permissions are always applied on Domain Local groups."
+  },
+  {
+    "questionPt": "Que zona DNS é essencial para que o Kerberos funcione correctamente numa rede 10.0.0.0/24?",
+    "questionEn": "Which DNS zone is essential for Kerberos to work in a 10.0.0.0/24 network?",
+    "options": [
+      { "pt": "Zona directa corp.local", "en": "Forward zone corp.local" },
+      { "pt": "Zona reversa 0.0.10.in-addr.arpa", "en": "Reverse zone 0.0.10.in-addr.arpa" },
+      { "pt": "Zona stub para root hints", "en": "Stub zone for root hints" },
+      { "pt": "Zona condicional para 1.1.1.1", "en": "Conditional zone for 1.1.1.1" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "A zona reversa permite PTR lookups. Sem ela, alguns SPNs Kerberos e ferramentas de segurança falham a resolução inversa.",
+    "explanationEn": "The reverse zone enables PTR lookups. Without it, some Kerberos SPNs and security tools fail reverse resolution."
+  },
+  {
+    "questionPt": "Que option DHCP entrega o sufixo DNS aos clientes?",
+    "questionEn": "Which DHCP option delivers the DNS suffix to clients?",
+    "options": [
+      { "pt": "Option 003 (Router)", "en": "Option 003 (Router)" },
+      { "pt": "Option 006 (DNS Servers)", "en": "Option 006 (DNS Servers)" },
+      { "pt": "Option 015 (DNS Domain Name)", "en": "Option 015 (DNS Domain Name)" },
+      { "pt": "Option 042 (NTP Servers)", "en": "Option 042 (NTP Servers)" }
+    ],
+    "correctIndex": 2,
+    "explanationPt": "Option 015 define o sufixo DNS (ex.: corp.local). Sem ele, o domain join automático e o resolver falham.",
+    "explanationEn": "Option 015 sets the DNS suffix (e.g. corp.local). Without it, automatic domain join and resolver behaviour break."
+  },
+  {
+    "questionPt": "Antes de criar scopes DHCP num domínio, o servidor precisa de:",
+    "questionEn": "Before creating DHCP scopes in a domain, the server must be:",
+    "options": [
+      { "pt": "Ter certificado TLS instalado", "en": "Have a TLS certificate installed" },
+      { "pt": "Ser autorizado no AD (Add-DhcpServerInDC)", "en": "Be authorized in AD (Add-DhcpServerInDC)" },
+      { "pt": "Ter IPv6 desactivado", "en": "Have IPv6 disabled" },
+      { "pt": "Ter role IIS instalado", "en": "Have the IIS role installed" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Num domínio, o DHCP tem de ser autorizado no AD antes de servir clientes. Caso contrário, o serviço nem sequer arranca.",
+    "explanationEn": "In a domain, DHCP must be authorized in AD before it can serve clients. Otherwise the service refuses to start."
+  },
+  {
+    "questionPt": "Boa prática ao editar a Default Domain Policy:",
+    "questionEn": "Best practice when editing the Default Domain Policy:",
+    "options": [
+      { "pt": "Colocar todas as configurações de segurança lá", "en": "Put all security settings there" },
+      { "pt": "Usar apenas para password / lockout / Kerberos", "en": "Use only for password / lockout / Kerberos" },
+      { "pt": "Desligar após criar as GPOs próprias", "en": "Disable it after creating custom GPOs" },
+      { "pt": "Eliminar e recriar com nome próprio", "en": "Delete and recreate with a custom name" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "A Default Domain Policy deve conter apenas password policy, account lockout e Kerberos. Tudo o resto em GPOs próprias e ligadas a OUs específicas.",
+    "explanationEn": "The Default Domain Policy should hold only password policy, account lockout and Kerberos settings. Everything else belongs in purpose-built GPOs linked to specific OUs."
+  },
+  {
+    "questionPt": "No IIS, porque se cria um Application Pool dedicado por site?",
+    "questionEn": "In IIS, why create a dedicated Application Pool per site?",
+    "options": [
+      { "pt": "Para poupar RAM", "en": "To save RAM" },
+      { "pt": "Isolamento: um crash não afecta outros sites; identidade única para NTFS", "en": "Isolation: one crash does not affect other sites; unique identity for NTFS" },
+      { "pt": "É obrigatório para HTTPS", "en": "It is required for HTTPS" },
+      { "pt": "Só assim funciona ASP.NET", "en": "It is the only way ASP.NET works" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "App Pools dedicados isolam processos, permitem identidades separadas (ApplicationPoolIdentity) e evitam que um bug numa aplicação derrube outra.",
+    "explanationEn": "Dedicated App Pools isolate processes, allow separate identities (ApplicationPoolIdentity) and prevent one buggy app from taking down another."
+  },
+  {
+    "questionPt": "Como se valida rapidamente se as GPOs foram aplicadas num cliente?",
+    "questionEn": "How do you quickly validate that GPOs applied on a client?",
+    "options": [
+      { "pt": "Get-Service GPSvc", "en": "Get-Service GPSvc" },
+      { "pt": "gpresult /R (ou /h report.html)", "en": "gpresult /R (or /h report.html)" },
+      { "pt": "rsop.msc apenas", "en": "rsop.msc only" },
+      { "pt": "Verificar Event Viewer manualmente", "en": "Check Event Viewer manually" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "gpresult /R lista as GPOs aplicadas ao user e computer actuais. /h gera um relatório HTML detalhado.",
+    "explanationEn": "gpresult /R lists GPOs applied to the current user and computer. /h produces a detailed HTML report."
+  },
+  {
+    "questionPt": "Que funcionalidade permite auto-restauro de ficheiros pelo utilizador (Previous Versions)?",
+    "questionEn": "Which feature enables user self-restore of files (Previous Versions)?",
+    "options": [
+      { "pt": "DFS Replication", "en": "DFS Replication" },
+      { "pt": "Shadow Copies (VSS)", "en": "Shadow Copies (VSS)" },
+      { "pt": "BitLocker", "en": "BitLocker" },
+      { "pt": "FSRM File Screen", "en": "FSRM File Screen" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Shadow Copies (VSS) tiram snapshots periódicos que aparecem no separador Previous Versions no cliente.",
+    "explanationEn": "Shadow Copies (VSS) take periodic snapshots that appear on the Previous Versions tab on clients."
+  },
+  {
+    "questionPt": "Comando para adicionar um forwarder DNS público num DC:",
+    "questionEn": "Command to add a public DNS forwarder on a DC:",
+    "options": [
+      { "pt": "Set-DnsClientServerAddress -ServerAddresses 1.1.1.1", "en": "Set-DnsClientServerAddress -ServerAddresses 1.1.1.1" },
+      { "pt": "Add-DnsServerForwarder -IPAddress 1.1.1.1,8.8.8.8", "en": "Add-DnsServerForwarder -IPAddress 1.1.1.1,8.8.8.8" },
+      { "pt": "New-DnsServerZone -Forward", "en": "New-DnsServerZone -Forward" },
+      { "pt": "netsh dns add forwarder 1.1.1.1", "en": "netsh dns add forwarder 1.1.1.1" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Add-DnsServerForwarder define os IPs para onde o DC reencaminha queries que não pode resolver.",
+    "explanationEn": "Add-DnsServerForwarder sets the IPs where the DC forwards queries it cannot resolve locally."
+  },
+  {
+    "questionPt": "O que faz o SPN 'HTTP/intranet.corp.local' registado numa conta de máquina?",
+    "questionEn": "What does the SPN 'HTTP/intranet.corp.local' registered on a machine account do?",
+    "options": [
+      { "pt": "Publica o site no IIS", "en": "Publishes the site in IIS" },
+      { "pt": "Permite Kerberos SSO para o serviço HTTP nesse host", "en": "Enables Kerberos SSO for the HTTP service on that host" },
+      { "pt": "Cria certificado TLS", "en": "Creates a TLS certificate" },
+      { "pt": "Redirecciona HTTP para HTTPS", "en": "Redirects HTTP to HTTPS" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Os SPNs mapeiam serviços a contas para o Kerberos emitir tickets. Sem SPN correcto, cai-se em NTLM ou dá 401.",
+    "explanationEn": "SPNs map services to accounts so Kerberos can issue tickets. Without the right SPN, auth falls back to NTLM or fails with 401."
+  }
+]
