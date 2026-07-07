@@ -465,6 +465,7 @@ const CMDS_FS: Command[] = [
 /* -------------------------------------------------------------------------- */
 
 interface Example {
+  id: string;
   titlePt: string;
   titleEn: string;
   scenarioPt: string;
@@ -476,10 +477,16 @@ interface Example {
   script: string;
   resultPt: string;
   resultEn: string;
+  /** Console output the user should see after running the script — used to validate the lab. */
+  expectedOutput: string;
+  /** Checklist of validations performed after running the script. */
+  checklistPt: string[];
+  checklistEn: string[];
 }
 
 const EXAMPLES: Example[] = [
   {
+    id: "onboarding",
     titlePt: "Exemplo 1 — Onboarding de novo colaborador (Vendas)",
     titleEn: "Example 1 — New hire onboarding (Sales)",
     scenarioPt: "A Ana Silva entrou para o departamento de Vendas. Precisa de conta AD, e-mail UPN, acesso à partilha do departamento e drive H: mapeada para a home.",
