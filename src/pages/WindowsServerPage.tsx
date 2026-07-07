@@ -615,8 +615,42 @@ Set-WebConfigurationProperty -Location intranet \`
 setspn -S HTTP/intranet.corp.local CORP\\SRV01$`,
     resultPt: "Qualquer cliente do domínio abre https://intranet.corp.local e entra sem prompts (Kerberos), com cadeado verde porque a CA é confiada via GPO.",
     resultEn: "Any domain client opens https://intranet.corp.local and signs in with no prompt (Kerberos), with a valid padlock because the CA is trusted via GPO.",
+    expectedOutput: `PS C:\\> Resolve-DnsName intranet.corp.local
+
+Name                  Type   TTL   IPAddress
+----                  ----   ---   ---------
+intranet.corp.local   A      3600  10.0.0.11
+
+PS C:\\> Get-Website intranet | ft Name,State,PhysicalPath
+Name       State   PhysicalPath
+----       -----   ------------
+intranet   Started D:\\inetpub\\sites\\intranet
+
+PS C:\\> setspn -L CORP\\SRV01$
+Registered ServicePrincipalNames for CN=SRV01,CN=Computers,DC=corp,DC=local:
+        HTTP/intranet.corp.local
+        HOST/SRV01
+        HOST/SRV01.corp.local
+
+PS C:\\> Test-NetConnection intranet.corp.local -Port 443
+TcpTestSucceeded : True`,
+    checklistPt: [
+      "Resolve-DnsName intranet.corp.local devolve 10.0.0.11.",
+      "Get-Website intranet mostra State=Started.",
+      "Binding HTTPS na 443 tem o certificado emitido pela ADCS.",
+      "setspn -L SRV01$ inclui HTTP/intranet.corp.local.",
+      "Cliente do domínio abre https:// sem prompt e sem aviso TLS.",
+    ],
+    checklistEn: [
+      "Resolve-DnsName intranet.corp.local returns 10.0.0.11.",
+      "Get-Website intranet shows State=Started.",
+      "HTTPS binding on 443 uses the ADCS-issued certificate.",
+      "setspn -L SRV01$ lists HTTP/intranet.corp.local.",
+      "A domain client opens https:// with no prompt and no TLS warning.",
+    ],
   },
   {
+    id: "agdlp-share",
     titlePt: "Exemplo 3 — Partilha departamental com permissões AGDLP",
     titleEn: "Example 3 — Department share with AGDLP permissions",
     scenarioPt: "Criar a partilha \\\\corp.local\\Shares\\Vendas com leitura para todos os comerciais (G-Sales) e escrita para os gestores (G-Sales-Managers), seguindo o modelo AGDLP.",
