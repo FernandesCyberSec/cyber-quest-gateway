@@ -916,7 +916,7 @@ function downloadBlob(filename: string, mime: string, content: string) {
 }
 
 function ExampleCard({ ex, idx }: { ex: Example; idx: number }) {
-  const { t, pick } = useLang();
+  const { t, pick, pickAny } = useLang();
   const storageKey = `winsrv-example-check:${ex.id}`;
   const [checked, setChecked] = useState<boolean[]>(() => {
     if (typeof window === "undefined") return ex.checklistPt.map(() => false);
