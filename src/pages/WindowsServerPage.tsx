@@ -1,11 +1,14 @@
+import { useEffect, useMemo, useState } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { CommandList, type Command } from "@/components/CommandList";
+import { QuizCard } from "@/components/QuizCard";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToolExplainer } from "@/shared/components/ToolExplainer";
 import type { ToolExplanation } from "@/shared/lib/toolExplanations";
 import {
   Server, Users, Network, Globe, ShieldCheck, FolderTree, BookOpen, Workflow,
-  Lightbulb, type LucideIcon,
+  Lightbulb, Download, FileText, CheckSquare, GraduationCap, type LucideIcon,
 } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
