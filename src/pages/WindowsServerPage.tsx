@@ -1124,6 +1124,10 @@ export default function WindowsServerPage() {
           <TabsTrigger value="gpo">GPO</TabsTrigger>
           <TabsTrigger value="fs">{t("File Server", "File Server")}</TabsTrigger>
           <TabsTrigger value="lab">Lab</TabsTrigger>
+          <TabsTrigger value="learn">
+            <GraduationCap className="h-3.5 w-3.5 mr-1" />
+            {t("Quiz & Flashcards", "Quiz & Flashcards")}
+          </TabsTrigger>
           <TabsTrigger value="recursos">{t("Recursos", "Resources")}</TabsTrigger>
         </TabsList>
 
