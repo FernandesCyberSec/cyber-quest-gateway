@@ -1158,79 +1158,58 @@ export default function WindowsServerPage() {
         <TabsContent value="examples" className="space-y-6 mt-6">
           <p className="text-sm text-muted-foreground leading-relaxed">
             {t(
-              "Casos práticos end-to-end — cada exemplo descreve o cenário, os passos lógicos, o script PowerShell completo e o resultado esperado.",
-              "End-to-end practical scenarios — each example describes the scenario, the logical steps, the full PowerShell script and the expected result.",
+              "Casos práticos end-to-end — cada exemplo descreve o cenário, os passos, o script PowerShell, uma checklist interactiva de validação, o output esperado e o resultado. Exporta em PDF ou descarrega o .ps1 para correres no lab.",
+              "End-to-end practical scenarios — each example shows the scenario, steps, PowerShell script, an interactive validation checklist, expected output and result. Export to PDF or download the .ps1 to run in your lab.",
             )}
           </p>
           {EXAMPLES.map((ex, idx) => (
-            <article key={idx} className="rounded-lg border border-border bg-card p-5 space-y-4">
-              <header className="flex items-center gap-2">
-                <Lightbulb className="h-5 w-5 text-warning shrink-0" />
-                <h3 className="font-mono font-semibold text-primary text-lg">
-                  {t(ex.titlePt, ex.titleEn)}
-                </h3>
-              </header>
-
-              <div className="rounded-md border border-primary/20 bg-primary/5 p-3">
-                <div className="text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
-                  {t("Cenário", "Scenario")}
-                </div>
-                <p className="text-sm text-foreground/90 leading-relaxed">
-                  {t(ex.scenarioPt, ex.scenarioEn)}
-                </p>
-              </div>
-
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
-                  {t("Passos", "Steps")}
-                </div>
-                <ol className="space-y-1.5 list-none">
-                  {(t(ex.stepsPt.join("||"), ex.stepsEn.join("||"))).split("||").map((line, i) => (
-                    <li key={i} className="text-sm text-foreground/90 leading-relaxed">{line}</li>
-                  ))}
-                </ol>
-              </div>
-
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-2">
-                  {t(ex.scriptTitlePt, ex.scriptTitleEn)}
-                </div>
-                <pre className="rounded-md border border-border/60 bg-background/80 p-3 text-[12px] font-mono text-foreground/90 overflow-x-auto whitespace-pre"><code>{ex.script}</code></pre>
-              </div>
-
-              <div className="rounded-md border border-accent/20 bg-accent/5 p-3">
-                <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
-                  {t("Resultado esperado", "Expected result")}
-                </div>
-                <p className="text-sm text-foreground/90 leading-relaxed">
-                  {t(ex.resultPt, ex.resultEn)}
-                </p>
-              </div>
-            </article>
+            <ExampleCard key={ex.id} ex={ex} idx={idx} />
           ))}
         </TabsContent>
 
         <TabsContent value="ad" className="mt-6">
-          <CommandList commands={CMDS_AD} titlePt="PowerShell — AD DS e OUs" titleEn="PowerShell — AD DS and OUs" />
+          <ModulePanel moduleKey="ad" commands={CMDS_AD} cmdTitlePt="PowerShell — AD DS e OUs" cmdTitleEn="PowerShell — AD DS and OUs" />
         </TabsContent>
         <TabsContent value="users" className="mt-6">
-          <CommandList commands={CMDS_USERS} titlePt="PowerShell — Utilizadores e grupos" titleEn="PowerShell — Users and groups" />
+          <ModulePanel moduleKey="users" commands={CMDS_USERS} cmdTitlePt="PowerShell — Utilizadores e grupos" cmdTitleEn="PowerShell — Users and groups" />
         </TabsContent>
         <TabsContent value="dns" className="mt-6">
-          <CommandList commands={CMDS_DNS} titlePt="PowerShell — DNS" titleEn="PowerShell — DNS" />
+          <ModulePanel moduleKey="dns" commands={CMDS_DNS} cmdTitlePt="PowerShell — DNS" cmdTitleEn="PowerShell — DNS" />
         </TabsContent>
         <TabsContent value="dhcp" className="mt-6">
-          <CommandList commands={CMDS_DHCP} titlePt="PowerShell — DHCP" titleEn="PowerShell — DHCP" />
+          <ModulePanel moduleKey="dhcp" commands={CMDS_DHCP} cmdTitlePt="PowerShell — DHCP" cmdTitleEn="PowerShell — DHCP" />
         </TabsContent>
         <TabsContent value="iis" className="mt-6">
-          <CommandList commands={CMDS_IIS} titlePt="PowerShell — IIS" titleEn="PowerShell — IIS" />
+          <ModulePanel moduleKey="iis" commands={CMDS_IIS} cmdTitlePt="PowerShell — IIS" cmdTitleEn="PowerShell — IIS" />
         </TabsContent>
         <TabsContent value="gpo" className="mt-6">
-          <CommandList commands={CMDS_GPO} titlePt="PowerShell — GPOs" titleEn="PowerShell — GPOs" />
+          <ModulePanel moduleKey="gpo" commands={CMDS_GPO} cmdTitlePt="PowerShell — GPOs" cmdTitleEn="PowerShell — GPOs" />
         </TabsContent>
         <TabsContent value="fs" className="mt-6">
-          <CommandList commands={CMDS_FS} titlePt="PowerShell — File Server" titleEn="PowerShell — File Server" />
+          <ModulePanel moduleKey="fs" commands={CMDS_FS} cmdTitlePt="PowerShell — File Server" cmdTitleEn="PowerShell — File Server" />
         </TabsContent>
+
+        <TabsContent value="learn" className="space-y-6 mt-6">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            {t(
+              "Consolida o que aprendeste em cada módulo: quiz de escolha múltipla e flashcards sobre AD DS, DNS, DHCP, GPO e IIS.",
+              "Consolidate each module: multiple-choice quiz and flashcards on AD DS, DNS, DHCP, GPO and IIS.",
+            )}
+          </p>
+          <QuizCard
+            jsonPath="/quiz-data/windows-server.json"
+            titlePt="Quiz — Windows Server (AD, DNS, DHCP, GPO, IIS)"
+            titleEn="Quiz — Windows Server (AD, DNS, DHCP, GPO, IIS)"
+            progressKey="windows-server"
+          />
+          <FlashcardDeck
+            jsonPath="/flashcard-data/windows-server.json"
+            titlePt="Flashcards — Windows Server"
+            titleEn="Flashcards — Windows Server"
+            progressKey="windows-server"
+          />
+        </TabsContent>
+
 
         <TabsContent value="lab" className="space-y-3 mt-6">
           <p className="text-sm text-muted-foreground leading-relaxed">
