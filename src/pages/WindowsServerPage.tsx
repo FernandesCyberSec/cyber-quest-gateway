@@ -1,11 +1,14 @@
+import { useEffect, useState } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { CommandList, type Command } from "@/components/CommandList";
+import { QuizCard } from "@/components/QuizCard";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToolExplainer } from "@/shared/components/ToolExplainer";
 import type { ToolExplanation } from "@/shared/lib/toolExplanations";
 import {
   Server, Users, Network, Globe, ShieldCheck, FolderTree, BookOpen, Workflow,
-  Lightbulb, type LucideIcon,
+  Lightbulb, Download, FileText, CheckSquare, GraduationCap, type LucideIcon,
 } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
@@ -462,6 +465,7 @@ const CMDS_FS: Command[] = [
 /* -------------------------------------------------------------------------- */
 
 interface Example {
+  id: string;
   titlePt: string;
   titleEn: string;
   scenarioPt: string;
@@ -473,10 +477,16 @@ interface Example {
   script: string;
   resultPt: string;
   resultEn: string;
+  /** Console output the user should see after running the script — used to validate the lab. */
+  expectedOutput: string;
+  /** Checklist of validations performed after running the script. */
+  checklistPt: string[];
+  checklistEn: string[];
 }
 
 const EXAMPLES: Example[] = [
   {
+    id: "onboarding",
     titlePt: "Exemplo 1 — Onboarding de novo colaborador (Vendas)",
     titleEn: "Example 1 — New hire onboarding (Sales)",
     scenarioPt: "A Ana Silva entrou para o departamento de Vendas. Precisa de conta AD, e-mail UPN, acesso à partilha do departamento e drive H: mapeada para a home.",
@@ -519,8 +529,35 @@ icacls "\\\\srv01\\Home$\\$user" /inheritance:r \`
   /grant "CORP\\$user:(OI)(CI)M" "CORP\\Domain Admins:(OI)(CI)F"`,
     resultPt: "Ana faz login pela primeira vez, recebe drives mapeadas H: (home pessoal) e S: (partilha Vendas), e é forçada a mudar a password.",
     resultEn: "Ana logs in for the first time, sees drives H: (personal home) and S: (Sales share) mapped, and is forced to change her password.",
+    expectedOutput: `PS C:\\> Get-ADUser ana.silva -Properties HomeDirectory,HomeDrive | ft Name,Enabled,HomeDrive,HomeDirectory
+
+Name       Enabled HomeDrive HomeDirectory
+----       ------- --------- -------------
+Ana Silva     True H:        \\\\srv01\\Home$\\ana.silva
+
+PS C:\\> Get-ADPrincipalGroupMembership ana.silva | Select -Expand Name
+Domain Users
+G-Sales
+
+PS C:\\> Test-Path \\\\srv01\\Home$\\ana.silva
+True`,
+    checklistPt: [
+      "Get-ADUser ana.silva devolve Enabled=True e HomeDrive=H:.",
+      "Ana pertence ao grupo G-Sales (Get-ADPrincipalGroupMembership).",
+      "Pasta \\\\srv01\\Home$\\ana.silva existe e tem NTFS restrito.",
+      "No primeiro logon, drives H: e S: aparecem em File Explorer.",
+      "Password foi obrigatoriamente alterada (ChangePasswordAtLogon).",
+    ],
+    checklistEn: [
+      "Get-ADUser ana.silva returns Enabled=True and HomeDrive=H:.",
+      "Ana is a member of group G-Sales (Get-ADPrincipalGroupMembership).",
+      "Folder \\\\srv01\\Home$\\ana.silva exists with restricted NTFS.",
+      "On first sign-in, drives H: and S: appear in File Explorer.",
+      "Password was forced to change (ChangePasswordAtLogon).",
+    ],
   },
   {
+    id: "intranet-https",
     titlePt: "Exemplo 2 — Publicar a intranet em https://intranet.corp.local",
     titleEn: "Example 2 — Publish the intranet at https://intranet.corp.local",
     scenarioPt: "O SRV01 vai hospedar uma intranet ASP.NET. Os utilizadores devem aceder por nome amigável, com HTTPS, sem aviso de certificado e com SSO via Windows Authentication.",
@@ -578,8 +615,42 @@ Set-WebConfigurationProperty -Location intranet \`
 setspn -S HTTP/intranet.corp.local CORP\\SRV01$`,
     resultPt: "Qualquer cliente do domínio abre https://intranet.corp.local e entra sem prompts (Kerberos), com cadeado verde porque a CA é confiada via GPO.",
     resultEn: "Any domain client opens https://intranet.corp.local and signs in with no prompt (Kerberos), with a valid padlock because the CA is trusted via GPO.",
+    expectedOutput: `PS C:\\> Resolve-DnsName intranet.corp.local
+
+Name                  Type   TTL   IPAddress
+----                  ----   ---   ---------
+intranet.corp.local   A      3600  10.0.0.11
+
+PS C:\\> Get-Website intranet | ft Name,State,PhysicalPath
+Name       State   PhysicalPath
+----       -----   ------------
+intranet   Started D:\\inetpub\\sites\\intranet
+
+PS C:\\> setspn -L CORP\\SRV01$
+Registered ServicePrincipalNames for CN=SRV01,CN=Computers,DC=corp,DC=local:
+        HTTP/intranet.corp.local
+        HOST/SRV01
+        HOST/SRV01.corp.local
+
+PS C:\\> Test-NetConnection intranet.corp.local -Port 443
+TcpTestSucceeded : True`,
+    checklistPt: [
+      "Resolve-DnsName intranet.corp.local devolve 10.0.0.11.",
+      "Get-Website intranet mostra State=Started.",
+      "Binding HTTPS na 443 tem o certificado emitido pela ADCS.",
+      "setspn -L SRV01$ inclui HTTP/intranet.corp.local.",
+      "Cliente do domínio abre https:// sem prompt e sem aviso TLS.",
+    ],
+    checklistEn: [
+      "Resolve-DnsName intranet.corp.local returns 10.0.0.11.",
+      "Get-Website intranet shows State=Started.",
+      "HTTPS binding on 443 uses the ADCS-issued certificate.",
+      "setspn -L SRV01$ lists HTTP/intranet.corp.local.",
+      "A domain client opens https:// with no prompt and no TLS warning.",
+    ],
   },
   {
+    id: "agdlp-share",
     titlePt: "Exemplo 3 — Partilha departamental com permissões AGDLP",
     titleEn: "Example 3 — Department share with AGDLP permissions",
     scenarioPt: "Criar a partilha \\\\corp.local\\Shares\\Vendas com leitura para todos os comerciais (G-Sales) e escrita para os gestores (G-Sales-Managers), seguindo o modelo AGDLP.",
@@ -626,8 +697,43 @@ New-DfsnFolder -Path "\\\\corp.local\\Shares\\Vendas" \`
   -TargetPath "\\\\srv01\\Vendas$" -EnableTargetFailback $true`,
     resultPt: "Comerciais vêem a pasta como \\\\corp.local\\Shares\\Vendas com permissão de leitura; os gestores podem editar. Adicionar um novo comercial requer apenas pô-lo no G-Sales.",
     resultEn: "Reps see the folder as \\\\corp.local\\Shares\\Vendas with read access; managers can edit. Adding a new rep only requires placing them in G-Sales.",
+    expectedOutput: `PS C:\\> Get-SmbShare Vendas$
+
+Name    ScopeName Path                 Description
+----    --------- ----                 -----------
+Vendas$ *         D:\\Shares\\Vendas
+
+PS C:\\> Get-ADGroupMember DL-Vendas-R  | Select -Expand Name
+G-Sales
+PS C:\\> Get-ADGroupMember DL-Vendas-RW | Select -Expand Name
+G-Sales-Managers
+
+PS C:\\> icacls D:\\Shares\\Vendas
+D:\\Shares\\Vendas CORP\\DL-Vendas-R:(OI)(CI)(RX)
+                  CORP\\DL-Vendas-RW:(OI)(CI)(M)
+                  CORP\\Domain Admins:(OI)(CI)(F)
+
+PS C:\\> Get-DfsnFolder \\\\corp.local\\Shares\\Vendas | ft Path,State
+Path                              State
+----                              -----
+\\\\corp.local\\Shares\\Vendas       Online`,
+    checklistPt: [
+      "Get-SmbShare Vendas$ existe em SRV01.",
+      "DL-Vendas-R contém G-Sales; DL-Vendas-RW contém G-Sales-Managers.",
+      "icacls mostra permissões só nos DL (nunca nos Global).",
+      "\\\\corp.local\\Shares\\Vendas resolve via DFS-N (Get-DfsnFolder).",
+      "Comercial lê, gestor escreve; um user fora dos grupos recebe Access Denied.",
+    ],
+    checklistEn: [
+      "Get-SmbShare Vendas$ exists on SRV01.",
+      "DL-Vendas-R contains G-Sales; DL-Vendas-RW contains G-Sales-Managers.",
+      "icacls shows permissions only on DL groups (never on Global).",
+      "\\\\corp.local\\Shares\\Vendas resolves via DFS-N (Get-DfsnFolder).",
+      "A rep can read, a manager can write; a user outside the groups gets Access Denied.",
+    ],
   },
   {
+    id: "gpo-baseline",
     titlePt: "Exemplo 4 — GPO de baseline de segurança para estações de trabalho",
     titleEn: "Example 4 — Security baseline GPO for workstations",
     scenarioPt: "Forçar bloqueio automático após 10 min de inactividade, desactivar SMBv1, exigir BitLocker, impedir USB de massa em estações comuns.",
@@ -675,6 +781,38 @@ Set-GPRegistryValue -Name $gpo.DisplayName \`
 Invoke-Command -ComputerName PC-PILOT01 -ScriptBlock { gpupdate /force }`,
     resultPt: "Em ≤ 90 minutos todas as estações na OU recebem a baseline. gpresult /h prova a aplicação e o Event Log regista a alteração de política.",
     resultEn: "Within ≤ 90 minutes every workstation in the OU receives the baseline. gpresult /h proves application and the Event Log records the policy change.",
+    expectedOutput: `PS C:\\> Get-GPO -Name "WKS-SEC-Baseline" | ft DisplayName,GpoStatus
+
+DisplayName          GpoStatus
+-----------          ---------
+WKS-SEC-Baseline     AllSettingsEnabled
+
+PS C:\\> Get-GPInheritance -Target "OU=Computers,OU=Corp,DC=corp,DC=local" | Select -Expand GpoLinks | ft DisplayName,Enabled
+DisplayName        Enabled
+-----------        -------
+WKS-SEC-Baseline   True
+
+C:\\> gpresult /R /SCOPE COMPUTER
+Applied Group Policy Objects
+    WKS-SEC-Baseline
+    Default Domain Policy
+
+C:\\> reg query "HKLM\\SYSTEM\\CurrentControlSet\\Services\\USBSTOR" /v Start
+    Start    REG_DWORD    0x4`,
+    checklistPt: [
+      "Get-GPO devolve GpoStatus=AllSettingsEnabled.",
+      "Get-GPInheritance confirma link à OU=Computers,OU=Corp.",
+      "gpresult /R num cliente lista a GPO WKS-SEC-Baseline.",
+      "reg query USBSTOR retorna Start=0x4 (bloqueado).",
+      "SMBv1 já não aparece em Get-WindowsOptionalFeature nas estações.",
+    ],
+    checklistEn: [
+      "Get-GPO returns GpoStatus=AllSettingsEnabled.",
+      "Get-GPInheritance confirms link to OU=Computers,OU=Corp.",
+      "gpresult /R on a client lists the WKS-SEC-Baseline GPO.",
+      "reg query USBSTOR returns Start=0x4 (blocked).",
+      "SMBv1 no longer appears in Get-WindowsOptionalFeature on workstations.",
+    ],
   },
 ];
 
@@ -704,6 +842,242 @@ const RESOURCES = [
   { namePt: "PowerShell — Módulo ActiveDirectory", nameEn: "PowerShell — ActiveDirectory module", url: "https://learn.microsoft.com/en-us/powershell/module/activedirectory/" },
   { namePt: "LAPS — Local Administrator Password Solution", nameEn: "LAPS — Local Administrator Password Solution", url: "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" },
 ];
+
+/* -------------------------------------------------------------------------- */
+/* Module → matching doc cards (used by per-module tabs)                      */
+/* -------------------------------------------------------------------------- */
+
+const MODULE_DOCS: Record<string, string[]> = {
+  ad: ["winsrv-adds", "winsrv-ou"],
+  users: ["winsrv-users"],
+  dns: ["winsrv-dns"],
+  dhcp: ["winsrv-dhcp"],
+  iis: ["winsrv-iis"],
+  gpo: ["winsrv-gpo"],
+  fs: ["winsrv-fs"],
+};
+
+function DocCardArticle({ card }: { card: DocCard }) {
+  const { t } = useLang();
+  return (
+    <article className="rounded-lg border border-border bg-card p-5">
+      <header className="flex items-center justify-between gap-3 mb-3 flex-wrap">
+        <div className="flex items-center gap-2 min-w-0">
+          <card.icon className="h-5 w-5 text-primary shrink-0" />
+          <h3 className="font-mono font-semibold text-primary text-lg truncate">
+            {t(card.titlePt, card.titleEn)}
+          </h3>
+        </div>
+        <ToolExplainer toolKey={card.key} explanation={card.explain} />
+      </header>
+      <ul className="space-y-1.5 list-none">
+        {(t(card.bodyPt.join("||"), card.bodyEn.join("||"))).split("||").map((line, i) => (
+          <li key={i} className="text-sm text-foreground/90 leading-relaxed flex gap-2">
+            <span className="text-primary/60 select-none">•</span>
+            <span>{line}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+function ModulePanel({ moduleKey, commands, cmdTitlePt, cmdTitleEn }: {
+  moduleKey: keyof typeof MODULE_DOCS;
+  commands: Command[];
+  cmdTitlePt: string;
+  cmdTitleEn: string;
+}) {
+  const cards = DOCS.filter((d) => MODULE_DOCS[moduleKey].includes(d.key));
+  return (
+    <div className="space-y-6">
+      {cards.map((c) => <DocCardArticle key={c.key} card={c} />)}
+      <CommandList commands={commands} titlePt={cmdTitlePt} titleEn={cmdTitleEn} />
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Practical example card — checklist + PDF + .ps1 download + expected output */
+/* -------------------------------------------------------------------------- */
+
+function escapeHtml(str: string): string {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function downloadBlob(filename: string, mime: string, content: string) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function ExampleCard({ ex }: { ex: Example }) {
+  const { t, pick, pickAny } = useLang();
+  const storageKey = `winsrv-example-check:${ex.id}`;
+  const [checked, setChecked] = useState<boolean[]>(() => {
+    if (typeof window === "undefined") return ex.checklistPt.map(() => false);
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw) as boolean[];
+        if (Array.isArray(parsed) && parsed.length === ex.checklistPt.length) return parsed;
+      }
+    } catch { /* ignore */ }
+    return ex.checklistPt.map(() => false);
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem(storageKey, JSON.stringify(checked)); } catch { /* ignore */ }
+  }, [checked, storageKey]);
+
+  const checklist = pickAny(ex.checklistPt, ex.checklistEn);
+  const steps = pickAny(ex.stepsPt, ex.stepsEn);
+  const title = pick(ex.titlePt, ex.titleEn);
+  const scenario = pick(ex.scenarioPt, ex.scenarioEn);
+  const result = pick(ex.resultPt, ex.resultEn);
+  const scriptTitle = pick(ex.scriptTitlePt, ex.scriptTitleEn);
+
+  const doneCount = checked.filter(Boolean).length;
+  const pct = Math.round((doneCount / checklist.length) * 100);
+
+  const toggleAt = (i: number) =>
+    setChecked((prev) => prev.map((v, j) => (j === i ? !v : v)));
+
+  const downloadPs1 = () => {
+    const header = `<# ${title}\n   ${scenario}\n   Cenário / Scenario: CyberPro Student — Windows Server\n#>\n\n`;
+    downloadBlob(`${ex.id}.ps1`, "text/plain;charset=utf-8", header + ex.script + "\n");
+  };
+
+  const downloadPdf = () => {
+    const html = `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:40px;color:#0f172a;line-height:1.5;}
+  h1{font-size:20px;color:#1e40af;border-bottom:2px solid #1e40af;padding-bottom:8px;}
+  h2{font-size:14px;color:#1e40af;margin-top:24px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}
+  pre{background:#0f172a;color:#f1f5f9;padding:12px;border-radius:6px;font-size:11px;overflow-x:auto;white-space:pre-wrap;}
+  ol,ul{padding-left:22px;}
+  li{margin:4px 0;font-size:12px;}
+  .box{border:1px solid #cbd5e1;background:#f8fafc;padding:10px 12px;border-radius:6px;font-size:12px;}
+  .footer{margin-top:32px;font-size:10px;color:#94a3b8;text-align:center;}
+</style></head><body>
+<h1>${escapeHtml(title)}</h1>
+<h2>${t("Cenário", "Scenario")}</h2>
+<div class="box">${escapeHtml(scenario)}</div>
+<h2>${t("Passos", "Steps")}</h2>
+<ol>${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+<h2>${escapeHtml(scriptTitle)}</h2>
+<pre>${escapeHtml(ex.script)}</pre>
+<h2>${t("Checklist de validação", "Validation checklist")}</h2>
+<ul>${checklist.map((c) => `<li>☐ ${escapeHtml(c)}</li>`).join("")}</ul>
+<h2>${t("Output esperado", "Expected output")}</h2>
+<pre>${escapeHtml(ex.expectedOutput)}</pre>
+<h2>${t("Resultado esperado", "Expected result")}</h2>
+<div class="box">${escapeHtml(result)}</div>
+<p class="footer">CyberPro Student — Windows Server — ${t("Gerado automaticamente", "Auto-generated")}</p>
+<p style="text-align:right;font-size:9px;color:#94a3b8;margin-top:4px;">Designed with 💙 by jpg.fernandes@gmail.com</p>
+</body></html>`;
+    downloadBlob(`${ex.id}.html`, "text/html", html);
+  };
+
+  return (
+    <article className="rounded-lg border border-border bg-card p-5 space-y-4">
+      <header className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-2 min-w-0">
+          <Lightbulb className="h-5 w-5 text-warning shrink-0" />
+          <h3 className="font-mono font-semibold text-primary text-lg">{title}</h3>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={downloadPs1}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20 transition-all"
+            title={t("Descarregar script PowerShell", "Download PowerShell script")}
+          >
+            <Download className="h-3.5 w-3.5" />
+            .ps1
+          </button>
+          <button
+            onClick={downloadPdf}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20 transition-all"
+            title={t("Exportar cenário para PDF", "Export scenario to PDF")}
+          >
+            <FileText className="h-3.5 w-3.5" />
+            PDF
+          </button>
+        </div>
+      </header>
+
+      <div className="rounded-md border border-primary/20 bg-primary/5 p-3">
+        <div className="text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
+          {t("Cenário", "Scenario")}
+        </div>
+        <p className="text-sm text-foreground/90 leading-relaxed">{scenario}</p>
+      </div>
+
+      <div>
+        <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
+          {t("Passos", "Steps")}
+        </div>
+        <ol className="space-y-1.5 list-none">
+          {steps.map((line, i) => (
+            <li key={i} className="text-sm text-foreground/90 leading-relaxed">{line}</li>
+          ))}
+        </ol>
+      </div>
+
+      <div>
+        <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-2">{scriptTitle}</div>
+        <pre className="rounded-md border border-border/60 bg-background/80 p-3 text-[12px] font-mono text-foreground/90 overflow-x-auto whitespace-pre"><code>{ex.script}</code></pre>
+      </div>
+
+      <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-3">
+        <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-emerald-500 font-semibold">
+            <CheckSquare className="h-3.5 w-3.5" />
+            {t("Checklist de validação", "Validation checklist")}
+          </div>
+          <span className="text-[11px] font-mono text-muted-foreground tabular-nums">
+            {doneCount}/{checklist.length} · {pct}%
+          </span>
+        </div>
+        <ul className="space-y-1.5">
+          {checklist.map((line, i) => (
+            <li key={i}>
+              <label className="flex items-start gap-2 cursor-pointer text-sm leading-relaxed group">
+                <input
+                  type="checkbox"
+                  checked={checked[i] ?? false}
+                  onChange={() => toggleAt(i)}
+                  className="mt-0.5 h-4 w-4 rounded border-border accent-emerald-500 cursor-pointer"
+                />
+                <span className={checked[i] ? "line-through text-muted-foreground" : "text-foreground/90"}>{line}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
+          {t("Output esperado (consola)", "Expected console output")}
+        </div>
+        <pre className="rounded-md border border-border/60 bg-background/80 p-3 text-[11px] font-mono text-foreground/80 overflow-x-auto whitespace-pre"><code>{ex.expectedOutput}</code></pre>
+      </div>
+
+      <div className="rounded-md border border-accent/20 bg-accent/5 p-3">
+        <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
+          {t("Resultado esperado", "Expected result")}
+        </div>
+        <p className="text-sm text-foreground/90 leading-relaxed">{result}</p>
+      </div>
+    </article>
+  );
+}
+
 
 export default function WindowsServerPage() {
   const { t } = useLang();
@@ -750,6 +1124,10 @@ export default function WindowsServerPage() {
           <TabsTrigger value="gpo">GPO</TabsTrigger>
           <TabsTrigger value="fs">{t("File Server", "File Server")}</TabsTrigger>
           <TabsTrigger value="lab">Lab</TabsTrigger>
+          <TabsTrigger value="learn">
+            <GraduationCap className="h-3.5 w-3.5 mr-1" />
+            {t("Quiz & Flashcards", "Quiz & Flashcards")}
+          </TabsTrigger>
           <TabsTrigger value="recursos">{t("Recursos", "Resources")}</TabsTrigger>
         </TabsList>
 
@@ -780,79 +1158,58 @@ export default function WindowsServerPage() {
         <TabsContent value="examples" className="space-y-6 mt-6">
           <p className="text-sm text-muted-foreground leading-relaxed">
             {t(
-              "Casos práticos end-to-end — cada exemplo descreve o cenário, os passos lógicos, o script PowerShell completo e o resultado esperado.",
-              "End-to-end practical scenarios — each example describes the scenario, the logical steps, the full PowerShell script and the expected result.",
+              "Casos práticos end-to-end — cada exemplo descreve o cenário, os passos, o script PowerShell, uma checklist interactiva de validação, o output esperado e o resultado. Exporta em PDF ou descarrega o .ps1 para correres no lab.",
+              "End-to-end practical scenarios — each example shows the scenario, steps, PowerShell script, an interactive validation checklist, expected output and result. Export to PDF or download the .ps1 to run in your lab.",
             )}
           </p>
-          {EXAMPLES.map((ex, idx) => (
-            <article key={idx} className="rounded-lg border border-border bg-card p-5 space-y-4">
-              <header className="flex items-center gap-2">
-                <Lightbulb className="h-5 w-5 text-warning shrink-0" />
-                <h3 className="font-mono font-semibold text-primary text-lg">
-                  {t(ex.titlePt, ex.titleEn)}
-                </h3>
-              </header>
-
-              <div className="rounded-md border border-primary/20 bg-primary/5 p-3">
-                <div className="text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
-                  {t("Cenário", "Scenario")}
-                </div>
-                <p className="text-sm text-foreground/90 leading-relaxed">
-                  {t(ex.scenarioPt, ex.scenarioEn)}
-                </p>
-              </div>
-
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
-                  {t("Passos", "Steps")}
-                </div>
-                <ol className="space-y-1.5 list-none">
-                  {(t(ex.stepsPt.join("||"), ex.stepsEn.join("||"))).split("||").map((line, i) => (
-                    <li key={i} className="text-sm text-foreground/90 leading-relaxed">{line}</li>
-                  ))}
-                </ol>
-              </div>
-
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-2">
-                  {t(ex.scriptTitlePt, ex.scriptTitleEn)}
-                </div>
-                <pre className="rounded-md border border-border/60 bg-background/80 p-3 text-[12px] font-mono text-foreground/90 overflow-x-auto whitespace-pre"><code>{ex.script}</code></pre>
-              </div>
-
-              <div className="rounded-md border border-accent/20 bg-accent/5 p-3">
-                <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
-                  {t("Resultado esperado", "Expected result")}
-                </div>
-                <p className="text-sm text-foreground/90 leading-relaxed">
-                  {t(ex.resultPt, ex.resultEn)}
-                </p>
-              </div>
-            </article>
+          {EXAMPLES.map((ex) => (
+            <ExampleCard key={ex.id} ex={ex} />
           ))}
         </TabsContent>
 
         <TabsContent value="ad" className="mt-6">
-          <CommandList commands={CMDS_AD} titlePt="PowerShell — AD DS e OUs" titleEn="PowerShell — AD DS and OUs" />
+          <ModulePanel moduleKey="ad" commands={CMDS_AD} cmdTitlePt="PowerShell — AD DS e OUs" cmdTitleEn="PowerShell — AD DS and OUs" />
         </TabsContent>
         <TabsContent value="users" className="mt-6">
-          <CommandList commands={CMDS_USERS} titlePt="PowerShell — Utilizadores e grupos" titleEn="PowerShell — Users and groups" />
+          <ModulePanel moduleKey="users" commands={CMDS_USERS} cmdTitlePt="PowerShell — Utilizadores e grupos" cmdTitleEn="PowerShell — Users and groups" />
         </TabsContent>
         <TabsContent value="dns" className="mt-6">
-          <CommandList commands={CMDS_DNS} titlePt="PowerShell — DNS" titleEn="PowerShell — DNS" />
+          <ModulePanel moduleKey="dns" commands={CMDS_DNS} cmdTitlePt="PowerShell — DNS" cmdTitleEn="PowerShell — DNS" />
         </TabsContent>
         <TabsContent value="dhcp" className="mt-6">
-          <CommandList commands={CMDS_DHCP} titlePt="PowerShell — DHCP" titleEn="PowerShell — DHCP" />
+          <ModulePanel moduleKey="dhcp" commands={CMDS_DHCP} cmdTitlePt="PowerShell — DHCP" cmdTitleEn="PowerShell — DHCP" />
         </TabsContent>
         <TabsContent value="iis" className="mt-6">
-          <CommandList commands={CMDS_IIS} titlePt="PowerShell — IIS" titleEn="PowerShell — IIS" />
+          <ModulePanel moduleKey="iis" commands={CMDS_IIS} cmdTitlePt="PowerShell — IIS" cmdTitleEn="PowerShell — IIS" />
         </TabsContent>
         <TabsContent value="gpo" className="mt-6">
-          <CommandList commands={CMDS_GPO} titlePt="PowerShell — GPOs" titleEn="PowerShell — GPOs" />
+          <ModulePanel moduleKey="gpo" commands={CMDS_GPO} cmdTitlePt="PowerShell — GPOs" cmdTitleEn="PowerShell — GPOs" />
         </TabsContent>
         <TabsContent value="fs" className="mt-6">
-          <CommandList commands={CMDS_FS} titlePt="PowerShell — File Server" titleEn="PowerShell — File Server" />
+          <ModulePanel moduleKey="fs" commands={CMDS_FS} cmdTitlePt="PowerShell — File Server" cmdTitleEn="PowerShell — File Server" />
         </TabsContent>
+
+        <TabsContent value="learn" className="space-y-6 mt-6">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            {t(
+              "Consolida o que aprendeste em cada módulo: quiz de escolha múltipla e flashcards sobre AD DS, DNS, DHCP, GPO e IIS.",
+              "Consolidate each module: multiple-choice quiz and flashcards on AD DS, DNS, DHCP, GPO and IIS.",
+            )}
+          </p>
+          <QuizCard
+            jsonPath="/quiz-data/windows-server.json"
+            titlePt="Quiz — Windows Server (AD, DNS, DHCP, GPO, IIS)"
+            titleEn="Quiz — Windows Server (AD, DNS, DHCP, GPO, IIS)"
+            progressKey="windows-server"
+          />
+          <FlashcardDeck
+            jsonPath="/flashcard-data/windows-server.json"
+            titlePt="Flashcards — Windows Server"
+            titleEn="Flashcards — Windows Server"
+            progressKey="windows-server"
+          />
+        </TabsContent>
+
 
         <TabsContent value="lab" className="space-y-3 mt-6">
           <p className="text-sm text-muted-foreground leading-relaxed">
