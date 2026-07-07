@@ -915,7 +915,7 @@ function downloadBlob(filename: string, mime: string, content: string) {
   URL.revokeObjectURL(url);
 }
 
-function ExampleCard({ ex, idx }: { ex: Example; idx: number }) {
+function ExampleCard({ ex }: { ex: Example }) {
   const { t, pick, pickAny } = useLang();
   const storageKey = `winsrv-example-check:${ex.id}`;
   const [checked, setChecked] = useState<boolean[]>(() => {
