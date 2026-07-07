@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { CommandList, type Command } from "@/components/CommandList";
 import { QuizCard } from "@/components/QuizCard";
