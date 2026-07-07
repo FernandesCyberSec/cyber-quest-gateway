@@ -697,8 +697,43 @@ New-DfsnFolder -Path "\\\\corp.local\\Shares\\Vendas" \`
   -TargetPath "\\\\srv01\\Vendas$" -EnableTargetFailback $true`,
     resultPt: "Comerciais vêem a pasta como \\\\corp.local\\Shares\\Vendas com permissão de leitura; os gestores podem editar. Adicionar um novo comercial requer apenas pô-lo no G-Sales.",
     resultEn: "Reps see the folder as \\\\corp.local\\Shares\\Vendas with read access; managers can edit. Adding a new rep only requires placing them in G-Sales.",
+    expectedOutput: `PS C:\\> Get-SmbShare Vendas$
+
+Name    ScopeName Path                 Description
+----    --------- ----                 -----------
+Vendas$ *         D:\\Shares\\Vendas
+
+PS C:\\> Get-ADGroupMember DL-Vendas-R  | Select -Expand Name
+G-Sales
+PS C:\\> Get-ADGroupMember DL-Vendas-RW | Select -Expand Name
+G-Sales-Managers
+
+PS C:\\> icacls D:\\Shares\\Vendas
+D:\\Shares\\Vendas CORP\\DL-Vendas-R:(OI)(CI)(RX)
+                  CORP\\DL-Vendas-RW:(OI)(CI)(M)
+                  CORP\\Domain Admins:(OI)(CI)(F)
+
+PS C:\\> Get-DfsnFolder \\\\corp.local\\Shares\\Vendas | ft Path,State
+Path                              State
+----                              -----
+\\\\corp.local\\Shares\\Vendas       Online`,
+    checklistPt: [
+      "Get-SmbShare Vendas$ existe em SRV01.",
+      "DL-Vendas-R contém G-Sales; DL-Vendas-RW contém G-Sales-Managers.",
+      "icacls mostra permissões só nos DL (nunca nos Global).",
+      "\\\\corp.local\\Shares\\Vendas resolve via DFS-N (Get-DfsnFolder).",
+      "Comercial lê, gestor escreve; um user fora dos grupos recebe Access Denied.",
+    ],
+    checklistEn: [
+      "Get-SmbShare Vendas$ exists on SRV01.",
+      "DL-Vendas-R contains G-Sales; DL-Vendas-RW contains G-Sales-Managers.",
+      "icacls shows permissions only on DL groups (never on Global).",
+      "\\\\corp.local\\Shares\\Vendas resolves via DFS-N (Get-DfsnFolder).",
+      "A rep can read, a manager can write; a user outside the groups gets Access Denied.",
+    ],
   },
   {
+    id: "gpo-baseline",
     titlePt: "Exemplo 4 — GPO de baseline de segurança para estações de trabalho",
     titleEn: "Example 4 — Security baseline GPO for workstations",
     scenarioPt: "Forçar bloqueio automático após 10 min de inactividade, desactivar SMBv1, exigir BitLocker, impedir USB de massa em estações comuns.",
