@@ -558,6 +558,8 @@ True`,
   },
   {
     id: "intranet-https",
+    titlePt: "Exemplo 2 — Publicar a intranet em https://intranet.corp.local",
+    titleEn: "Example 2 — Publish the intranet at https://intranet.corp.local",
     scenarioPt: "O SRV01 vai hospedar uma intranet ASP.NET. Os utilizadores devem aceder por nome amigável, com HTTPS, sem aviso de certificado e com SSO via Windows Authentication.",
     scenarioEn: "SRV01 will host an ASP.NET intranet. Users should reach it via a friendly name over HTTPS, with no certificate warning and SSO via Windows Authentication.",
     stepsPt: [
