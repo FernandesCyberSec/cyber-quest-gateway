@@ -843,6 +843,242 @@ const RESOURCES = [
   { namePt: "LAPS — Local Administrator Password Solution", nameEn: "LAPS — Local Administrator Password Solution", url: "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" },
 ];
 
+/* -------------------------------------------------------------------------- */
+/* Module → matching doc cards (used by per-module tabs)                      */
+/* -------------------------------------------------------------------------- */
+
+const MODULE_DOCS: Record<string, string[]> = {
+  ad: ["winsrv-adds", "winsrv-ou"],
+  users: ["winsrv-users"],
+  dns: ["winsrv-dns"],
+  dhcp: ["winsrv-dhcp"],
+  iis: ["winsrv-iis"],
+  gpo: ["winsrv-gpo"],
+  fs: ["winsrv-fs"],
+};
+
+function DocCardArticle({ card }: { card: DocCard }) {
+  const { t } = useLang();
+  return (
+    <article className="rounded-lg border border-border bg-card p-5">
+      <header className="flex items-center justify-between gap-3 mb-3 flex-wrap">
+        <div className="flex items-center gap-2 min-w-0">
+          <card.icon className="h-5 w-5 text-primary shrink-0" />
+          <h3 className="font-mono font-semibold text-primary text-lg truncate">
+            {t(card.titlePt, card.titleEn)}
+          </h3>
+        </div>
+        <ToolExplainer toolKey={card.key} explanation={card.explain} />
+      </header>
+      <ul className="space-y-1.5 list-none">
+        {(t(card.bodyPt.join("||"), card.bodyEn.join("||"))).split("||").map((line, i) => (
+          <li key={i} className="text-sm text-foreground/90 leading-relaxed flex gap-2">
+            <span className="text-primary/60 select-none">•</span>
+            <span>{line}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+function ModulePanel({ moduleKey, commands, cmdTitlePt, cmdTitleEn }: {
+  moduleKey: keyof typeof MODULE_DOCS;
+  commands: Command[];
+  cmdTitlePt: string;
+  cmdTitleEn: string;
+}) {
+  const cards = DOCS.filter((d) => MODULE_DOCS[moduleKey].includes(d.key));
+  return (
+    <div className="space-y-6">
+      {cards.map((c) => <DocCardArticle key={c.key} card={c} />)}
+      <CommandList commands={commands} titlePt={cmdTitlePt} titleEn={cmdTitleEn} />
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Practical example card — checklist + PDF + .ps1 download + expected output */
+/* -------------------------------------------------------------------------- */
+
+function escapeHtml(str: string): string {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function downloadBlob(filename: string, mime: string, content: string) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function ExampleCard({ ex, idx }: { ex: Example; idx: number }) {
+  const { t, pick } = useLang();
+  const storageKey = `winsrv-example-check:${ex.id}`;
+  const [checked, setChecked] = useState<boolean[]>(() => {
+    if (typeof window === "undefined") return ex.checklistPt.map(() => false);
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw) as boolean[];
+        if (Array.isArray(parsed) && parsed.length === ex.checklistPt.length) return parsed;
+      }
+    } catch { /* ignore */ }
+    return ex.checklistPt.map(() => false);
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem(storageKey, JSON.stringify(checked)); } catch { /* ignore */ }
+  }, [checked, storageKey]);
+
+  const checklist = pick(ex.checklistPt, ex.checklistEn);
+  const steps = pick(ex.stepsPt, ex.stepsEn);
+  const title = pick(ex.titlePt, ex.titleEn);
+  const scenario = pick(ex.scenarioPt, ex.scenarioEn);
+  const result = pick(ex.resultPt, ex.resultEn);
+  const scriptTitle = pick(ex.scriptTitlePt, ex.scriptTitleEn);
+
+  const doneCount = checked.filter(Boolean).length;
+  const pct = Math.round((doneCount / checklist.length) * 100);
+
+  const toggleAt = (i: number) =>
+    setChecked((prev) => prev.map((v, j) => (j === i ? !v : v)));
+
+  const downloadPs1 = () => {
+    const header = `<# ${title}\n   ${scenario}\n   Cenário / Scenario: CyberPro Student — Windows Server\n#>\n\n`;
+    downloadBlob(`${ex.id}.ps1`, "text/plain;charset=utf-8", header + ex.script + "\n");
+  };
+
+  const downloadPdf = () => {
+    const html = `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:40px;color:#0f172a;line-height:1.5;}
+  h1{font-size:20px;color:#1e40af;border-bottom:2px solid #1e40af;padding-bottom:8px;}
+  h2{font-size:14px;color:#1e40af;margin-top:24px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}
+  pre{background:#0f172a;color:#f1f5f9;padding:12px;border-radius:6px;font-size:11px;overflow-x:auto;white-space:pre-wrap;}
+  ol,ul{padding-left:22px;}
+  li{margin:4px 0;font-size:12px;}
+  .box{border:1px solid #cbd5e1;background:#f8fafc;padding:10px 12px;border-radius:6px;font-size:12px;}
+  .footer{margin-top:32px;font-size:10px;color:#94a3b8;text-align:center;}
+</style></head><body>
+<h1>${escapeHtml(title)}</h1>
+<h2>${t("Cenário", "Scenario")}</h2>
+<div class="box">${escapeHtml(scenario)}</div>
+<h2>${t("Passos", "Steps")}</h2>
+<ol>${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+<h2>${escapeHtml(scriptTitle)}</h2>
+<pre>${escapeHtml(ex.script)}</pre>
+<h2>${t("Checklist de validação", "Validation checklist")}</h2>
+<ul>${checklist.map((c) => `<li>☐ ${escapeHtml(c)}</li>`).join("")}</ul>
+<h2>${t("Output esperado", "Expected output")}</h2>
+<pre>${escapeHtml(ex.expectedOutput)}</pre>
+<h2>${t("Resultado esperado", "Expected result")}</h2>
+<div class="box">${escapeHtml(result)}</div>
+<p class="footer">CyberPro Student — Windows Server — ${t("Gerado automaticamente", "Auto-generated")}</p>
+<p style="text-align:right;font-size:9px;color:#94a3b8;margin-top:4px;">Designed with 💙 by jpg.fernandes@gmail.com</p>
+</body></html>`;
+    downloadBlob(`${ex.id}.html`, "text/html", html);
+  };
+
+  return (
+    <article className="rounded-lg border border-border bg-card p-5 space-y-4">
+      <header className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-2 min-w-0">
+          <Lightbulb className="h-5 w-5 text-warning shrink-0" />
+          <h3 className="font-mono font-semibold text-primary text-lg">{title}</h3>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={downloadPs1}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20 transition-all"
+            title={t("Descarregar script PowerShell", "Download PowerShell script")}
+          >
+            <Download className="h-3.5 w-3.5" />
+            .ps1
+          </button>
+          <button
+            onClick={downloadPdf}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20 transition-all"
+            title={t("Exportar cenário para PDF", "Export scenario to PDF")}
+          >
+            <FileText className="h-3.5 w-3.5" />
+            PDF
+          </button>
+        </div>
+      </header>
+
+      <div className="rounded-md border border-primary/20 bg-primary/5 p-3">
+        <div className="text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
+          {t("Cenário", "Scenario")}
+        </div>
+        <p className="text-sm text-foreground/90 leading-relaxed">{scenario}</p>
+      </div>
+
+      <div>
+        <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
+          {t("Passos", "Steps")}
+        </div>
+        <ol className="space-y-1.5 list-none">
+          {steps.map((line, i) => (
+            <li key={i} className="text-sm text-foreground/90 leading-relaxed">{line}</li>
+          ))}
+        </ol>
+      </div>
+
+      <div>
+        <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-2">{scriptTitle}</div>
+        <pre className="rounded-md border border-border/60 bg-background/80 p-3 text-[12px] font-mono text-foreground/90 overflow-x-auto whitespace-pre"><code>{ex.script}</code></pre>
+      </div>
+
+      <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-3">
+        <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-emerald-500 font-semibold">
+            <CheckSquare className="h-3.5 w-3.5" />
+            {t("Checklist de validação", "Validation checklist")}
+          </div>
+          <span className="text-[11px] font-mono text-muted-foreground tabular-nums">
+            {doneCount}/{checklist.length} · {pct}%
+          </span>
+        </div>
+        <ul className="space-y-1.5">
+          {checklist.map((line, i) => (
+            <li key={i}>
+              <label className="flex items-start gap-2 cursor-pointer text-sm leading-relaxed group">
+                <input
+                  type="checkbox"
+                  checked={checked[i] ?? false}
+                  onChange={() => toggleAt(i)}
+                  className="mt-0.5 h-4 w-4 rounded border-border accent-emerald-500 cursor-pointer"
+                />
+                <span className={checked[i] ? "line-through text-muted-foreground" : "text-foreground/90"}>{line}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
+          {t("Output esperado (consola)", "Expected console output")}
+        </div>
+        <pre className="rounded-md border border-border/60 bg-background/80 p-3 text-[11px] font-mono text-foreground/80 overflow-x-auto whitespace-pre"><code>{ex.expectedOutput}</code></pre>
+      </div>
+
+      <div className="rounded-md border border-accent/20 bg-accent/5 p-3">
+        <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
+          {t("Resultado esperado", "Expected result")}
+        </div>
+        <p className="text-sm text-foreground/90 leading-relaxed">{result}</p>
+      </div>
+    </article>
+  );
+}
+
+
 export default function WindowsServerPage() {
   const { t } = useLang();
 
