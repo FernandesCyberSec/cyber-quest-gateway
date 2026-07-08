@@ -1,0 +1,373 @@
+import { GrcShell } from "./GrcLayout";
+import { PageHeader, Panel } from "../portfolio/components/Panel";
+import { LiveHeader } from "../portfolio/components/LiveHeader";
+import { LegalNotice } from "../portfolio/components/LegalNotice";
+import { useLang } from "@/contexts/LanguageContext";
+import {
+  BookOpen, GraduationCap, ListChecks, Target, ClipboardCheck,
+  FileText, Lightbulb, ScrollText, CheckCircle2, AlertTriangle, Clock, Award,
+} from "lucide-react";
+
+/* ───────────────────────── Data (bilingual) ───────────────────────── */
+
+type BL = { pt: string; en: string };
+
+const EXAM_META: { labelPt: string; labelEn: string; value: string }[] = [
+  { labelPt: "Código do exame", labelEn: "Exam code", value: "PECB Certified NIS 2 Directive Lead Implementer" },
+  { labelPt: "Duração", labelEn: "Duration", value: "3h (180 min)" },
+  { labelPt: "Formato", labelEn: "Format", value: "12 essay/scenario questions · open book" },
+  { labelPt: "Nota mínima", labelEn: "Passing score", value: "70%" },
+  { labelPt: "Nível", labelEn: "Level", value: "Professional / Lead" },
+  { labelPt: "Pré-requisitos", labelEn: "Prerequisites", value: "2+ anos GRC/InfoSec recomendado / recommended" },
+  { labelPt: "Validade", labelEn: "Validity", value: "3 anos + CPD / 3 years + CPD" },
+  { labelPt: "Idiomas", labelEn: "Languages", value: "EN · FR · ES (PT sob pedido)" },
+];
+
+const DOMAINS: { code: string; pt: string; en: string; weight: string }[] = [
+  { code: "1", pt: "Princípios fundamentais e conceitos da NIS 2",         en: "Fundamental principles and concepts of NIS 2",              weight: "10%" },
+  { code: "2", pt: "Iniciação da conformidade com a NIS 2",                 en: "Initiation of NIS 2 compliance",                             weight: "12%" },
+  { code: "3", pt: "Planeamento da conformidade",                            en: "Planning the compliance",                                    weight: "18%" },
+  { code: "4", pt: "Implementação de medidas de gestão de risco",           en: "Implementation of risk-management measures",                 weight: "22%" },
+  { code: "5", pt: "Monitorização, medição e melhoria contínua",            en: "Monitoring, measurement and continuous improvement",         weight: "18%" },
+  { code: "6", pt: "Preparação para auditoria e certificação",              en: "Preparation for audit and certification",                    weight: "10%" },
+  { code: "7", pt: "Gestão de incidentes e reporte às autoridades",         en: "Incident handling and reporting to authorities",             weight: "10%" },
+];
+
+const CHAPTERS: {
+  n: number; titlePt: string; titleEn: string; icon: typeof BookOpen;
+  keyPointsPt: string[]; keyPointsEn: string[];
+}[] = [
+  {
+    n: 1, titlePt: "Contexto legal e âmbito da NIS 2", titleEn: "Legal context and scope of NIS 2", icon: ScrollText,
+    keyPointsPt: [
+      "Diretiva (UE) 2022/2555 revoga a NIS 1 (Diretiva 2016/1148).",
+      "Transposta pelos Estados-Membros até 17 outubro 2024.",
+      "Aplica-se a entidades essenciais (Anexo I) e importantes (Anexo II).",
+      "Regra de tamanho: médias empresas (≥50 trabalhadores ou >€10M) — com exceções para fornecedores críticos.",
+      "Interação com DORA, CER, RGPD e Cybersecurity Act.",
+    ],
+    keyPointsEn: [
+      "Directive (EU) 2022/2555 repeals NIS 1 (Directive 2016/1148).",
+      "Transposed by Member States by 17 October 2024.",
+      "Applies to essential entities (Annex I) and important entities (Annex II).",
+      "Size-cap rule: medium enterprises (≥50 employees or >€10M) — exceptions for critical suppliers.",
+      "Interplay with DORA, CER, GDPR and the Cybersecurity Act.",
+    ],
+  },
+  {
+    n: 2, titlePt: "Governance e responsabilidade da gestão (Art. 20)", titleEn: "Governance and management accountability (Art. 20)", icon: Award,
+    keyPointsPt: [
+      "Órgãos de direção aprovam medidas de gestão de risco e supervisionam a implementação.",
+      "Formação obrigatória em cibersegurança para a gestão.",
+      "Responsabilidade pessoal — sanções incluem suspensão temporária de dirigentes.",
+      "Estabelecer papéis (RACI): CISO, DPO, Gestor de Risco, Owner de processo.",
+    ],
+    keyPointsEn: [
+      "Management bodies approve risk-management measures and oversee implementation.",
+      "Mandatory cybersecurity training for management.",
+      "Personal liability — sanctions include temporary suspension of management.",
+      "Establish roles (RACI): CISO, DPO, Risk Manager, process owner.",
+    ],
+  },
+  {
+    n: 3, titlePt: "As 10 medidas mínimas (Art. 21)", titleEn: "The 10 minimum measures (Art. 21)", icon: ListChecks,
+    keyPointsPt: [
+      "a) Políticas de análise de risco e SI · b) Tratamento de incidentes · c) Continuidade e backup.",
+      "d) Segurança da cadeia de fornecimento · e) Aquisição, desenvolvimento e manutenção seguros.",
+      "f) Avaliação da eficácia · g) Higiene cibernética e formação · h) Criptografia.",
+      "i) Segurança de RH, controlo de acessos, gestão de ativos · j) MFA, comunicações seguras e IR.",
+      "Abordagem all-hazards, proporcional ao risco, dimensão e criticidade.",
+    ],
+    keyPointsEn: [
+      "a) Risk-analysis and IS policies · b) Incident handling · c) Continuity and backup.",
+      "d) Supply-chain security · e) Secure acquisition, development and maintenance.",
+      "f) Effectiveness assessment · g) Cyber hygiene and training · h) Cryptography.",
+      "i) HR security, access control, asset management · j) MFA, secure comms and IR.",
+      "All-hazards approach, proportionate to risk, size and criticality.",
+    ],
+  },
+  {
+    n: 4, titlePt: "Notificação de incidentes (Art. 23)", titleEn: "Incident notification (Art. 23)", icon: AlertTriangle,
+    keyPointsPt: [
+      "Critérios de significância: impacto operacional grave, perdas financeiras, danos a terceiros.",
+      "Early warning ≤ 24h — suspeita de origem maliciosa/cross-border.",
+      "Notificação ≤ 72h — avaliação inicial, gravidade, indicadores de compromisso.",
+      "Relatório intermédio a pedido do CSIRT · Relatório final ≤ 1 mês.",
+      "Comunicação a destinatários dos serviços quando necessário.",
+    ],
+    keyPointsEn: [
+      "Significance criteria: severe operational impact, financial loss, harm to third parties.",
+      "Early warning ≤ 24h — suspected malicious/cross-border origin.",
+      "Notification ≤ 72h — initial assessment, severity, IoCs.",
+      "Intermediate report on CSIRT request · Final report ≤ 1 month.",
+      "Communication to service recipients when necessary.",
+    ],
+  },
+  {
+    n: 5, titlePt: "Cadeia de fornecimento e ICT-TPRM", titleEn: "Supply chain and ICT-TPRM", icon: ClipboardCheck,
+    keyPointsPt: [
+      "Avaliação coordenada de riscos ao nível da UE (Art. 22) — 5G, cloud, MSSP.",
+      "Due diligence, cláusulas contratuais, direito de auditoria, right-to-exit.",
+      "Alinhamento com ISO/IEC 27036 e NIST SP 800-161.",
+      "Registo de fornecedores críticos + monitorização contínua (BitSight, SecurityScorecard).",
+    ],
+    keyPointsEn: [
+      "Coordinated EU-level risk assessment (Art. 22) — 5G, cloud, MSSP.",
+      "Due diligence, contractual clauses, right-to-audit, right-to-exit.",
+      "Alignment with ISO/IEC 27036 and NIST SP 800-161.",
+      "Critical-supplier registry + continuous monitoring (BitSight, SecurityScorecard).",
+    ],
+  },
+  {
+    n: 6, titlePt: "Supervisão, sanções e jurisdição", titleEn: "Supervision, sanctions and jurisdiction", icon: Target,
+    keyPointsPt: [
+      "Ex-ante para essenciais · ex-post para importantes.",
+      "Poderes: inspeções, auditorias de segurança, ordens vinculativas, revogação de certificações.",
+      "Coimas: essenciais até €10M ou 2% VN mundial; importantes até €7M ou 1,4%.",
+      "Jurisdição — regra do estabelecimento principal (main establishment) para DNS/cloud/data centers.",
+    ],
+    keyPointsEn: [
+      "Ex-ante for essential · ex-post for important.",
+      "Powers: inspections, security audits, binding orders, certification revocation.",
+      "Fines: essential up to €10M or 2% global turnover; important up to €7M or 1.4%.",
+      "Jurisdiction — main-establishment rule for DNS/cloud/data centres.",
+    ],
+  },
+  {
+    n: 7, titlePt: "Programa de implementação (metodologia PECB)", titleEn: "Implementation programme (PECB methodology)", icon: GraduationCap,
+    keyPointsPt: [
+      "Fase 1 — Iniciação: mandato, âmbito, análise de gap vs Art. 21.",
+      "Fase 2 — Planeamento: risk assessment (ISO 27005), plano de tratamento, KPIs.",
+      "Fase 3 — Implementação: controlos técnicos + organizacionais, playbooks IR.",
+      "Fase 4 — Operação: awareness, tabletop, threat intelligence sharing.",
+      "Fase 5 — Monitorização: métricas, auditoria interna, revisão pela gestão, melhoria contínua (PDCA).",
+    ],
+    keyPointsEn: [
+      "Phase 1 — Initiation: mandate, scope, gap analysis vs Art. 21.",
+      "Phase 2 — Planning: risk assessment (ISO 27005), treatment plan, KPIs.",
+      "Phase 3 — Implementation: technical + organisational controls, IR playbooks.",
+      "Phase 4 — Operation: awareness, tabletop, threat-intelligence sharing.",
+      "Phase 5 — Monitoring: metrics, internal audit, management review, continuous improvement (PDCA).",
+    ],
+  },
+];
+
+const GLOSSARY: { term: string; pt: string; en: string }[] = [
+  { term: "CSIRT",       pt: "Equipa de resposta a incidentes de segurança informática, designada por cada EM.", en: "Computer Security Incident Response Team, designated by each MS." },
+  { term: "EU-CyCLONe",  pt: "Rede europeia de gestão de crises cibernéticas ao nível operacional.",           en: "European cyber-crisis liaison network at operational level." },
+  { term: "Significant incident", pt: "Incidente que causa perturbação operacional grave ou perdas financeiras / danos a terceiros.", en: "Incident causing severe operational disruption or financial loss / harm to others." },
+  { term: "Essential entity",     pt: "Entidade nos setores do Anexo I acima do size-cap ou designada.",     en: "Entity in Annex I sectors above the size-cap or designated." },
+  { term: "Important entity",     pt: "Entidade nos setores do Anexo II acima do size-cap ou designada.",    en: "Entity in Annex II sectors above the size-cap or designated." },
+  { term: "Main establishment",   pt: "EM onde as decisões de cibersegurança são principalmente tomadas.",   en: "MS where cybersecurity decisions are principally taken." },
+  { term: "All-hazards approach", pt: "Abordagem que cobre riscos físicos, ambientais, humanos e ciber.",    en: "Approach covering physical, environmental, human and cyber risks." },
+  { term: "ENISA",       pt: "Agência da UE para a Cibersegurança — apoio técnico e coordenação.",           en: "EU Agency for Cybersecurity — technical support and coordination." },
+];
+
+const MOCK: { q: BL; a: BL }[] = [
+  {
+    q: { pt: "Uma entidade importante sofre um incidente às 09h00. Quais os prazos e conteúdos das notificações?",
+         en: "An important entity suffers an incident at 09:00. What are the notification deadlines and contents?" },
+    a: { pt: "Early warning até 24h (10:00 do dia seguinte) — indicar se suspeita de origem maliciosa e potencial impacto transfronteiriço. Notificação até 72h com avaliação inicial, severidade e IoCs. Relatório intermédio a pedido do CSIRT. Relatório final até 30 dias com análise detalhada, causa-raiz, medidas aplicadas e lições aprendidas.",
+         en: "Early warning within 24h (10:00 next day) — indicate suspected malicious origin and potential cross-border impact. Notification within 72h with initial assessment, severity and IoCs. Intermediate report on CSIRT request. Final report within 30 days with detailed analysis, root cause, mitigation and lessons learned." },
+  },
+  {
+    q: { pt: "Como demonstra a implementação da alínea d) do Art. 21 (segurança da cadeia de fornecimento)?",
+         en: "How do you demonstrate implementation of Art. 21(d) — supply-chain security?" },
+    a: { pt: "Inventário e tiering de fornecedores; política e cláusulas contratuais (audit, sub-processing, notificação em 24/72h); avaliações periódicas (SIG Lite/CAIQ); testes DR conjuntos; monitorização contínua (rating externo, threat intel); registo de dependências críticas e plano de exit; relatórios ao órgão de direção.",
+         en: "Vendor inventory and tiering; policy and contract clauses (audit, sub-processing, 24/72h notification); periodic assessments (SIG Lite/CAIQ); joint DR tests; continuous monitoring (external rating, threat intel); registry of critical dependencies and exit plan; management-body reports." },
+  },
+  {
+    q: { pt: "Que evidências espera um auditor para o requisito de responsabilização da gestão (Art. 20)?",
+         en: "What evidence does an auditor expect for the management-accountability requirement (Art. 20)?" },
+    a: { pt: "Ata de aprovação das medidas de gestão de risco pelo órgão de direção; plano e certificados de formação em cibersegurança para diretores; RACI documentado; risk appetite statement assinado; agenda regular de revisão pela gestão; KPI report com decisões e recursos alocados.",
+         en: "Minutes of approval of risk-management measures by the management body; cybersecurity training plan and certificates for directors; documented RACI; signed risk-appetite statement; regular management-review agenda; KPI report with decisions and allocated resources." },
+  },
+  {
+    q: { pt: "Diferencie supervisão ex-ante e ex-post na NIS 2.",
+         en: "Differentiate ex-ante and ex-post supervision under NIS 2." },
+    a: { pt: "Ex-ante (essenciais): inspeções regulares, auditorias, pedidos de informação e evidências independentemente de incidente. Ex-post (importantes): supervisão desencadeada por prova de incumprimento ou incidente relevante. Ambas com poderes vinculativos, coimas e capacidade de suspender autorizações.",
+         en: "Ex-ante (essential): regular inspections, audits, information/evidence requests regardless of incidents. Ex-post (important): supervision triggered by evidence of non-compliance or a significant incident. Both include binding powers, fines and authorisation-suspension capability." },
+  },
+];
+
+const STUDY_TIPS: BL[] = [
+  { pt: "Decore Art. 20 · 21 · 23 · 32 · 34 — são a espinha dorsal do exame.",
+    en: "Memorise Art. 20 · 21 · 23 · 32 · 34 — the backbone of the exam." },
+  { pt: "Treine mapping entre NIS 2 ⇄ ISO 27001:2022 (Anexo A) e ⇄ NIST CSF 2.0.",
+    en: "Practise mapping NIS 2 ⇄ ISO 27001:2022 (Annex A) and ⇄ NIST CSF 2.0." },
+  { pt: "Escreva respostas em formato PECB: contexto → cláusula → medida → evidência → melhoria contínua.",
+    en: "Write PECB-style answers: context → clause → measure → evidence → continuous improvement." },
+  { pt: "Leve o Regulamento impresso e um índice remissivo — o exame é open book, o tempo é o inimigo.",
+    en: "Bring a printed copy of the Directive and an index — the exam is open book, time is the enemy." },
+  { pt: "Pratique cenários de incidentes cross-border e escalada para CSIRT, ENISA e EU-CyCLONe.",
+    en: "Practise cross-border incident scenarios and escalation to CSIRT, ENISA and EU-CyCLONe." },
+];
+
+const RESOURCES: { pt: string; en: string; url: string }[] = [
+  { pt: "Texto oficial da Diretiva (EUR-Lex)", en: "Official Directive text (EUR-Lex)", url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj" },
+  { pt: "Página PECB do curso NIS 2 Lead Implementer", en: "PECB course page — NIS 2 Lead Implementer", url: "https://pecb.com/en/education-and-certification-for-individuals/nis-2-directive/nis-2-directive-lead-implementer" },
+  { pt: "ENISA — NIS Directive resources", en: "ENISA — NIS Directive resources", url: "https://www.enisa.europa.eu/topics/nis-directive" },
+  { pt: "CNCS — Portal NIS2 (PT)", en: "CNCS — NIS2 Portal (PT)", url: "https://www.cncs.gov.pt/" },
+  { pt: "Guia interpretativo da Comissão Europeia", en: "European Commission interpretation guide", url: "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive" },
+];
+
+/* ───────────────────────── Component ───────────────────────── */
+
+export default function Nis2LeadImplementerPage() {
+  const { t, pick } = useLang();
+  return (
+    <GrcShell>
+      <LiveHeader centerName="GRC Center" />
+      <PageHeader
+        eyebrow="GRC · Study Guide"
+        title="Sebenta — PECB NIS 2 Directive Lead Implementer"
+        description={t(
+          "Guia de estudo estruturado para o exame PECB Certified NIS 2 Directive Lead Implementer: resumos por capítulo, medidas do Art. 21, prazos do Art. 23, glossário, dicas e simulações.",
+          "Structured study guide for the PECB Certified NIS 2 Directive Lead Implementer exam: chapter summaries, Art. 21 measures, Art. 23 deadlines, glossary, tips and mock questions.",
+        )}
+      />
+
+      {/* Exam meta */}
+      <Panel title={t("Ficha do exame", "Exam fact sheet")} icon={<Award className="h-4 w-4" />} className="mt-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          {EXAM_META.map((m) => (
+            <div key={m.labelEn} className="rounded-md border border-border/50 bg-secondary/30 px-3 py-2">
+              <div className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground font-mono">
+                {pick(m.labelPt, m.labelEn)}
+              </div>
+              <div className="mt-0.5 text-sm text-foreground">{m.value}</div>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      {/* Domain weighting */}
+      <Panel title={t("Domínios e peso no exame", "Exam domains and weighting")} icon={<Target className="h-4 w-4" />} className="mt-4">
+        <ul className="space-y-2">
+          {DOMAINS.map((d) => (
+            <li key={d.code} className="flex items-center gap-3 text-sm">
+              <span className="inline-flex items-center justify-center h-6 w-8 rounded border border-primary/40 bg-primary/10 text-primary font-mono text-xs">
+                {d.code}
+              </span>
+              <span className="flex-1 text-foreground/90">{pick(d.pt, d.en)}</span>
+              <span className="font-mono text-xs text-muted-foreground shrink-0">{d.weight}</span>
+              <div className="hidden sm:block h-1.5 w-24 rounded-full bg-secondary overflow-hidden">
+                <div className="h-full bg-violet-500" style={{ width: d.weight }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+
+      {/* Chapters */}
+      <Panel title={t("Capítulos-chave (resumos)", "Key chapters (summaries)")} icon={<BookOpen className="h-4 w-4" />} className="mt-4">
+        <div className="grid md:grid-cols-2 gap-3">
+          {CHAPTERS.map((c) => {
+            const I = c.icon;
+            return (
+              <article key={c.n} className="rounded-lg border border-border/60 bg-card/40 p-3">
+                <header className="flex items-center gap-2 mb-2">
+                  <I className="h-4 w-4 text-violet-400 shrink-0" />
+                  <h3 className="text-sm font-semibold text-foreground">
+                    <span className="font-mono text-primary mr-1">{c.n}.</span>{pick(c.titlePt, c.titleEn)}
+                  </h3>
+                </header>
+                <ul className="space-y-1.5">
+                  {pick(c.keyPointsPt, c.keyPointsEn).map((k, i) => (
+                    <li key={i} className="flex gap-2 text-[12.5px] text-muted-foreground leading-relaxed">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>{k}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </Panel>
+
+      {/* Timeline */}
+      <Panel title={t("Prazos-chave — Art. 23", "Key deadlines — Art. 23")} icon={<Clock className="h-4 w-4" />} className="mt-4">
+        <ol className="grid sm:grid-cols-4 gap-3 text-sm">
+          {[
+            { time: "T + 0h",  labelPt: "Deteção", labelEn: "Detection",  descPt: "Triagem e classificação de severidade.", descEn: "Triage and severity classification." },
+            { time: "≤ 24h",   labelPt: "Early warning", labelEn: "Early warning", descPt: "Suspeita de origem maliciosa · impacto cross-border.", descEn: "Suspected malicious origin · cross-border impact." },
+            { time: "≤ 72h",   labelPt: "Notificação", labelEn: "Notification", descPt: "Avaliação inicial · gravidade · IoCs.", descEn: "Initial assessment · severity · IoCs." },
+            { time: "≤ 1 mês", labelPt: "Relatório final", labelEn: "Final report", descPt: "Causa-raiz · mitigação · lições.", descEn: "Root cause · mitigation · lessons." },
+          ].map((s) => (
+            <li key={s.time} className="rounded-lg border border-border/60 bg-secondary/30 p-3">
+              <div className="text-[10px] uppercase tracking-[0.16em] text-primary font-mono">{s.time}</div>
+              <div className="text-sm font-semibold text-foreground mt-0.5">{pick(s.labelPt, s.labelEn)}</div>
+              <div className="text-[12px] text-muted-foreground mt-1">{pick(s.descPt, s.descEn)}</div>
+            </li>
+          ))}
+        </ol>
+      </Panel>
+
+      {/* Study tips */}
+      <Panel title={t("Dicas para o exame", "Exam tips")} icon={<Lightbulb className="h-4 w-4" />} className="mt-4">
+        <ul className="space-y-2 text-sm">
+          {STUDY_TIPS.map((tip, i) => (
+            <li key={i} className="flex gap-2">
+              <Lightbulb className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+              <span className="text-foreground/90">{pick(tip.pt, tip.en)}</span>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+
+      {/* Mock Q&A */}
+      <Panel title={t("Perguntas de treino (formato PECB)", "Mock questions (PECB format)")} icon={<FileText className="h-4 w-4" />} className="mt-4">
+        <div className="space-y-4">
+          {MOCK.map((m, i) => (
+            <details key={i} className="rounded-lg border border-border/60 bg-card/40 p-3 group">
+              <summary className="cursor-pointer list-none flex items-start gap-2">
+                <span className="inline-flex items-center justify-center h-6 w-6 rounded-full bg-primary/15 text-primary font-mono text-xs shrink-0">
+                  Q{i + 1}
+                </span>
+                <span className="text-sm text-foreground/90 font-medium">{pick(m.q.pt, m.q.en)}</span>
+              </summary>
+              <div className="mt-3 pl-8 text-[13px] text-muted-foreground leading-relaxed border-l border-primary/30 ml-3">
+                <span className="text-emerald-400 font-mono text-[10px] uppercase tracking-wider">
+                  {t("Resposta modelo", "Model answer")}
+                </span>
+                <p className="mt-1">{pick(m.a.pt, m.a.en)}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </Panel>
+
+      {/* Glossary */}
+      <Panel title={t("Glossário", "Glossary")} icon={<ScrollText className="h-4 w-4" />} className="mt-4">
+        <div className="grid md:grid-cols-2 gap-2">
+          {GLOSSARY.map((g) => (
+            <div key={g.term} className="rounded-md border border-border/50 bg-secondary/30 px-3 py-2">
+              <div className="text-xs font-mono font-semibold text-primary">{g.term}</div>
+              <div className="text-[12.5px] text-muted-foreground mt-0.5">{pick(g.pt, g.en)}</div>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      {/* Resources */}
+      <Panel title={t("Recursos oficiais", "Official resources")} icon={<BookOpen className="h-4 w-4" />} className="mt-4">
+        <ul className="space-y-1.5">
+          {RESOURCES.map((r) => (
+            <li key={r.url}>
+              <a
+                href={r.url} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-violet-300 hover:text-violet-200 underline underline-offset-2"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                {pick(r.pt, r.en)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+
+      <LegalNotice variant="grc" />
+    </GrcShell>
+  );
+}
