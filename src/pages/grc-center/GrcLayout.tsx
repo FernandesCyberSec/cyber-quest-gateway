@@ -32,6 +32,7 @@ const GROUPS: Group[] = [
     subs: [
       { to: "/grc-center/gdpr",      labelPt: "RGPD / CNPD",        labelEn: "GDPR / CNPD",        icon: Scale },
       { to: "/grc-center/nis2",      labelPt: "NIS2 Directive",     labelEn: "NIS2 Directive",     icon: BookOpen },
+      { to: "/grc-center/nis2-lead-implementer", labelPt: "NIS2 Lead Implementer (Sebenta)", labelEn: "NIS2 Lead Implementer (Study Guide)", icon: Sparkles },
       { to: "/grc-center/cybercrime",labelPt: "Lei do Cibercrime",  labelEn: "Cybercrime Law",     icon: BookOpen },
     ],
   },

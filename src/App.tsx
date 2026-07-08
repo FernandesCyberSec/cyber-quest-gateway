@@ -243,6 +243,7 @@ const GenerateReportPage = lazy(() => import("./pages/grc-center/GenerateReportP
 const RiskMatrixPage = lazy(() => import("./pages/grc-center/RiskMatrixPage"));
 const RiskTreatmentPage = lazy(() => import("./pages/grc-center/RiskTreatmentPage"));
 const Nis2CenterPage = lazy(() => import("./pages/grc-center/Nis2CenterPage"));
+const Nis2LeadImplementerPage = lazy(() => import("./pages/grc-center/Nis2LeadImplementerPage"));
 const CybercrimeLawPage = lazy(() => import("./pages/grc-center/CybercrimeLawPage"));
 const DrpCenterPage = lazy(() => import("./pages/grc-center/DrpCenterPage"));
 const Iso22301Page = lazy(() => import("./pages/grc-center/Iso22301Page"));
@@ -357,6 +358,7 @@ const App = () => (
                   <Route path="/grc-center/treatment" element={<RiskTreatmentPage />} />
                   <Route path="/grc-center/gdpr" element={<GdprCenterPage />} />
                   <Route path="/grc-center/nis2" element={<Nis2CenterPage />} />
+                  <Route path="/grc-center/nis2-lead-implementer" element={<Nis2LeadImplementerPage />} />
                   <Route path="/grc-center/cybercrime" element={<CybercrimeLawPage />} />
                   <Route path="/grc-center/bia" element={<BiaCenterPage />} />
                   <Route path="/grc-center/drp" element={<DrpCenterPage />} />
