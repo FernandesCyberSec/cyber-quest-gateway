@@ -214,7 +214,7 @@ const RESOURCES: { pt: string; en: string; url: string }[] = [
 /* ───────────────────────── Component ───────────────────────── */
 
 export default function Nis2LeadImplementerPage() {
-  const { t, pick } = useLang();
+  const { t, pick, pickAny } = useLang();
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -273,7 +273,7 @@ export default function Nis2LeadImplementerPage() {
                   </h3>
                 </header>
                 <ul className="space-y-1.5">
-                  {pick(c.keyPointsPt, c.keyPointsEn).map((k, i) => (
+                  {pickAny(c.keyPointsPt, c.keyPointsEn).map((k, i) => (
                     <li key={i} className="flex gap-2 text-[12.5px] text-muted-foreground leading-relaxed">
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
                       <span>{k}</span>
