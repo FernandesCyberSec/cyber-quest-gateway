@@ -209,13 +209,97 @@ const STUDY_TIPS: BL[] = [
     en: "Practise cross-border incident scenarios and escalation to CSIRT, ENISA and EU-CyCLONe." },
 ];
 
-const RESOURCES: { pt: string; en: string; url: string }[] = [
-  { pt: "Texto oficial da Diretiva (EUR-Lex)", en: "Official Directive text (EUR-Lex)", url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj" },
-  { pt: "Página PECB do curso NIS 2 Lead Implementer", en: "PECB course page — NIS 2 Lead Implementer", url: "https://pecb.com/en/education-and-certification-for-individuals/nis-2-directive/nis-2-directive-lead-implementer" },
-  { pt: "ENISA — NIS Directive resources", en: "ENISA — NIS Directive resources", url: "https://www.enisa.europa.eu/topics/nis-directive" },
-  { pt: "CNCS — Portal NIS2 (PT)", en: "CNCS — NIS2 Portal (PT)", url: "https://www.cncs.gov.pt/" },
-  { pt: "Guia interpretativo da Comissão Europeia", en: "European Commission interpretation guide", url: "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive" },
+const RESOURCE_GROUPS: {
+  categoryPt: string; categoryEn: string;
+  items: { pt: string; en: string; url: string; kindPt: string; kindEn: string }[];
+}[] = [
+  {
+    categoryPt: "Texto legal e trabalhos preparatórios",
+    categoryEn: "Legal text and preparatory work",
+    items: [
+      { pt: "Diretiva (UE) 2022/2555 — texto oficial consolidado", en: "Directive (EU) 2022/2555 — official consolidated text", url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj", kindPt: "EUR-Lex", kindEn: "EUR-Lex" },
+      { pt: "Regulamento de Execução 2024/2690 (medidas técnicas)", en: "Implementing Regulation 2024/2690 (technical measures)", url: "https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj", kindPt: "EUR-Lex", kindEn: "EUR-Lex" },
+      { pt: "Recomendação (UE) 2017/1584 — blueprint de crises ciber", en: "Recommendation (EU) 2017/1584 — cyber-crisis blueprint", url: "https://eur-lex.europa.eu/eli/reco/2017/1584/oj", kindPt: "EUR-Lex", kindEn: "EUR-Lex" },
+    ],
+  },
+  {
+    categoryPt: "Foco no Art. 23 (notificação de incidentes)",
+    categoryEn: "Art. 23 focus (incident notification)",
+    items: [
+      { pt: "ENISA — Reporting significant incidents under NIS 2", en: "ENISA — Reporting significant incidents under NIS 2", url: "https://www.enisa.europa.eu/publications/reporting-significant-incidents-under-nis-2", kindPt: "Guia", kindEn: "Guide" },
+      { pt: "ENISA — Technical Guidelines on Incident Reporting", en: "ENISA — Technical Guidelines on Incident Reporting", url: "https://www.enisa.europa.eu/topics/incident-reporting", kindPt: "Guia", kindEn: "Guide" },
+      { pt: "CNCS — Modelo de notificação de incidentes", en: "CNCS — Incident notification template", url: "https://www.cncs.gov.pt/pt/notificacao-de-incidentes/", kindPt: "Portugal", kindEn: "Portugal" },
+    ],
+  },
+  {
+    categoryPt: "PECB — materiais do exame",
+    categoryEn: "PECB — exam materials",
+    items: [
+      { pt: "Página oficial NIS 2 Lead Implementer", en: "Official NIS 2 Lead Implementer page", url: "https://pecb.com/en/education-and-certification-for-individuals/nis-2-directive/nis-2-directive-lead-implementer", kindPt: "PECB", kindEn: "PECB" },
+      { pt: "PECB Exam Preparation Guide (Lead Implementer)", en: "PECB Exam Preparation Guide (Lead Implementer)", url: "https://pecb.com/help/index.php/pecb-examination-rules-and-policies/", kindPt: "PECB", kindEn: "PECB" },
+      { pt: "PECB Code of Ethics", en: "PECB Code of Ethics", url: "https://pecb.com/help/index.php/pecb-code-of-ethics/", kindPt: "PECB", kindEn: "PECB" },
+    ],
+  },
+  {
+    categoryPt: "Autoridades e recursos complementares",
+    categoryEn: "Authorities and complementary resources",
+    items: [
+      { pt: "Comissão Europeia — política NIS 2", en: "European Commission — NIS 2 policy", url: "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive", kindPt: "COM", kindEn: "COM" },
+      { pt: "EU-CyCLONe — European cyber-crisis liaison network", en: "EU-CyCLONe — European cyber-crisis liaison network", url: "https://www.enisa.europa.eu/topics/incident-response/cyclone", kindPt: "ENISA", kindEn: "ENISA" },
+      { pt: "ISO/IEC 27035 — Information security incident management", en: "ISO/IEC 27035 — Information security incident management", url: "https://www.iso.org/standard/78973.html", kindPt: "ISO", kindEn: "ISO" },
+    ],
+  },
 ];
+
+const STUDY_CHECKLIST: {
+  weekPt: string; weekEn: string; focusPt: string; focusEn: string;
+  tasks: { id: string; pt: string; en: string }[];
+}[] = [
+  {
+    weekPt: "Semana 1", weekEn: "Week 1",
+    focusPt: "Fundamentos e âmbito", focusEn: "Fundamentals and scope",
+    tasks: [
+      { id: "w1-1", pt: "Ler Diretiva (UE) 2022/2555 — Considerandos + Arts. 1-6", en: "Read Directive (EU) 2022/2555 — Recitals + Arts. 1-6" },
+      { id: "w1-2", pt: "Mapear diferenças NIS 1 → NIS 2", en: "Map NIS 1 → NIS 2 differences" },
+      { id: "w1-3", pt: "Classificar 5 empresas em essencial/importante/fora do âmbito", en: "Classify 5 companies as essential/important/out of scope" },
+      { id: "w1-4", pt: "Estudar Anexos I e II (setores)", en: "Study Annexes I and II (sectors)" },
+    ],
+  },
+  {
+    weekPt: "Semana 2", weekEn: "Week 2",
+    focusPt: "Governance e medidas (Arts. 20-22)", focusEn: "Governance and measures (Arts. 20-22)",
+    tasks: [
+      { id: "w2-1", pt: "Memorizar as 10 medidas mínimas do Art. 21(2)", en: "Memorise the 10 minimum measures of Art. 21(2)" },
+      { id: "w2-2", pt: "Elaborar RACI e política assinada pelo board (Art. 20)", en: "Draft RACI and board-signed policy (Art. 20)" },
+      { id: "w2-3", pt: "Estudar avaliação coordenada da cadeia de fornecimento (Art. 22)", en: "Study coordinated supply-chain assessment (Art. 22)" },
+      { id: "w2-4", pt: "Cruzar Art. 21 com ISO/IEC 27001:2022 Anexo A", en: "Cross-map Art. 21 with ISO/IEC 27001:2022 Annex A" },
+    ],
+  },
+  {
+    weekPt: "Semana 3", weekEn: "Week 3",
+    focusPt: "Incidentes, supervisão e sanções (Arts. 23, 32-37)", focusEn: "Incidents, supervision and sanctions (Arts. 23, 32-37)",
+    tasks: [
+      { id: "w3-1", pt: "Decorar timeline Art. 23: 24h / 72h / 1 mês", en: "Memorise Art. 23 timeline: 24h / 72h / 1 month" },
+      { id: "w3-2", pt: "Comparar supervisão ex-ante (Art. 32) vs ex-post (Art. 33)", en: "Compare ex-ante (Art. 32) vs ex-post supervision (Art. 33)" },
+      { id: "w3-3", pt: "Estudar limites de coimas (Art. 34) e sanções acessórias", en: "Study fine caps (Art. 34) and accessory sanctions" },
+      { id: "w3-4", pt: "Simular 3 relatórios finais de incidente (formato PECB)", en: "Simulate 3 final incident reports (PECB format)" },
+    ],
+  },
+  {
+    weekPt: "Semana 4", weekEn: "Week 4",
+    focusPt: "Revisão e simulação de exame", focusEn: "Revision and mock exam",
+    tasks: [
+      { id: "w4-1", pt: "Resolver as 12 perguntas do quiz interativo", en: "Complete the 12-question interactive quiz" },
+      { id: "w4-2", pt: "Rever todos os flashcards marcando \"Revisto\"", en: "Review all flashcards marking \"Reviewed\"" },
+      { id: "w4-3", pt: "Cronometrar 2 respostas de ensaio (15 min cada)", en: "Time 2 essay answers (15 min each)" },
+      { id: "w4-4", pt: "Preparar índice remissivo em papel para o open-book", en: "Prepare a paper index for the open-book exam" },
+      { id: "w4-5", pt: "Rever glossário e dicas de exame", en: "Review glossary and exam tips" },
+    ],
+  },
+];
+
+const CHECKLIST_STORAGE = "cyberstart:nis2li:checklist";
+
 
 /* ───────────────────────── Component ───────────────────────── */
 
