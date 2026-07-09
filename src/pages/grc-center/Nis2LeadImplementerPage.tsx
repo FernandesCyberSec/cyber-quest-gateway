@@ -543,24 +543,141 @@ export default function Nis2LeadImplementerPage() {
         </div>
       </Panel>
 
-      {/* Resources */}
-      <Panel title={t("Recursos oficiais", "Official resources")} icon={<BookOpen className="h-4 w-4" />} className="mt-4">
-        <ul className="space-y-1.5">
-          {RESOURCES.map((r) => (
-            <li key={r.url}>
-              <a
-                href={r.url} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-violet-300 hover:text-violet-200 underline underline-offset-2"
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                {pick(r.pt, r.en)}
-              </a>
-            </li>
+      {/* Weekly study checklist */}
+      <Panel
+        title={t("Plano de estudo (4 semanas)", "Study plan (4 weeks)")}
+        icon={<CalendarCheck className="h-4 w-4" />}
+        className="mt-4"
+      >
+        <div className="mb-3 flex items-center gap-3">
+          <div className="flex-1 h-2 rounded-full bg-secondary overflow-hidden">
+            <div
+              className="h-full bg-emerald-500 transition-all"
+              style={{ width: `${progressPct}%` }}
+              aria-hidden="true"
+            />
+          </div>
+          <span className="text-xs font-mono text-muted-foreground tabular-nums">
+            {doneTasks}/{totalTasks} · {progressPct}%
+          </span>
+        </div>
+        <div className="grid md:grid-cols-2 gap-3">
+          {STUDY_CHECKLIST.map((w) => {
+            const wDone = w.tasks.filter((task) => checked[task.id]).length;
+            return (
+              <article key={w.weekEn} className="rounded-lg border border-border/60 bg-card/40 p-3">
+                <header className="flex items-baseline justify-between gap-2 mb-2">
+                  <h3 className="text-sm font-semibold text-foreground">
+                    <span className="font-mono text-primary mr-1">{pick(w.weekPt, w.weekEn)}</span>
+                    · {pick(w.focusPt, w.focusEn)}
+                  </h3>
+                  <span className="font-mono text-[11px] text-muted-foreground tabular-nums shrink-0">
+                    {wDone}/{w.tasks.length}
+                  </span>
+                </header>
+                <ul className="space-y-1.5">
+                  {w.tasks.map((task) => {
+                    const done = !!checked[task.id];
+                    return (
+                      <li key={task.id}>
+                        <label className="flex items-start gap-2 cursor-pointer group">
+                          <input
+                            type="checkbox"
+                            checked={done}
+                            onChange={() => toggle(task.id)}
+                            className="mt-0.5 h-4 w-4 rounded border-border/60 accent-emerald-500"
+                          />
+                          <span
+                            className={`text-[13px] leading-relaxed ${done ? "line-through text-muted-foreground/60" : "text-foreground/90"}`}
+                          >
+                            {pick(task.pt, task.en)}
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </Panel>
+
+      {/* Flashcards */}
+      <Panel
+        title={t("Flashcards — Art. 23, capítulos e conceitos", "Flashcards — Art. 23, chapters and concepts")}
+        icon={<Layers className="h-4 w-4" />}
+        className="mt-4"
+      >
+        <p className="text-xs text-muted-foreground mb-3">
+          {t(
+            "Clica no cartão para virar. Usa Baralhar para gerar uma nova sessão de revisão.",
+            "Click the card to flip. Use Shuffle to generate a new review session.",
+          )}
+        </p>
+        <FlashcardDeck
+          jsonPath="/flashcard-data/nis2-lead-implementer.json"
+          titlePt="NIS 2 Lead Implementer — Conceitos-chave"
+          titleEn="NIS 2 Lead Implementer — Key concepts"
+          progressKey="nis2-lead-implementer"
+        />
+      </Panel>
+
+      {/* Quiz */}
+      <Panel
+        title={t("Quiz de revisão (formato PECB)", "Revision quiz (PECB format)")}
+        icon={<Brain className="h-4 w-4" />}
+        className="mt-4"
+      >
+        <p className="text-xs text-muted-foreground mb-3">
+          {t(
+            "12 perguntas cobrindo governance, Art. 21, Art. 23, supervisão e sanções. Feedback imediato com referência ao artigo.",
+            "12 questions covering governance, Art. 21, Art. 23, supervision and sanctions. Immediate feedback with article references.",
+          )}
+        </p>
+        <QuizCard
+          jsonPath="/quiz-data/nis2-lead-implementer.json"
+          titlePt="NIS 2 Lead Implementer — Quiz"
+          titleEn="NIS 2 Lead Implementer — Quiz"
+          progressKey="nis2-lead-implementer"
+          sessionSize={12}
+        />
+      </Panel>
+
+      {/* Resources — organized by category */}
+      <Panel title={t("Recursos oficiais organizados", "Curated official resources")} icon={<BookOpen className="h-4 w-4" />} className="mt-4">
+        <div className="space-y-4">
+          {RESOURCE_GROUPS.map((group) => (
+            <section key={group.categoryEn}>
+              <h3 className="text-[11px] uppercase tracking-[0.16em] text-primary font-mono mb-2">
+                {pick(group.categoryPt, group.categoryEn)}
+              </h3>
+              <ul className="space-y-1.5">
+                {group.items.map((r) => (
+                  <li key={r.url} className="flex items-start gap-2">
+                    <span className="mt-0.5 inline-flex items-center rounded border border-border/60 bg-secondary/40 px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground shrink-0">
+                      {pick(r.kindPt, r.kindEn)}
+                    </span>
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-violet-300 hover:text-violet-200 underline underline-offset-2"
+                    >
+                      {pick(r.pt, r.en)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </Panel>
 
       <LegalNotice variant="grc" />
+    </GrcShell>
+  );
+}
     </GrcShell>
   );
 }
