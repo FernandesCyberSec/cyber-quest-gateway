@@ -1,0 +1,158 @@
+[
+  {
+    "questionPt": "Qual é o prazo máximo para o early warning de um incidente significativo (Art. 23 NIS 2)?",
+    "questionEn": "What is the maximum deadline for the early warning of a significant incident (NIS 2 Art. 23)?",
+    "options": [
+      { "pt": "12 horas", "en": "12 hours" },
+      { "pt": "24 horas", "en": "24 hours" },
+      { "pt": "48 horas", "en": "48 hours" },
+      { "pt": "72 horas", "en": "72 hours" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "O Art. 23(4)(a) exige early warning em ≤ 24h, indicando se há suspeita de origem maliciosa ou impacto transfronteiriço.",
+    "explanationEn": "Art. 23(4)(a) requires an early warning within ≤ 24h, indicating suspected malicious origin or cross-border impact."
+  },
+  {
+    "questionPt": "Quantas medidas mínimas de gestão de risco define o Art. 21?",
+    "questionEn": "How many minimum risk-management measures does Art. 21 define?",
+    "options": [
+      { "pt": "7", "en": "7" },
+      { "pt": "10", "en": "10" },
+      { "pt": "12", "en": "12" },
+      { "pt": "14", "en": "14" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Art. 21(2) lista dez medidas (a-j) de gestão de risco de cibersegurança.",
+    "explanationEn": "Art. 21(2) lists ten (a-j) cybersecurity risk-management measures."
+  },
+  {
+    "questionPt": "Qual o limite máximo de coima para uma entidade essencial (Art. 34)?",
+    "questionEn": "What is the maximum fine cap for an essential entity (Art. 34)?",
+    "options": [
+      { "pt": "€7M ou 1,4% do VN mundial", "en": "€7M or 1.4% of global turnover" },
+      { "pt": "€10M ou 2% do VN mundial", "en": "€10M or 2% of global turnover" },
+      { "pt": "€20M ou 4% do VN mundial", "en": "€20M or 4% of global turnover" },
+      { "pt": "€5M ou 1% do VN mundial", "en": "€5M or 1% of global turnover" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Entidades essenciais: até €10M ou 2% do volume de negócios mundial (o maior). Importantes: €7M / 1,4%.",
+    "explanationEn": "Essential entities: up to €10M or 2% of global turnover (whichever is higher). Important: €7M / 1.4%."
+  },
+  {
+    "questionPt": "Qual órgão da UE coordena a resposta a crises cibernéticas ao nível operacional?",
+    "questionEn": "Which EU body coordinates cyber-crisis response at operational level?",
+    "options": [
+      { "pt": "ENISA", "en": "ENISA" },
+      { "pt": "EU-CyCLONe", "en": "EU-CyCLONe" },
+      { "pt": "CERT-EU", "en": "CERT-EU" },
+      { "pt": "Europol EC3", "en": "Europol EC3" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "A EU-CyCLONe (European cyber-crisis liaison network) liga CSIRTs e autoridades para gestão de crises operacionais.",
+    "explanationEn": "EU-CyCLONe (European cyber-crisis liaison network) links CSIRTs and authorities for operational crisis management."
+  },
+  {
+    "questionPt": "Uma média empresa fabricante de dispositivos médicos está sujeita à NIS 2 como:",
+    "questionEn": "A medium-sized medical device manufacturer falls under NIS 2 as:",
+    "options": [
+      { "pt": "Entidade essencial (Anexo I)", "en": "Essential entity (Annex I)" },
+      { "pt": "Entidade importante (Anexo II)", "en": "Important entity (Annex II)" },
+      { "pt": "Fora do âmbito", "en": "Out of scope" },
+      { "pt": "Sujeita apenas ao RGPD", "en": "Only subject to GDPR" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "Dispositivos médicos constam do Anexo I (setor da saúde) — entidade essencial se ≥ media empresa.",
+    "explanationEn": "Medical devices are in Annex I (health sector) — essential entity if ≥ medium enterprise."
+  },
+  {
+    "questionPt": "Qual documento deve ser aprovado pelo órgão de direção (Art. 20)?",
+    "questionEn": "Which document must be approved by the management body (Art. 20)?",
+    "options": [
+      { "pt": "Política de férias", "en": "Holiday policy" },
+      { "pt": "Medidas de gestão de risco de cibersegurança", "en": "Cybersecurity risk-management measures" },
+      { "pt": "Contratos de fornecedores TI", "en": "IT supplier contracts" },
+      { "pt": "Orçamento de marketing", "en": "Marketing budget" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Art. 20(1): órgãos de direção aprovam medidas de gestão de risco e supervisionam a sua implementação, sob responsabilidade pessoal.",
+    "explanationEn": "Art. 20(1): management bodies approve risk-management measures and oversee their implementation, under personal liability."
+  },
+  {
+    "questionPt": "Qual a data-limite de transposição da NIS 2 pelos Estados-Membros?",
+    "questionEn": "What is the NIS 2 transposition deadline for Member States?",
+    "options": [
+      { "pt": "17 outubro 2023", "en": "17 October 2023" },
+      { "pt": "17 outubro 2024", "en": "17 October 2024" },
+      { "pt": "17 janeiro 2025", "en": "17 January 2025" },
+      { "pt": "1 janeiro 2026", "en": "1 January 2026" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Art. 41: os EM devem adotar e publicar as medidas de transposição até 17 out 2024, aplicáveis a 18 out 2024.",
+    "explanationEn": "Art. 41: MS must adopt and publish transposition measures by 17 Oct 2024, applicable from 18 Oct 2024."
+  },
+  {
+    "questionPt": "Qual a diferença entre supervisão ex-ante e ex-post?",
+    "questionEn": "What distinguishes ex-ante from ex-post supervision?",
+    "options": [
+      { "pt": "Ex-ante depende de incidente; ex-post é regular", "en": "Ex-ante requires an incident; ex-post is regular" },
+      { "pt": "Ex-ante é regular para essenciais; ex-post é reativa para importantes", "en": "Ex-ante is regular for essential; ex-post reactive for important" },
+      { "pt": "São sinónimos", "en": "They are synonyms" },
+      { "pt": "Ex-post só aplica a fornecedores estrangeiros", "en": "Ex-post only applies to foreign suppliers" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Art. 32 (essenciais, ex-ante) permite inspeções regulares; Art. 33 (importantes, ex-post) é reativo a prova de incumprimento.",
+    "explanationEn": "Art. 32 (essential, ex-ante) allows regular inspections; Art. 33 (important, ex-post) is reactive to evidence of non-compliance."
+  },
+  {
+    "questionPt": "Qual dos seguintes NÃO é uma das 10 medidas mínimas do Art. 21?",
+    "questionEn": "Which of the following is NOT one of the 10 minimum Art. 21 measures?",
+    "options": [
+      { "pt": "Autenticação multifator", "en": "Multi-factor authentication" },
+      { "pt": "Certificação obrigatória ISO 27001", "en": "Mandatory ISO 27001 certification" },
+      { "pt": "Segurança da cadeia de fornecimento", "en": "Supply-chain security" },
+      { "pt": "Criptografia", "en": "Cryptography" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "A NIS 2 não obriga a certificação ISO 27001, embora a incentive. As restantes constam de Art. 21(2).",
+    "explanationEn": "NIS 2 does not mandate ISO 27001 certification, though it encourages it. The others are in Art. 21(2)."
+  },
+  {
+    "questionPt": "Qual metodologia PECB é recomendada para a fase de planeamento?",
+    "questionEn": "Which PECB-recommended methodology fits the planning phase?",
+    "options": [
+      { "pt": "ISO/IEC 27005 (gestão de risco)", "en": "ISO/IEC 27005 (risk management)" },
+      { "pt": "ITIL v3", "en": "ITIL v3" },
+      { "pt": "COBIT 4.1", "en": "COBIT 4.1" },
+      { "pt": "PRINCE2", "en": "PRINCE2" }
+    ],
+    "correctIndex": 0,
+    "explanationPt": "A PECB alinha o Lead Implementer com ISO/IEC 27005 para risk assessment e plano de tratamento.",
+    "explanationEn": "PECB aligns the Lead Implementer with ISO/IEC 27005 for risk assessment and treatment planning."
+  },
+  {
+    "questionPt": "O que é o \"main establishment\" para efeitos de jurisdição?",
+    "questionEn": "What is the \"main establishment\" for jurisdiction purposes?",
+    "options": [
+      { "pt": "Sede legal da empresa", "en": "Legal headquarters" },
+      { "pt": "EM onde as decisões de cibersegurança são maioritariamente tomadas", "en": "MS where cybersecurity decisions are principally taken" },
+      { "pt": "País com mais clientes", "en": "Country with most customers" },
+      { "pt": "País do CSIRT designado", "en": "Country of the designated CSIRT" }
+    ],
+    "correctIndex": 1,
+    "explanationPt": "Art. 26: main-establishment é o EM onde a maior parte das decisões relativas a medidas de gestão de risco é tomada.",
+    "explanationEn": "Art. 26: main-establishment is the MS where most decisions on risk-management measures are taken."
+  },
+  {
+    "questionPt": "Um relatório final de incidente deve ser entregue em quanto tempo após o early warning?",
+    "questionEn": "A final incident report must be delivered how long after the early warning?",
+    "options": [
+      { "pt": "7 dias", "en": "7 days" },
+      { "pt": "14 dias", "en": "14 days" },
+      { "pt": "1 mês", "en": "1 month" },
+      { "pt": "3 meses", "en": "3 months" }
+    ],
+    "correctIndex": 2,
+    "explanationPt": "Art. 23(4)(d): relatório final até 1 mês após a notificação, com causa-raiz, mitigação e impacto real.",
+    "explanationEn": "Art. 23(4)(d): final report within 1 month of notification, with root cause, mitigation and actual impact."
+  }
+]
