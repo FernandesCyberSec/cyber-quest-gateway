@@ -304,7 +304,95 @@ const CHECKLIST_STORAGE = "cyberstart:nis2li:checklist";
 /* ───────────────────────── Component ───────────────────────── */
 
 export default function Nis2LeadImplementerPage() {
-  const { t, pick, pickAny } = useLang();
+  const { t, pick, pickAny, lang } = useLang();
+
+  // Weekly study checklist — persisted in localStorage.
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(CHECKLIST_STORAGE);
+      if (raw) setChecked(JSON.parse(raw));
+    } catch { /* ignore */ }
+  }, []);
+  const toggle = useCallback((id: string) => {
+    setChecked((prev) => {
+      const next = { ...prev, [id]: !prev[id] };
+      try { localStorage.setItem(CHECKLIST_STORAGE, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+  const totalTasks = STUDY_CHECKLIST.reduce((n, w) => n + w.tasks.length, 0);
+  const doneTasks = STUDY_CHECKLIST.reduce(
+    (n, w) => n + w.tasks.filter((task) => checked[task.id]).length,
+    0,
+  );
+  const progressPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+  const exportPdf = useCallback(() => {
+    const doc = new jsPDF({ unit: "pt", format: "a4" });
+    const pageW = doc.internal.pageSize.getWidth();
+    const margin = 40;
+    const contentW = pageW - margin * 2;
+    let y = margin;
+
+    const ensureSpace = (needed: number) => {
+      const pageH = doc.internal.pageSize.getHeight();
+      if (y + needed > pageH - 60) { doc.addPage(); y = margin; }
+    };
+    const heading = (text: string, size = 14) => {
+      ensureSpace(size + 12);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(size);
+      doc.setTextColor(30, 30, 40);
+      doc.text(text, margin, y);
+      y += size + 6;
+    };
+    const paragraph = (text: string, size = 10) => {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(size);
+      doc.setTextColor(60, 60, 70);
+      const lines = doc.splitTextToSize(text, contentW) as string[];
+      for (const line of lines) {
+        ensureSpace(size + 4);
+        doc.text(line, margin, y);
+        y += size + 3;
+      }
+    };
+    const bullet = (text: string) => paragraph(`•  ${text}`);
+
+    heading(pick("Sebenta — PECB NIS 2 Directive Lead Implementer", "Study guide — PECB NIS 2 Directive Lead Implementer"), 16);
+    paragraph(pick(
+      "Resumo, timeline do Art. 23 e glossário para o exame PECB NIS 2 Lead Implementer.",
+      "Summary, Art. 23 timeline and glossary for the PECB NIS 2 Lead Implementer exam.",
+    ));
+    y += 6;
+
+    heading(pick("Domínios do exame", "Exam domains"), 12);
+    DOMAINS.forEach((d) => bullet(`${d.code}. ${pick(d.pt, d.en)}  (${d.weight})`));
+    y += 4;
+
+    heading(pick("Capítulos-chave", "Key chapters"), 12);
+    CHAPTERS.forEach((c) => {
+      heading(`${c.n}. ${pick(c.titlePt, c.titleEn)}`, 11);
+      pickAny(c.keyPointsPt, c.keyPointsEn).forEach((k) => bullet(k));
+    });
+
+    heading(pick("Prazos-chave — Art. 23", "Key deadlines — Art. 23"), 12);
+    bullet("T + 0h  · " + pick("Deteção — triagem e severidade.", "Detection — triage and severity."));
+    bullet("≤ 24h  · " + pick("Early warning (origem maliciosa / cross-border).", "Early warning (malicious / cross-border)."));
+    bullet("≤ 72h  · " + pick("Notificação (avaliação inicial + IoCs).", "Notification (initial assessment + IoCs)."));
+    bullet("≤ 1 mês · " + pick("Relatório final (causa-raiz + mitigação).", "Final report (root cause + mitigation)."));
+
+    heading(pick("Glossário", "Glossary"), 12);
+    GLOSSARY.forEach((g) => bullet(`${g.term} — ${pick(g.pt, g.en)}`));
+
+    heading(pick("Dicas de exame", "Exam tips"), 12);
+    STUDY_TIPS.forEach((tip) => bullet(pick(tip.pt, tip.en)));
+
+    addPdfFooter(doc, { title: "NIS 2 Lead Implementer", lang: lang === "fr" ? "fr" : lang });
+    doc.save("nis2-lead-implementer-sebenta.pdf");
+  }, [lang, pick, pickAny]);
+
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -316,6 +404,21 @@ export default function Nis2LeadImplementerPage() {
           "Structured study guide for the PECB Certified NIS 2 Directive Lead Implementer exam: chapter summaries, Art. 21 measures, Art. 23 deadlines, glossary, tips and mock questions.",
         )}
       />
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={exportPdf}
+          className="inline-flex items-center gap-2 rounded-lg border border-violet-500/40 bg-violet-500/10 px-3 py-2 text-sm font-semibold text-violet-200 hover:bg-violet-500/20 transition-colors"
+        >
+          <Download className="h-4 w-4" />
+          {t("Exportar sebenta (PDF)", "Export study guide (PDF)")}
+        </button>
+        <span className="text-xs text-muted-foreground">
+          {t("Inclui resumo, timeline Art. 23, glossário e dicas.", "Includes summary, Art. 23 timeline, glossary and tips.")}
+        </span>
+      </div>
+
 
       {/* Exam meta */}
       <Panel title={t("Ficha do exame", "Exam fact sheet")} icon={<Award className="h-4 w-4" />} className="mt-4">
