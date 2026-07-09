@@ -1,11 +1,17 @@
+import { useCallback, useEffect, useState } from "react";
 import { GrcShell } from "./GrcLayout";
 import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { LiveHeader } from "../portfolio/components/LiveHeader";
 import { LegalNotice } from "../portfolio/components/LegalNotice";
 import { useLang } from "@/contexts/LanguageContext";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
+import { QuizCard } from "@/components/QuizCard";
+import { jsPDF } from "jspdf";
+import { addPdfFooter } from "@/shared/lib/pdfFooter";
 import {
   BookOpen, GraduationCap, ListChecks, Target, ClipboardCheck,
   FileText, Lightbulb, ScrollText, CheckCircle2, AlertTriangle, Clock, Award,
+  Download, CalendarCheck, Layers, Brain,
 } from "lucide-react";
 
 /* ───────────────────────── Data (bilingual) ───────────────────────── */
