@@ -678,6 +678,4 @@ export default function Nis2LeadImplementerPage() {
     </GrcShell>
   );
 }
-    </GrcShell>
-  );
-}
+
