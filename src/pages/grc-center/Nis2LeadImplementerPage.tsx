@@ -1,11 +1,17 @@
+import { useCallback, useEffect, useState } from "react";
 import { GrcShell } from "./GrcLayout";
 import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { LiveHeader } from "../portfolio/components/LiveHeader";
 import { LegalNotice } from "../portfolio/components/LegalNotice";
 import { useLang } from "@/contexts/LanguageContext";
+import { FlashcardDeck } from "@/components/FlashcardDeck";
+import { QuizCard } from "@/components/QuizCard";
+import { jsPDF } from "jspdf";
+import { addPdfFooter } from "@/shared/lib/pdfFooter";
 import {
   BookOpen, GraduationCap, ListChecks, Target, ClipboardCheck,
   FileText, Lightbulb, ScrollText, CheckCircle2, AlertTriangle, Clock, Award,
+  Download, CalendarCheck, Layers, Brain,
 } from "lucide-react";
 
 /* ───────────────────────── Data (bilingual) ───────────────────────── */
@@ -203,18 +209,190 @@ const STUDY_TIPS: BL[] = [
     en: "Practise cross-border incident scenarios and escalation to CSIRT, ENISA and EU-CyCLONe." },
 ];
 
-const RESOURCES: { pt: string; en: string; url: string }[] = [
-  { pt: "Texto oficial da Diretiva (EUR-Lex)", en: "Official Directive text (EUR-Lex)", url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj" },
-  { pt: "Página PECB do curso NIS 2 Lead Implementer", en: "PECB course page — NIS 2 Lead Implementer", url: "https://pecb.com/en/education-and-certification-for-individuals/nis-2-directive/nis-2-directive-lead-implementer" },
-  { pt: "ENISA — NIS Directive resources", en: "ENISA — NIS Directive resources", url: "https://www.enisa.europa.eu/topics/nis-directive" },
-  { pt: "CNCS — Portal NIS2 (PT)", en: "CNCS — NIS2 Portal (PT)", url: "https://www.cncs.gov.pt/" },
-  { pt: "Guia interpretativo da Comissão Europeia", en: "European Commission interpretation guide", url: "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive" },
+const RESOURCE_GROUPS: {
+  categoryPt: string; categoryEn: string;
+  items: { pt: string; en: string; url: string; kindPt: string; kindEn: string }[];
+}[] = [
+  {
+    categoryPt: "Texto legal e trabalhos preparatórios",
+    categoryEn: "Legal text and preparatory work",
+    items: [
+      { pt: "Diretiva (UE) 2022/2555 — texto oficial consolidado", en: "Directive (EU) 2022/2555 — official consolidated text", url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj", kindPt: "EUR-Lex", kindEn: "EUR-Lex" },
+      { pt: "Regulamento de Execução 2024/2690 (medidas técnicas)", en: "Implementing Regulation 2024/2690 (technical measures)", url: "https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj", kindPt: "EUR-Lex", kindEn: "EUR-Lex" },
+      { pt: "Recomendação (UE) 2017/1584 — blueprint de crises ciber", en: "Recommendation (EU) 2017/1584 — cyber-crisis blueprint", url: "https://eur-lex.europa.eu/eli/reco/2017/1584/oj", kindPt: "EUR-Lex", kindEn: "EUR-Lex" },
+    ],
+  },
+  {
+    categoryPt: "Foco no Art. 23 (notificação de incidentes)",
+    categoryEn: "Art. 23 focus (incident notification)",
+    items: [
+      { pt: "ENISA — Reporting significant incidents under NIS 2", en: "ENISA — Reporting significant incidents under NIS 2", url: "https://www.enisa.europa.eu/publications/reporting-significant-incidents-under-nis-2", kindPt: "Guia", kindEn: "Guide" },
+      { pt: "ENISA — Technical Guidelines on Incident Reporting", en: "ENISA — Technical Guidelines on Incident Reporting", url: "https://www.enisa.europa.eu/topics/incident-reporting", kindPt: "Guia", kindEn: "Guide" },
+      { pt: "CNCS — Modelo de notificação de incidentes", en: "CNCS — Incident notification template", url: "https://www.cncs.gov.pt/pt/notificacao-de-incidentes/", kindPt: "Portugal", kindEn: "Portugal" },
+    ],
+  },
+  {
+    categoryPt: "PECB — materiais do exame",
+    categoryEn: "PECB — exam materials",
+    items: [
+      { pt: "Página oficial NIS 2 Lead Implementer", en: "Official NIS 2 Lead Implementer page", url: "https://pecb.com/en/education-and-certification-for-individuals/nis-2-directive/nis-2-directive-lead-implementer", kindPt: "PECB", kindEn: "PECB" },
+      { pt: "PECB Exam Preparation Guide (Lead Implementer)", en: "PECB Exam Preparation Guide (Lead Implementer)", url: "https://pecb.com/help/index.php/pecb-examination-rules-and-policies/", kindPt: "PECB", kindEn: "PECB" },
+      { pt: "PECB Code of Ethics", en: "PECB Code of Ethics", url: "https://pecb.com/help/index.php/pecb-code-of-ethics/", kindPt: "PECB", kindEn: "PECB" },
+    ],
+  },
+  {
+    categoryPt: "Autoridades e recursos complementares",
+    categoryEn: "Authorities and complementary resources",
+    items: [
+      { pt: "Comissão Europeia — política NIS 2", en: "European Commission — NIS 2 policy", url: "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive", kindPt: "COM", kindEn: "COM" },
+      { pt: "EU-CyCLONe — European cyber-crisis liaison network", en: "EU-CyCLONe — European cyber-crisis liaison network", url: "https://www.enisa.europa.eu/topics/incident-response/cyclone", kindPt: "ENISA", kindEn: "ENISA" },
+      { pt: "ISO/IEC 27035 — Information security incident management", en: "ISO/IEC 27035 — Information security incident management", url: "https://www.iso.org/standard/78973.html", kindPt: "ISO", kindEn: "ISO" },
+    ],
+  },
 ];
+
+const STUDY_CHECKLIST: {
+  weekPt: string; weekEn: string; focusPt: string; focusEn: string;
+  tasks: { id: string; pt: string; en: string }[];
+}[] = [
+  {
+    weekPt: "Semana 1", weekEn: "Week 1",
+    focusPt: "Fundamentos e âmbito", focusEn: "Fundamentals and scope",
+    tasks: [
+      { id: "w1-1", pt: "Ler Diretiva (UE) 2022/2555 — Considerandos + Arts. 1-6", en: "Read Directive (EU) 2022/2555 — Recitals + Arts. 1-6" },
+      { id: "w1-2", pt: "Mapear diferenças NIS 1 → NIS 2", en: "Map NIS 1 → NIS 2 differences" },
+      { id: "w1-3", pt: "Classificar 5 empresas em essencial/importante/fora do âmbito", en: "Classify 5 companies as essential/important/out of scope" },
+      { id: "w1-4", pt: "Estudar Anexos I e II (setores)", en: "Study Annexes I and II (sectors)" },
+    ],
+  },
+  {
+    weekPt: "Semana 2", weekEn: "Week 2",
+    focusPt: "Governance e medidas (Arts. 20-22)", focusEn: "Governance and measures (Arts. 20-22)",
+    tasks: [
+      { id: "w2-1", pt: "Memorizar as 10 medidas mínimas do Art. 21(2)", en: "Memorise the 10 minimum measures of Art. 21(2)" },
+      { id: "w2-2", pt: "Elaborar RACI e política assinada pelo board (Art. 20)", en: "Draft RACI and board-signed policy (Art. 20)" },
+      { id: "w2-3", pt: "Estudar avaliação coordenada da cadeia de fornecimento (Art. 22)", en: "Study coordinated supply-chain assessment (Art. 22)" },
+      { id: "w2-4", pt: "Cruzar Art. 21 com ISO/IEC 27001:2022 Anexo A", en: "Cross-map Art. 21 with ISO/IEC 27001:2022 Annex A" },
+    ],
+  },
+  {
+    weekPt: "Semana 3", weekEn: "Week 3",
+    focusPt: "Incidentes, supervisão e sanções (Arts. 23, 32-37)", focusEn: "Incidents, supervision and sanctions (Arts. 23, 32-37)",
+    tasks: [
+      { id: "w3-1", pt: "Decorar timeline Art. 23: 24h / 72h / 1 mês", en: "Memorise Art. 23 timeline: 24h / 72h / 1 month" },
+      { id: "w3-2", pt: "Comparar supervisão ex-ante (Art. 32) vs ex-post (Art. 33)", en: "Compare ex-ante (Art. 32) vs ex-post supervision (Art. 33)" },
+      { id: "w3-3", pt: "Estudar limites de coimas (Art. 34) e sanções acessórias", en: "Study fine caps (Art. 34) and accessory sanctions" },
+      { id: "w3-4", pt: "Simular 3 relatórios finais de incidente (formato PECB)", en: "Simulate 3 final incident reports (PECB format)" },
+    ],
+  },
+  {
+    weekPt: "Semana 4", weekEn: "Week 4",
+    focusPt: "Revisão e simulação de exame", focusEn: "Revision and mock exam",
+    tasks: [
+      { id: "w4-1", pt: "Resolver as 12 perguntas do quiz interativo", en: "Complete the 12-question interactive quiz" },
+      { id: "w4-2", pt: "Rever todos os flashcards marcando \"Revisto\"", en: "Review all flashcards marking \"Reviewed\"" },
+      { id: "w4-3", pt: "Cronometrar 2 respostas de ensaio (15 min cada)", en: "Time 2 essay answers (15 min each)" },
+      { id: "w4-4", pt: "Preparar índice remissivo em papel para o open-book", en: "Prepare a paper index for the open-book exam" },
+      { id: "w4-5", pt: "Rever glossário e dicas de exame", en: "Review glossary and exam tips" },
+    ],
+  },
+];
+
+const CHECKLIST_STORAGE = "cyberstart:nis2li:checklist";
+
 
 /* ───────────────────────── Component ───────────────────────── */
 
 export default function Nis2LeadImplementerPage() {
-  const { t, pick, pickAny } = useLang();
+  const { t, pick, pickAny, lang } = useLang();
+
+  // Weekly study checklist — persisted in localStorage.
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(CHECKLIST_STORAGE);
+      if (raw) setChecked(JSON.parse(raw));
+    } catch { /* ignore */ }
+  }, []);
+  const toggle = useCallback((id: string) => {
+    setChecked((prev) => {
+      const next = { ...prev, [id]: !prev[id] };
+      try { localStorage.setItem(CHECKLIST_STORAGE, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+  const totalTasks = STUDY_CHECKLIST.reduce((n, w) => n + w.tasks.length, 0);
+  const doneTasks = STUDY_CHECKLIST.reduce(
+    (n, w) => n + w.tasks.filter((task) => checked[task.id]).length,
+    0,
+  );
+  const progressPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+  const exportPdf = useCallback(() => {
+    const doc = new jsPDF({ unit: "pt", format: "a4" });
+    const pageW = doc.internal.pageSize.getWidth();
+    const margin = 40;
+    const contentW = pageW - margin * 2;
+    let y = margin;
+
+    const ensureSpace = (needed: number) => {
+      const pageH = doc.internal.pageSize.getHeight();
+      if (y + needed > pageH - 60) { doc.addPage(); y = margin; }
+    };
+    const heading = (text: string, size = 14) => {
+      ensureSpace(size + 12);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(size);
+      doc.setTextColor(30, 30, 40);
+      doc.text(text, margin, y);
+      y += size + 6;
+    };
+    const paragraph = (text: string, size = 10) => {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(size);
+      doc.setTextColor(60, 60, 70);
+      const lines = doc.splitTextToSize(text, contentW) as string[];
+      for (const line of lines) {
+        ensureSpace(size + 4);
+        doc.text(line, margin, y);
+        y += size + 3;
+      }
+    };
+    const bullet = (text: string) => paragraph(`•  ${text}`);
+
+    heading(pick("Sebenta — PECB NIS 2 Directive Lead Implementer", "Study guide — PECB NIS 2 Directive Lead Implementer"), 16);
+    paragraph(pick(
+      "Resumo, timeline do Art. 23 e glossário para o exame PECB NIS 2 Lead Implementer.",
+      "Summary, Art. 23 timeline and glossary for the PECB NIS 2 Lead Implementer exam.",
+    ));
+    y += 6;
+
+    heading(pick("Domínios do exame", "Exam domains"), 12);
+    DOMAINS.forEach((d) => bullet(`${d.code}. ${pick(d.pt, d.en)}  (${d.weight})`));
+    y += 4;
+
+    heading(pick("Capítulos-chave", "Key chapters"), 12);
+    CHAPTERS.forEach((c) => {
+      heading(`${c.n}. ${pick(c.titlePt, c.titleEn)}`, 11);
+      pickAny(c.keyPointsPt, c.keyPointsEn).forEach((k) => bullet(k));
+    });
+
+    heading(pick("Prazos-chave — Art. 23", "Key deadlines — Art. 23"), 12);
+    bullet("T + 0h  · " + pick("Deteção — triagem e severidade.", "Detection — triage and severity."));
+    bullet("≤ 24h  · " + pick("Early warning (origem maliciosa / cross-border).", "Early warning (malicious / cross-border)."));
+    bullet("≤ 72h  · " + pick("Notificação (avaliação inicial + IoCs).", "Notification (initial assessment + IoCs)."));
+    bullet("≤ 1 mês · " + pick("Relatório final (causa-raiz + mitigação).", "Final report (root cause + mitigation)."));
+
+    heading(pick("Glossário", "Glossary"), 12);
+    GLOSSARY.forEach((g) => bullet(`${g.term} — ${pick(g.pt, g.en)}`));
+
+    heading(pick("Dicas de exame", "Exam tips"), 12);
+    STUDY_TIPS.forEach((tip) => bullet(pick(tip.pt, tip.en)));
+
+    addPdfFooter(doc, { title: "NIS 2 Lead Implementer", lang: lang === "fr" ? "fr" : lang });
+    doc.save("nis2-lead-implementer-sebenta.pdf");
+  }, [lang, pick, pickAny]);
+
   return (
     <GrcShell>
       <LiveHeader centerName="GRC Center" />
@@ -226,6 +404,21 @@ export default function Nis2LeadImplementerPage() {
           "Structured study guide for the PECB Certified NIS 2 Directive Lead Implementer exam: chapter summaries, Art. 21 measures, Art. 23 deadlines, glossary, tips and mock questions.",
         )}
       />
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={exportPdf}
+          className="inline-flex items-center gap-2 rounded-lg border border-violet-500/40 bg-violet-500/10 px-3 py-2 text-sm font-semibold text-violet-200 hover:bg-violet-500/20 transition-colors"
+        >
+          <Download className="h-4 w-4" />
+          {t("Exportar sebenta (PDF)", "Export study guide (PDF)")}
+        </button>
+        <span className="text-xs text-muted-foreground">
+          {t("Inclui resumo, timeline Art. 23, glossário e dicas.", "Includes summary, Art. 23 timeline, glossary and tips.")}
+        </span>
+      </div>
+
 
       {/* Exam meta */}
       <Panel title={t("Ficha do exame", "Exam fact sheet")} icon={<Award className="h-4 w-4" />} className="mt-4">
@@ -350,24 +543,139 @@ export default function Nis2LeadImplementerPage() {
         </div>
       </Panel>
 
-      {/* Resources */}
-      <Panel title={t("Recursos oficiais", "Official resources")} icon={<BookOpen className="h-4 w-4" />} className="mt-4">
-        <ul className="space-y-1.5">
-          {RESOURCES.map((r) => (
-            <li key={r.url}>
-              <a
-                href={r.url} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-violet-300 hover:text-violet-200 underline underline-offset-2"
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                {pick(r.pt, r.en)}
-              </a>
-            </li>
+      {/* Weekly study checklist */}
+      <Panel
+        title={t("Plano de estudo (4 semanas)", "Study plan (4 weeks)")}
+        icon={<CalendarCheck className="h-4 w-4" />}
+        className="mt-4"
+      >
+        <div className="mb-3 flex items-center gap-3">
+          <div className="flex-1 h-2 rounded-full bg-secondary overflow-hidden">
+            <div
+              className="h-full bg-emerald-500 transition-all"
+              style={{ width: `${progressPct}%` }}
+              aria-hidden="true"
+            />
+          </div>
+          <span className="text-xs font-mono text-muted-foreground tabular-nums">
+            {doneTasks}/{totalTasks} · {progressPct}%
+          </span>
+        </div>
+        <div className="grid md:grid-cols-2 gap-3">
+          {STUDY_CHECKLIST.map((w) => {
+            const wDone = w.tasks.filter((task) => checked[task.id]).length;
+            return (
+              <article key={w.weekEn} className="rounded-lg border border-border/60 bg-card/40 p-3">
+                <header className="flex items-baseline justify-between gap-2 mb-2">
+                  <h3 className="text-sm font-semibold text-foreground">
+                    <span className="font-mono text-primary mr-1">{pick(w.weekPt, w.weekEn)}</span>
+                    · {pick(w.focusPt, w.focusEn)}
+                  </h3>
+                  <span className="font-mono text-[11px] text-muted-foreground tabular-nums shrink-0">
+                    {wDone}/{w.tasks.length}
+                  </span>
+                </header>
+                <ul className="space-y-1.5">
+                  {w.tasks.map((task) => {
+                    const done = !!checked[task.id];
+                    return (
+                      <li key={task.id}>
+                        <label className="flex items-start gap-2 cursor-pointer group">
+                          <input
+                            type="checkbox"
+                            checked={done}
+                            onChange={() => toggle(task.id)}
+                            className="mt-0.5 h-4 w-4 rounded border-border/60 accent-emerald-500"
+                          />
+                          <span
+                            className={`text-[13px] leading-relaxed ${done ? "line-through text-muted-foreground/60" : "text-foreground/90"}`}
+                          >
+                            {pick(task.pt, task.en)}
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </Panel>
+
+      {/* Flashcards */}
+      <Panel
+        title={t("Flashcards — Art. 23, capítulos e conceitos", "Flashcards — Art. 23, chapters and concepts")}
+        icon={<Layers className="h-4 w-4" />}
+        className="mt-4"
+      >
+        <p className="text-xs text-muted-foreground mb-3">
+          {t(
+            "Clica no cartão para virar. Usa Baralhar para gerar uma nova sessão de revisão.",
+            "Click the card to flip. Use Shuffle to generate a new review session.",
+          )}
+        </p>
+        <FlashcardDeck
+          jsonPath="/flashcard-data/nis2-lead-implementer.json"
+          titlePt="NIS 2 Lead Implementer — Conceitos-chave"
+          titleEn="NIS 2 Lead Implementer — Key concepts"
+          progressKey="nis2-lead-implementer"
+        />
+      </Panel>
+
+      {/* Quiz */}
+      <Panel
+        title={t("Quiz de revisão (formato PECB)", "Revision quiz (PECB format)")}
+        icon={<Brain className="h-4 w-4" />}
+        className="mt-4"
+      >
+        <p className="text-xs text-muted-foreground mb-3">
+          {t(
+            "12 perguntas cobrindo governance, Art. 21, Art. 23, supervisão e sanções. Feedback imediato com referência ao artigo.",
+            "12 questions covering governance, Art. 21, Art. 23, supervision and sanctions. Immediate feedback with article references.",
+          )}
+        </p>
+        <QuizCard
+          jsonPath="/quiz-data/nis2-lead-implementer.json"
+          titlePt="NIS 2 Lead Implementer — Quiz"
+          titleEn="NIS 2 Lead Implementer — Quiz"
+          progressKey="nis2-lead-implementer"
+          sessionSize={12}
+        />
+      </Panel>
+
+      {/* Resources — organized by category */}
+      <Panel title={t("Recursos oficiais organizados", "Curated official resources")} icon={<BookOpen className="h-4 w-4" />} className="mt-4">
+        <div className="space-y-4">
+          {RESOURCE_GROUPS.map((group) => (
+            <section key={group.categoryEn}>
+              <h3 className="text-[11px] uppercase tracking-[0.16em] text-primary font-mono mb-2">
+                {pick(group.categoryPt, group.categoryEn)}
+              </h3>
+              <ul className="space-y-1.5">
+                {group.items.map((r) => (
+                  <li key={r.url} className="flex items-start gap-2">
+                    <span className="mt-0.5 inline-flex items-center rounded border border-border/60 bg-secondary/40 px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground shrink-0">
+                      {pick(r.kindPt, r.kindEn)}
+                    </span>
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-violet-300 hover:text-violet-200 underline underline-offset-2"
+                    >
+                      {pick(r.pt, r.en)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </Panel>
 
       <LegalNotice variant="grc" />
     </GrcShell>
   );
 }
+
