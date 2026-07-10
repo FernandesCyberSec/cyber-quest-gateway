@@ -544,6 +544,52 @@ export default function Nis2LeadImplementerPage() {
         </div>
       </Panel>
 
+      {/* Article-by-article breakdown */}
+      <Panel
+        title={t("Artigos da NIS 2 (1–46) — análise dedicada", "NIS 2 articles (1–46) — dedicated analysis")}
+        icon={<Gavel className="h-4 w-4" />}
+        className="mt-4"
+      >
+        <p className="text-xs text-muted-foreground mb-3">
+          {t(
+            "Cada artigo com explicação detalhada, enquadramento no papel do Lead Implementer e relevância para o exame PECB. Clica para expandir.",
+            "Each article with a detailed explanation, framing in the Lead Implementer role and PECB exam relevance. Click to expand.",
+          )}
+        </p>
+        <div className="space-y-2">
+          {NIS2_ARTICLES.map((a) => (
+            <details key={a.num} className="rounded-lg border border-border/60 bg-card/40 p-3 group">
+              <summary className="cursor-pointer list-none flex items-start gap-2">
+                <span className="inline-flex items-center justify-center h-6 min-w-[3.25rem] rounded bg-primary/15 text-primary font-mono text-[11px] shrink-0 px-1">
+                  Art. {a.num}
+                </span>
+                <span className="text-sm text-foreground/90 font-medium">{pick(a.titlePt, a.titleEn)}</span>
+              </summary>
+              <div className="mt-3 pl-2 space-y-3 text-[13px] leading-relaxed">
+                <section>
+                  <div className="text-emerald-400 font-mono text-[10px] uppercase tracking-wider mb-1">
+                    {t("Explicação do artigo", "Article explanation")}
+                  </div>
+                  <p className="text-foreground/85">{pick(a.explanationPt, a.explanationEn)}</p>
+                </section>
+                <section>
+                  <div className="text-violet-300 font-mono text-[10px] uppercase tracking-wider mb-1">
+                    {t("No papel de Lead Implementer", "In the Lead Implementer role")}
+                  </div>
+                  <p className="text-muted-foreground">{pick(a.leadImplementerPt, a.leadImplementerEn)}</p>
+                </section>
+                <section>
+                  <div className="text-amber-400 font-mono text-[10px] uppercase tracking-wider mb-1">
+                    {t("Relevância para o exame PECB", "PECB exam relevance")}
+                  </div>
+                  <p className="text-muted-foreground">{pick(a.examPt, a.examEn)}</p>
+                </section>
+              </div>
+            </details>
+          ))}
+        </div>
+      </Panel>
+
       {/* Weekly study checklist */}
       <Panel
         title={t("Plano de estudo (4 semanas)", "Study plan (4 weeks)")}
