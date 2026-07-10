@@ -11,8 +11,9 @@ import { addPdfFooter } from "@/shared/lib/pdfFooter";
 import {
   BookOpen, GraduationCap, ListChecks, Target, ClipboardCheck,
   FileText, Lightbulb, ScrollText, CheckCircle2, AlertTriangle, Clock, Award,
-  Download, CalendarCheck, Layers, Brain,
+  Download, CalendarCheck, Layers, Brain, Gavel,
 } from "lucide-react";
+import { NIS2_ARTICLES } from "./data/nis2Articles";
 
 /* ───────────────────────── Data (bilingual) ───────────────────────── */
 
