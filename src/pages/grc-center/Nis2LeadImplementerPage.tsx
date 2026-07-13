@@ -343,6 +343,38 @@ export default function Nis2LeadImplementerPage() {
   );
   const progressPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
 
+  // Article search / theme filter / open-article state (for Prev/Next navigation)
+  const [artQuery, setArtQuery] = useState("");
+  const [artTheme, setArtTheme] = useState<string | null>(null);
+  const [openArt, setOpenArt] = useState<number | null>(null);
+
+  const filteredArticles = useMemo(() => {
+    const q = artQuery.trim().toLowerCase();
+    const themeNums = artTheme ? ARTICLE_THEMES.find((th) => th.key === artTheme)?.nums ?? null : null;
+    return NIS2_ARTICLES.filter((a) => {
+      if (themeNums && !themeNums.includes(a.num)) return false;
+      if (!q) return true;
+      if (String(a.num) === q) return true;
+      const hay = `art ${a.num} ${a.titlePt} ${a.titleEn} ${a.explanationPt} ${a.explanationEn}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [artQuery, artTheme]);
+
+  const scrollToArt = useCallback((num: number) => {
+    setOpenArt(num);
+    requestAnimationFrame(() => {
+      document.getElementById(`nis2-art-${num}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, []);
+  const gotoPrev = useCallback((num: number) => {
+    const idx = NIS2_ARTICLES.findIndex((a) => a.num === num);
+    if (idx > 0) scrollToArt(NIS2_ARTICLES[idx - 1].num);
+  }, [scrollToArt]);
+  const gotoNext = useCallback((num: number) => {
+    const idx = NIS2_ARTICLES.findIndex((a) => a.num === num);
+    if (idx >= 0 && idx < NIS2_ARTICLES.length - 1) scrollToArt(NIS2_ARTICLES[idx + 1].num);
+  }, [scrollToArt]);
+
   const exportPdf = useCallback(() => {
     const doc = new jsPDF({ unit: "pt", format: "a4" });
     const pageW = doc.internal.pageSize.getWidth();
@@ -362,6 +394,14 @@ export default function Nis2LeadImplementerPage() {
       doc.text(text, margin, y);
       y += size + 6;
     };
+    const subhead = (text: string, rgb: [number, number, number] = [120, 90, 200]) => {
+      ensureSpace(14);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.setTextColor(rgb[0], rgb[1], rgb[2]);
+      doc.text(text.toUpperCase(), margin, y);
+      y += 11;
+    };
     const paragraph = (text: string, size = 10) => {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(size);
@@ -377,8 +417,8 @@ export default function Nis2LeadImplementerPage() {
 
     heading(pick("Sebenta — PECB NIS 2 Directive Lead Implementer", "Study guide — PECB NIS 2 Directive Lead Implementer"), 16);
     paragraph(pick(
-      "Resumo, timeline do Art. 23 e glossário para o exame PECB NIS 2 Lead Implementer.",
-      "Summary, Art. 23 timeline and glossary for the PECB NIS 2 Lead Implementer exam.",
+      "Resumo, artigos, timeline do Art. 23 e glossário para o exame PECB NIS 2 Lead Implementer.",
+      "Summary, articles, Art. 23 timeline and glossary for the PECB NIS 2 Lead Implementer exam.",
     ));
     y += 6;
 
@@ -403,6 +443,26 @@ export default function Nis2LeadImplementerPage() {
 
     heading(pick("Dicas de exame", "Exam tips"), 12);
     STUDY_TIPS.forEach((tip) => bullet(pick(tip.pt, tip.en)));
+
+    // Article-by-article deep dive.
+    doc.addPage(); y = margin;
+    heading(pick("Artigos da NIS 2 (1–46) — análise dedicada", "NIS 2 articles (1–46) — dedicated analysis"), 15);
+    paragraph(pick(
+      "Para cada artigo: explicação, enquadramento no papel de Lead Implementer e relevância para o exame PECB.",
+      "For each article: explanation, framing in the Lead Implementer role and PECB exam relevance.",
+    ));
+    y += 4;
+    NIS2_ARTICLES.forEach((a) => {
+      ensureSpace(60);
+      heading(`Art. ${a.num} — ${pick(a.titlePt, a.titleEn)}`, 12);
+      subhead(pick("Explicação do artigo", "Article explanation"), [16, 140, 90]);
+      paragraph(pick(a.explanationPt, a.explanationEn));
+      subhead(pick("No papel de Lead Implementer", "In the Lead Implementer role"), [139, 92, 246]);
+      paragraph(pick(a.leadImplementerPt, a.leadImplementerEn));
+      subhead(pick("Relevância para o exame PECB", "PECB exam relevance"), [217, 119, 6]);
+      paragraph(pick(a.examPt, a.examEn));
+      y += 4;
+    });
 
     addPdfFooter(doc, { title: "NIS 2 Lead Implementer", lang: lang === "fr" ? "fr" : lang });
     doc.save("nis2-lead-implementer-sebenta.pdf");
