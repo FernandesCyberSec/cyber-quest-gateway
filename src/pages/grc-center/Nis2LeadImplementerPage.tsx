@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { GrcShell } from "./GrcLayout";
 import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { LiveHeader } from "../portfolio/components/LiveHeader";
@@ -12,8 +12,22 @@ import {
   BookOpen, GraduationCap, ListChecks, Target, ClipboardCheck,
   FileText, Lightbulb, ScrollText, CheckCircle2, AlertTriangle, Clock, Award,
   Download, CalendarCheck, Layers, Brain, Gavel,
+  ChevronRight, Search, X, ArrowLeft, ArrowRight,
 } from "lucide-react";
 import { NIS2_ARTICLES } from "./data/nis2Articles";
+
+/* ───────────────────────── Article themes ───────────────────────── */
+const ARTICLE_THEMES: { key: string; pt: string; en: string; nums: number[] }[] = [
+  { key: "scope",       pt: "Âmbito & definições",               en: "Scope & definitions",         nums: [1, 2, 3, 4, 5, 6] },
+  { key: "strategy",    pt: "Estratégia nacional & autoridades", en: "National strategy & authorities", nums: [7, 8, 9, 10, 11] },
+  { key: "coop",        pt: "Cooperação UE (CyCLONe, ENISA)",    en: "EU cooperation (CyCLONe, ENISA)", nums: [12, 13, 14, 15, 16, 17, 18, 19] },
+  { key: "governance",  pt: "Governance",                         en: "Governance",                  nums: [20, 41] },
+  { key: "risk",        pt: "Gestão de risco & medidas",          en: "Risk management & measures",  nums: [21, 22] },
+  { key: "incidents",   pt: "Incidentes & notificação",           en: "Incidents & reporting",       nums: [23, 24, 25, 29, 30] },
+  { key: "jurisdiction",pt: "Jurisdição & registo",               en: "Jurisdiction & registry",     nums: [26, 27, 28] },
+  { key: "supervision", pt: "Supervisão & sanções",               en: "Supervision & sanctions",     nums: [31, 32, 33, 34, 35, 36, 37] },
+  { key: "final",       pt: "Disposições finais",                 en: "Final provisions",            nums: [38, 39, 40, 42, 43, 44, 45, 46] },
+];
 
 /* ───────────────────────── Data (bilingual) ───────────────────────── */
 
