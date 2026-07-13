@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { GrcShell } from "./GrcLayout";
 import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { LiveHeader } from "../portfolio/components/LiveHeader";
@@ -12,8 +12,22 @@ import {
   BookOpen, GraduationCap, ListChecks, Target, ClipboardCheck,
   FileText, Lightbulb, ScrollText, CheckCircle2, AlertTriangle, Clock, Award,
   Download, CalendarCheck, Layers, Brain, Gavel,
+  ChevronRight, Search, X, ArrowLeft, ArrowRight,
 } from "lucide-react";
 import { NIS2_ARTICLES } from "./data/nis2Articles";
+
+/* ───────────────────────── Article themes ───────────────────────── */
+const ARTICLE_THEMES: { key: string; pt: string; en: string; nums: number[] }[] = [
+  { key: "scope",       pt: "Âmbito & definições",               en: "Scope & definitions",         nums: [1, 2, 3, 4, 5, 6] },
+  { key: "strategy",    pt: "Estratégia nacional & autoridades", en: "National strategy & authorities", nums: [7, 8, 9, 10, 11] },
+  { key: "coop",        pt: "Cooperação UE (CyCLONe, ENISA)",    en: "EU cooperation (CyCLONe, ENISA)", nums: [12, 13, 14, 15, 16, 17, 18, 19] },
+  { key: "governance",  pt: "Governance",                         en: "Governance",                  nums: [20, 41] },
+  { key: "risk",        pt: "Gestão de risco & medidas",          en: "Risk management & measures",  nums: [21, 22] },
+  { key: "incidents",   pt: "Incidentes & notificação",           en: "Incidents & reporting",       nums: [23, 24, 25, 29, 30] },
+  { key: "jurisdiction",pt: "Jurisdição & registo",               en: "Jurisdiction & registry",     nums: [26, 27, 28] },
+  { key: "supervision", pt: "Supervisão & sanções",               en: "Supervision & sanctions",     nums: [31, 32, 33, 34, 35, 36, 37] },
+  { key: "final",       pt: "Disposições finais",                 en: "Final provisions",            nums: [38, 39, 40, 42, 43, 44, 45, 46] },
+];
 
 /* ───────────────────────── Data (bilingual) ───────────────────────── */
 
@@ -329,6 +343,38 @@ export default function Nis2LeadImplementerPage() {
   );
   const progressPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
 
+  // Article search / theme filter / open-article state (for Prev/Next navigation)
+  const [artQuery, setArtQuery] = useState("");
+  const [artTheme, setArtTheme] = useState<string | null>(null);
+  const [openArt, setOpenArt] = useState<number | null>(null);
+
+  const filteredArticles = useMemo(() => {
+    const q = artQuery.trim().toLowerCase();
+    const themeNums = artTheme ? ARTICLE_THEMES.find((th) => th.key === artTheme)?.nums ?? null : null;
+    return NIS2_ARTICLES.filter((a) => {
+      if (themeNums && !themeNums.includes(a.num)) return false;
+      if (!q) return true;
+      if (String(a.num) === q) return true;
+      const hay = `art ${a.num} ${a.titlePt} ${a.titleEn} ${a.explanationPt} ${a.explanationEn}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [artQuery, artTheme]);
+
+  const scrollToArt = useCallback((num: number) => {
+    setOpenArt(num);
+    requestAnimationFrame(() => {
+      document.getElementById(`nis2-art-${num}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, []);
+  const gotoPrev = useCallback((num: number) => {
+    const idx = NIS2_ARTICLES.findIndex((a) => a.num === num);
+    if (idx > 0) scrollToArt(NIS2_ARTICLES[idx - 1].num);
+  }, [scrollToArt]);
+  const gotoNext = useCallback((num: number) => {
+    const idx = NIS2_ARTICLES.findIndex((a) => a.num === num);
+    if (idx >= 0 && idx < NIS2_ARTICLES.length - 1) scrollToArt(NIS2_ARTICLES[idx + 1].num);
+  }, [scrollToArt]);
+
   const exportPdf = useCallback(() => {
     const doc = new jsPDF({ unit: "pt", format: "a4" });
     const pageW = doc.internal.pageSize.getWidth();
@@ -348,6 +394,14 @@ export default function Nis2LeadImplementerPage() {
       doc.text(text, margin, y);
       y += size + 6;
     };
+    const subhead = (text: string, rgb: [number, number, number] = [120, 90, 200]) => {
+      ensureSpace(14);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.setTextColor(rgb[0], rgb[1], rgb[2]);
+      doc.text(text.toUpperCase(), margin, y);
+      y += 11;
+    };
     const paragraph = (text: string, size = 10) => {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(size);
@@ -363,8 +417,8 @@ export default function Nis2LeadImplementerPage() {
 
     heading(pick("Sebenta — PECB NIS 2 Directive Lead Implementer", "Study guide — PECB NIS 2 Directive Lead Implementer"), 16);
     paragraph(pick(
-      "Resumo, timeline do Art. 23 e glossário para o exame PECB NIS 2 Lead Implementer.",
-      "Summary, Art. 23 timeline and glossary for the PECB NIS 2 Lead Implementer exam.",
+      "Resumo, artigos, timeline do Art. 23 e glossário para o exame PECB NIS 2 Lead Implementer.",
+      "Summary, articles, Art. 23 timeline and glossary for the PECB NIS 2 Lead Implementer exam.",
     ));
     y += 6;
 
@@ -389,6 +443,26 @@ export default function Nis2LeadImplementerPage() {
 
     heading(pick("Dicas de exame", "Exam tips"), 12);
     STUDY_TIPS.forEach((tip) => bullet(pick(tip.pt, tip.en)));
+
+    // Article-by-article deep dive.
+    doc.addPage(); y = margin;
+    heading(pick("Artigos da NIS 2 (1–46) — análise dedicada", "NIS 2 articles (1–46) — dedicated analysis"), 15);
+    paragraph(pick(
+      "Para cada artigo: explicação, enquadramento no papel de Lead Implementer e relevância para o exame PECB.",
+      "For each article: explanation, framing in the Lead Implementer role and PECB exam relevance.",
+    ));
+    y += 4;
+    NIS2_ARTICLES.forEach((a) => {
+      ensureSpace(60);
+      heading(`Art. ${a.num} — ${pick(a.titlePt, a.titleEn)}`, 12);
+      subhead(pick("Explicação do artigo", "Article explanation"), [16, 140, 90]);
+      paragraph(pick(a.explanationPt, a.explanationEn));
+      subhead(pick("No papel de Lead Implementer", "In the Lead Implementer role"), [139, 92, 246]);
+      paragraph(pick(a.leadImplementerPt, a.leadImplementerEn));
+      subhead(pick("Relevância para o exame PECB", "PECB exam relevance"), [217, 119, 6]);
+      paragraph(pick(a.examPt, a.examEn));
+      y += 4;
+    });
 
     addPdfFooter(doc, { title: "NIS 2 Lead Implementer", lang: lang === "fr" ? "fr" : lang });
     doc.save("nis2-lead-implementer-sebenta.pdf");
@@ -552,43 +626,157 @@ export default function Nis2LeadImplementerPage() {
       >
         <p className="text-xs text-muted-foreground mb-3">
           {t(
-            "Cada artigo com explicação detalhada, enquadramento no papel do Lead Implementer e relevância para o exame PECB. Clica para expandir.",
-            "Each article with a detailed explanation, framing in the Lead Implementer role and PECB exam relevance. Click to expand.",
+            "Cada artigo com explicação detalhada, enquadramento no papel do Lead Implementer e relevância para o exame PECB. Usa a pesquisa, os filtros por tema e os botões Anterior/Próximo para estudar de forma sequencial.",
+            "Each article with a detailed explanation, Lead Implementer framing and PECB exam relevance. Use search, theme filters and Prev/Next buttons for sequential study.",
           )}
         </p>
+
+        {/* Search + filters */}
+        <div className="mb-3 space-y-2">
+          <div className="relative">
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden="true" />
+            <input
+              type="search"
+              value={artQuery}
+              onChange={(e) => setArtQuery(e.target.value)}
+              placeholder={t("Pesquisar por número (ex.: 23) ou palavra-chave…", "Search by number (e.g. 23) or keyword…")}
+              aria-label={t("Pesquisar artigos", "Search articles")}
+              className="w-full h-10 pl-9 pr-9 rounded-md border border-border/60 bg-secondary/30 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+            />
+            {artQuery && (
+              <button
+                type="button"
+                onClick={() => setArtQuery("")}
+                aria-label={t("Limpar pesquisa", "Clear search")}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-secondary text-muted-foreground"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setArtTheme(null)}
+              className={`text-[11px] px-2 py-1 rounded border transition-colors ${
+                artTheme === null
+                  ? "border-primary bg-primary/15 text-primary"
+                  : "border-border/60 bg-secondary/30 text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {t("Todos", "All")} · {NIS2_ARTICLES.length}
+            </button>
+            {ARTICLE_THEMES.map((th) => {
+              const active = artTheme === th.key;
+              return (
+                <button
+                  key={th.key}
+                  type="button"
+                  onClick={() => setArtTheme(active ? null : th.key)}
+                  className={`text-[11px] px-2 py-1 rounded border transition-colors ${
+                    active
+                      ? "border-violet-500 bg-violet-500/15 text-violet-200"
+                      : "border-border/60 bg-secondary/30 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {pick(th.pt, th.en)} · {th.nums.length}
+                </button>
+              );
+            })}
+          </div>
+          <div className="text-[11px] font-mono text-muted-foreground">
+            {filteredArticles.length} / {NIS2_ARTICLES.length} {t("artigos", "articles")}
+          </div>
+        </div>
+
+        {/* Article list */}
         <div className="space-y-2">
-          {NIS2_ARTICLES.map((a) => (
-            <details key={a.num} className="rounded-lg border border-border/60 bg-card/40 p-3 group">
-              <summary className="cursor-pointer list-none flex items-start gap-2">
-                <span className="inline-flex items-center justify-center h-6 min-w-[3.25rem] rounded bg-primary/15 text-primary font-mono text-[11px] shrink-0 px-1">
-                  Art. {a.num}
-                </span>
-                <span className="text-sm text-foreground/90 font-medium">{pick(a.titlePt, a.titleEn)}</span>
-              </summary>
-              <div className="mt-3 pl-2 space-y-3 text-[13px] leading-relaxed">
-                <section>
-                  <div className="text-emerald-400 font-mono text-[10px] uppercase tracking-wider mb-1">
-                    {t("Explicação do artigo", "Article explanation")}
+          {filteredArticles.length === 0 && (
+            <p className="text-sm text-muted-foreground italic px-2 py-4 text-center">
+              {t("Nenhum artigo corresponde à pesquisa.", "No article matches the search.")}
+            </p>
+          )}
+          {filteredArticles.map((a) => {
+            const isOpen = openArt === a.num;
+            const idx = NIS2_ARTICLES.findIndex((x) => x.num === a.num);
+            const prev = idx > 0 ? NIS2_ARTICLES[idx - 1] : null;
+            const next = idx < NIS2_ARTICLES.length - 1 ? NIS2_ARTICLES[idx + 1] : null;
+            return (
+              <article
+                key={a.num}
+                id={`nis2-art-${a.num}`}
+                className="rounded-lg border border-border/60 bg-card/40 scroll-mt-4"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenArt(isOpen ? null : a.num)}
+                  aria-expanded={isOpen}
+                  aria-controls={`nis2-art-body-${a.num}`}
+                  className="w-full flex items-center gap-2 p-3 text-left hover:bg-secondary/20 rounded-lg"
+                >
+                  <span className="inline-flex items-center justify-center h-6 min-w-[3.5rem] rounded bg-primary/15 text-primary font-mono text-[11px] shrink-0 px-1">
+                    Art. {a.num}
+                  </span>
+                  <span className="text-sm text-foreground/90 font-medium flex-1">{pick(a.titlePt, a.titleEn)}</span>
+                  <ChevronRight className={`h-4 w-4 text-muted-foreground shrink-0 transition-transform ${isOpen ? "rotate-90" : ""}`} aria-hidden="true" />
+                </button>
+                {isOpen && (
+                  <div id={`nis2-art-body-${a.num}`} className="px-3 pb-3 pt-1 space-y-3 text-[13px] leading-relaxed border-t border-border/60">
+                    <section>
+                      <div className="text-emerald-400 font-mono text-[10px] uppercase tracking-wider mb-1">
+                        {t("Explicação do artigo", "Article explanation")}
+                      </div>
+                      <p className="text-foreground/85 whitespace-pre-line">{pick(a.explanationPt, a.explanationEn)}</p>
+                    </section>
+                    <section>
+                      <div className="text-violet-300 font-mono text-[10px] uppercase tracking-wider mb-1">
+                        {t("No papel de Lead Implementer", "In the Lead Implementer role")}
+                      </div>
+                      <p className="text-muted-foreground whitespace-pre-line">{pick(a.leadImplementerPt, a.leadImplementerEn)}</p>
+                    </section>
+                    <section>
+                      <div className="text-amber-400 font-mono text-[10px] uppercase tracking-wider mb-1">
+                        {t("Relevância para o exame PECB", "PECB exam relevance")}
+                      </div>
+                      <p className="text-muted-foreground whitespace-pre-line">{pick(a.examPt, a.examEn)}</p>
+                    </section>
+
+                    {/* Prev / Next navigation */}
+                    <nav
+                      aria-label={t("Navegação de artigos", "Article navigation")}
+                      className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-3 mt-2 border-t border-border/40"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => prev && gotoPrev(a.num)}
+                        disabled={!prev}
+                        className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-border/60 bg-secondary/30 text-xs text-foreground hover:bg-secondary/60 disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        <span className="truncate">
+                          {prev ? `Art. ${prev.num} — ${pick(prev.titlePt, prev.titleEn)}` : t("Início", "Start")}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => next && gotoNext(a.num)}
+                        disabled={!next}
+                        className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-violet-500/40 bg-violet-500/10 text-xs text-violet-200 hover:bg-violet-500/20 disabled:opacity-40 disabled:cursor-not-allowed sm:justify-end"
+                      >
+                        <span className="truncate">
+                          {next ? `Art. ${next.num} — ${pick(next.titlePt, next.titleEn)}` : t("Fim", "End")}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </nav>
                   </div>
-                  <p className="text-foreground/85">{pick(a.explanationPt, a.explanationEn)}</p>
-                </section>
-                <section>
-                  <div className="text-violet-300 font-mono text-[10px] uppercase tracking-wider mb-1">
-                    {t("No papel de Lead Implementer", "In the Lead Implementer role")}
-                  </div>
-                  <p className="text-muted-foreground">{pick(a.leadImplementerPt, a.leadImplementerEn)}</p>
-                </section>
-                <section>
-                  <div className="text-amber-400 font-mono text-[10px] uppercase tracking-wider mb-1">
-                    {t("Relevância para o exame PECB", "PECB exam relevance")}
-                  </div>
-                  <p className="text-muted-foreground">{pick(a.examPt, a.examEn)}</p>
-                </section>
-              </div>
-            </details>
-          ))}
+                )}
+              </article>
+            );
+          })}
         </div>
       </Panel>
+
 
       {/* Weekly study checklist */}
       <Panel
