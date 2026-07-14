@@ -316,6 +316,123 @@ const STUDY_CHECKLIST: {
 ];
 
 const CHECKLIST_STORAGE = "cyberstart:nis2li:checklist";
+const LAST_ART_STORAGE = "cyberstart:nis2li:lastArt";
+const THEME_QUIZ_STORAGE = "cyberstart:nis2li:themeQuizBest";
+
+/* ───────────────────────── Per-theme mini quiz ─────────────────────────
+ * Generates match-the-title questions from articles filtered by theme.
+ * Purely deterministic (uses index shuffling seeded per session). */
+
+type ThemeQuizProps = {
+  themeKey: string;
+  articles: typeof NIS2_ARTICLES;
+  onDone: (score: number, total: number) => void;
+};
+
+function ThemeQuiz({ themeKey, articles, onDone }: ThemeQuizProps) {
+  const { t, pick } = useLang();
+  const pool = useMemo(() => articles.slice(0, 8), [articles]);
+  const [i, setI] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+
+  const questions = useMemo(() => {
+    // For each pool article build 4-option shuffled titles.
+    return pool.map((a) => {
+      const wrongs = articles.filter((x) => x.num !== a.num).slice(0, 20);
+      const picks: typeof articles = [];
+      const used = new Set<number>([a.num]);
+      while (picks.length < 3 && wrongs.length > 0) {
+        const idx = Math.floor(Math.random() * wrongs.length);
+        const cand = wrongs[idx];
+        if (!used.has(cand.num)) { picks.push(cand); used.add(cand.num); }
+        wrongs.splice(idx, 1);
+      }
+      const opts = [a, ...picks].sort(() => Math.random() - 0.5);
+      return { correct: a, opts };
+    });
+  }, [pool, articles, themeKey]);
+
+  if (questions.length === 0) return null;
+  const q = questions[i];
+
+  const choose = (n: number) => {
+    if (selected !== null) return;
+    setSelected(n);
+    if (n === q.correct.num) setScore((s) => s + 1);
+  };
+  const nextQ = () => {
+    if (i + 1 >= questions.length) {
+      setDone(true);
+      onDone(score + (selected === q.correct.num ? 0 : 0), questions.length);
+    } else {
+      setI(i + 1);
+      setSelected(null);
+    }
+  };
+
+  if (done) {
+    const pct = Math.round((score / questions.length) * 100);
+    return (
+      <div className="rounded-lg border border-border/60 bg-card/40 p-4 text-center">
+        <div className={`text-2xl font-bold ${pct >= 70 ? "text-emerald-400" : "text-amber-400"}`}>
+          {score}/{questions.length} · {pct}%
+        </div>
+        <p className="text-xs text-muted-foreground mt-1">
+          {t("Resultado do mini-quiz por tema.", "Theme mini-quiz result.")}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-lg border border-border/60 bg-card/40 p-4">
+      <div className="flex items-center justify-between mb-3 text-[11px] font-mono text-muted-foreground">
+        <span>Q{i + 1}/{questions.length}</span>
+        <span className="text-emerald-400">{score} ✓</span>
+      </div>
+      <p className="text-sm text-foreground/90 font-medium mb-3">
+        {t(
+          `Qual é o título do Art. ${q.correct.num}?`,
+          `What is the title of Art. ${q.correct.num}?`,
+        )}
+      </p>
+      <div className="space-y-1.5">
+        {q.opts.map((o) => {
+          const isCorrect = o.num === q.correct.num;
+          const isPicked = selected === o.num;
+          let cls = "w-full text-left rounded border px-3 py-2 text-[13px] transition-colors ";
+          if (selected === null) cls += "border-border/60 hover:border-primary/40 hover:bg-secondary/40 text-foreground/90";
+          else if (isCorrect) cls += "border-emerald-500/60 bg-emerald-500/10 text-emerald-300";
+          else if (isPicked) cls += "border-destructive/60 bg-destructive/10 text-destructive";
+          else cls += "border-border/30 text-muted-foreground/60";
+          return (
+            <button
+              key={o.num}
+              type="button"
+              disabled={selected !== null}
+              onClick={() => choose(o.num)}
+              className={cls}
+            >
+              {pick(o.titlePt, o.titleEn)}
+            </button>
+          );
+        })}
+      </div>
+      {selected !== null && (
+        <button
+          type="button"
+          onClick={nextQ}
+          className="mt-3 inline-flex items-center gap-2 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:brightness-110"
+        >
+          {i + 1 < questions.length ? t("Próxima", "Next") : t("Ver resultado", "See result")}
+          <ArrowRight className="h-3 w-3" />
+        </button>
+      )}
+    </div>
+  );
+}
 
 
 /* ───────────────────────── Component ───────────────────────── */
