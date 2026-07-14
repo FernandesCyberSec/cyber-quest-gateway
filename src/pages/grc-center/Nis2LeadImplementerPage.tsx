@@ -614,6 +614,11 @@ export default function Nis2LeadImplementerPage() {
       paragraph(pick(a.leadImplementerPt, a.leadImplementerEn));
       subhead(pick("Relevância para o exame PECB", "PECB exam relevance"), [217, 119, 6]);
       paragraph(pick(a.examPt, a.examEn));
+      const refs = getArticleRefs(a.num);
+      if (refs.length) {
+        subhead(pick("Referências oficiais", "Official references"), [59, 130, 246]);
+        refs.forEach((r) => bullet(`${pick(r.labelPt, r.labelEn)} — ${r.url}`));
+      }
       y += 4;
     });
 
