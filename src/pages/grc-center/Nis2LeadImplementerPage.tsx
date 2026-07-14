@@ -899,6 +899,41 @@ export default function Nis2LeadImplementerPage() {
                       <p className="text-muted-foreground whitespace-pre-line">{pick(a.examPt, a.examEn)}</p>
                     </section>
 
+                    {/* Flashcard Q/A derived from article */}
+                    <details className="rounded-md border border-border/50 bg-secondary/20 p-2">
+                      <summary className="cursor-pointer text-[11px] font-mono uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                        <Layers className="h-3 w-3" />
+                        {t("Flashcard rápido", "Quick flashcard")}
+                      </summary>
+                      <div className="mt-2 space-y-1.5 text-[12.5px]">
+                        <p><span className="text-primary font-mono text-[10px] mr-1">Q:</span>{t(`O que estabelece o Art. ${a.num} da NIS 2?`, `What does NIS 2 Art. ${a.num} establish?`)}</p>
+                        <p><span className="text-emerald-400 font-mono text-[10px] mr-1">A:</span>{pick(a.titlePt, a.titleEn)} — {pick(a.explanationPt, a.explanationEn).split(".").slice(0, 2).join(".")}.</p>
+                      </div>
+                    </details>
+
+                    {/* Official references */}
+                    <section>
+                      <div className="text-sky-400 font-mono text-[10px] uppercase tracking-wider mb-1 flex items-center gap-1">
+                        <Link2 className="h-3 w-3" />
+                        {t("Referências oficiais", "Official references")}
+                      </div>
+                      <ul className="space-y-1">
+                        {getArticleRefs(a.num).map((r) => (
+                          <li key={r.url} className="flex items-start gap-1.5">
+                            <ExternalLink className="h-3 w-3 text-sky-400 shrink-0 mt-0.5" />
+                            <a
+                              href={r.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[12.5px] text-sky-300 hover:text-sky-200 underline underline-offset-2 break-all"
+                            >
+                              {pick(r.labelPt, r.labelEn)}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+
                     {/* Prev / Next navigation */}
                     <nav
                       aria-label={t("Navegação de artigos", "Article navigation")}
