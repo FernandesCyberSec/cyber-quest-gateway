@@ -467,6 +467,40 @@ export default function Nis2LeadImplementerPage() {
   const [artTheme, setArtTheme] = useState<string | null>(null);
   const [openArt, setOpenArt] = useState<number | null>(null);
 
+  // Resume-last-read tracker (persisted).
+  const [lastArt, setLastArt] = useState<number | null>(null);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(LAST_ART_STORAGE);
+      if (raw) setLastArt(Number(raw) || null);
+    } catch { /* ignore */ }
+  }, []);
+  useEffect(() => {
+    if (openArt == null) return;
+    setLastArt(openArt);
+    try { localStorage.setItem(LAST_ART_STORAGE, String(openArt)); } catch { /* ignore */ }
+  }, [openArt]);
+
+  // Per-theme quiz best scores (persisted).
+  const [themeBest, setThemeBest] = useState<Record<string, { score: number; total: number }>>({});
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(THEME_QUIZ_STORAGE);
+      if (raw) setThemeBest(JSON.parse(raw));
+    } catch { /* ignore */ }
+  }, []);
+  const [quizTheme, setQuizTheme] = useState<string | null>(null);
+  const [quizNonce, setQuizNonce] = useState(0);
+  const saveThemeBest = useCallback((key: string, score: number, total: number) => {
+    setThemeBest((prev) => {
+      const cur = prev[key];
+      if (cur && cur.score / cur.total >= score / total) return prev;
+      const next = { ...prev, [key]: { score, total } };
+      try { localStorage.setItem(THEME_QUIZ_STORAGE, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
   const filteredArticles = useMemo(() => {
     const q = artQuery.trim().toLowerCase();
     const themeNums = artTheme ? ARTICLE_THEMES.find((th) => th.key === artTheme)?.nums ?? null : null;
