@@ -647,8 +647,30 @@ export default function Nis2LeadImplementerPage() {
           <Download className="h-4 w-4" />
           {t("Exportar sebenta (PDF)", "Export study guide (PDF)")}
         </button>
+        {lastArt && (
+          <button
+            type="button"
+            onClick={() => scrollToArt(lastArt)}
+            aria-label={t(`Continuar no Art. ${lastArt}`, `Resume at Art. ${lastArt}`)}
+            className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20 transition-colors"
+          >
+            <Play className="h-4 w-4" />
+            {t(`Continuar — Art. ${lastArt}`, `Resume — Art. ${lastArt}`)}
+          </button>
+        )}
+        {lastArt && (
+          <button
+            type="button"
+            onClick={() => { setLastArt(null); try { localStorage.removeItem(LAST_ART_STORAGE); } catch { /* ignore */ } }}
+            className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2 py-1 text-xs text-muted-foreground hover:text-foreground"
+            title={t("Limpar progresso", "Clear progress")}
+          >
+            <RotateCcw className="h-3 w-3" />
+            {t("Limpar", "Clear")}
+          </button>
+        )}
         <span className="text-xs text-muted-foreground">
-          {t("Inclui resumo, timeline Art. 23, glossário e dicas.", "Includes summary, Art. 23 timeline, glossary and tips.")}
+          {t("Inclui resumo, timeline Art. 23, glossário, referências oficiais e dicas.", "Includes summary, Art. 23 timeline, glossary, official references and tips.")}
         </span>
       </div>
 
