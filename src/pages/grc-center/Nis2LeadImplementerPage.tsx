@@ -13,8 +13,10 @@ import {
   FileText, Lightbulb, ScrollText, CheckCircle2, AlertTriangle, Clock, Award,
   Download, CalendarCheck, Layers, Brain, Gavel,
   ChevronRight, Search, X, ArrowLeft, ArrowRight,
+  ExternalLink, Play, RotateCcw, Link2,
 } from "lucide-react";
 import { NIS2_ARTICLES } from "./data/nis2Articles";
+import { getArticleRefs } from "./data/nis2ArticleRefs";
 
 /* ───────────────────────── Article themes ───────────────────────── */
 const ARTICLE_THEMES: { key: string; pt: string; en: string; nums: number[] }[] = [
@@ -314,6 +316,123 @@ const STUDY_CHECKLIST: {
 ];
 
 const CHECKLIST_STORAGE = "cyberstart:nis2li:checklist";
+const LAST_ART_STORAGE = "cyberstart:nis2li:lastArt";
+const THEME_QUIZ_STORAGE = "cyberstart:nis2li:themeQuizBest";
+
+/* ───────────────────────── Per-theme mini quiz ─────────────────────────
+ * Generates match-the-title questions from articles filtered by theme.
+ * Purely deterministic (uses index shuffling seeded per session). */
+
+type ThemeQuizProps = {
+  themeKey: string;
+  articles: typeof NIS2_ARTICLES;
+  onDone: (score: number, total: number) => void;
+};
+
+function ThemeQuiz({ themeKey, articles, onDone }: ThemeQuizProps) {
+  const { t, pick } = useLang();
+  const pool = useMemo(() => articles.slice(0, 8), [articles]);
+  const [i, setI] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+
+  const questions = useMemo(() => {
+    // For each pool article build 4-option shuffled titles.
+    return pool.map((a) => {
+      const wrongs = articles.filter((x) => x.num !== a.num).slice(0, 20);
+      const picks: typeof articles = [];
+      const used = new Set<number>([a.num]);
+      while (picks.length < 3 && wrongs.length > 0) {
+        const idx = Math.floor(Math.random() * wrongs.length);
+        const cand = wrongs[idx];
+        if (!used.has(cand.num)) { picks.push(cand); used.add(cand.num); }
+        wrongs.splice(idx, 1);
+      }
+      const opts = [a, ...picks].sort(() => Math.random() - 0.5);
+      return { correct: a, opts };
+    });
+  }, [pool, articles, themeKey]);
+
+  if (questions.length === 0) return null;
+  const q = questions[i];
+
+  const choose = (n: number) => {
+    if (selected !== null) return;
+    setSelected(n);
+    if (n === q.correct.num) setScore((s) => s + 1);
+  };
+  const nextQ = () => {
+    if (i + 1 >= questions.length) {
+      setDone(true);
+      onDone(score + (selected === q.correct.num ? 0 : 0), questions.length);
+    } else {
+      setI(i + 1);
+      setSelected(null);
+    }
+  };
+
+  if (done) {
+    const pct = Math.round((score / questions.length) * 100);
+    return (
+      <div className="rounded-lg border border-border/60 bg-card/40 p-4 text-center">
+        <div className={`text-2xl font-bold ${pct >= 70 ? "text-emerald-400" : "text-amber-400"}`}>
+          {score}/{questions.length} · {pct}%
+        </div>
+        <p className="text-xs text-muted-foreground mt-1">
+          {t("Resultado do mini-quiz por tema.", "Theme mini-quiz result.")}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-lg border border-border/60 bg-card/40 p-4">
+      <div className="flex items-center justify-between mb-3 text-[11px] font-mono text-muted-foreground">
+        <span>Q{i + 1}/{questions.length}</span>
+        <span className="text-emerald-400">{score} ✓</span>
+      </div>
+      <p className="text-sm text-foreground/90 font-medium mb-3">
+        {t(
+          `Qual é o título do Art. ${q.correct.num}?`,
+          `What is the title of Art. ${q.correct.num}?`,
+        )}
+      </p>
+      <div className="space-y-1.5">
+        {q.opts.map((o) => {
+          const isCorrect = o.num === q.correct.num;
+          const isPicked = selected === o.num;
+          let cls = "w-full text-left rounded border px-3 py-2 text-[13px] transition-colors ";
+          if (selected === null) cls += "border-border/60 hover:border-primary/40 hover:bg-secondary/40 text-foreground/90";
+          else if (isCorrect) cls += "border-emerald-500/60 bg-emerald-500/10 text-emerald-300";
+          else if (isPicked) cls += "border-destructive/60 bg-destructive/10 text-destructive";
+          else cls += "border-border/30 text-muted-foreground/60";
+          return (
+            <button
+              key={o.num}
+              type="button"
+              disabled={selected !== null}
+              onClick={() => choose(o.num)}
+              className={cls}
+            >
+              {pick(o.titlePt, o.titleEn)}
+            </button>
+          );
+        })}
+      </div>
+      {selected !== null && (
+        <button
+          type="button"
+          onClick={nextQ}
+          className="mt-3 inline-flex items-center gap-2 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:brightness-110"
+        >
+          {i + 1 < questions.length ? t("Próxima", "Next") : t("Ver resultado", "See result")}
+          <ArrowRight className="h-3 w-3" />
+        </button>
+      )}
+    </div>
+  );
+}
 
 
 /* ───────────────────────── Component ───────────────────────── */
@@ -347,6 +466,40 @@ export default function Nis2LeadImplementerPage() {
   const [artQuery, setArtQuery] = useState("");
   const [artTheme, setArtTheme] = useState<string | null>(null);
   const [openArt, setOpenArt] = useState<number | null>(null);
+
+  // Resume-last-read tracker (persisted).
+  const [lastArt, setLastArt] = useState<number | null>(null);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(LAST_ART_STORAGE);
+      if (raw) setLastArt(Number(raw) || null);
+    } catch { /* ignore */ }
+  }, []);
+  useEffect(() => {
+    if (openArt == null) return;
+    setLastArt(openArt);
+    try { localStorage.setItem(LAST_ART_STORAGE, String(openArt)); } catch { /* ignore */ }
+  }, [openArt]);
+
+  // Per-theme quiz best scores (persisted).
+  const [themeBest, setThemeBest] = useState<Record<string, { score: number; total: number }>>({});
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(THEME_QUIZ_STORAGE);
+      if (raw) setThemeBest(JSON.parse(raw));
+    } catch { /* ignore */ }
+  }, []);
+  const [quizTheme, setQuizTheme] = useState<string | null>(null);
+  const [quizNonce, setQuizNonce] = useState(0);
+  const saveThemeBest = useCallback((key: string, score: number, total: number) => {
+    setThemeBest((prev) => {
+      const cur = prev[key];
+      if (cur && cur.score / cur.total >= score / total) return prev;
+      const next = { ...prev, [key]: { score, total } };
+      try { localStorage.setItem(THEME_QUIZ_STORAGE, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
 
   const filteredArticles = useMemo(() => {
     const q = artQuery.trim().toLowerCase();
@@ -461,6 +614,11 @@ export default function Nis2LeadImplementerPage() {
       paragraph(pick(a.leadImplementerPt, a.leadImplementerEn));
       subhead(pick("Relevância para o exame PECB", "PECB exam relevance"), [217, 119, 6]);
       paragraph(pick(a.examPt, a.examEn));
+      const refs = getArticleRefs(a.num);
+      if (refs.length) {
+        subhead(pick("Referências oficiais", "Official references"), [59, 130, 246]);
+        refs.forEach((r) => bullet(`${pick(r.labelPt, r.labelEn)} — ${r.url}`));
+      }
       y += 4;
     });
 
@@ -489,8 +647,30 @@ export default function Nis2LeadImplementerPage() {
           <Download className="h-4 w-4" />
           {t("Exportar sebenta (PDF)", "Export study guide (PDF)")}
         </button>
+        {lastArt && (
+          <button
+            type="button"
+            onClick={() => scrollToArt(lastArt)}
+            aria-label={t(`Continuar no Art. ${lastArt}`, `Resume at Art. ${lastArt}`)}
+            className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20 transition-colors"
+          >
+            <Play className="h-4 w-4" />
+            {t(`Continuar — Art. ${lastArt}`, `Resume — Art. ${lastArt}`)}
+          </button>
+        )}
+        {lastArt && (
+          <button
+            type="button"
+            onClick={() => { setLastArt(null); try { localStorage.removeItem(LAST_ART_STORAGE); } catch { /* ignore */ } }}
+            className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2 py-1 text-xs text-muted-foreground hover:text-foreground"
+            title={t("Limpar progresso", "Clear progress")}
+          >
+            <RotateCcw className="h-3 w-3" />
+            {t("Limpar", "Clear")}
+          </button>
+        )}
         <span className="text-xs text-muted-foreground">
-          {t("Inclui resumo, timeline Art. 23, glossário e dicas.", "Includes summary, Art. 23 timeline, glossary and tips.")}
+          {t("Inclui resumo, timeline Art. 23, glossário, referências oficiais e dicas.", "Includes summary, Art. 23 timeline, glossary, official references and tips.")}
         </span>
       </div>
 
@@ -741,6 +921,41 @@ export default function Nis2LeadImplementerPage() {
                       <p className="text-muted-foreground whitespace-pre-line">{pick(a.examPt, a.examEn)}</p>
                     </section>
 
+                    {/* Flashcard Q/A derived from article */}
+                    <details className="rounded-md border border-border/50 bg-secondary/20 p-2">
+                      <summary className="cursor-pointer text-[11px] font-mono uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                        <Layers className="h-3 w-3" />
+                        {t("Flashcard rápido", "Quick flashcard")}
+                      </summary>
+                      <div className="mt-2 space-y-1.5 text-[12.5px]">
+                        <p><span className="text-primary font-mono text-[10px] mr-1">Q:</span>{t(`O que estabelece o Art. ${a.num} da NIS 2?`, `What does NIS 2 Art. ${a.num} establish?`)}</p>
+                        <p><span className="text-emerald-400 font-mono text-[10px] mr-1">A:</span>{pick(a.titlePt, a.titleEn)} — {pick(a.explanationPt, a.explanationEn).split(".").slice(0, 2).join(".")}.</p>
+                      </div>
+                    </details>
+
+                    {/* Official references */}
+                    <section>
+                      <div className="text-sky-400 font-mono text-[10px] uppercase tracking-wider mb-1 flex items-center gap-1">
+                        <Link2 className="h-3 w-3" />
+                        {t("Referências oficiais", "Official references")}
+                      </div>
+                      <ul className="space-y-1">
+                        {getArticleRefs(a.num).map((r) => (
+                          <li key={r.url} className="flex items-start gap-1.5">
+                            <ExternalLink className="h-3 w-3 text-sky-400 shrink-0 mt-0.5" />
+                            <a
+                              href={r.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[12.5px] text-sky-300 hover:text-sky-200 underline underline-offset-2 break-all"
+                            >
+                              {pick(r.labelPt, r.labelEn)}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+
                     {/* Prev / Next navigation */}
                     <nav
                       aria-label={t("Navegação de artigos", "Article navigation")}
@@ -879,7 +1094,61 @@ export default function Nis2LeadImplementerPage() {
         />
       </Panel>
 
-      {/* Resources — organized by category */}
+      {/* Per-theme mini-quiz */}
+      <Panel
+        title={t("Mini-quiz por tema (artigos)", "Theme mini-quiz (articles)")}
+        icon={<Target className="h-4 w-4" />}
+        className="mt-4"
+      >
+        <p className="text-xs text-muted-foreground mb-3">
+          {t(
+            "Escolhe um tema e pratica com perguntas geradas a partir dos artigos. A melhor pontuação por tema fica guardada.",
+            "Pick a theme and practise with questions generated from the articles. Your best score per theme is saved.",
+          )}
+        </p>
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {ARTICLE_THEMES.map((th) => {
+            const best = themeBest[th.key];
+            const active = quizTheme === th.key;
+            return (
+              <button
+                key={th.key}
+                type="button"
+                onClick={() => { setQuizTheme(active ? null : th.key); setQuizNonce((n) => n + 1); }}
+                className={`text-[11px] px-2 py-1 rounded border transition-colors inline-flex items-center gap-1.5 ${
+                  active
+                    ? "border-primary bg-primary/15 text-primary"
+                    : "border-border/60 bg-secondary/30 text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {pick(th.pt, th.en)}
+                {best && (
+                  <span className="text-[10px] font-mono text-emerald-400">{best.score}/{best.total}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        {quizTheme && (() => {
+          const th = ARTICLE_THEMES.find((x) => x.key === quizTheme);
+          if (!th) return null;
+          const pool = NIS2_ARTICLES.filter((a) => th.nums.includes(a.num));
+          return (
+            <ThemeQuiz
+              key={`${quizTheme}-${quizNonce}`}
+              themeKey={quizTheme}
+              articles={pool}
+              onDone={(s, t2) => saveThemeBest(quizTheme, s, t2)}
+            />
+          );
+        })()}
+        {!quizTheme && (
+          <p className="text-xs text-muted-foreground italic">
+            {t("Seleciona um tema acima para começar.", "Pick a theme above to start.")}
+          </p>
+        )}
+      </Panel>
+
       <Panel title={t("Recursos oficiais organizados", "Curated official resources")} icon={<BookOpen className="h-4 w-4" />} className="mt-4">
         <div className="space-y-4">
           {RESOURCE_GROUPS.map((group) => (
