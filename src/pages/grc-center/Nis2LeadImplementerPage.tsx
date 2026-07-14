@@ -1094,7 +1094,61 @@ export default function Nis2LeadImplementerPage() {
         />
       </Panel>
 
-      {/* Resources — organized by category */}
+      {/* Per-theme mini-quiz */}
+      <Panel
+        title={t("Mini-quiz por tema (artigos)", "Theme mini-quiz (articles)")}
+        icon={<Target className="h-4 w-4" />}
+        className="mt-4"
+      >
+        <p className="text-xs text-muted-foreground mb-3">
+          {t(
+            "Escolhe um tema e pratica com perguntas geradas a partir dos artigos. A melhor pontuação por tema fica guardada.",
+            "Pick a theme and practise with questions generated from the articles. Your best score per theme is saved.",
+          )}
+        </p>
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {ARTICLE_THEMES.map((th) => {
+            const best = themeBest[th.key];
+            const active = quizTheme === th.key;
+            return (
+              <button
+                key={th.key}
+                type="button"
+                onClick={() => { setQuizTheme(active ? null : th.key); setQuizNonce((n) => n + 1); }}
+                className={`text-[11px] px-2 py-1 rounded border transition-colors inline-flex items-center gap-1.5 ${
+                  active
+                    ? "border-primary bg-primary/15 text-primary"
+                    : "border-border/60 bg-secondary/30 text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {pick(th.pt, th.en)}
+                {best && (
+                  <span className="text-[10px] font-mono text-emerald-400">{best.score}/{best.total}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        {quizTheme && (() => {
+          const th = ARTICLE_THEMES.find((x) => x.key === quizTheme);
+          if (!th) return null;
+          const pool = NIS2_ARTICLES.filter((a) => th.nums.includes(a.num));
+          return (
+            <ThemeQuiz
+              key={`${quizTheme}-${quizNonce}`}
+              themeKey={quizTheme}
+              articles={pool}
+              onDone={(s, t2) => saveThemeBest(quizTheme, s, t2)}
+            />
+          );
+        })()}
+        {!quizTheme && (
+          <p className="text-xs text-muted-foreground italic">
+            {t("Seleciona um tema acima para começar.", "Pick a theme above to start.")}
+          </p>
+        )}
+      </Panel>
+
       <Panel title={t("Recursos oficiais organizados", "Curated official resources")} icon={<BookOpen className="h-4 w-4" />} className="mt-4">
         <div className="space-y-4">
           {RESOURCE_GROUPS.map((group) => (
