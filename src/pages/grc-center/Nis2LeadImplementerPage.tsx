@@ -13,8 +13,10 @@ import {
   FileText, Lightbulb, ScrollText, CheckCircle2, AlertTriangle, Clock, Award,
   Download, CalendarCheck, Layers, Brain, Gavel,
   ChevronRight, Search, X, ArrowLeft, ArrowRight,
+  ExternalLink, Play, RotateCcw, Link2,
 } from "lucide-react";
 import { NIS2_ARTICLES } from "./data/nis2Articles";
+import { getArticleRefs } from "./data/nis2ArticleRefs";
 
 /* ───────────────────────── Article themes ───────────────────────── */
 const ARTICLE_THEMES: { key: string; pt: string; en: string; nums: number[] }[] = [
