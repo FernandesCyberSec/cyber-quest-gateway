@@ -11,12 +11,11 @@ import { useLang } from "@/contexts/LanguageContext";
 const RiskHeatmap = lazy(() => import("./charts/RiskHeatmap"));
 
 const RISKS = [
-  { id: "R01", pt: "Acesso não autorizado",  en: "Unauthorized access",  sev: "critical", treat: "Mitigar", treatEn: "Mitigate" },
-  { id: "R02", pt: "Ransomware",             en: "Ransomware",           sev: "critical", treat: "Mitigar", treatEn: "Mitigate" },
-  { id: "R03", pt: "Falha de fornecedor",    en: "Supplier failure",     sev: "high",     treat: "Transferir", treatEn: "Transfer" },
-  { id: "R04", pt: "Perda de dados",         en: "Data loss",            sev: "high",     treat: "Mitigar", treatEn: "Mitigate" },
-  { id: "R05", pt: "Indisponibilidade",      en: "Unavailability",       sev: "medium",   treat: "Aceitar", treatEn: "Accept" },
+  { id: "R01", pt: "Falha do kill switch WireGuard expõe tráfego do Range (VLAN 99)", en: "WireGuard kill-switch failure exposes Range traffic (VLAN 99)", sev: "critical", treat: "Mitigar", treatEn: "Mitigate" },
+  { id: "R02", pt: "Compromisso do honeypot (Conpot/OpenPLC, VLAN 30) com movimento lateral para VLAN 90", en: "Honeypot compromise (Conpot/OpenPLC, VLAN 30) with lateral movement to VLAN 90", sev: "critical", treat: "Mitigar", treatEn: "Mitigate" },
+  { id: "R03", pt: "Injeção de prompt contra o motor de decisão SOAR (VLAN 98)", en: "Prompt injection against the SOAR decision engine (VLAN 98)", sev: "high", treat: "Mitigar", treatEn: "Mitigate" },
 ];
+
 
 const sevC: Record<string, string> = {
   critical: "text-destructive border-destructive/40 bg-destructive/5",
