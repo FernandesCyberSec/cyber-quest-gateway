@@ -141,7 +141,7 @@ export default function HomeLabPage() {
         </Panel>
       </div>
 
-      <LegalNotice />
+      <LegalNotice variant="secops" />
     </PortfolioShell>
   );
 }
