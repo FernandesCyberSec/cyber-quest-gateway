@@ -11,12 +11,11 @@ import { useLang } from "@/contexts/LanguageContext";
 const RiskHeatmap = lazy(() => import("./charts/RiskHeatmap"));
 
 const RISKS = [
-  { id: "R01", pt: "Acesso não autorizado",  en: "Unauthorized access",  sev: "critical", treat: "Mitigar", treatEn: "Mitigate" },
-  { id: "R02", pt: "Ransomware",             en: "Ransomware",           sev: "critical", treat: "Mitigar", treatEn: "Mitigate" },
-  { id: "R03", pt: "Falha de fornecedor",    en: "Supplier failure",     sev: "high",     treat: "Transferir", treatEn: "Transfer" },
-  { id: "R04", pt: "Perda de dados",         en: "Data loss",            sev: "high",     treat: "Mitigar", treatEn: "Mitigate" },
-  { id: "R05", pt: "Indisponibilidade",      en: "Unavailability",       sev: "medium",   treat: "Aceitar", treatEn: "Accept" },
+  { id: "R01", pt: "Falha do kill switch WireGuard expõe tráfego do Range (VLAN 99)", en: "WireGuard kill-switch failure exposes Range traffic (VLAN 99)", sev: "critical", treat: "Mitigar", treatEn: "Mitigate" },
+  { id: "R02", pt: "Compromisso do honeypot (Conpot/OpenPLC, VLAN 30) com movimento lateral para VLAN 90", en: "Honeypot compromise (Conpot/OpenPLC, VLAN 30) with lateral movement to VLAN 90", sev: "critical", treat: "Mitigar", treatEn: "Mitigate" },
+  { id: "R03", pt: "Injeção de prompt contra o motor de decisão SOAR (VLAN 98)", en: "Prompt injection against the SOAR decision engine (VLAN 98)", sev: "high", treat: "Mitigar", treatEn: "Mitigate" },
 ];
+
 
 const sevC: Record<string, string> = {
   critical: "text-destructive border-destructive/40 bg-destructive/5",
@@ -29,7 +28,7 @@ export default function RiskRegisterCenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="Risk Register" />
-      <PageHeader toolKey="risk-register" eyebrow="ISO 31000 · NIST SP 800-30" title={t("Risk Register", "Risk Register")} description={t("Top 5 riscos com plano de tratamento e heat map 5x5.", "Top 5 risks with treatment plan and 5x5 heat map.")} />
+      <PageHeader toolKey="risk-register" eyebrow="ISO 31000 · NIST SP 800-30" title={t("Risk Register", "Risk Register")} description={t("Riscos reais do laboratório com plano de tratamento e heat map 5x5.", "Real home-lab risks with treatment plan and 5x5 heat map.")} />
       <div className="grid gap-4 md:grid-cols-2">
         <Panel title={t("Heat map (Probabilidade × Impacto)", "Heat map (Probability × Impact)")} accent="accent">
           <div style={{ height: 240 }}>
@@ -38,7 +37,7 @@ export default function RiskRegisterCenterPage() {
             </Suspense>
           </div>
         </Panel>
-        <Panel title={t("Top 5 riscos", "Top 5 risks")} icon={<FileBarChart className="h-4 w-4" />} accent="accent">
+        <Panel title={t("Riscos do laboratório", "Home-lab risks")} icon={<FileBarChart className="h-4 w-4" />} accent="accent">
           <ul className="space-y-1.5 font-mono text-[12px]" style={{ minHeight: 240 }}>
             {RISKS.map((r) => (
               <li key={r.id} className="flex items-center gap-2 border-b border-border/30 pb-1.5">
@@ -52,12 +51,12 @@ export default function RiskRegisterCenterPage() {
           <div className="mt-3">
             <RemediationDialog
               trigger={<Button size="sm" variant="outline" className="font-mono text-[11px]">R02 → {t("Tratar", "Treat")}</Button>}
-              toolName="Risk R02 · Ransomware"
-              actionPt="Mitigar: backups offline + EDR + segmentação"
-              actionEn="Mitigate: offline backups + EDR + segmentation"
-              command="risk-mgr treat R02 --strategy mitigate --controls 'backup_3-2-1,edr,segmentation'"
-              simulatedOutput={["[+] residual risk: medium", "[+] cost: 24k EUR/year", "[ok] approved by CISO"]}
-              references={["ISO 31000", "NIST SP 800-30"]}
+              toolName="Risk R02 · Honeypot → VLAN 90"
+              actionPt="Mitigar: honeypot em VLAN dedicada, regras MikroTik deny VLAN30→VLAN90, alerta Wazuh em qualquer tentativa"
+              actionEn="Mitigate: honeypot in dedicated VLAN, MikroTik deny VLAN30→VLAN90, Wazuh alert on any attempt"
+              command="/ip firewall filter add chain=forward in-interface=vlan30 out-interface=vlan90 action=drop comment='honeypot containment'"
+              simulatedOutput={["[+] rule added: forward vlan30 -> vlan90 drop", "[+] wazuh rule 100210 armed (lateral movement attempt)", "[ok] residual risk: medium"]}
+              references={["ISO 31000", "NIST SP 800-30", "IEC 62443-3-2"]}
             />
           </div>
         </Panel>

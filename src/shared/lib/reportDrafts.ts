@@ -23,6 +23,8 @@ export type ReportTemplate =
   | "internal_audit"
   | "external_audit_followup"
   | "cis_controls_assessment"
+  | "ot_risk_assessment"
+  | "cis_benchmark_audit"
   | "cobit_governance_assessment"
   | "bia"
   | "bcp_test_report"
@@ -398,6 +400,24 @@ export const REPORT_TEMPLATES: Array<{
     descPt: "Avaliação dos 18 CIS Controls por Implementation Group (IG1/IG2/IG3) com Safeguards.",
     descEn: "18 CIS Controls assessment per Implementation Group (IG1/IG2/IG3) with Safeguards.",
     legal: "CIS Controls v8.1 (2024) · CIS-CAT",
+    category: "GRC", subcategory: "Frameworks",
+  },
+  {
+    key: "ot_risk_assessment", route: "/reports/ot-risk-assessment",
+    titlePt: "Avaliação de Risco OT (IEC 62443-3-2 / 3-3)",
+    titleEn: "OT Risk Assessment (IEC 62443-3-2 / 3-3)",
+    descPt: "Zonas e conduits com SL-T vs SL-A, gaps e requisitos técnicos SR 1.1–7.x.",
+    descEn: "Zones and conduits with SL-T vs SL-A, gaps and SR 1.1–7.x technical requirements.",
+    legal: "IEC 62443-3-2 · IEC 62443-3-3",
+    category: "GRC", subcategory: "IEC 62443 / OT",
+  },
+  {
+    key: "cis_benchmark_audit", route: "/reports/cis-benchmark-audit",
+    titlePt: "Auditoria CIS Benchmark",
+    titleEn: "CIS Benchmark Audit",
+    descPt: "Verificações CIS (atual vs esperado), mapeamento ISO 27001 e reauditoria antes/depois.",
+    descEn: "CIS checks (current vs expected), ISO 27001 mapping and before/after re-audit.",
+    legal: "CIS Benchmarks L1/L2 · CIS-CAT Pro · ISO/IEC 27001:2022 Anexo A",
     category: "GRC", subcategory: "Frameworks",
   },
   {

@@ -37,14 +37,8 @@ function calc(ip: string, prefix: number) {
   };
 }
 
-const VLAN_PLAN = [
-  { id: 10, name: "MGMT", subnet: "10.10.10.0/24", purpose: { pt: "Gestão de equipamentos", en: "Device management" } },
-  { id: 20, name: "USERS", subnet: "10.10.20.0/24", purpose: { pt: "Postos de trabalho", en: "Workstations" } },
-  { id: 30, name: "SERVERS", subnet: "10.10.30.0/26", purpose: { pt: "Servidores internos", en: "Internal servers" } },
-  { id: 40, name: "VOICE", subnet: "10.10.40.0/24", purpose: { pt: "Telefonia VoIP", en: "VoIP telephony" } },
-  { id: 50, name: "GUEST", subnet: "10.10.50.0/24", purpose: { pt: "Wi-Fi visitantes", en: "Guest Wi-Fi" } },
-  { id: 99, name: "DMZ", subnet: "10.10.99.0/30", purpose: { pt: "Link ponto-a-ponto", en: "Point-to-point link" } },
-];
+import { VLAN_PLAN } from "./data/homeLab";
+
 
 export default function VlansSubnetsPage() {
   const { lang, t, pick } = useLang();
@@ -58,8 +52,8 @@ export default function VlansSubnetsPage() {
         eyebrow={t("Redes — Endereçamento", "Networks — Addressing")}
         title="VLANs & Subnets"
         description={t(
-          "Plano de VLANs típico para PME e calculadora de subnets (/24, /26, /30) com rede, broadcast e gama utilizável.",
-          "Typical SMB VLAN plan and subnet calculator (/24, /26, /30) with network, broadcast and usable range.",
+          "Esquema real de 9 VLANs do laboratório doméstico (MGMT → RANGE) e calculadora de subnets (/24, /26, /30) com rede, broadcast e gama utilizável.",
+          "Real 9-VLAN home-lab scheme (MGMT → RANGE) and subnet calculator (/24, /26, /30) with network, broadcast and usable range.",
         )}
       />
 

@@ -1,4 +1,4 @@
-import { Activity, Network, Wrench, ArrowRight, ShieldCheck, Database, Bug, Clock, Search, GitCompareArrows } from "lucide-react";
+import { Activity, ServerCog, Network, Wrench, ArrowRight, ShieldCheck, Database, Bug, Clock, Search, GitCompareArrows } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageHeader, Panel } from "./components/Panel";
 import { PortfolioShell } from "./PortfolioLayout";
@@ -18,6 +18,12 @@ type Card = {
 };
 
 const CARDS: Card[] = [
+  {
+    to: "/portfolio/homelab", icon: ServerCog, scope: "Network",
+    tools: ["MikroTik", "Wazuh", "Security Onion", "SOAR"],
+    pt: { title: "O Meu Laboratório", desc: "Laboratório real: 9 VLANs no MikroTik RB5009, Wazuh, Security Onion, honeypot OT e motor SOAR.", outcome: "Segmentação, deteção e resposta documentadas de ponta a ponta.", metrics: "9 VLANs · 6 equipamentos · SOAR com tiers de autonomia" },
+    en: { title: "My Lab", desc: "Real lab: 9 VLANs on MikroTik RB5009, Wazuh, Security Onion, OT honeypot and SOAR engine.", outcome: "Segmentation, detection and response documented end to end.", metrics: "9 VLANs · 6 devices · SOAR with autonomy tiers" },
+  },
   {
     to: "/portfolio/edr/workflow", icon: Activity, scope: "Host",
     tools: ["CrowdStrike", "Wazuh", "Sigma"],
