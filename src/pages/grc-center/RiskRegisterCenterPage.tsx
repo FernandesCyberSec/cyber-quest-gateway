@@ -28,7 +28,7 @@ export default function RiskRegisterCenterPage() {
   return (
     <GrcShell>
       <LiveHeader centerName="Risk Register" />
-      <PageHeader toolKey="risk-register" eyebrow="ISO 31000 · NIST SP 800-30" title={t("Risk Register", "Risk Register")} description={t("Top 5 riscos com plano de tratamento e heat map 5x5.", "Top 5 risks with treatment plan and 5x5 heat map.")} />
+      <PageHeader toolKey="risk-register" eyebrow="ISO 31000 · NIST SP 800-30" title={t("Risk Register", "Risk Register")} description={t("Riscos reais do laboratório com plano de tratamento e heat map 5x5.", "Real home-lab risks with treatment plan and 5x5 heat map.")} />
       <div className="grid gap-4 md:grid-cols-2">
         <Panel title={t("Heat map (Probabilidade × Impacto)", "Heat map (Probability × Impact)")} accent="accent">
           <div style={{ height: 240 }}>
