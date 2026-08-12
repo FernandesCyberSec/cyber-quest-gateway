@@ -52,8 +52,8 @@ export default function VlansSubnetsPage() {
         eyebrow={t("Redes — Endereçamento", "Networks — Addressing")}
         title="VLANs & Subnets"
         description={t(
-          "Plano de VLANs típico para PME e calculadora de subnets (/24, /26, /30) com rede, broadcast e gama utilizável.",
-          "Typical SMB VLAN plan and subnet calculator (/24, /26, /30) with network, broadcast and usable range.",
+          "Esquema real de 9 VLANs do laboratório doméstico (MGMT → RANGE) e calculadora de subnets (/24, /26, /30) com rede, broadcast e gama utilizável.",
+          "Real 9-VLAN home-lab scheme (MGMT → RANGE) and subnet calculator (/24, /26, /30) with network, broadcast and usable range.",
         )}
       />
 
