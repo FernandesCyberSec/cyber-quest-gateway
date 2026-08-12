@@ -48,6 +48,8 @@ const Nis2RiskManagementReportPage = lazy(() => import("./pages/reports/Nis2Risk
 const NistCsfAssessmentReportPage = lazy(() => import("./pages/reports/NistCsfAssessmentReportPage"));
 const InternalAuditReportPage = lazy(() => import("./pages/reports/InternalAuditReportPage"));
 const CisControlsReportPage = lazy(() => import("./pages/reports/CisControlsReportPage"));
+const OtRiskAssessmentReportPage = lazy(() => import("./pages/reports/OtRiskAssessmentReportPage"));
+const CisBenchmarkAuditReportPage = lazy(() => import("./pages/reports/CisBenchmarkAuditReportPage"));
 const Nis2SupplyChainReportPage = lazy(() => import("./pages/reports/Nis2SupplyChainReportPage"));
 const Nis2BusinessContinuityReportPage = lazy(() => import("./pages/reports/Nis2BusinessContinuityReportPage"));
 const Nist80053ReportPage = lazy(() => import("./pages/reports/Nist80053ReportPage"));
@@ -201,6 +203,7 @@ const EdrWorkflowPage = lazy(() => import("./pages/portfolio/EdrWorkflowPage"));
 const EdrThreatsPage = lazy(() => import("./pages/portfolio/EdrThreatsPage"));
 const NetworkCliPage = lazy(() => import("./pages/portfolio/NetworkCliPage"));
 const VlansSubnetsPage = lazy(() => import("./pages/portfolio/VlansSubnetsPage"));
+const HomeLabPage = lazy(() => import("./pages/portfolio/HomeLabPage"));
 const PortHardeningPage = lazy(() => import("./pages/portfolio/PortHardeningPage"));
 const ArsenalPentestPage = lazy(() => import("./pages/portfolio/ArsenalPentestPage"));
 const ArsenalLogsPage = lazy(() => import("./pages/portfolio/ArsenalLogsPage"));
@@ -326,6 +329,7 @@ const App = () => (
                   <Route path="/portfolio/edr/threats" element={<EdrThreatsPage />} />
                   <Route path="/portfolio/network/cli" element={<NetworkCliPage />} />
                   <Route path="/portfolio/network/vlans" element={<VlansSubnetsPage />} />
+                  <Route path="/portfolio/homelab" element={<HomeLabPage />} />
                   <Route path="/portfolio/network/portsec" element={<PortHardeningPage />} />
                   <Route path="/portfolio/osint/domains" element={<RedirectNotice to="/osint-center/dns" centerPt="OSINT Center" centerEn="OSINT Center" />} />
                   <Route path="/portfolio/osint/metadata" element={<RedirectNotice to="/osint-center/metadata" centerPt="OSINT Center" centerEn="OSINT Center" />} />
@@ -416,6 +420,8 @@ const App = () => (
                   <Route path="/reports/nist-csf-assessment/:draftId?" element={<NistCsfAssessmentReportPage />} />
                   <Route path="/reports/internal-audit/:draftId?" element={<InternalAuditReportPage />} />
                   <Route path="/reports/cis-controls-assessment/:draftId?" element={<CisControlsReportPage />} />
+                  <Route path="/reports/ot-risk-assessment/:draftId?" element={<OtRiskAssessmentReportPage />} />
+                  <Route path="/reports/cis-benchmark-audit/:draftId?" element={<CisBenchmarkAuditReportPage />} />
                   <Route path="/reports/nis2-supply-chain/:draftId?" element={<Nis2SupplyChainReportPage />} />
                   <Route path="/reports/nis2-business-continuity/:draftId?" element={<Nis2BusinessContinuityReportPage />} />
                   <Route path="/reports/nist-800-53-assessment/:draftId?" element={<Nist80053ReportPage />} />
