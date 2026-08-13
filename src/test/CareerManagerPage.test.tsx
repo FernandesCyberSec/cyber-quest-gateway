@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, type Mock } from "vitest";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -7,11 +7,11 @@ import CareerManagerPage from "@/pages/CareerManagerPage";
 const mockUser = { id: "user-123", email: "test@example.com" };
 
 const { mockSingle, mockUpdate, mockFrom } = vi.hoisted(() => {
-  const mockSingle = vi.fn();
-  const mockEq = vi.fn(() => ({ single: mockSingle }));
-  const mockSelect = vi.fn(() => ({ eq: mockEq }));
-  const mockUpdate = vi.fn(() => ({ eq: mockEq }));
-  const mockFrom = vi.fn(() => ({
+  const mockSingle: Mock = vi.fn();
+  const mockEq: Mock = vi.fn(() => ({ single: mockSingle }));
+  const mockSelect: Mock = vi.fn(() => ({ eq: mockEq }));
+  const mockUpdate: Mock = vi.fn(() => ({ eq: mockEq }));
+  const mockFrom: Mock = vi.fn(() => ({
     select: mockSelect,
     update: mockUpdate,
   }));
