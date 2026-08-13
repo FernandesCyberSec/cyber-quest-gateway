@@ -6,11 +6,7 @@ import CareerManagerPage from "@/pages/CareerManagerPage";
 
 const mockUser = { id: "user-123", email: "test@example.com" };
 
-vi.mock("@/shared/hooks/useAuth", () => ({
-  useAuth: () => ({ user: mockUser, isAdmin: false, loading: false }),
-}));
-
-vi.mock("@/integrations/supabase/client", () => {
+const { mockSingle, mockUpdate, mockFrom } = vi.hoisted(() => {
   const mockSingle = vi.fn();
   const mockEq = vi.fn(() => ({ single: mockSingle }));
   const mockSelect = vi.fn(() => ({ eq: mockEq }));
@@ -19,19 +15,22 @@ vi.mock("@/integrations/supabase/client", () => {
     select: mockSelect,
     update: mockUpdate,
   }));
-
-  return {
-    supabase: {
-      from: mockFrom,
-      auth: {
-        getSession: vi.fn(() => Promise.resolve({ data: { session: { user: mockUser } } })),
-        onAuthStateChange: vi.fn(() => ({ subscription: { unsubscribe: vi.fn() } })),
-      },
-    },
-    __mockSingle: mockSingle,
-    __mockUpdate: mockUpdate,
-  };
+  return { mockSingle, mockUpdate, mockFrom };
 });
+
+vi.mock("@/shared/hooks/useAuth", () => ({
+  useAuth: () => ({ user: mockUser, isAdmin: false, loading: false }),
+}));
+
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    from: mockFrom,
+    auth: {
+      getSession: vi.fn(() => Promise.resolve({ data: { session: { user: mockUser } } })),
+      onAuthStateChange: vi.fn(() => ({ subscription: { unsubscribe: vi.fn() } })),
+    },
+  },
+}));
 
 function Wrapper({ children }: { children: React.ReactNode }) {
   return (
@@ -44,8 +43,7 @@ function Wrapper({ children }: { children: React.ReactNode }) {
 describe("CareerManagerPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    const { __mockSingle } = vi.mocked(await import("@/integrations/supabase/client")) as any;
-    __mockSingle.mockResolvedValue({
+    mockSingle.mockResolvedValue({
       data: {
         id: "p1",
         user_id: mockUser.id,
@@ -77,18 +75,16 @@ describe("CareerManagerPage", () => {
   });
 
   it("saves profile updates", async () => {
-    const { __mockUpdate } = vi.mocked(await import("@/integrations/supabase/client")) as any;
-    __mockUpdate.mockReturnValue({ eq: vi.fn(() => Promise.resolve({ error: null })) });
-
+    mockUpdate.mockReturnValue({ eq: vi.fn(() => Promise.resolve({ error: null })) });
     render(<CareerManagerPage />, { wrapper: Wrapper });
     await waitFor(() => expect(screen.getByDisplayValue("Tester")).toBeInTheDocument());
 
     const nameInput = screen.getByDisplayValue("Tester");
-    fireEvent.change(nameInput, { target: { value: "Updated Tester" } });
+    fireEvent.change(nameInput, { target: { value: "UpdatedTester" } });
 
     const saveBtn = screen.getByRole("button", { name: /Guardar perfil|Save profile/ });
     fireEvent.click(saveBtn);
 
-    await waitFor(() => expect(__mockUpdate).toHaveBeenCalled());
+    await waitFor(() => expect(mockUpdate).toHaveBeenCalled());
   });
 });
