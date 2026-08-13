@@ -43,7 +43,7 @@ const AREAS_EN = [
 
 function CareerForm() {
   const { user } = useAuth();
-  const { t, pick } = useLang();
+  const { t, pick, lang } = useLang();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
