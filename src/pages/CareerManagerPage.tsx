@@ -68,8 +68,8 @@ function CareerForm() {
           setProfile(data);
           setDisplayName(data.display_name ?? "");
           setBio(data.bio ?? "");
-          setArea((data as unknown as { area_interesse: string | null }).area_interesse ?? "");
-          setEmpresa((data as unknown as { empresa_alvo: string | null }).empresa_alvo ?? "");
+          setArea(data.area_interesse ?? "");
+          setEmpresa(data.empresa_alvo ?? "");
         }
         setLoading(false);
       });
@@ -79,13 +79,13 @@ function CareerForm() {
     e.preventDefault();
     if (!user || !profile) return;
     setSaving(true);
-    const update: Partial<ProfileUpdate> & { area_interesse?: string | null; empresa_alvo?: string | null } = {
+    const update: ProfileUpdate = {
       display_name: displayName.trim() || null,
       bio: bio.trim() || null,
       area_interesse: area.trim() || null,
       empresa_alvo: empresa.trim() || null,
     };
-    const { error } = await supabase.from("profiles").update(update as ProfileUpdate).eq("user_id", user.id);
+    const { error } = await supabase.from("profiles").update(update).eq("user_id", user.id);
     setSaving(false);
     if (error) {
       toast.error(t("Erro ao guardar perfil", "Error saving profile"));
