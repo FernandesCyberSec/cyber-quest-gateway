@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import type { Database } from "@/integrations/supabase/types";
 
 type Profile = Database["public"]["Tables"]["profiles"]["Row"];
+type ProfileUpdate = Database["public"]["Tables"]["profiles"]["Update"];
 
 const AREAS_PT = [
   "SOC / Blue Team",
@@ -67,8 +68,8 @@ function CareerForm() {
           setProfile(data);
           setDisplayName(data.display_name ?? "");
           setBio(data.bio ?? "");
-          setArea(data.area_interesse ?? "");
-          setEmpresa(data.empresa_alvo ?? "");
+          setArea((data as unknown as { area_interesse: string | null }).area_interesse ?? "");
+          setEmpresa((data as unknown as { empresa_alvo: string | null }).empresa_alvo ?? "");
         }
         setLoading(false);
       });
@@ -78,15 +79,13 @@ function CareerForm() {
     e.preventDefault();
     if (!user || !profile) return;
     setSaving(true);
-    const { error } = await supabase
-      .from("profiles")
-      .update({
-        display_name: displayName.trim() || null,
-        bio: bio.trim() || null,
-        area_interesse: area.trim() || null,
-        empresa_alvo: empresa.trim() || null,
-      })
-      .eq("user_id", user.id);
+    const update: Partial<ProfileUpdate> & { area_interesse?: string | null; empresa_alvo?: string | null } = {
+      display_name: displayName.trim() || null,
+      bio: bio.trim() || null,
+      area_interesse: area.trim() || null,
+      empresa_alvo: empresa.trim() || null,
+    };
+    const { error } = await supabase.from("profiles").update(update as ProfileUpdate).eq("user_id", user.id);
     setSaving(false);
     if (error) {
       toast.error(t("Erro ao guardar perfil", "Error saving profile"));
@@ -152,7 +151,7 @@ function CareerForm() {
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <option value="">{t("Seleciona uma área", "Select an area")}</option>
-                  {(pick(AREAS_PT, AREAS_EN) as string[]).map((a) => (
+                  {(lang === "pt" ? AREAS_PT : AREAS_EN).map((a) => (
                     <option key={a} value={a}>{a}</option>
                   ))}
                 </select>
