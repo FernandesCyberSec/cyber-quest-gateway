@@ -28,6 +28,7 @@ const InstallPage = lazy(() => import("./pages/InstallPage"));
 const KordelioPage = lazy(() => import("./pages/KordelioPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
+const CareerManagerPage = lazy(() => import("./pages/CareerManagerPage"));
 const AdminSecurityScansPage = lazy(() => import("./pages/admin/AdminSecurityScansPage"));
 const AdminSecurityAlertsPage = lazy(() => import("./pages/admin/AdminSecurityAlertsPage"));
 
@@ -313,9 +314,10 @@ const App = () => (
                   <Route path="/ferramentas" element={<FerramentasPage />} />
                   <Route path="/kali-parrot" element={<KaliParrotPage />} />
                  <Route path="/redes" element={<RedesPage />} />
-                 <Route path="/windows-server" element={<WindowsServerPage />} />
-                  <Route path="/cursos" element={<CursosPage />} />
-                  <Route path="/certificacoes" element={<CertificacoesPage />} />
+                   <Route path="/windows-server" element={<WindowsServerPage />} />
+                   <Route path="/carreira" element={<CareerManagerPage />} />
+                   <Route path="/cursos" element={<CursosPage />} />
+                   <Route path="/certificacoes" element={<CertificacoesPage />} />
                   <Route path="/ferramentas-gratuitas" element={<FerramentasGratuitasPage />} />
                   <Route path="/osint" element={<OSINTPage />} />
                   <Route path="/grc" element={<GRCPage />} />
