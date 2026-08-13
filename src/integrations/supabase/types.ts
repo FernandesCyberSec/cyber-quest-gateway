@@ -52,28 +52,34 @@ export type Database = {
       }
       profiles: {
         Row: {
+          area_interesse: string | null
           avatar_url: string | null
           bio: string | null
           created_at: string
           display_name: string | null
+          empresa_alvo: string | null
           id: string
           updated_at: string
           user_id: string
         }
         Insert: {
+          area_interesse?: string | null
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
           display_name?: string | null
+          empresa_alvo?: string | null
           id?: string
           updated_at?: string
           user_id: string
         }
         Update: {
+          area_interesse?: string | null
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
           display_name?: string | null
+          empresa_alvo?: string | null
           id?: string
           updated_at?: string
           user_id?: string

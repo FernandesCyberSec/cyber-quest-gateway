@@ -26,6 +26,7 @@ export function AppSidebar() {
     { title: t("Início", "Home", "Accueil"), url: "/", icon: Home, end: true },
     { title: "SecOps", url: "/portfolio", icon: ShieldCheck, end: true },
     { title: t("Junior Edge", "Junior Edge"), url: "/portfolio/junior-edge", icon: Briefcase },
+    { title: t("Carreira", "Career"), url: "/carreira", icon: Briefcase },
     { title: t("Smart Cities", "Smart Cities"), url: "/portfolio/smart-cities", icon: Building2 },
     { title: "SOC Dashboard", url: "/soc", icon: Activity },
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },

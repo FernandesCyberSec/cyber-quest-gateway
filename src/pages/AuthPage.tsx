@@ -16,8 +16,9 @@ const emailSchema = z.string().trim().email().max(254);
 const passwordSchema = z.string().min(8).max(72);
 
 /**
- * Login / Sign-up page used to gate the Career Manager.
- * Public reports remain accessible without authentication.
+ * Login / Sign-up page used to gate authenticated areas such as the
+ * Career Manager (/carreira) and admin pages. Public reports remain
+ * accessible without authentication.
  */
 export default function AuthPage() {
   const { user, loading } = useAuth();
