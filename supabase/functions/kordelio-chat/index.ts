@@ -114,6 +114,10 @@ const STUDY_TOPICS: Record<string, { name: string; standards: string }> = {
     name: "CompTIA Security+ (SY0-701)",
     standards: "CompTIA Security+ SY0-701 official objectives (5 domínios: General Security Concepts, Threats/Vulnerabilities/Mitigations, Security Architecture, Security Operations, Security Program Management & Oversight), CompTIA CertMaster, NIST SP 800-53, MITRE ATT&CK, OWASP Top 10",
   },
+  "nis2-lead-implementer": {
+    name: "PECB NIS2 Directive Lead Implementer",
+    standards: "Diretiva NIS2 (UE) 2022/2555 artigos 1-46 (foco Art. 20 governança, Art. 21 dez medidas mínimas a)-j), Art. 22 supply chain, Art. 23 reporte 24h/72h/1 mês, Art. 26 main establishment, Art. 32/33 supervisão ex-ante/ex-post, Art. 34 coimas), metodologia PECB de implementação em 5 fases (Iniciação, Planeamento, Implementação, Operação, Monitorização/PDCA), ISO/IEC 27001:2022 e ISO/IEC 27005 como suporte, ISO 22301 para BCP, ENISA guidance, CNCS e Lei 46/2018 PT, exame PECB NIS2 Lead Implementer (domínios 1-6, perguntas de tipo essay/caso prático, open-book)",
+  },
 };
 
 function buildStudyPrompt(topic: string, nonce: string): string {
