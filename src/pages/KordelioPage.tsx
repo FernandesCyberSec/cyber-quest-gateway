@@ -121,7 +121,7 @@ const CATEGORY_STYLES: Record<string, string> = {
   rose: "border-rose-400/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20",
 };
 
-type StudyTopic = "iso27001" | "nis2" | "itil5" | "rgpd" | "comptia-secplus";
+type StudyTopic = "iso27001" | "nis2" | "nis2-lead-implementer" | "itil5" | "rgpd" | "comptia-secplus";
 type ActiveMode =
   | { kind: "default" }
   | { kind: "study"; topic: StudyTopic; label: string }
