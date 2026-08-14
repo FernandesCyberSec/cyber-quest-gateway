@@ -264,25 +264,35 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    // --- Authentication: require a valid signed-in user JWT ---
-    const authHeader = req.headers.get("Authorization") ?? "";
-    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-    if (!token) {
-      return jsonResponse({ error: "Unauthorized" }, 401, { "X-Kordelio-Admin": "false" });
-    }
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_ANON_KEY") ?? "",
-    );
-    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
-    if (claimsError || !claimsData?.claims?.sub) {
-      return jsonResponse({ error: "Unauthorized" }, 401, { "X-Kordelio-Admin": "false" });
-    }
-
     const payload = (await req.json().catch(() => ({}))) as KordelioRequest;
     const rawMessages = Array.isArray(payload.messages) ? payload.messages : [];
+
+    // The 10 Master Auditor GRC tool analyses are public (read-only, single-shot
+    // generation with a strict allowlisted `tool` id). Everything else requires
+    // a valid signed-in user JWT.
+    const isPublicToolAnalysis =
+      payload.mode === "tool-analysis" &&
+      payload.action !== VALIDATE_ADMIN_ACTION &&
+      rawMessages.length <= 2;
+
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+    if (!isPublicToolAnalysis) {
+      if (!token) {
+        return jsonResponse({ error: "Unauthorized" }, 401, { "X-Kordelio-Admin": "false" });
+      }
+      const supabase = createClient(
+        Deno.env.get("SUPABASE_URL") ?? "",
+        Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+      );
+      const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+      if (claimsError || !claimsData?.claims?.sub) {
+        return jsonResponse({ error: "Unauthorized" }, 401, { "X-Kordelio-Admin": "false" });
+      }
+    }
+
     const adminPassword = typeof payload.adminPassword === "string" ? payload.adminPassword : undefined;
-    const isAdmin = ADMIN_PASSWORD.length > 0 && adminPassword === ADMIN_PASSWORD;
+    const isAdmin = !isPublicToolAnalysis && ADMIN_PASSWORD.length > 0 && adminPassword === ADMIN_PASSWORD;
 
     if (payload.action === VALIDATE_ADMIN_ACTION) {
       return jsonResponse(
