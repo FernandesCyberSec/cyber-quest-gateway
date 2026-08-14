@@ -530,6 +530,7 @@ export default function KordelioPage() {
         {([
           { id: "iso27001",         pt: "Estudar ISO 27001",        en: "Study ISO 27001" },
           { id: "nis2",             pt: "Estudar NIS2",             en: "Study NIS2" },
+          { id: "nis2-lead-implementer", pt: "Estudar NIS2 Lead Implementer", en: "Study NIS2 Lead Implementer" },
           { id: "itil5",            pt: "Estudar ITIL 5",           en: "Study ITIL 5" },
           { id: "rgpd",             pt: "Estudar RGPD",             en: "Study GDPR" },
           { id: "comptia-secplus",  pt: "Estudar CompTIA Security+", en: "Study CompTIA Security+" },
