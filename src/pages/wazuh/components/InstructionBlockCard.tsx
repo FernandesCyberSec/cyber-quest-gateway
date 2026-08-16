@@ -4,10 +4,10 @@ import { useLang } from "@/contexts/LanguageContext";
 import type { InstructionBlock } from "../data/wazuhLab";
 
 export function InstructionBlockCard({ block }: { block: InstructionBlock }) {
-  const { t, pick } = useLang();
+  const { t, lang } = useLang();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const steps = pick(block.stepsPt, block.stepsEn);
+  const steps = lang === "pt" ? block.stepsPt : block.stepsEn;
 
   const copy = async () => {
     if (!block.code) return;
@@ -20,8 +20,8 @@ export function InstructionBlockCard({ block }: { block: InstructionBlock }) {
 
   return (
     <article className="rounded-xl border border-border/60 bg-card/50 p-4">
-      <h3 className="text-base font-semibold text-foreground">{pick(block.titlePt, block.titleEn)}</h3>
-      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{pick(block.introPt, block.introEn)}</p>
+      <h3 className="text-base font-semibold text-foreground">{lang === "pt" ? block.titlePt : block.titleEn}</h3>
+      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{lang === "pt" ? block.introPt : block.introEn}</p>
 
       {block.code && (
         <div className="mt-3 rounded-lg border border-border/60 bg-background/70">
