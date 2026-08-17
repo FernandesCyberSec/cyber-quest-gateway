@@ -110,6 +110,12 @@ const ElasticSiemCenterPage = lazy(() => import("./pages/itsm-center/ElasticSiem
 const ElasticSecurityCenterPage = lazy(() => import("./pages/itsm-center/ElasticSecurityCenterPage"));
 const OssecCenterPage = lazy(() => import("./pages/itsm-center/OssecCenterPage"));
 const OpenxdrCenterPage = lazy(() => import("./pages/itsm-center/OpenxdrCenterPage"));
+const WazuhIndexPage = lazy(() => import("./pages/wazuh/WazuhIndexPage"));
+const WazuhInstallPage = lazy(() => import("./pages/wazuh/WazuhInstallPage"));
+const WazuhDashboardsPage = lazy(() => import("./pages/wazuh/WazuhDashboardsPage"));
+const WazuhRulesPage = lazy(() => import("./pages/wazuh/WazuhRulesPage"));
+const WazuhChecklistPage = lazy(() => import("./pages/wazuh/WazuhChecklistPage"));
+const WazuhStudyPage = lazy(() => import("./pages/wazuh/WazuhStudyPage"));
 
 const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
 const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
