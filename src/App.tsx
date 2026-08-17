@@ -555,6 +555,13 @@ const App = () => (
                   <Route path="/siem-center/elastic-security" element={<ElasticSecurityCenterPage />} />
                   <Route path="/siem-center/ossec" element={<OssecCenterPage />} />
                   <Route path="/siem-center/openxdr" element={<OpenxdrCenterPage />} />
+                  <Route path="/itsm-center/wazuh" element={<WazuhCenterPage />} />
+                  <Route path="/wazuh" element={<WazuhIndexPage />} />
+                  <Route path="/wazuh/instalacao" element={<WazuhInstallPage />} />
+                  <Route path="/wazuh/dashboards" element={<WazuhDashboardsPage />} />
+                  <Route path="/wazuh/regras" element={<WazuhRulesPage />} />
+                  <Route path="/wazuh/checklist" element={<WazuhChecklistPage />} />
+                  <Route path="/wazuh/estudo" element={<WazuhStudyPage />} />
                   <Route path="/itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
                   <Route path="/itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="/reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
