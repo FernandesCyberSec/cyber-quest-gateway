@@ -35,6 +35,30 @@ const ROUTE_META: Array<[string, MetaDef]> = [
     title: "SIEM — Splunk, Wazuh, Elastic, QRadar, OSSEC",
     description: "Centros de estudo SIEM/XDR: Splunk, Wazuh, Elastic Security, QRadar, OSSEC, OpenXDR. Exemplos, queries, regras e arquitectura.",
   }],
+  ["/wazuh", {
+    title: "Wazuh — Instalação, Agentes, Regras e Dashboards",
+    description: "Separador completo de Wazuh: instalação all-in-one, agentes Linux/Windows, FIM, SCA, regras em local_rules.xml, Active Response, dashboards e checklist de laboratório.",
+  }],
+  ["/wazuh/instalacao", {
+    title: "Instalar Wazuh — Stack all-in-one e agentes",
+    description: "Passo-a-passo para instalar o Wazuh manager, indexer e dashboard, registar agentes Linux e Windows e ingerir syslog sem agente.",
+  }],
+  ["/wazuh/dashboards", {
+    title: "Dashboards Wazuh e fluxo de alertas",
+    description: "Dashboards nativos do Wazuh (Threat Hunting, FIM, SCA, Vulnerabilities, MITRE ATT&CK) e o caminho completo de um alerta até à triagem.",
+  }],
+  ["/wazuh/regras", {
+    title: "Regras Wazuh — decoders, níveis e Active Response",
+    description: "Como escrever regras em local_rules.xml, validar com wazuh-logtest, afinar falsos positivos e acionar Active Response.",
+  }],
+  ["/wazuh/checklist", {
+    title: "Checklist de integração do Wazuh no laboratório",
+    description: "Checklist guiada para integrar o Wazuh na VLAN 10 com agentes, incluindo critérios de validação por cada passo.",
+  }],
+  ["/wazuh/estudo", {
+    title: "Estudar Wazuh — Flashcards e Quiz",
+    description: "Flashcards e quiz sobre arquitetura, portas, módulos, regras e Active Response do Wazuh para consolidar o estudo.",
+  }],
   ["/programacao", {
     title: "Programação para Cibersegurança — Python, Bash, PowerShell, Go",
     description: "Recursos de programação focados em segurança: Python, Bash, PowerShell, SQL, Go e Rust com exemplos para SOC, blue e red team.",

@@ -118,6 +118,10 @@ const STUDY_TOPICS: Record<string, { name: string; standards: string }> = {
     name: "PECB NIS2 Directive Lead Implementer",
     standards: "Diretiva NIS2 (UE) 2022/2555 artigos 1-46 (foco Art. 20 governança, Art. 21 dez medidas mínimas a)-j), Art. 22 supply chain, Art. 23 reporte 24h/72h/1 mês, Art. 26 main establishment, Art. 32/33 supervisão ex-ante/ex-post, Art. 34 coimas), metodologia PECB de implementação em 5 fases (Iniciação, Planeamento, Implementação, Operação, Monitorização/PDCA), ISO/IEC 27001:2022 e ISO/IEC 27005 como suporte, ISO 22301 para BCP, ENISA guidance, CNCS e Lei 46/2018 PT, exame PECB NIS2 Lead Implementer (domínios 1-6, perguntas de tipo essay/caso prático, open-book)",
   },
+  wazuh: {
+    name: "Wazuh (XDR/SIEM open-source)",
+    standards: "Wazuh 4.x: arquitetura (manager 1514/1515, indexer 9200, dashboard 443, API 55000), módulos logcollector, syscheck/FIM, rootcheck, SCA com políticas CIS Benchmark, vulnerability-detector com feeds CVE/NVD, decoders e ruleset (local_rules.xml com IDs ≥ 100000), níveis de severidade 0-15, correlação com frequency/timeframe/same_source_ip, wazuh-logtest, Active Response (firewall-drop, timeout), integração SOAR via API REST, dashboards Threat Hunting/FIM/Vulnerabilities/SCA/MITRE ATT&CK/Regulatory Compliance, mapeamento a MITRE ATT&CK, PCI DSS, GDPR, NIST 800-53 e NIS2 Art. 21/23",
+  },
 };
 
 function buildStudyPrompt(topic: string, nonce: string): string {

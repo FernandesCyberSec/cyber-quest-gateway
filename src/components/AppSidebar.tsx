@@ -33,6 +33,7 @@ export function AppSidebar() {
     { title: "OSINT", url: "/osint-center", icon: Search },
     { title: t("Relatórios", "Reports", "Rapports"), url: "/reports", icon: FileText },
     { title: "ITSM Center", url: "/itsm-center", icon: LayoutGrid },
+    { title: "Wazuh", url: "/wazuh", icon: LayoutGrid },
     { title: t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management", "ITSM - Gestion des Services IT"), url: "/itsm", icon: Settings2 },
   ];
 

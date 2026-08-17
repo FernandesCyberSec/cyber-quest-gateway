@@ -76,6 +76,13 @@ const CARDS: Card[] = [
     en: { title: "Zabbix — Monitoring",      metrics: "100+ rules · 50+ examples · official",  desc: "Open-source monitoring platform: agents, triggers, escalation, SLA, maps and proxies." },
   },
   {
+    to: "/itsm-center/wazuh",
+    icon: LineChart,
+    tools: ["Wazuh 4.x", "FIM", "SCA/CIS", "Active Response"],
+    pt: { title: "Wazuh — XDR/SIEM", metrics: "100+ regras · 50+ exemplos · VLAN 10", desc: "Agentes, FIM, SCA, deteção de vulnerabilidades, MITRE ATT&CK e Active Response ligado ao SOAR. Separador completo em /wazuh." },
+    en: { title: "Wazuh — XDR/SIEM",  metrics: "100+ rules · 50+ examples · VLAN 10",  desc: "Agents, FIM, SCA, vulnerability detection, MITRE ATT&CK and Active Response wired to SOAR. Full section at /wazuh." },
+  },
+  {
     to: "/itsm-center/grafana",
     icon: LineChart,
     tools: ["Grafana 10/11", "Prometheus", "Loki", "Tempo"],
