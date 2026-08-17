@@ -22,6 +22,14 @@ const entries: SitemapEntry[] = [
   { path: "/kali-parrot", changefreq: "monthly", priority: "0.7" },
   { path: "/redes", changefreq: "monthly", priority: "0.8" },
   { path: "/windows-server", changefreq: "monthly", priority: "0.8" },
+  { path: "/wazuh", changefreq: "monthly", priority: "0.8" },
+  { path: "/wazuh/instalacao", changefreq: "monthly", priority: "0.7" },
+  { path: "/wazuh/dashboards", changefreq: "monthly", priority: "0.7" },
+  { path: "/wazuh/regras", changefreq: "monthly", priority: "0.7" },
+  { path: "/wazuh/checklist", changefreq: "monthly", priority: "0.6" },
+  { path: "/wazuh/estudo", changefreq: "monthly", priority: "0.6" },
+  { path: "/grc-center/nis2-lead-implementer", changefreq: "monthly", priority: "0.8" },
+  { path: "/portfolio/homelab", changefreq: "monthly", priority: "0.6" },
   { path: "/cursos", changefreq: "monthly", priority: "0.9" },
   { path: "/certificacoes", changefreq: "monthly", priority: "0.9" },
   { path: "/osint", changefreq: "monthly", priority: "0.9" },
@@ -94,12 +102,12 @@ const entries: SitemapEntry[] = [
 ];
 
 function generateSitemap(items: SitemapEntry[]) {
-  const today = new Date().toISOString().slice(0, 10);
+  // No <lastmod>: the project has no authoritative per-page change timestamp,
+  // and a build-time date is not page-specific.
   const urls = items.map((e) =>
     [
       `  <url>`,
       `    <loc>${BASE_URL}${e.path}</loc>`,
-      `    <lastmod>${today}</lastmod>`,
       e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
       e.priority ? `    <priority>${e.priority}</priority>` : null,
       `  </url>`,

@@ -91,11 +91,55 @@ const ROUTE_META: Array<[string, MetaDef]> = [
       "@type": "ItemList",
       "name": "Cursos gratuitos de cibersegurança",
       "url": SITE + "/cursos",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Course",
+            "name": "Fundamentos de Cibersegurança",
+            "description": "Redes, sistemas operativos, criptografia e higiene de segurança para iniciantes.",
+            "url": SITE + "/cursos",
+            "inLanguage": "pt-PT",
+            "provider": { "@type": "Organization", "name": "CyberPro Student", "url": SITE + "/" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Course",
+            "name": "Blue Team e SOC — SIEM, deteção e resposta",
+            "description": "Wazuh, Splunk, Elastic, triagem de alertas, MITRE ATT&CK e resposta a incidentes.",
+            "url": SITE + "/siem",
+            "inLanguage": "pt-PT",
+            "provider": { "@type": "Organization", "name": "CyberPro Student", "url": SITE + "/" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Course",
+            "name": "GRC — ISO 27001, NIS2 e IEC 62443",
+            "description": "Governança, risco e conformidade com auditoria, gestão de risco e NIS2 Lead Implementer.",
+            "url": SITE + "/grc",
+            "inLanguage": "pt-PT",
+            "provider": { "@type": "Organization", "name": "CyberPro Student", "url": SITE + "/" },
+          },
+        },
+      ],
     },
   }],
   ["/certificacoes", {
     title: "Certificações de Cibersegurança — CompTIA, ISC2, ISACA, OffSec",
     description: "Roadmap de certificações: Security+, CySA+, CISSP, CISM, CISA, OSCP, eJPT, CEH. Custos, requisitos e ordem recomendada.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Certificações de cibersegurança",
+      "url": SITE + "/certificacoes",
+    },
   }],
   ["/osint", {
     title: "OSINT — Inteligência de Fontes Abertas",
