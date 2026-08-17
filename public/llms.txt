@@ -21,6 +21,15 @@ CyberPro Student is a free study hub built for entry-level and intermediate cybe
 - [SOC dashboard](/soc): Simulated SOC tooling and KPIs.
 - [Kordelio AI](/kordelio): AI study assistant for cybersecurity questions.
 - [Portfolio](/portfolio): Hands-on security operations demo pages.
+- [Home lab](/portfolio/homelab): Real lab topology: 9 VLANs, hardware inventory, SOAR engine.
+- [Wazuh](/wazuh): Wazuh XDR/SIEM section: install, agents, dashboards, rules, lab checklist.
+- [Wazuh install](/wazuh/instalacao): All-in-one Wazuh stack install plus Linux and Windows agents.
+- [Wazuh dashboards](/wazuh/dashboards): Native dashboards and the end-to-end alert flow.
+- [Wazuh rules](/wazuh/regras): Writing local rules, severity levels, Active Response tuning.
+- [Wazuh checklist](/wazuh/checklist): Guided checklist to integrate Wazuh on VLAN 10 with agents.
+- [Wazuh study](/wazuh/estudo): Flashcards and quiz on Wazuh architecture, FIM, SCA and rules.
+- [Windows Server](/windows-server): Small-network AD DS, DNS, DHCP, IIS and GPO guides with PowerShell.
+- [NIS2 Lead Implementer](/grc-center/nis2-lead-implementer): Study handbook covering all 46 NIS2 articles for the PECB exam.
 
 ## Optional
 
