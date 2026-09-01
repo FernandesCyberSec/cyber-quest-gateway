@@ -1,10 +1,10 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { LanguageProvider } from "@/contexts/LanguageContext";
+import { LanguageProvider, useLang, type Lang } from "@/contexts/LanguageContext";
 import { AppLayout } from "@/components/AppLayout";
 import { ErrorBoundary } from "@/shared/components";
 import { RequireAuth } from "@/shared/components/RequireAuth";
@@ -302,6 +302,309 @@ function RouteLoader() {
   );
 }
 
+/** Route tree, mounted at "/" (PT) and "/en" (EN). Paths are relative. */
+function LocalizedRoutes({ lang }: { lang: Lang }) {
+  const { setLang } = useLang();
+  useEffect(() => {
+    if (lang === "en") setLang("en");
+    // Only the /en prefix forces a language; on "/" the user's toggle wins.
+  }, [lang, setLang]);
+  return (
+                <Routes>
+                  <Route index element={<HomePage />} />
+                  <Route path="legislacao" element={<LegislacaoPage />} />
+                  <Route path="siem" element={<SIEMPage />} />
+                  <Route path="programacao" element={<ProgramacaoPage />} />
+                  <Route path="ferramentas" element={<FerramentasPage />} />
+                  <Route path="kali-parrot" element={<KaliParrotPage />} />
+                 <Route path="redes" element={<RedesPage />} />
+                   <Route path="windows-server" element={<WindowsServerPage />} />
+                   <Route path="carreira" element={<CareerManagerPage />} />
+                   <Route path="cursos" element={<CursosPage />} />
+                   <Route path="certificacoes" element={<CertificacoesPage />} />
+                  <Route path="ferramentas-gratuitas" element={<FerramentasGratuitasPage />} />
+                  <Route path="osint" element={<OSINTPage />} />
+                  <Route path="grc" element={<GRCPage />} />
+                  <Route path="install" element={<InstallPage />} />
+                  <Route path="kordelio" element={<KordelioPage />} />
+                  <Route path="portfolio" element={<PortfolioIndex />} />
+                  <Route path="portfolio/junior-edge" element={<JuniorEdgePage />} />
+                  <Route path="portfolio/smart-cities" element={<SmartCitiesPage />} />
+                  <Route path="portfolio/edr/dashboard" element={<EdrDashboardPage />} />
+                  <Route path="portfolio/edr/workflow" element={<EdrWorkflowPage />} />
+                  <Route path="portfolio/edr/threats" element={<EdrThreatsPage />} />
+                  <Route path="portfolio/network/cli" element={<NetworkCliPage />} />
+                  <Route path="portfolio/network/vlans" element={<VlansSubnetsPage />} />
+                  <Route path="portfolio/homelab" element={<HomeLabPage />} />
+                  <Route path="portfolio/network/portsec" element={<PortHardeningPage />} />
+                  <Route path="portfolio/osint/domains" element={<RedirectNotice to="/osint-center/dns" centerPt="OSINT Center" centerEn="OSINT Center" />} />
+                  <Route path="portfolio/osint/metadata" element={<RedirectNotice to="/osint-center/metadata" centerPt="OSINT Center" centerEn="OSINT Center" />} />
+                  <Route path="portfolio/arsenal/pentest" element={<ArsenalPentestPage />} />
+                  <Route path="portfolio/arsenal/logs" element={<ArsenalLogsPage />} />
+                  <Route path="portfolio/arsenal/cve-lab" element={<CveLabPage />} />
+                  <Route path="portfolio/recon/threat-intel" element={<RedirectNotice to="/osint-center/ioc" centerPt="OSINT Center" centerEn="OSINT Center" />} />
+                  <Route path="portfolio/grc/iso27001" element={<RedirectNotice to="/grc-center/iso27001" centerPt="GRC Center" centerEn="GRC Center" />} />
+                  <Route path="portfolio/grc/nist" element={<RedirectNotice to="/grc-center/nist" centerPt="GRC Center" centerEn="GRC Center" />} />
+                  <Route path="portfolio/grc/risk-register" element={<RedirectNotice to="/grc-center/risk-register" centerPt="GRC Center" centerEn="GRC Center" />} />
+                  <Route path="portfolio/siem/dashboard" element={<SiemDashboardPage />} />
+                  <Route path="portfolio/vulnmgmt" element={<VulnMgmtPage />} />
+                  <Route path="portfolio/ir/timeline" element={<IncidentTimelinePage />} />
+                  <Route path="portfolio/anomaly" element={<AnomalyDetectionPage />} />
+                  {/* Blue Team */}
+                  <Route path="portfolio/blueteam/threat-hunting" element={<ThreatHuntingPage />} />
+                  <Route path="portfolio/blueteam/detection-engineering" element={<DetectionEngineeringPage />} />
+                  <Route path="portfolio/blueteam/forensics" element={<ForensicsPage />} />
+                  <Route path="portfolio/blueteam/purple-teaming" element={<PurpleTeamingPage />} />
+                  {/* OffSec extras */}
+                  <Route path="portfolio/offsec/web-pentest" element={<WebPentestPage />} />
+                  <Route path="portfolio/offsec/ad-attacks" element={<AdAttacksPage />} />
+                  <Route path="portfolio/offsec/wireless" element={<WirelessPage />} />
+                  <Route path="portfolio/offsec/mobile-api" element={<MobileApiPage />} />
+                  <Route path="grc-center" element={<GrcCenterIndex />} />
+                  <Route path="grc-center/iso27001" element={<Iso27001CenterPage />} />
+                  <Route path="grc-center/nist" element={<NistCenterPage />} />
+                  <Route path="grc-center/risk-register" element={<RiskRegisterCenterPage />} />
+                  <Route path="grc-center/risk-matrix" element={<RiskMatrixPage />} />
+                  <Route path="grc-center/treatment" element={<RiskTreatmentPage />} />
+                  <Route path="grc-center/gdpr" element={<GdprCenterPage />} />
+                  <Route path="grc-center/nis2" element={<Nis2CenterPage />} />
+                  <Route path="grc-center/nis2-lead-implementer" element={<Nis2LeadImplementerPage />} />
+                  <Route path="grc-center/cybercrime" element={<CybercrimeLawPage />} />
+                  <Route path="grc-center/bia" element={<BiaCenterPage />} />
+                  <Route path="grc-center/drp" element={<DrpCenterPage />} />
+                  <Route path="grc-center/iso22301" element={<Iso22301Page />} />
+                  <Route path="grc-center/cis" element={<CheckerCenterPage />} />
+                  <Route path="grc-center/awareness" element={<AwarenessCenterPage />} />
+                  <Route path="grc-center/checker" element={<CheckerCenterPage />} />
+                  <Route path="grc-center/executive" element={<ExecutiveDashboardPage />} />
+                  <Route path="grc-center/audit" element={<AuditTrailPage />} />
+                  <Route path="grc-center/report" element={<GenerateReportPage />} />
+                  <Route path="grc-center/comparator" element={<FrameworkComparatorPage />} />
+                  <Route path="grc-center/master-auditor" element={<MasterAuditorToolsPage />} />
+                  <Route path="grc-center/iso27001-audit-kit" element={<Iso27001AuditKitPage />} />
+                  <Route path="grc-center/iec62443" element={<Iec62443CenterPage />} />
+                  <Route path="grc-center/iec62443-audit-kit" element={<Iec62443AuditKitPage />} />
+                  <Route path="grc-center/threat-modeling" element={<ThreatModelingStridePage />} />
+                  <Route path="grc-center/phishing" element={<PhishingSimulatorPage />} />
+                  <Route path="grc-center/tprm" element={<TprmCenterPage />} />
+                  <Route path="osint-center" element={<OsintCenterIndex />} />
+                  <Route path="osint-center/dns" element={<DnsWhoisPage />} />
+                  <Route path="osint-center/subdomains" element={<SubdomainsPage />} />
+                  <Route path="osint-center/shodan" element={<ShodanPage />} />
+                  <Route path="osint-center/ssl" element={<SslCertsPage />} />
+                  <Route path="osint-center/asn" element={<AsnBgpPage />} />
+                  <Route path="osint-center/social" element={<SocialNetworksPage />} />
+                  <Route path="osint-center/email" element={<EmailHarvestingPage />} />
+                  <Route path="osint-center/breach" element={<BreachDataPage />} />
+                  <Route path="osint-center/dorks" element={<DorksPage />} />
+                  <Route path="osint-center/metadata" element={<MetadataPage />} />
+                  <Route path="osint-center/ioc" element={<IocPage />} />
+                  <Route path="osint-center/misp" element={<MispFeedsPage />} />
+                  <Route path="osint-center/mitre" element={<MitreAttackPage />} />
+                  <Route path="osint-center/report" element={<OsintReportPage />} />
+                  <Route path="osint-center/exposure" element={<ExposureMapPage />} />
+                  <Route path="osint-center/exec" element={<ExecutiveSummaryPage />} />
+                  <Route path="auth" element={<AuthPage />} />
+
+                  {/* SOC Dashboard — fully static, public */}
+                  <Route path="soc" element={<SOCDashboardPage />} />
+
+                  {/* Reports — public, in-memory only (drafts wiped on reload) */}
+                  <Route path="reports" element={<ReportsHubPage />} />
+                  <Route path="reports/stats" element={<ReportsStatsPage />} />
+                  <Route path="reports/rgpd-dpia/:draftId?" element={<RgpdDpiaReportPage />} />
+                  <Route path="reports/iso27001-soa/:draftId?" element={<Iso27001SoaReportPage />} />
+                  <Route path="reports/nis2-incident/:draftId?" element={<Nis2IncidentReportPage />} />
+                  <Route path="reports/bia/:draftId?" element={<BiaReportPage />} />
+                  <Route path="reports/incident-response/:draftId?" element={<IncidentResponseReportPage />} />
+                  <Route path="reports/vulnerability-assessment/:draftId?" element={<VulnAssessmentReportPage />} />
+                  <Route path="reports/threat-hunt/:draftId?" element={<ThreatHuntReportPage />} />
+                  <Route path="reports/pentest-engagement/:draftId?" element={<PentestEngagementReportPage />} />
+                  <Route path="reports/iso27001-internal-audit/:draftId?" element={<Iso27001InternalAuditReportPage />} />
+                  <Route path="reports/iso27001-risk-assessment/:draftId?" element={<Iso27001RiskAssessmentReportPage />} />
+                  <Route path="reports/nis2-risk-management/:draftId?" element={<Nis2RiskManagementReportPage />} />
+                  <Route path="reports/nist-csf-assessment/:draftId?" element={<NistCsfAssessmentReportPage />} />
+                  <Route path="reports/internal-audit/:draftId?" element={<InternalAuditReportPage />} />
+                  <Route path="reports/cis-controls-assessment/:draftId?" element={<CisControlsReportPage />} />
+                  <Route path="reports/ot-risk-assessment/:draftId?" element={<OtRiskAssessmentReportPage />} />
+                  <Route path="reports/cis-benchmark-audit/:draftId?" element={<CisBenchmarkAuditReportPage />} />
+                  <Route path="reports/nis2-supply-chain/:draftId?" element={<Nis2SupplyChainReportPage />} />
+                  <Route path="reports/nis2-business-continuity/:draftId?" element={<Nis2BusinessContinuityReportPage />} />
+                  <Route path="reports/nist-800-53-assessment/:draftId?" element={<Nist80053ReportPage />} />
+                  <Route path="reports/nist-800-61-ir-plan/:draftId?" element={<Nist80061IrPlanReportPage />} />
+                  <Route path="reports/nist-privacy-framework/:draftId?" element={<NistPrivacyFrameworkReportPage />} />
+                  <Route path="reports/siem-engineering/:draftId?" element={<SiemEngineeringReportPage />} />
+                  <Route path="reports/soc-shift-handover/:draftId?" element={<SocShiftHandoverReportPage />} />
+                  <Route path="reports/iam-access-review/:draftId?" element={<IamAccessReviewReportPage />} />
+                  <Route path="reports/dfir-forensics/:draftId?" element={<DfirForensicsReportPage />} />
+                  <Route path="reports/purple-team-exercise/:draftId?" element={<PurpleTeamReportPage />} />
+                  <Route path="reports/detection-engineering/:draftId?" element={<DetectionEngineeringReportPage />} />
+                  <Route path="reports/web-app-pentest/:draftId?" element={<WebAppPentestReportPage />} />
+                  <Route path="reports/ad-pentest/:draftId?" element={<AdPentestReportPage />} />
+                  <Route path="reports/red-team-engagement/:draftId?" element={<RedTeamReportPage />} />
+
+                  {/* New report routes */}
+                  <Route path="reports/rgpd-dpia-lite/:draftId?" element={<RgpdDpiaLiteReportPage />} />
+                  <Route path="reports/iso27001-management-review/:draftId?" element={<Iso27001ManagementReviewReportPage />} />
+                  <Route path="reports/external-audit-followup/:draftId?" element={<ExternalAuditFollowupReportPage />} />
+                  <Route path="reports/cobit-governance-assessment/:draftId?" element={<CobitGovernanceReportPage />} />
+                  <Route path="reports/bcp-test-report/:draftId?" element={<BcpTestReportPage />} />
+                  <Route path="reports/patch-management/:draftId?" element={<PatchManagementReportPage />} />
+                  <Route path="reports/asset-inventory/:draftId?" element={<AssetInventoryReportPage />} />
+
+                  {/* Smart Cities */}
+                  <Route path="reports/smartcity-iot-inventory/:draftId?" element={<SmartCityIotInventoryReportPage />} />
+                  <Route path="reports/smartcity-mqtt-audit/:draftId?" element={<SmartCityMqttAuditReportPage />} />
+                  <Route path="reports/smartcity-lorawan-keys/:draftId?" element={<SmartCityLorawanKeysReportPage />} />
+                  <Route path="reports/smartcity-cctv-dpia/:draftId?" element={<SmartCityCctvDpiaReportPage />} />
+                  <Route path="reports/smartcity-traffic-ot-pentest/:draftId?" element={<SmartCityTrafficOtPentestReportPage />} />
+                  <Route path="reports/smartcity-ev-charging-audit/:draftId?" element={<SmartCityEvChargingAuditReportPage />} />
+                  <Route path="reports/smartcity-water-scada-segmentation/:draftId?" element={<SmartCityWaterScadaSegmentationReportPage />} />
+                  <Route path="reports/smartcity-air-quality-data-integrity/:draftId?" element={<SmartCityAirQualityDataIntegrityReportPage />} />
+                  <Route path="reports/soar-playbook/:draftId?" element={<SoarPlaybookReportPage />} />
+                  <Route path="reports/memory-forensics/:draftId?" element={<MemoryForensicsReportPage />} />
+                  <Route path="reports/purple-team-atomic/:draftId?" element={<PurpleTeamAtomicReportPage />} />
+                  <Route path="reports/detection-coverage/:draftId?" element={<DetectionCoverageReportPage />} />
+                  <Route path="reports/cloud-pentest/:draftId?" element={<CloudPentestReportPage />} />
+                  <Route path="reports/red-team-phishing/:draftId?" element={<RedTeamPhishingReportPage />} />
+
+                  <Route path="reports/audit-plan-annual/:draftId?" element={<AuditAnnualPlanReportPage />} />
+                  <Route path="reports/audit-it-general-controls/:draftId?" element={<AuditItgcReportPage />} />
+                  <Route path="reports/audit-supplier-thirdparty/:draftId?" element={<AuditSupplierReportPage />} />
+                  <Route path="reports/audit-workpapers/:draftId?" element={<AuditWorkpapersReportPage />} />
+                  <Route path="reports/bcm-crisis-communication/:draftId?" element={<BcmCrisisCommsReportPage />} />
+                  <Route path="reports/bcm-drp-strategy/:draftId?" element={<BcmDrpStrategyReportPage />} />
+                  <Route path="reports/bcm-supply-chain-continuity/:draftId?" element={<BcmSupplyChainReportPage />} />
+                  <Route path="reports/bcm-tabletop-exercise/:draftId?" element={<BcmTabletopReportPage />} />
+                  <Route path="reports/dora-assessment/:draftId?" element={<DoraAssessmentReportPage />} />
+                  <Route path="reports/forensics-cloud/:draftId?" element={<ForensicsCloudReportPage />} />
+                  <Route path="reports/forensics-disk-image/:draftId?" element={<ForensicsDiskReportPage />} />
+                  <Route path="reports/forensics-mobile/:draftId?" element={<ForensicsMobileReportPage />} />
+                  <Route path="reports/forensics-network-pcap/:draftId?" element={<ForensicsNetworkReportPage />} />
+                  <Route path="reports/hunt-anomaly-baseline/:draftId?" element={<HuntAnomalyReportPage />} />
+                  <Route path="reports/hunt-cti-pivot/:draftId?" element={<HuntCtiReportPage />} />
+                  <Route path="reports/hunt-hypothesis-driven/:draftId?" element={<HuntHypothesisReportPage />} />
+                  <Route path="reports/hunt-ttp-based/:draftId?" element={<HuntTtpReportPage />} />
+                  <Route path="reports/iam-jml-audit/:draftId?" element={<IamJmlReportPage />} />
+                  <Route path="reports/iam-mfa-coverage/:draftId?" element={<IamMfaReportPage />} />
+                  <Route path="reports/iam-privileged-access-review/:draftId?" element={<IamPamReportPage />} />
+                  <Route path="reports/iam-segregation-of-duties/:draftId?" element={<IamSodReportPage />} />
+                  <Route path="reports/ir-business-email-compromise/:draftId?" element={<IrBecReportPage />} />
+                  <Route path="reports/ir-data-breach/:draftId?" element={<IrDataBreachReportPage />} />
+                  <Route path="reports/ir-insider-threat/:draftId?" element={<IrInsiderReportPage />} />
+                  <Route path="reports/ir-post-incident-review/:draftId?" element={<IrPostIncidentReviewReportPage />} />
+                  <Route path="reports/ir-ransomware-playbook/:draftId?" element={<IrRansomwareReportPage />} />
+                  <Route path="reports/iso27001-competence-awareness/:draftId?" element={<Iso27001CompetenceReportPage />} />
+                  <Route path="reports/iso27001-context-leadership/:draftId?" element={<Iso27001ContextLeadershipReportPage />} />
+                  <Route path="reports/iso27001-continual-improvement/:draftId?" element={<Iso27001ContinualImprovementReportPage />} />
+                  <Route path="reports/iso27001-nonconformity-capa/:draftId?" element={<Iso27001NonconformityReportPage />} />
+                  <Route path="reports/iso27017-cloud/:draftId?" element={<Iso27017CloudReportPage />} />
+                  <Route path="reports/mitre-attack-coverage/:draftId?" element={<MitreAttackCoverageReportPage />} />
+                  <Route path="reports/nis2-24h-early-warning/:draftId?" element={<Nis2EarlyWarningReportPage />} />
+                  <Route path="reports/nis2-governance-accountability/:draftId?" element={<Nis2GovernanceReportPage />} />
+                  <Route path="reports/nis2-register-essential-entities/:draftId?" element={<Nis2RegistrationReportPage />} />
+                  <Route path="reports/nis2-compliance-self-assessment/:draftId?" element={<Nis2SelfAssessmentReportPage />} />
+                  <Route path="reports/nist-800-171-assessment/:draftId?" element={<Nist800171ReportPage />} />
+                  <Route path="reports/nist-csf-profile-target/:draftId?" element={<NistCsfProfileReportPage />} />
+                  <Route path="reports/nist-ssdf-assessment/:draftId?" element={<NistSsdfReportPage />} />
+                  <Route path="reports/nist-zero-trust/:draftId?" element={<NistZeroTrustReportPage />} />
+                  <Route path="reports/pci-dss-v4/:draftId?" element={<PciDssV4ReportPage />} />
+                  <Route path="reports/pentest-api-owasp/:draftId?" element={<PentestApiReportPage />} />
+                  <Route path="reports/pentest-internal-network/:draftId?" element={<PentestInternalReportPage />} />
+                  <Route path="reports/pentest-iot-ot/:draftId?" element={<PentestIotOtReportPage />} />
+                  <Route path="reports/pentest-mobile-owasp-mas/:draftId?" element={<PentestMobileReportPage />} />
+                  <Route path="reports/purple-assumed-breach/:draftId?" element={<PurpleAssumedBreachReportPage />} />
+                  <Route path="reports/purple-detection-validation-continuous/:draftId?" element={<PurpleContinuousReportPage />} />
+                  <Route path="reports/purple-metrics-program/:draftId?" element={<PurpleMetricsReportPage />} />
+                  <Route path="reports/purple-post-engagement-remediation/:draftId?" element={<PurpleRemediationReportPage />} />
+                  <Route path="reports/red-full-chain-executive/:draftId?" element={<RedExecutiveReportPage />} />
+                  <Route path="reports/red-data-exfiltration/:draftId?" element={<RedExfilReportPage />} />
+                  <Route path="reports/red-initial-access-campaign/:draftId?" element={<RedInitialAccessReportPage />} />
+                  <Route path="reports/red-lateral-movement/:draftId?" element={<RedLateralReportPage />} />
+                  <Route path="reports/red-persistence-evasion/:draftId?" element={<RedPersistenceReportPage />} />
+                  <Route path="reports/red-physical-social/:draftId?" element={<RedPhysicalReportPage />} />
+                  <Route path="reports/siem-log-source-onboarding/:draftId?" element={<SiemOnboardingReportPage />} />
+                  <Route path="reports/soc-monthly-report/:draftId?" element={<SocMonthlyReportPage />} />
+                  <Route path="reports/soc-alert-triage-quality/:draftId?" element={<SocTriageQualityReportPage />} />
+                  <Route path="reports/soc-use-case-catalogue/:draftId?" element={<SocUseCaseCatalogueReportPage />} />
+                  <Route path="reports/vm-container-image/:draftId?" element={<VmContainerReportPage />} />
+                  <Route path="reports/vm-scan-report-external/:draftId?" element={<VmExternalScanReportPage />} />
+                  <Route path="reports/vm-program-kpis/:draftId?" element={<VmProgramReportPage />} />
+                  <Route path="reports/vm-pen-test-retest/:draftId?" element={<VmRetestReportPage />} />
+                  <Route path="itsm" element={<ITSMPage />} />
+                  <Route path="itsm-center" element={<ItsmCenterIndex />} />
+                  <Route path="itsm-center/quizzes" element={<ItsmStudyPage />} />
+                  <Route path="itsm-center/flashcards" element={<ItsmStudyPage />} />
+                  <Route path="itsm-center/sla-tools" element={<ItsmSlaToolsPage />} />
+                  <Route path="itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
+                  <Route path="itsm-center/sla/ir" element={<IrSlaCenterPage />} />
+                  <Route path="itsm-center/sla/nis2" element={<Nis2SlaCenterPage />} />
+                  <Route path="itsm-center/sla/vuln" element={<VulnSlaCenterPage />} />
+                  <Route path="itsm-center/sla/soc" element={<SocSlaCenterPage />} />
+                  <Route path="itsm-center/sla/phish" element={<PhishSlaCenterPage />} />
+                  <Route path="itsm-center/sla/patch" element={<PatchSlaCenterPage />} />
+                  <Route path="itsm-center/sla/study" element={<SlaStudyPage />} />
+                  <Route path="itsm-center/zabbix" element={<ZabbixCenterPage />} />
+                  <Route path="itsm-center/grafana" element={<GrafanaCenterPage />} />
+                  <Route path="siem-center/splunk" element={<SplunkCenterPage />} />
+                  <Route path="siem-center/wazuh" element={<WazuhCenterPage />} />
+                  <Route path="siem-center/qradar" element={<QradarCenterPage />} />
+                  <Route path="siem-center/elastic-siem" element={<ElasticSiemCenterPage />} />
+                  <Route path="siem-center/elastic-security" element={<ElasticSecurityCenterPage />} />
+                  <Route path="siem-center/ossec" element={<OssecCenterPage />} />
+                  <Route path="siem-center/openxdr" element={<OpenxdrCenterPage />} />
+                  <Route path="itsm-center/wazuh" element={<WazuhCenterPage />} />
+                  <Route path="wazuh" element={<WazuhIndexPage />} />
+                  <Route path="wazuh/instalacao" element={<WazuhInstallPage />} />
+                  <Route path="wazuh/dashboards" element={<WazuhDashboardsPage />} />
+                  <Route path="wazuh/regras" element={<WazuhRulesPage />} />
+                  <Route path="wazuh/checklist" element={<WazuhChecklistPage />} />
+                  <Route path="wazuh/estudo" element={<WazuhStudyPage />} />
+                  <Route path="itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
+                  <Route path="itsm-center/:framework" element={<ItsmFrameworkPage />} />
+                  <Route path="reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
+                  <Route path="reports/itsm-problem/:draftId?" element={<ItsmProblemReportPage />} />
+                  <Route path="reports/itsm-change/:draftId?" element={<ItsmChangeRfcReportPage />} />
+                  <Route path="reports/itsm-sla/:draftId?" element={<ItsmSlaReportPage />} />
+                  <Route path="reports/itsm-service-catalogue/:draftId?" element={<ItsmServiceCatalogueReportPage />} />
+                  <Route path="reports/itsm-cmdb-audit/:draftId?" element={<ItsmCmdbAuditReportPage />} />
+                  <Route path="reports/soc-sla/:draftId?" element={<SocSlaReportPage />} />
+                  <Route path="reports/iec62443-risk-assessment/:draftId?" element={<Iec62443RiskAssessmentReportPage />} />
+                  <Route path="reports/iec62443-system-security/:draftId?" element={<Iec62443SystemSecurityReportPage />} />
+                  <Route path="reports/iec62443-component-requirements/:draftId?" element={<Iec62443ComponentRequirementsReportPage />} />
+                  <Route path="reports/iec62443-csms/:draftId?" element={<Iec62443CsmsReportPage />} />
+                  <Route path="reports/iec62443-patch-mgmt/:draftId?" element={<Iec62443PatchMgmtReportPage />} />
+                  <Route path="reports/iec62443-service-providers/:draftId?" element={<Iec62443ServiceProvidersReportPage />} />
+                  <Route path="reports/iec62443-sdl/:draftId?" element={<Iec62443SdlReportPage />} />
+                  <Route path="reports/iec62443-ot-ir/:draftId?" element={<Iec62443OtIncidentResponseReportPage />} />
+                  <Route path="reports/iec62443-ot-monitoring/:draftId?" element={<Iec62443OtMonitoringReportPage />} />
+                  <Route path="reports/iec62443-segmentation/:draftId?" element={<Iec62443NetworkSegmentationReportPage />} />
+                  <Route path="reports/iec62443-ot-assets/:draftId?" element={<Iec62443OtAssetInventoryReportPage />} />
+                  <Route path="reports/iec62443-procurement/:draftId?" element={<Iec62443ProcurementReportPage />} />
+                  <Route path="reports/iec62443-remote-access/:draftId?" element={<Iec62443RemoteAccessReportPage />} />
+
+                  <Route
+                    path="admin/security-scans"
+                    element={
+                      <RequireAuth requireAdmin>
+                        <AdminSecurityScansPage />
+                      </RequireAuth>
+                    }
+                  />
+                  <Route
+                    path="admin/security-alerts"
+                    element={
+                      <RequireAuth requireAdmin>
+                        <AdminSecurityAlertsPage />
+                      </RequireAuth>
+                    }
+                  />
+
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+  );
+}
+
 const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
@@ -313,296 +616,8 @@ const App = () => (
             <AppLayout>
               <Suspense fallback={<RouteLoader />}>
                 <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/legislacao" element={<LegislacaoPage />} />
-                  <Route path="/siem" element={<SIEMPage />} />
-                  <Route path="/programacao" element={<ProgramacaoPage />} />
-                  <Route path="/ferramentas" element={<FerramentasPage />} />
-                  <Route path="/kali-parrot" element={<KaliParrotPage />} />
-                 <Route path="/redes" element={<RedesPage />} />
-                   <Route path="/windows-server" element={<WindowsServerPage />} />
-                   <Route path="/carreira" element={<CareerManagerPage />} />
-                   <Route path="/cursos" element={<CursosPage />} />
-                   <Route path="/certificacoes" element={<CertificacoesPage />} />
-                  <Route path="/ferramentas-gratuitas" element={<FerramentasGratuitasPage />} />
-                  <Route path="/osint" element={<OSINTPage />} />
-                  <Route path="/grc" element={<GRCPage />} />
-                  <Route path="/install" element={<InstallPage />} />
-                  <Route path="/kordelio" element={<KordelioPage />} />
-                  <Route path="/portfolio" element={<PortfolioIndex />} />
-                  <Route path="/portfolio/junior-edge" element={<JuniorEdgePage />} />
-                  <Route path="/portfolio/smart-cities" element={<SmartCitiesPage />} />
-                  <Route path="/portfolio/edr/dashboard" element={<EdrDashboardPage />} />
-                  <Route path="/portfolio/edr/workflow" element={<EdrWorkflowPage />} />
-                  <Route path="/portfolio/edr/threats" element={<EdrThreatsPage />} />
-                  <Route path="/portfolio/network/cli" element={<NetworkCliPage />} />
-                  <Route path="/portfolio/network/vlans" element={<VlansSubnetsPage />} />
-                  <Route path="/portfolio/homelab" element={<HomeLabPage />} />
-                  <Route path="/portfolio/network/portsec" element={<PortHardeningPage />} />
-                  <Route path="/portfolio/osint/domains" element={<RedirectNotice to="/osint-center/dns" centerPt="OSINT Center" centerEn="OSINT Center" />} />
-                  <Route path="/portfolio/osint/metadata" element={<RedirectNotice to="/osint-center/metadata" centerPt="OSINT Center" centerEn="OSINT Center" />} />
-                  <Route path="/portfolio/arsenal/pentest" element={<ArsenalPentestPage />} />
-                  <Route path="/portfolio/arsenal/logs" element={<ArsenalLogsPage />} />
-                  <Route path="/portfolio/arsenal/cve-lab" element={<CveLabPage />} />
-                  <Route path="/portfolio/recon/threat-intel" element={<RedirectNotice to="/osint-center/ioc" centerPt="OSINT Center" centerEn="OSINT Center" />} />
-                  <Route path="/portfolio/grc/iso27001" element={<RedirectNotice to="/grc-center/iso27001" centerPt="GRC Center" centerEn="GRC Center" />} />
-                  <Route path="/portfolio/grc/nist" element={<RedirectNotice to="/grc-center/nist" centerPt="GRC Center" centerEn="GRC Center" />} />
-                  <Route path="/portfolio/grc/risk-register" element={<RedirectNotice to="/grc-center/risk-register" centerPt="GRC Center" centerEn="GRC Center" />} />
-                  <Route path="/portfolio/siem/dashboard" element={<SiemDashboardPage />} />
-                  <Route path="/portfolio/vulnmgmt" element={<VulnMgmtPage />} />
-                  <Route path="/portfolio/ir/timeline" element={<IncidentTimelinePage />} />
-                  <Route path="/portfolio/anomaly" element={<AnomalyDetectionPage />} />
-                  {/* Blue Team */}
-                  <Route path="/portfolio/blueteam/threat-hunting" element={<ThreatHuntingPage />} />
-                  <Route path="/portfolio/blueteam/detection-engineering" element={<DetectionEngineeringPage />} />
-                  <Route path="/portfolio/blueteam/forensics" element={<ForensicsPage />} />
-                  <Route path="/portfolio/blueteam/purple-teaming" element={<PurpleTeamingPage />} />
-                  {/* OffSec extras */}
-                  <Route path="/portfolio/offsec/web-pentest" element={<WebPentestPage />} />
-                  <Route path="/portfolio/offsec/ad-attacks" element={<AdAttacksPage />} />
-                  <Route path="/portfolio/offsec/wireless" element={<WirelessPage />} />
-                  <Route path="/portfolio/offsec/mobile-api" element={<MobileApiPage />} />
-                  <Route path="/grc-center" element={<GrcCenterIndex />} />
-                  <Route path="/grc-center/iso27001" element={<Iso27001CenterPage />} />
-                  <Route path="/grc-center/nist" element={<NistCenterPage />} />
-                  <Route path="/grc-center/risk-register" element={<RiskRegisterCenterPage />} />
-                  <Route path="/grc-center/risk-matrix" element={<RiskMatrixPage />} />
-                  <Route path="/grc-center/treatment" element={<RiskTreatmentPage />} />
-                  <Route path="/grc-center/gdpr" element={<GdprCenterPage />} />
-                  <Route path="/grc-center/nis2" element={<Nis2CenterPage />} />
-                  <Route path="/grc-center/nis2-lead-implementer" element={<Nis2LeadImplementerPage />} />
-                  <Route path="/grc-center/cybercrime" element={<CybercrimeLawPage />} />
-                  <Route path="/grc-center/bia" element={<BiaCenterPage />} />
-                  <Route path="/grc-center/drp" element={<DrpCenterPage />} />
-                  <Route path="/grc-center/iso22301" element={<Iso22301Page />} />
-                  <Route path="/grc-center/cis" element={<CheckerCenterPage />} />
-                  <Route path="/grc-center/awareness" element={<AwarenessCenterPage />} />
-                  <Route path="/grc-center/checker" element={<CheckerCenterPage />} />
-                  <Route path="/grc-center/executive" element={<ExecutiveDashboardPage />} />
-                  <Route path="/grc-center/audit" element={<AuditTrailPage />} />
-                  <Route path="/grc-center/report" element={<GenerateReportPage />} />
-                  <Route path="/grc-center/comparator" element={<FrameworkComparatorPage />} />
-                  <Route path="/grc-center/master-auditor" element={<MasterAuditorToolsPage />} />
-                  <Route path="/grc-center/iso27001-audit-kit" element={<Iso27001AuditKitPage />} />
-                  <Route path="/grc-center/iec62443" element={<Iec62443CenterPage />} />
-                  <Route path="/grc-center/iec62443-audit-kit" element={<Iec62443AuditKitPage />} />
-                  <Route path="/grc-center/threat-modeling" element={<ThreatModelingStridePage />} />
-                  <Route path="/grc-center/phishing" element={<PhishingSimulatorPage />} />
-                  <Route path="/grc-center/tprm" element={<TprmCenterPage />} />
-                  <Route path="/osint-center" element={<OsintCenterIndex />} />
-                  <Route path="/osint-center/dns" element={<DnsWhoisPage />} />
-                  <Route path="/osint-center/subdomains" element={<SubdomainsPage />} />
-                  <Route path="/osint-center/shodan" element={<ShodanPage />} />
-                  <Route path="/osint-center/ssl" element={<SslCertsPage />} />
-                  <Route path="/osint-center/asn" element={<AsnBgpPage />} />
-                  <Route path="/osint-center/social" element={<SocialNetworksPage />} />
-                  <Route path="/osint-center/email" element={<EmailHarvestingPage />} />
-                  <Route path="/osint-center/breach" element={<BreachDataPage />} />
-                  <Route path="/osint-center/dorks" element={<DorksPage />} />
-                  <Route path="/osint-center/metadata" element={<MetadataPage />} />
-                  <Route path="/osint-center/ioc" element={<IocPage />} />
-                  <Route path="/osint-center/misp" element={<MispFeedsPage />} />
-                  <Route path="/osint-center/mitre" element={<MitreAttackPage />} />
-                  <Route path="/osint-center/report" element={<OsintReportPage />} />
-                  <Route path="/osint-center/exposure" element={<ExposureMapPage />} />
-                  <Route path="/osint-center/exec" element={<ExecutiveSummaryPage />} />
-                  <Route path="/auth" element={<AuthPage />} />
-
-                  {/* SOC Dashboard — fully static, public */}
-                  <Route path="/soc" element={<SOCDashboardPage />} />
-
-                  {/* Reports — public, in-memory only (drafts wiped on reload) */}
-                  <Route path="/reports" element={<ReportsHubPage />} />
-                  <Route path="/reports/stats" element={<ReportsStatsPage />} />
-                  <Route path="/reports/rgpd-dpia/:draftId?" element={<RgpdDpiaReportPage />} />
-                  <Route path="/reports/iso27001-soa/:draftId?" element={<Iso27001SoaReportPage />} />
-                  <Route path="/reports/nis2-incident/:draftId?" element={<Nis2IncidentReportPage />} />
-                  <Route path="/reports/bia/:draftId?" element={<BiaReportPage />} />
-                  <Route path="/reports/incident-response/:draftId?" element={<IncidentResponseReportPage />} />
-                  <Route path="/reports/vulnerability-assessment/:draftId?" element={<VulnAssessmentReportPage />} />
-                  <Route path="/reports/threat-hunt/:draftId?" element={<ThreatHuntReportPage />} />
-                  <Route path="/reports/pentest-engagement/:draftId?" element={<PentestEngagementReportPage />} />
-                  <Route path="/reports/iso27001-internal-audit/:draftId?" element={<Iso27001InternalAuditReportPage />} />
-                  <Route path="/reports/iso27001-risk-assessment/:draftId?" element={<Iso27001RiskAssessmentReportPage />} />
-                  <Route path="/reports/nis2-risk-management/:draftId?" element={<Nis2RiskManagementReportPage />} />
-                  <Route path="/reports/nist-csf-assessment/:draftId?" element={<NistCsfAssessmentReportPage />} />
-                  <Route path="/reports/internal-audit/:draftId?" element={<InternalAuditReportPage />} />
-                  <Route path="/reports/cis-controls-assessment/:draftId?" element={<CisControlsReportPage />} />
-                  <Route path="/reports/ot-risk-assessment/:draftId?" element={<OtRiskAssessmentReportPage />} />
-                  <Route path="/reports/cis-benchmark-audit/:draftId?" element={<CisBenchmarkAuditReportPage />} />
-                  <Route path="/reports/nis2-supply-chain/:draftId?" element={<Nis2SupplyChainReportPage />} />
-                  <Route path="/reports/nis2-business-continuity/:draftId?" element={<Nis2BusinessContinuityReportPage />} />
-                  <Route path="/reports/nist-800-53-assessment/:draftId?" element={<Nist80053ReportPage />} />
-                  <Route path="/reports/nist-800-61-ir-plan/:draftId?" element={<Nist80061IrPlanReportPage />} />
-                  <Route path="/reports/nist-privacy-framework/:draftId?" element={<NistPrivacyFrameworkReportPage />} />
-                  <Route path="/reports/siem-engineering/:draftId?" element={<SiemEngineeringReportPage />} />
-                  <Route path="/reports/soc-shift-handover/:draftId?" element={<SocShiftHandoverReportPage />} />
-                  <Route path="/reports/iam-access-review/:draftId?" element={<IamAccessReviewReportPage />} />
-                  <Route path="/reports/dfir-forensics/:draftId?" element={<DfirForensicsReportPage />} />
-                  <Route path="/reports/purple-team-exercise/:draftId?" element={<PurpleTeamReportPage />} />
-                  <Route path="/reports/detection-engineering/:draftId?" element={<DetectionEngineeringReportPage />} />
-                  <Route path="/reports/web-app-pentest/:draftId?" element={<WebAppPentestReportPage />} />
-                  <Route path="/reports/ad-pentest/:draftId?" element={<AdPentestReportPage />} />
-                  <Route path="/reports/red-team-engagement/:draftId?" element={<RedTeamReportPage />} />
-
-                  {/* New report routes */}
-                  <Route path="/reports/rgpd-dpia-lite/:draftId?" element={<RgpdDpiaLiteReportPage />} />
-                  <Route path="/reports/iso27001-management-review/:draftId?" element={<Iso27001ManagementReviewReportPage />} />
-                  <Route path="/reports/external-audit-followup/:draftId?" element={<ExternalAuditFollowupReportPage />} />
-                  <Route path="/reports/cobit-governance-assessment/:draftId?" element={<CobitGovernanceReportPage />} />
-                  <Route path="/reports/bcp-test-report/:draftId?" element={<BcpTestReportPage />} />
-                  <Route path="/reports/patch-management/:draftId?" element={<PatchManagementReportPage />} />
-                  <Route path="/reports/asset-inventory/:draftId?" element={<AssetInventoryReportPage />} />
-
-                  {/* Smart Cities */}
-                  <Route path="/reports/smartcity-iot-inventory/:draftId?" element={<SmartCityIotInventoryReportPage />} />
-                  <Route path="/reports/smartcity-mqtt-audit/:draftId?" element={<SmartCityMqttAuditReportPage />} />
-                  <Route path="/reports/smartcity-lorawan-keys/:draftId?" element={<SmartCityLorawanKeysReportPage />} />
-                  <Route path="/reports/smartcity-cctv-dpia/:draftId?" element={<SmartCityCctvDpiaReportPage />} />
-                  <Route path="/reports/smartcity-traffic-ot-pentest/:draftId?" element={<SmartCityTrafficOtPentestReportPage />} />
-                  <Route path="/reports/smartcity-ev-charging-audit/:draftId?" element={<SmartCityEvChargingAuditReportPage />} />
-                  <Route path="/reports/smartcity-water-scada-segmentation/:draftId?" element={<SmartCityWaterScadaSegmentationReportPage />} />
-                  <Route path="/reports/smartcity-air-quality-data-integrity/:draftId?" element={<SmartCityAirQualityDataIntegrityReportPage />} />
-                  <Route path="/reports/soar-playbook/:draftId?" element={<SoarPlaybookReportPage />} />
-                  <Route path="/reports/memory-forensics/:draftId?" element={<MemoryForensicsReportPage />} />
-                  <Route path="/reports/purple-team-atomic/:draftId?" element={<PurpleTeamAtomicReportPage />} />
-                  <Route path="/reports/detection-coverage/:draftId?" element={<DetectionCoverageReportPage />} />
-                  <Route path="/reports/cloud-pentest/:draftId?" element={<CloudPentestReportPage />} />
-                  <Route path="/reports/red-team-phishing/:draftId?" element={<RedTeamPhishingReportPage />} />
-
-                  <Route path="/reports/audit-plan-annual/:draftId?" element={<AuditAnnualPlanReportPage />} />
-                  <Route path="/reports/audit-it-general-controls/:draftId?" element={<AuditItgcReportPage />} />
-                  <Route path="/reports/audit-supplier-thirdparty/:draftId?" element={<AuditSupplierReportPage />} />
-                  <Route path="/reports/audit-workpapers/:draftId?" element={<AuditWorkpapersReportPage />} />
-                  <Route path="/reports/bcm-crisis-communication/:draftId?" element={<BcmCrisisCommsReportPage />} />
-                  <Route path="/reports/bcm-drp-strategy/:draftId?" element={<BcmDrpStrategyReportPage />} />
-                  <Route path="/reports/bcm-supply-chain-continuity/:draftId?" element={<BcmSupplyChainReportPage />} />
-                  <Route path="/reports/bcm-tabletop-exercise/:draftId?" element={<BcmTabletopReportPage />} />
-                  <Route path="/reports/dora-assessment/:draftId?" element={<DoraAssessmentReportPage />} />
-                  <Route path="/reports/forensics-cloud/:draftId?" element={<ForensicsCloudReportPage />} />
-                  <Route path="/reports/forensics-disk-image/:draftId?" element={<ForensicsDiskReportPage />} />
-                  <Route path="/reports/forensics-mobile/:draftId?" element={<ForensicsMobileReportPage />} />
-                  <Route path="/reports/forensics-network-pcap/:draftId?" element={<ForensicsNetworkReportPage />} />
-                  <Route path="/reports/hunt-anomaly-baseline/:draftId?" element={<HuntAnomalyReportPage />} />
-                  <Route path="/reports/hunt-cti-pivot/:draftId?" element={<HuntCtiReportPage />} />
-                  <Route path="/reports/hunt-hypothesis-driven/:draftId?" element={<HuntHypothesisReportPage />} />
-                  <Route path="/reports/hunt-ttp-based/:draftId?" element={<HuntTtpReportPage />} />
-                  <Route path="/reports/iam-jml-audit/:draftId?" element={<IamJmlReportPage />} />
-                  <Route path="/reports/iam-mfa-coverage/:draftId?" element={<IamMfaReportPage />} />
-                  <Route path="/reports/iam-privileged-access-review/:draftId?" element={<IamPamReportPage />} />
-                  <Route path="/reports/iam-segregation-of-duties/:draftId?" element={<IamSodReportPage />} />
-                  <Route path="/reports/ir-business-email-compromise/:draftId?" element={<IrBecReportPage />} />
-                  <Route path="/reports/ir-data-breach/:draftId?" element={<IrDataBreachReportPage />} />
-                  <Route path="/reports/ir-insider-threat/:draftId?" element={<IrInsiderReportPage />} />
-                  <Route path="/reports/ir-post-incident-review/:draftId?" element={<IrPostIncidentReviewReportPage />} />
-                  <Route path="/reports/ir-ransomware-playbook/:draftId?" element={<IrRansomwareReportPage />} />
-                  <Route path="/reports/iso27001-competence-awareness/:draftId?" element={<Iso27001CompetenceReportPage />} />
-                  <Route path="/reports/iso27001-context-leadership/:draftId?" element={<Iso27001ContextLeadershipReportPage />} />
-                  <Route path="/reports/iso27001-continual-improvement/:draftId?" element={<Iso27001ContinualImprovementReportPage />} />
-                  <Route path="/reports/iso27001-nonconformity-capa/:draftId?" element={<Iso27001NonconformityReportPage />} />
-                  <Route path="/reports/iso27017-cloud/:draftId?" element={<Iso27017CloudReportPage />} />
-                  <Route path="/reports/mitre-attack-coverage/:draftId?" element={<MitreAttackCoverageReportPage />} />
-                  <Route path="/reports/nis2-24h-early-warning/:draftId?" element={<Nis2EarlyWarningReportPage />} />
-                  <Route path="/reports/nis2-governance-accountability/:draftId?" element={<Nis2GovernanceReportPage />} />
-                  <Route path="/reports/nis2-register-essential-entities/:draftId?" element={<Nis2RegistrationReportPage />} />
-                  <Route path="/reports/nis2-compliance-self-assessment/:draftId?" element={<Nis2SelfAssessmentReportPage />} />
-                  <Route path="/reports/nist-800-171-assessment/:draftId?" element={<Nist800171ReportPage />} />
-                  <Route path="/reports/nist-csf-profile-target/:draftId?" element={<NistCsfProfileReportPage />} />
-                  <Route path="/reports/nist-ssdf-assessment/:draftId?" element={<NistSsdfReportPage />} />
-                  <Route path="/reports/nist-zero-trust/:draftId?" element={<NistZeroTrustReportPage />} />
-                  <Route path="/reports/pci-dss-v4/:draftId?" element={<PciDssV4ReportPage />} />
-                  <Route path="/reports/pentest-api-owasp/:draftId?" element={<PentestApiReportPage />} />
-                  <Route path="/reports/pentest-internal-network/:draftId?" element={<PentestInternalReportPage />} />
-                  <Route path="/reports/pentest-iot-ot/:draftId?" element={<PentestIotOtReportPage />} />
-                  <Route path="/reports/pentest-mobile-owasp-mas/:draftId?" element={<PentestMobileReportPage />} />
-                  <Route path="/reports/purple-assumed-breach/:draftId?" element={<PurpleAssumedBreachReportPage />} />
-                  <Route path="/reports/purple-detection-validation-continuous/:draftId?" element={<PurpleContinuousReportPage />} />
-                  <Route path="/reports/purple-metrics-program/:draftId?" element={<PurpleMetricsReportPage />} />
-                  <Route path="/reports/purple-post-engagement-remediation/:draftId?" element={<PurpleRemediationReportPage />} />
-                  <Route path="/reports/red-full-chain-executive/:draftId?" element={<RedExecutiveReportPage />} />
-                  <Route path="/reports/red-data-exfiltration/:draftId?" element={<RedExfilReportPage />} />
-                  <Route path="/reports/red-initial-access-campaign/:draftId?" element={<RedInitialAccessReportPage />} />
-                  <Route path="/reports/red-lateral-movement/:draftId?" element={<RedLateralReportPage />} />
-                  <Route path="/reports/red-persistence-evasion/:draftId?" element={<RedPersistenceReportPage />} />
-                  <Route path="/reports/red-physical-social/:draftId?" element={<RedPhysicalReportPage />} />
-                  <Route path="/reports/siem-log-source-onboarding/:draftId?" element={<SiemOnboardingReportPage />} />
-                  <Route path="/reports/soc-monthly-report/:draftId?" element={<SocMonthlyReportPage />} />
-                  <Route path="/reports/soc-alert-triage-quality/:draftId?" element={<SocTriageQualityReportPage />} />
-                  <Route path="/reports/soc-use-case-catalogue/:draftId?" element={<SocUseCaseCatalogueReportPage />} />
-                  <Route path="/reports/vm-container-image/:draftId?" element={<VmContainerReportPage />} />
-                  <Route path="/reports/vm-scan-report-external/:draftId?" element={<VmExternalScanReportPage />} />
-                  <Route path="/reports/vm-program-kpis/:draftId?" element={<VmProgramReportPage />} />
-                  <Route path="/reports/vm-pen-test-retest/:draftId?" element={<VmRetestReportPage />} />
-                  <Route path="/itsm" element={<ITSMPage />} />
-                  <Route path="/itsm-center" element={<ItsmCenterIndex />} />
-                  <Route path="/itsm-center/quizzes" element={<ItsmStudyPage />} />
-                  <Route path="/itsm-center/flashcards" element={<ItsmStudyPage />} />
-                  <Route path="/itsm-center/sla-tools" element={<ItsmSlaToolsPage />} />
-                  <Route path="/itsm-center/kpi-tools" element={<ItsmKpiToolsPage />} />
-                  <Route path="/itsm-center/sla/ir" element={<IrSlaCenterPage />} />
-                  <Route path="/itsm-center/sla/nis2" element={<Nis2SlaCenterPage />} />
-                  <Route path="/itsm-center/sla/vuln" element={<VulnSlaCenterPage />} />
-                  <Route path="/itsm-center/sla/soc" element={<SocSlaCenterPage />} />
-                  <Route path="/itsm-center/sla/phish" element={<PhishSlaCenterPage />} />
-                  <Route path="/itsm-center/sla/patch" element={<PatchSlaCenterPage />} />
-                  <Route path="/itsm-center/sla/study" element={<SlaStudyPage />} />
-                  <Route path="/itsm-center/zabbix" element={<ZabbixCenterPage />} />
-                  <Route path="/itsm-center/grafana" element={<GrafanaCenterPage />} />
-                  <Route path="/siem-center/splunk" element={<SplunkCenterPage />} />
-                  <Route path="/siem-center/wazuh" element={<WazuhCenterPage />} />
-                  <Route path="/siem-center/qradar" element={<QradarCenterPage />} />
-                  <Route path="/siem-center/elastic-siem" element={<ElasticSiemCenterPage />} />
-                  <Route path="/siem-center/elastic-security" element={<ElasticSecurityCenterPage />} />
-                  <Route path="/siem-center/ossec" element={<OssecCenterPage />} />
-                  <Route path="/siem-center/openxdr" element={<OpenxdrCenterPage />} />
-                  <Route path="/itsm-center/wazuh" element={<WazuhCenterPage />} />
-                  <Route path="/wazuh" element={<WazuhIndexPage />} />
-                  <Route path="/wazuh/instalacao" element={<WazuhInstallPage />} />
-                  <Route path="/wazuh/dashboards" element={<WazuhDashboardsPage />} />
-                  <Route path="/wazuh/regras" element={<WazuhRulesPage />} />
-                  <Route path="/wazuh/checklist" element={<WazuhChecklistPage />} />
-                  <Route path="/wazuh/estudo" element={<WazuhStudyPage />} />
-                  <Route path="/itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
-                  <Route path="/itsm-center/:framework" element={<ItsmFrameworkPage />} />
-                  <Route path="/reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
-                  <Route path="/reports/itsm-problem/:draftId?" element={<ItsmProblemReportPage />} />
-                  <Route path="/reports/itsm-change/:draftId?" element={<ItsmChangeRfcReportPage />} />
-                  <Route path="/reports/itsm-sla/:draftId?" element={<ItsmSlaReportPage />} />
-                  <Route path="/reports/itsm-service-catalogue/:draftId?" element={<ItsmServiceCatalogueReportPage />} />
-                  <Route path="/reports/itsm-cmdb-audit/:draftId?" element={<ItsmCmdbAuditReportPage />} />
-                  <Route path="/reports/soc-sla/:draftId?" element={<SocSlaReportPage />} />
-                  <Route path="/reports/iec62443-risk-assessment/:draftId?" element={<Iec62443RiskAssessmentReportPage />} />
-                  <Route path="/reports/iec62443-system-security/:draftId?" element={<Iec62443SystemSecurityReportPage />} />
-                  <Route path="/reports/iec62443-component-requirements/:draftId?" element={<Iec62443ComponentRequirementsReportPage />} />
-                  <Route path="/reports/iec62443-csms/:draftId?" element={<Iec62443CsmsReportPage />} />
-                  <Route path="/reports/iec62443-patch-mgmt/:draftId?" element={<Iec62443PatchMgmtReportPage />} />
-                  <Route path="/reports/iec62443-service-providers/:draftId?" element={<Iec62443ServiceProvidersReportPage />} />
-                  <Route path="/reports/iec62443-sdl/:draftId?" element={<Iec62443SdlReportPage />} />
-                  <Route path="/reports/iec62443-ot-ir/:draftId?" element={<Iec62443OtIncidentResponseReportPage />} />
-                  <Route path="/reports/iec62443-ot-monitoring/:draftId?" element={<Iec62443OtMonitoringReportPage />} />
-                  <Route path="/reports/iec62443-segmentation/:draftId?" element={<Iec62443NetworkSegmentationReportPage />} />
-                  <Route path="/reports/iec62443-ot-assets/:draftId?" element={<Iec62443OtAssetInventoryReportPage />} />
-                  <Route path="/reports/iec62443-procurement/:draftId?" element={<Iec62443ProcurementReportPage />} />
-                  <Route path="/reports/iec62443-remote-access/:draftId?" element={<Iec62443RemoteAccessReportPage />} />
-
-                  <Route
-                    path="/admin/security-scans"
-                    element={
-                      <RequireAuth requireAdmin>
-                        <AdminSecurityScansPage />
-                      </RequireAuth>
-                    }
-                  />
-                  <Route
-                    path="/admin/security-alerts"
-                    element={
-                      <RequireAuth requireAdmin>
-                        <AdminSecurityAlertsPage />
-                      </RequireAuth>
-                    }
-                  />
-
-                  <Route path="*" element={<NotFound />} />
+                  <Route path="/en/*" element={<LocalizedRoutes lang="en" />} />
+                  <Route path="/*" element={<LocalizedRoutes lang="pt" />} />
                 </Routes>
               </Suspense>
             </AppLayout>
