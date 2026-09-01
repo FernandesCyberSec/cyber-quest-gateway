@@ -101,27 +101,52 @@ const entries: SitemapEntry[] = [
   { path: "/osint-center/exposure", changefreq: "monthly", priority: "0.6" },
 ];
 
-function generateSitemap(items: SitemapEntry[]) {
-  // No <lastmod>: the project has no authoritative per-page change timestamp,
-  // and a build-time date is not page-specific.
-  const urls = items.map((e) =>
-    [
-      `  <url>`,
-      `    <loc>${BASE_URL}${e.path}</loc>`,
-      e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
-      e.priority ? `    <priority>${e.priority}</priority>` : null,
-      `  </url>`,
-    ]
-      .filter(Boolean)
-      .join("\n"),
-  );
+function urlBlock(loc: string, alt: { hreflang: string; href: string }[], e: SitemapEntry) {
+  return [
+    `  <url>`,
+    `    <loc>${loc}</loc>`,
+    ...alt.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`),
+    e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
+    e.priority ? `    <priority>${e.priority}</priority>` : null,
+    `  </url>`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/**
+ * Language-specific sitemap. PT lives at the bare path, EN under the /en prefix;
+ * every entry declares both alternates plus x-default (PT) for hreflang.
+ * No <lastmod>: the project has no authoritative per-page change timestamp.
+ */
+function generateSitemap(items: SitemapEntry[], lang: "pt" | "en") {
+  const urls = items.map((e) => {
+    const pt = `${BASE_URL}${e.path}`;
+    const en = `${BASE_URL}/en${e.path === "/" ? "" : e.path}`;
+    return urlBlock(lang === "pt" ? pt : en, [
+      { hreflang: "pt-PT", href: pt },
+      { hreflang: "en", href: en },
+      { hreflang: "x-default", href: pt },
+    ], e);
+  });
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
     ...urls,
     `</urlset>`,
   ].join("\n");
 }
 
-writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
-console.log(`sitemap.xml written (${entries.length} entries)`);
+function generateIndex(files: string[]) {
+  return [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    ...files.map((f) => `  <sitemap>\n    <loc>${BASE_URL}/${f}</loc>\n  </sitemap>`),
+    `</sitemapindex>`,
+  ].join("\n");
+}
+
+writeFileSync(resolve("public/sitemap-pt.xml"), generateSitemap(entries, "pt"));
+writeFileSync(resolve("public/sitemap-en.xml"), generateSitemap(entries, "en"));
+writeFileSync(resolve("public/sitemap.xml"), generateIndex(["sitemap-pt.xml", "sitemap-en.xml"]));
+console.log(`sitemap index + pt/en sitemaps written (${entries.length} entries each)`);

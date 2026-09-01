@@ -16,3 +16,5 @@ Disallow: /auth
 Disallow: /admin/
 
 Sitemap: https://cyberprostudent.life/sitemap.xml
+Sitemap: https://cyberprostudent.life/sitemap-pt.xml
+Sitemap: https://cyberprostudent.life/sitemap-en.xml

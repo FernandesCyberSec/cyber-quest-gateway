@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://cyberprostudent.life/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/legislacao</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/legislacao"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/legislacao"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/legislacao"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/siem</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/siem"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/siem"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/siem"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/programacao</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/programacao"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/programacao"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/programacao"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/ferramentas</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/ferramentas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/ferramentas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/ferramentas"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/ferramentas-gratuitas</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/ferramentas-gratuitas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/ferramentas-gratuitas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/ferramentas-gratuitas"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/kali-parrot</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/kali-parrot"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/kali-parrot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/kali-parrot"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/redes</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/redes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/redes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/redes"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/windows-server</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/windows-server"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/windows-server"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/windows-server"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/wazuh</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/wazuh"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/wazuh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/wazuh"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/wazuh/instalacao</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/wazuh/instalacao"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/wazuh/instalacao"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/wazuh/instalacao"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/wazuh/dashboards</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/wazuh/dashboards"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/wazuh/dashboards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/wazuh/dashboards"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/wazuh/regras</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/wazuh/regras"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/wazuh/regras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/wazuh/regras"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/wazuh/checklist</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/wazuh/checklist"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/wazuh/checklist"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/wazuh/checklist"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/wazuh/estudo</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/wazuh/estudo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/wazuh/estudo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/wazuh/estudo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/nis2-lead-implementer</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/nis2-lead-implementer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/nis2-lead-implementer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/nis2-lead-implementer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/homelab</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/homelab"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/homelab"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/homelab"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/cursos</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/cursos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/cursos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/cursos"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/certificacoes</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/certificacoes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/certificacoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/certificacoes"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/kordelio</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/kordelio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/kordelio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/kordelio"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/soc</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/soc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/soc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/soc"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/install</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/install"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/install"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/install"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/junior-edge</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/junior-edge"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/junior-edge"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/junior-edge"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/smart-cities</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/smart-cities"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/smart-cities"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/smart-cities"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/edr/dashboard</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/edr/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/edr/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/edr/dashboard"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/edr/workflow</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/edr/workflow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/edr/workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/edr/workflow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/edr/threats</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/edr/threats"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/edr/threats"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/edr/threats"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/network/cli</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/network/cli"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/network/cli"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/network/cli"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/network/vlans</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/network/vlans"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/network/vlans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/network/vlans"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/network/portsec</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/network/portsec"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/network/portsec"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/network/portsec"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/arsenal/pentest</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/arsenal/pentest"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/arsenal/pentest"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/arsenal/pentest"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/arsenal/logs</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/arsenal/logs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/arsenal/logs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/arsenal/logs"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/arsenal/cve-lab</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/arsenal/cve-lab"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/arsenal/cve-lab"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/arsenal/cve-lab"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/siem/dashboard</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/siem/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/siem/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/siem/dashboard"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/vulnmgmt</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/vulnmgmt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/vulnmgmt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/vulnmgmt"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/ir/timeline</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/ir/timeline"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/ir/timeline"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/ir/timeline"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/anomaly</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/anomaly"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/anomaly"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/anomaly"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/blueteam/threat-hunting</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/blueteam/threat-hunting"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/blueteam/threat-hunting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/blueteam/threat-hunting"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/blueteam/detection-engineering</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/blueteam/detection-engineering"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/blueteam/detection-engineering"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/blueteam/detection-engineering"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/blueteam/forensics</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/blueteam/forensics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/blueteam/forensics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/blueteam/forensics"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/blueteam/purple-teaming</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/blueteam/purple-teaming"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/blueteam/purple-teaming"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/blueteam/purple-teaming"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/offsec/web-pentest</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/offsec/web-pentest"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/offsec/web-pentest"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/offsec/web-pentest"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/offsec/ad-attacks</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/offsec/ad-attacks"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/offsec/ad-attacks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/offsec/ad-attacks"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/offsec/wireless</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/offsec/wireless"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/offsec/wireless"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/offsec/wireless"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/portfolio/offsec/mobile-api</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/portfolio/offsec/mobile-api"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/portfolio/offsec/mobile-api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/portfolio/offsec/mobile-api"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/iso27001</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/iso27001"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/iso27001"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/iso27001"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/nist</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/nist"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/nist"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/nist"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/nis2</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/nis2"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/nis2"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/nis2"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/gdpr</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/gdpr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/gdpr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/gdpr"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/iec62443</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/iec62443"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/iec62443"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/iec62443"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/risk-register</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/risk-register"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/risk-register"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/risk-register"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/risk-matrix</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/risk-matrix"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/risk-matrix"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/risk-matrix"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/threat-modeling</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/threat-modeling"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/threat-modeling"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/threat-modeling"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/phishing</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/phishing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/phishing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/phishing"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/tprm</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/tprm"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/tprm"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/tprm"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/cybercrime</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/cybercrime"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/cybercrime"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/cybercrime"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/bia</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/bia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/bia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/bia"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/drp</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/drp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/drp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/drp"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/iso22301</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/iso22301"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/iso22301"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/iso22301"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/awareness</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/awareness"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/awareness"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/awareness"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/grc-center/comparator</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/grc-center/comparator"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/grc-center/comparator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/grc-center/comparator"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/dns</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/dns"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/dns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/dns"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/subdomains</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/subdomains"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/subdomains"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/subdomains"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/shodan</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/shodan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/shodan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/shodan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/ssl</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/ssl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/ssl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/ssl"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/asn</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/asn"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/asn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/asn"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/social</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/social"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/social"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/social"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/email</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/email"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/email"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/email"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/breach</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/breach"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/breach"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/breach"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/dorks</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/dorks"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/dorks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/dorks"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/metadata</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/metadata"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/metadata"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/metadata"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/ioc</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/ioc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/ioc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/ioc"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/misp</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/misp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/misp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/misp"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/mitre</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/mitre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/mitre"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/mitre"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cyberprostudent.life/osint-center/exposure</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cyberprostudent.life/osint-center/exposure"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberprostudent.life/en/osint-center/exposure"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyberprostudent.life/osint-center/exposure"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>
