@@ -235,7 +235,7 @@ export function RouteMeta() {
   const isEn = pathname === "/en" || pathname.startsWith("/en/");
   const ptPath = isEn ? pathname.replace(/^\/en/, "") || "/" : pathname;
   const match = ROUTE_META.find(([pattern]) =>
-    matchPath({ path: pattern, end: pattern === "/" }, ptPath),
+    matchPath({ path: pattern, end: true }, ptPath),
   );
 
   const pattern = match ? match[0] : ptPath;
