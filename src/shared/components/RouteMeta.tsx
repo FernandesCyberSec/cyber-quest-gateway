@@ -6,6 +6,9 @@ const SITE = "https://cyberprostudent.life";
 interface MetaDef {
   title: string;
   description: string;
+  /** English title/description used on the /en URL prefix. */
+  titleEn?: string;
+  descriptionEn?: string;
   /** Optional JSON-LD payload(s) for the route. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   ogType?: string;
@@ -175,35 +178,52 @@ const ROUTE_META: Array<[string, MetaDef]> = [
   }],
 ];
 
-/** Sets per-route <title>, description, canonical, og:* and JSON-LD. */
+/** Sets per-route <title>, description, canonical, hreflang, og:* and JSON-LD. */
 export function RouteMeta() {
   const { pathname } = useLocation();
+  // /en/... is the English URL prefix; PT lives at the bare path.
+  const isEn = pathname === "/en" || pathname.startsWith("/en/");
+  const ptPath = isEn ? pathname.replace(/^\/en/, "") || "/" : pathname;
   const match = ROUTE_META.find(([pattern]) =>
-    matchPath({ path: pattern, end: pattern === "/" }, pathname),
+    matchPath({ path: pattern, end: pattern === "/" }, ptPath),
   );
+
+  const pattern = match ? match[0] : ptPath;
+  const canonicalPath = pattern === "/" ? "/" : pattern;
+  const ptUrl = `${SITE}${canonicalPath}`;
+  const enUrl = `${SITE}/en${canonicalPath === "/" ? "" : canonicalPath}`;
+  const url = isEn ? enUrl : ptUrl;
+
+  const alternates = (
+    <>
+      <link rel="canonical" href={url} />
+      <link rel="alternate" hrefLang="pt-PT" href={ptUrl} />
+      <link rel="alternate" hrefLang="en" href={enUrl} />
+      <link rel="alternate" hrefLang="x-default" href={ptUrl} />
+      <meta property="og:url" content={url} />
+      <meta property="og:locale" content={isEn ? "en" : "pt_PT"} />
+    </>
+  );
+
   // Fall back to the static head in index.html for routes we haven't catalogued.
   if (!match) {
-    const url = `${SITE}${pathname}`;
-    return (
-      <Helmet>
-        <link rel="canonical" href={url} />
-        <meta property="og:url" content={url} />
-      </Helmet>
-    );
+    return <Helmet>{alternates}</Helmet>;
   }
-  const [pattern, meta] = match;
-  const url = `${SITE}${pattern === "/" ? "/" : pattern}`;
+
+  const meta = match[1];
+  const title = (isEn && meta.titleEn) || meta.title;
+  const description = (isEn && meta.descriptionEn) || meta.description;
   return (
     <Helmet>
-      <title>{meta.title}</title>
-      <meta name="description" content={meta.description} />
-      <link rel="canonical" href={url} />
-      <meta property="og:title" content={meta.title} />
-      <meta property="og:description" content={meta.description} />
-      <meta property="og:url" content={url} />
+      <html lang={isEn ? "en" : "pt-PT"} />
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      {alternates}
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
       <meta property="og:type" content={meta.ogType ?? "website"} />
-      <meta name="twitter:title" content={meta.title} />
-      <meta name="twitter:description" content={meta.description} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
       {meta.jsonLd && (
         <script type="application/ld+json">
           {JSON.stringify(meta.jsonLd)}
