@@ -121,7 +121,7 @@ const CATEGORY_STYLES: Record<string, string> = {
   rose: "border-rose-400/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20",
 };
 
-type StudyTopic = "iso27001" | "nis2" | "nis2-lead-implementer" | "itil5" | "rgpd" | "comptia-secplus" | "wazuh";
+type StudyTopic = "iso27001" | "iso27001-la" | "iso22301" | "iso27005-rm" | "nis2" | "nis2-lead-implementer" | "itil5" | "rgpd" | "comptia-secplus" | "wazuh";
 type ActiveMode =
   | { kind: "default" }
   | { kind: "study"; topic: StudyTopic; label: string }
@@ -534,6 +534,9 @@ export default function KordelioPage() {
           { id: "itil5",            pt: "Estudar ITIL 5",           en: "Study ITIL 5" },
           { id: "rgpd",             pt: "Estudar RGPD",             en: "Study GDPR" },
           { id: "comptia-secplus",  pt: "Estudar CompTIA Security+", en: "Study CompTIA Security+" },
+          { id: "iso27001-la",      pt: "Estudar ISO 27001 LA",     en: "Study ISO 27001 LA" },
+          { id: "iso22301",         pt: "Estudar ISO 22301",        en: "Study ISO 22301" },
+          { id: "iso27005-rm",      pt: "Estudar ISO 27005 RM",     en: "Study ISO 27005 RM" },
           { id: "wazuh",            pt: "Estudar Wazuh",            en: "Study Wazuh" },
         ] as const).map((s) => {
           const active = mode.kind === "study" && mode.topic === s.id;
