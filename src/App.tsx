@@ -566,6 +566,12 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="wazuh/regras" element={<WazuhRulesPage />} />
                   <Route path="wazuh/checklist" element={<WazuhChecklistPage />} />
                   <Route path="wazuh/estudo" element={<WazuhStudyPage />} />
+                  <Route path="elastic" element={<ElasticIndexPage />} />
+                  <Route path="elastic/instalacao" element={<ElasticInstallPage />} />
+                  <Route path="elastic/dashboards" element={<ElasticDashboardsPage />} />
+                  <Route path="elastic/regras" element={<ElasticRulesPage />} />
+                  <Route path="elastic/checklist" element={<ElasticChecklistPage />} />
+                  <Route path="elastic/estudo" element={<ElasticStudyPage />} />
                   <Route path="itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
                   <Route path="itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
