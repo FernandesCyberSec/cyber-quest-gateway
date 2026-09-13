@@ -116,6 +116,12 @@ const WazuhDashboardsPage = lazy(() => import("./pages/wazuh/WazuhDashboardsPage
 const WazuhRulesPage = lazy(() => import("./pages/wazuh/WazuhRulesPage"));
 const WazuhChecklistPage = lazy(() => import("./pages/wazuh/WazuhChecklistPage"));
 const WazuhStudyPage = lazy(() => import("./pages/wazuh/WazuhStudyPage"));
+const ElasticIndexPage = lazy(() => import("./pages/elastic/ElasticIndexPage"));
+const ElasticInstallPage = lazy(() => import("./pages/elastic/ElasticInstallPage"));
+const ElasticDashboardsPage = lazy(() => import("./pages/elastic/ElasticDashboardsPage"));
+const ElasticRulesPage = lazy(() => import("./pages/elastic/ElasticRulesPage"));
+const ElasticChecklistPage = lazy(() => import("./pages/elastic/ElasticChecklistPage"));
+const ElasticStudyPage = lazy(() => import("./pages/elastic/ElasticStudyPage"));
 
 const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
 const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
