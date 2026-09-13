@@ -1,4 +1,4 @@
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase, Building2, Server } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase, Building2, Server, Database } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
@@ -34,6 +34,7 @@ export function AppSidebar() {
     { title: t("Relatórios", "Reports", "Rapports"), url: "/reports", icon: FileText },
     { title: "ITSM Center", url: "/itsm-center", icon: LayoutGrid },
     { title: "Wazuh", url: "/wazuh", icon: LayoutGrid },
+    { title: "Elastic Stack", url: "/elastic", icon: Database },
     { title: t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management", "ITSM - Gestion des Services IT"), url: "/itsm", icon: Settings2 },
   ];
 

@@ -116,6 +116,12 @@ const WazuhDashboardsPage = lazy(() => import("./pages/wazuh/WazuhDashboardsPage
 const WazuhRulesPage = lazy(() => import("./pages/wazuh/WazuhRulesPage"));
 const WazuhChecklistPage = lazy(() => import("./pages/wazuh/WazuhChecklistPage"));
 const WazuhStudyPage = lazy(() => import("./pages/wazuh/WazuhStudyPage"));
+const ElasticIndexPage = lazy(() => import("./pages/elastic/ElasticIndexPage"));
+const ElasticInstallPage = lazy(() => import("./pages/elastic/ElasticInstallPage"));
+const ElasticDashboardsPage = lazy(() => import("./pages/elastic/ElasticDashboardsPage"));
+const ElasticRulesPage = lazy(() => import("./pages/elastic/ElasticRulesPage"));
+const ElasticChecklistPage = lazy(() => import("./pages/elastic/ElasticChecklistPage"));
+const ElasticStudyPage = lazy(() => import("./pages/elastic/ElasticStudyPage"));
 
 const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
 const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
@@ -560,6 +566,12 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="wazuh/regras" element={<WazuhRulesPage />} />
                   <Route path="wazuh/checklist" element={<WazuhChecklistPage />} />
                   <Route path="wazuh/estudo" element={<WazuhStudyPage />} />
+                  <Route path="elastic" element={<ElasticIndexPage />} />
+                  <Route path="elastic/instalacao" element={<ElasticInstallPage />} />
+                  <Route path="elastic/dashboards" element={<ElasticDashboardsPage />} />
+                  <Route path="elastic/regras" element={<ElasticRulesPage />} />
+                  <Route path="elastic/checklist" element={<ElasticChecklistPage />} />
+                  <Route path="elastic/estudo" element={<ElasticStudyPage />} />
                   <Route path="itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
                   <Route path="itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />
