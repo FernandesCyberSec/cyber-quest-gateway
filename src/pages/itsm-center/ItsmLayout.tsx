@@ -40,6 +40,7 @@ const GROUPS: Group[] = [
       { to: "/itsm-center/zabbix",  labelPt: "Zabbix",  labelEn: "Zabbix",  icon: Activity },
       { to: "/itsm-center/wazuh",   labelPt: "Wazuh",   labelEn: "Wazuh",   icon: ShieldAlert },
       { to: "/wazuh",               labelPt: "Wazuh — Separador completo", labelEn: "Wazuh — Full section", icon: ShieldAlert },
+      { to: "/elastic",             labelPt: "Elastic Stack — Separador completo", labelEn: "Elastic Stack — Full section", icon: Database },
       { to: "/itsm-center/grafana", labelPt: "Grafana", labelEn: "Grafana", icon: LineChart },
     ],
   },
