@@ -94,7 +94,7 @@ const INDEX: Entry[] = [
   { name: "Quiz · ISA/IEC 62443", route: "/legislacao", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "62443", "ot"] },
   { name: "Quiz · STRIDE", route: "/grc-center/threat-modeling", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "stride", "threat"] },
   { name: "Quiz · TPRM", route: "/grc-center/tprm", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "tprm", "vendor"] },
-  { name: "Quiz · Phishing", route: "/grc-center/phishing-simulator", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "phishing"] },
+  { name: "Quiz · Phishing", route: "/grc-center/phishing", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "phishing"] },
   { name: "Quiz · Revisão Final", route: "/legislacao", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "revisao", "final"] },
 
   // Flashcards
