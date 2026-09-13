@@ -1,4 +1,4 @@
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase, Building2, Server } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase, Building2, Server, Database } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
