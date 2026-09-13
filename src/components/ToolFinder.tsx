@@ -108,7 +108,7 @@ const INDEX: Entry[] = [
   { name: "Flashcards · STRIDE", route: "/grc-center/threat-modeling", areaPt: "Flashcards", areaEn: "Flashcards", aliases: ["flashcards", "stride"] },
   { name: "Flashcards · SOAR", route: "/legislacao", areaPt: "Flashcards", areaEn: "Flashcards", aliases: ["flashcards", "soar"] },
   { name: "Flashcards · TPRM", route: "/grc-center/tprm", areaPt: "Flashcards", areaEn: "Flashcards", aliases: ["flashcards", "tprm"] },
-  { name: "Flashcards · Phishing", route: "/grc-center/phishing-simulator", areaPt: "Flashcards", areaEn: "Flashcards", aliases: ["flashcards", "phishing"] },
+  { name: "Flashcards · Phishing", route: "/grc-center/phishing", areaPt: "Flashcards", areaEn: "Flashcards", aliases: ["flashcards", "phishing"] },
 
   // Relatórios
   { name: "Hub de Relatórios", route: "/reports", areaPt: "Relatórios", areaEn: "Reports", aliases: ["relatorios", "reports", "templates", "pdf"] },
