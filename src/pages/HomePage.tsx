@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText, Settings2, Briefcase, Building2 } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText, Settings2, Briefcase, Building2, LayoutGrid, Database } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ToolFinder } from "@/components/ToolFinder";
 
@@ -93,83 +93,136 @@ export default function HomePage() {
         </div>
       </Link>
 
-      {/* SOC Dashboard — full-width featured card */}
-      <Link
-        to="/soc"
-        className="group relative block mb-4 overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-card to-card p-5 md:p-6 card-hover"
-        style={{ minHeight: 100 }}
-        aria-label={t("Abrir SOC Dashboard", "Open SOC Dashboard", "Ouvrir SOC Dashboard")}
-      >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-emerald-500/15 to-transparent" />
-        <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-emerald-500/15 p-3 ring-1 ring-emerald-500/30 shrink-0">
-            <Activity className="h-6 w-6 text-emerald-400" />
+      {/* Wazuh / Elastic Stack — 2 columns below Kordelio */}
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 mb-4">
+        <Link
+          to="/wazuh"
+          className="group relative overflow-hidden rounded-xl border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir Wazuh", "Open Wazuh", "Ouvrir Wazuh")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-sky-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-sky-500/15 p-2.5 ring-1 ring-sky-500/30">
+                <LayoutGrid className="h-5 w-5 text-sky-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-sky-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-sky-400 font-mono">XDR / SIEM</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">Wazuh</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("Instalação, agentes, dashboards, regras, checklist e estudo.", "Install, agents, dashboards, rules, checklist and study.", "Installation, agents, tableaux de bord, règles, checklist et étude.")}
+            </p>
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
+        </Link>
+
+        <Link
+          to="/elastic"
+          className="group relative overflow-hidden rounded-xl border border-teal-500/30 bg-gradient-to-br from-teal-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir Elastic Stack", "Open Elastic Stack", "Ouvrir Elastic Stack")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-teal-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-teal-500/15 p-2.5 ring-1 ring-teal-500/30">
+                <Database className="h-5 w-5 text-teal-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-teal-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-teal-400 font-mono">SIEM / ELK</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">Elastic Stack</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("Elasticsearch, Kibana, Fleet, regras de deteção e laboratório.", "Elasticsearch, Kibana, Fleet, detection rules and lab.", "Elasticsearch, Kibana, Fleet, règles de détection et laboratoire.")}
+            </p>
+          </div>
+        </Link>
+      </div>
+
+      {/* SOC Dashboard / Junior Edge / Smart Cities — 3 columns */}
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4">
+        <Link
+          to="/soc"
+          className="group relative overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir SOC Dashboard", "Open SOC Dashboard", "Ouvrir SOC Dashboard")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-emerald-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-emerald-500/15 p-2.5 ring-1 ring-emerald-500/30">
+                <Activity className="h-5 w-5 text-emerald-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-emerald-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
               <span className="text-[10px] uppercase tracking-[0.18em] text-emerald-400 font-mono">{t("Operações", "Operations", "Opérations")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
-            <h2 className="text-lg md:text-xl font-bold text-foreground">SOC Dashboard</h2>
-            <p className="text-sm text-muted-foreground">
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">SOC Dashboard</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {t("Threat intel, ferramentas de investigação, protocolos de defesa e scripts rápidos.", "Threat intel, investigation tools, defense protocols and quick scripts.", "Threat intel, outils d'investigation, protocoles de défense et scripts rapides.")}
             </p>
           </div>
-          <ArrowRight className="h-5 w-5 text-emerald-400 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
+        </Link>
 
-      {/* Junior Edge — featured card below SOC Dashboard */}
-      <Link
-        to="/portfolio/junior-edge"
-        className="group relative block mb-4 overflow-hidden rounded-xl border border-amber-400/30 bg-gradient-to-br from-amber-400/10 via-card to-card p-5 md:p-6 card-hover"
-        style={{ minHeight: 100 }}
-        aria-label={t("Abrir Junior Edge", "Open Junior Edge", "Ouvrir Junior Edge")}
-      >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-amber-400/15 to-transparent" />
-        <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-amber-400/15 p-3 ring-1 ring-amber-400/30 shrink-0">
-            <Briefcase className="h-6 w-6 text-amber-300" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
+        <Link
+          to="/portfolio/junior-edge"
+          className="group relative overflow-hidden rounded-xl border border-amber-400/30 bg-gradient-to-br from-amber-400/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir Junior Edge", "Open Junior Edge", "Ouvrir Junior Edge")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-amber-400/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-amber-400/15 p-2.5 ring-1 ring-amber-400/30">
+                <Briefcase className="h-5 w-5 text-amber-300" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-amber-300 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
               <span className="text-[10px] uppercase tracking-[0.18em] text-amber-300 font-mono">{t("Toolkit Estagiário", "Intern Toolkit", "Toolkit Stagiaire")}</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
-            <h2 className="text-lg md:text-xl font-bold text-foreground">Junior Edge</h2>
-            <p className="text-sm text-muted-foreground">
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">Junior Edge</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {t("Triage SOC L1, CVSS 3.1, NIST CSF 2.0, análise de phishing e CISA KEV.", "SOC L1 triage, CVSS 3.1, NIST CSF 2.0, phishing analysis and CISA KEV.", "Triage SOC L1, CVSS 3.1, NIST CSF 2.0, analyse phishing et CISA KEV.")}
             </p>
           </div>
-          <ArrowRight className="h-5 w-5 text-amber-300 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
+        </Link>
 
-      {/* Smart Cities — featured card below Junior Edge */}
-      <Link
-        to="/portfolio/smart-cities"
-        className="group relative block mb-4 overflow-hidden rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-card to-card p-5 md:p-6 card-hover"
-        style={{ minHeight: 100 }}
-        aria-label={t("Abrir Smart Cities", "Open Smart Cities", "Ouvrir Smart Cities")}
-      >
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-cyan-500/15 to-transparent" />
-        <div className="relative flex items-center gap-4">
-          <div className="rounded-lg bg-cyan-500/15 p-3 ring-1 ring-cyan-500/30 shrink-0">
-            <Building2 className="h-6 w-6 text-cyan-300" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1" style={{ minHeight: 14 }}>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-cyan-300 font-mono">{t("Smart Cities", "Smart Cities", "Smart Cities")}</span>
+        <Link
+          to="/portfolio/smart-cities"
+          className="group relative overflow-hidden rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir Smart Cities", "Open Smart Cities", "Ouvrir Smart Cities")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-cyan-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-cyan-500/15 p-2.5 ring-1 ring-cyan-500/30">
+                <Building2 className="h-5 w-5 text-cyan-300" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-cyan-300 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-cyan-300 font-mono">Smart Cities</span>
               <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
             </div>
-            <h2 className="text-lg md:text-xl font-bold text-foreground">Smart Cities</h2>
-            <p className="text-sm text-muted-foreground">
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">Smart Cities</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {t("Ferramentas IoT/OT, edge, dados e privacidade para projetos de cidades inteligentes.", "IoT/OT, edge, data and privacy tools for smart-city projects.", "Outils IoT/OT, edge, données et vie privée pour projets de villes intelligentes.")}
             </p>
           </div>
-          <ArrowRight className="h-5 w-5 text-cyan-300 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
+        </Link>
+      </div>
 
       {/* SecOps / GRC / OSINT — 3 columns like the section grid below */}
       <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4">
