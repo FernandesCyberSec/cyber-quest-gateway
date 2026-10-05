@@ -122,6 +122,18 @@ const ElasticDashboardsPage = lazy(() => import("./pages/elastic/ElasticDashboar
 const ElasticRulesPage = lazy(() => import("./pages/elastic/ElasticRulesPage"));
 const ElasticChecklistPage = lazy(() => import("./pages/elastic/ElasticChecklistPage"));
 const ElasticStudyPage = lazy(() => import("./pages/elastic/ElasticStudyPage"));
+const OpenvasIndexPage = lazy(() => import("./pages/openvas/OpenvasIndexPage"));
+const OpenvasInstallPage = lazy(() => import("./pages/openvas/OpenvasInstallPage"));
+const OpenvasReportsPage = lazy(() => import("./pages/openvas/OpenvasReportsPage"));
+const OpenvasConfigsPage = lazy(() => import("./pages/openvas/OpenvasConfigsPage"));
+const OpenvasChecklistPage = lazy(() => import("./pages/openvas/OpenvasChecklistPage"));
+const OpenvasStudyPage = lazy(() => import("./pages/openvas/OpenvasStudyPage"));
+const ZapIndexPage = lazy(() => import("./pages/zap/ZapIndexPage"));
+const ZapInstallPage = lazy(() => import("./pages/zap/ZapInstallPage"));
+const ZapReportsPage = lazy(() => import("./pages/zap/ZapReportsPage"));
+const ZapConfigsPage = lazy(() => import("./pages/zap/ZapConfigsPage"));
+const ZapChecklistPage = lazy(() => import("./pages/zap/ZapChecklistPage"));
+const ZapStudyPage = lazy(() => import("./pages/zap/ZapStudyPage"));
 
 const AuditAnnualPlanReportPage = lazy(() => import("./pages/reports/AuditAnnualPlanReportPage"));
 const AuditItgcReportPage = lazy(() => import("./pages/reports/AuditItgcReportPage"));
@@ -572,6 +584,18 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="elastic/regras" element={<ElasticRulesPage />} />
                   <Route path="elastic/checklist" element={<ElasticChecklistPage />} />
                   <Route path="elastic/estudo" element={<ElasticStudyPage />} />
+                  <Route path="openvas" element={<OpenvasIndexPage />} />
+                  <Route path="openvas/instalacao" element={<OpenvasInstallPage />} />
+                  <Route path="openvas/relatorios" element={<OpenvasReportsPage />} />
+                  <Route path="openvas/configuracoes" element={<OpenvasConfigsPage />} />
+                  <Route path="openvas/checklist" element={<OpenvasChecklistPage />} />
+                  <Route path="openvas/estudo" element={<OpenvasStudyPage />} />
+                  <Route path="zap" element={<ZapIndexPage />} />
+                  <Route path="zap/instalacao" element={<ZapInstallPage />} />
+                  <Route path="zap/relatorios" element={<ZapReportsPage />} />
+                  <Route path="zap/configuracoes" element={<ZapConfigsPage />} />
+                  <Route path="zap/checklist" element={<ZapChecklistPage />} />
+                  <Route path="zap/estudo" element={<ZapStudyPage />} />
                   <Route path="itsm-center/soc-dashboard" element={<SocKpiDashboardPage />} />
                   <Route path="itsm-center/:framework" element={<ItsmFrameworkPage />} />
                   <Route path="reports/itsm-incident/:draftId?" element={<ItsmIncidentReportPage />} />

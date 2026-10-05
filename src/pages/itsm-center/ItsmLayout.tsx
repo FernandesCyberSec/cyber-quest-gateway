@@ -2,7 +2,7 @@ import { ReactNode, memo, useCallback, useEffect, useMemo, useState } from "reac
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   ChevronDown, Settings2, Wrench, BookOpen, FileText, GraduationCap, ClipboardList, Activity,
-  Gauge, BarChart3, LineChart, ShieldAlert, Database,
+  Gauge, BarChart3, LineChart, ShieldAlert, Database, Target,
 } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
@@ -41,6 +41,8 @@ const GROUPS: Group[] = [
       { to: "/itsm-center/wazuh",   labelPt: "Wazuh",   labelEn: "Wazuh",   icon: ShieldAlert },
       { to: "/wazuh",               labelPt: "Wazuh — Separador completo", labelEn: "Wazuh — Full section", icon: ShieldAlert },
       { to: "/elastic",             labelPt: "Elastic Stack — Separador completo", labelEn: "Elastic Stack — Full section", icon: Database },
+      { to: "/openvas",             labelPt: "OpenVAS — Separador completo", labelEn: "OpenVAS — Full section", icon: ShieldAlert },
+      { to: "/zap",                 labelPt: "OWASP ZAP — Separador completo", labelEn: "OWASP ZAP — Full section", icon: Target },
       { to: "/itsm-center/grafana", labelPt: "Grafana", labelEn: "Grafana", icon: LineChart },
     ],
   },
