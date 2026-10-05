@@ -164,6 +164,18 @@ const INDEX: Entry[] = [
   { name: "Wazuh · Estudo (quiz & flashcards)", route: "/wazuh/estudo", areaPt: "Wazuh", areaEn: "Wazuh", aliases: ["wazuh", "estudo", "quiz", "flashcards"] },
 
   // Elastic Stack
+  { name: "OpenVAS · Visão Geral / Overview", route: "/openvas", areaPt: "OpenVAS", areaEn: "OpenVAS", aliases: ["openvas", "greenbone", "gvm", "vulnerabilidades", "vulnerability scanner"] },
+  { name: "OpenVAS · Instalação / Install", route: "/openvas/instalacao", areaPt: "OpenVAS", areaEn: "OpenVAS", aliases: ["openvas", "greenbone", "gvm", "vulnerabilidades", "vulnerability scanner", "instalacao", "install"] },
+  { name: "OpenVAS · Relatórios / Reports", route: "/openvas/relatorios", areaPt: "OpenVAS", areaEn: "OpenVAS", aliases: ["openvas", "greenbone", "gvm", "vulnerabilidades", "vulnerability scanner", "relatorios", "reports", "alertas"] },
+  { name: "OpenVAS · Configurações / Configs", route: "/openvas/configuracoes", areaPt: "OpenVAS", areaEn: "OpenVAS", aliases: ["openvas", "greenbone", "gvm", "vulnerabilidades", "vulnerability scanner", "configuracoes", "policies", "nvt", "scripts"] },
+  { name: "OpenVAS · Checklist", route: "/openvas/checklist", areaPt: "OpenVAS", areaEn: "OpenVAS", aliases: ["openvas", "greenbone", "gvm", "vulnerabilidades", "vulnerability scanner", "checklist", "laboratorio", "lab"] },
+  { name: "OpenVAS · Estudo / Study", route: "/openvas/estudo", areaPt: "OpenVAS", areaEn: "OpenVAS", aliases: ["openvas", "greenbone", "gvm", "vulnerabilidades", "vulnerability scanner", "quiz", "flashcards", "estudo"] },
+  { name: "OWASP ZAP · Visão Geral / Overview", route: "/zap", areaPt: "OWASP ZAP", areaEn: "OWASP ZAP", aliases: ["zap", "owasp", "dast", "web app", "zaproxy"] },
+  { name: "OWASP ZAP · Instalação / Install", route: "/zap/instalacao", areaPt: "OWASP ZAP", areaEn: "OWASP ZAP", aliases: ["zap", "owasp", "dast", "web app", "zaproxy", "instalacao", "install"] },
+  { name: "OWASP ZAP · Relatórios / Reports", route: "/zap/relatorios", areaPt: "OWASP ZAP", areaEn: "OWASP ZAP", aliases: ["zap", "owasp", "dast", "web app", "zaproxy", "relatorios", "reports", "alertas"] },
+  { name: "OWASP ZAP · Configurações / Configs", route: "/zap/configuracoes", areaPt: "OWASP ZAP", areaEn: "OWASP ZAP", aliases: ["zap", "owasp", "dast", "web app", "zaproxy", "configuracoes", "policies", "nvt", "scripts"] },
+  { name: "OWASP ZAP · Checklist", route: "/zap/checklist", areaPt: "OWASP ZAP", areaEn: "OWASP ZAP", aliases: ["zap", "owasp", "dast", "web app", "zaproxy", "checklist", "laboratorio", "lab"] },
+  { name: "OWASP ZAP · Estudo / Study", route: "/zap/estudo", areaPt: "OWASP ZAP", areaEn: "OWASP ZAP", aliases: ["zap", "owasp", "dast", "web app", "zaproxy", "quiz", "flashcards", "estudo"] },
   { name: "Elastic Stack · Visão Geral", route: "/elastic", areaPt: "Elastic", areaEn: "Elastic", aliases: ["elastic", "elk", "elasticsearch", "kibana"] },
   { name: "Elastic · Instalação & Agentes", route: "/elastic/instalacao", areaPt: "Elastic", areaEn: "Elastic", aliases: ["elastic", "fleet", "agent", "instalacao", "install"] },
   { name: "Elastic · Dashboards & Alertas", route: "/elastic/dashboards", areaPt: "Elastic", areaEn: "Elastic", aliases: ["elastic", "kibana", "dashboards", "alertas"] },
