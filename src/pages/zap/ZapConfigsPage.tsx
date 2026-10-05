@@ -9,10 +9,10 @@ export default function ZapConfigsPage() {
     <ZapShell>
       <ZapPageHeader
         kicker="ZAP · Deteção"
-        titlePt="Scan Configs, NVTs & Afinação"
-        titleEn="Scan Configs, NVTs & Tuning"
-        descPt="Que configuração de scan usar em cada zona, como interpretar CVSS e QoD, tratar falsos positivos com overrides e notas, escrever um NVT próprio em NASL e fechar o ciclo até à remediação validada."
-        descEn="Which scan config to use per zone, how to read CVSS and QoD, handle false positives with overrides and notes, write your own NASL NVT and close the loop through validated remediation."
+        titlePt="Scan Policies, Risco & Scripts"
+        titleEn="Scan Policies, Risk & Scripts"
+        descPt="Como afinar Attack Strength e Alert Threshold, ler risco e confiança com mapeamento OWASP Top 10 e CWE, tratar falsos positivos com Alert Filters e escrever regras próprias em script."
+        descEn="How to tune Attack Strength and Alert Threshold, read risk and confidence with OWASP Top 10 and CWE mapping, handle false positives with Alert Filters and write custom script rules."
       />
       <div className="space-y-4">
         {RULE_BLOCKS.map((b) => <InstructionBlockCard key={b.id} block={b} />)}

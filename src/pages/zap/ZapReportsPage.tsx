@@ -8,13 +8,13 @@ export default function ZapReportsPage() {
     <ZapShell>
       <ZapPageHeader
         kicker="ZAP · Relatórios"
-        titlePt="Relatórios, Severidade & Fluxo do Scan"
-        titleEn="Reports, Severity & Scan Flow"
-        descPt="Que vistas nativas do GSA existem, o que ler em cada uma, e o caminho completo de um scan — da definição do alvo ao achado com CVSS e QoD, relatório, overrides e remediação validada por Delta report."
-        descEn="Which native GSA views exist, what to read in each, and the full path of a scan — from target definition to a finding with CVSS and QoD, report, overrides and remediation validated by a Delta report."
+        titlePt="Alertas, Relatórios & Fluxo do Scan"
+        titleEn="Alerts, Reports & Scan Flow"
+        descPt="As vistas principais do ZAP, o que ler em cada uma e o caminho completo de um teste — do contexto ao alerta validado, relatório, ticket com SLA e reteste."
+        descEn="ZAP's main views, what to read in each, and the full path of a test — from context to validated alert, report, SLA ticket and retest."
       />
 
-      <h2 className="text-lg font-semibold text-foreground mb-3">{t("Vistas e relatórios nativos", "Native views and reports")}</h2>
+      <h2 className="text-lg font-semibold text-foreground mb-3">{t("Vistas e relatórios", "Views and reports")}</h2>
       <div className="mb-8 grid gap-3 md:grid-cols-2">
         {DASHBOARDS.map((d) => (
           <article key={d.name} className="rounded-xl border border-border/60 bg-card/50 p-4">
@@ -40,8 +40,8 @@ export default function ZapReportsPage() {
 
       <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-muted-foreground leading-relaxed">
         {t(
-          "Regra prática: lê sempre severidade e QoD em conjunto. Filtra por qod>=70 antes de reportar, prioriza Critical/High com QoD ≥ 97% e verifica a data do feed — um relatório com feed antigo não serve como evidência de auditoria.",
-          "Rule of thumb: always read severity and QoD together. Filter by qod>=70 before reporting, prioritise Critical/High with QoD ≥ 97% and check the feed date — a report built on a stale feed is not valid audit evidence.",
+          "Regra prática: lê sempre risco e confiança em conjunto. Valida manualmente cada High antes de reportar e corre scans ativos apenas em ambientes com autorização escrita.",
+          "Rule of thumb: always read risk and confidence together. Manually validate every High before reporting and run active scans only in environments with written authorisation.",
         )}
       </div>
     </ZapShell>

@@ -7,9 +7,9 @@ type Item = { to: string; labelPt: string; labelEn: string; icon: typeof ShieldA
 
 export const ZAP_NAV: Item[] = [
   { to: "/zap", labelPt: "Visão Geral", labelEn: "Overview", icon: ShieldAlert },
-  { to: "/zap/instalacao", labelPt: "Instalação & Alvos", labelEn: "Install & Targets", icon: Download },
-  { to: "/zap/relatorios", labelPt: "Relatórios & Severidade", labelEn: "Reports & Severity", icon: LayoutDashboard },
-  { to: "/zap/configuracoes", labelPt: "Scan Configs & NVTs", labelEn: "Scan Configs & NVTs", icon: FileCode2 },
+  { to: "/zap/instalacao", labelPt: "Instalação & Contextos", labelEn: "Install & Contexts", icon: Download },
+  { to: "/zap/relatorios", labelPt: "Alertas & Relatórios", labelEn: "Alerts & Reports", icon: LayoutDashboard },
+  { to: "/zap/configuracoes", labelPt: "Políticas & Scripts", labelEn: "Policies & Scripts", icon: FileCode2 },
   { to: "/zap/checklist", labelPt: "Checklist do Laboratório", labelEn: "Lab Checklist", icon: ListChecks },
   { to: "/zap/estudo", labelPt: "Estudo (Quiz & Flashcards)", labelEn: "Study (Quiz & Flashcards)", icon: GraduationCap },
 ];
@@ -24,7 +24,7 @@ export function ZapShell({ children }: { children?: ReactNode }) {
       >
         <div className="px-2 pb-3 mb-2 border-b border-border/50">
           <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono">
-            {t("Gestão de Vulnerabilidades", "Vulnerability Management")}
+            {t("Segurança de Aplicações Web (DAST)", "Web Application Security (DAST)")}
           </div>
           <h2 className="text-sm font-semibold text-foreground">OWASP ZAP</h2>
         </div>

@@ -13,8 +13,8 @@ export default function ZapStudyPage() {
         kicker="ZAP · Estudo"
         titlePt="Modo explicador — estudar o OWASP ZAP"
         titleEn="Study mode — learning OWASP ZAP"
-        descPt="Flashcards e quiz sobre arquitetura e portas, feeds NVT/SCAP/CERT, CVSS e QoD, scan autenticado, configurações de scan, overrides e notas, NASL e ciclo de remediação com Delta report. O progresso é guardado e sincronizado com o teu histórico de estudo."
-        descEn="Flashcards and quiz on architecture and ports, NVT/SCAP/CERT feeds, CVSS and QoD, authenticated scanning, scan configs, overrides and notes, NASL and the remediation loop with Delta reports. Progress is saved and synced with your study history."
+        descPt="Flashcards e quiz sobre arquitetura do ZAP, scan passivo vs ativo, Spider e AJAX Spider, contextos e autenticação, Scan Policies, falsos positivos, relatórios e OWASP Top 10. O progresso é guardado."
+        descEn="Flashcards and quiz on ZAP architecture, passive vs active scanning, Spider and AJAX Spider, contexts and authentication, Scan Policies, false positives, reports and OWASP Top 10. Progress is saved."
       />
 
       <div className="mb-5 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">

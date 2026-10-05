@@ -7,10 +7,10 @@ export default function ZapInstallPage() {
     <ZapShell>
       <ZapPageHeader
         kicker="ZAP · Setup"
-        titlePt="Instalação, Feeds, Alvos & Tarefas"
-        titleEn="Install, Feeds, Targets & Tasks"
-        descPt="Instalação do Greenbone Community Edition na VLAN 90 (SECOPS), sincronização dos feeds NVT/SCAP/CERT, criação de alvos por VLAN, credenciais para scan autenticado, agendamentos e automação via GMP. Cada bloco tem comandos reais e explicação passo-a-passo."
-        descEn="Greenbone Community Edition install on VLAN 90 (SECOPS), NVT/SCAP/CERT feed sync, per-VLAN targets, credentials for authenticated scanning, schedules and GMP automation. Each block ships real commands and a step-by-step explanation."
+        titlePt="Instalação, Contextos & Scans"
+        titleEn="Install, Contexts & Scans"
+        descPt="Instalação do ZAP na VLAN 90 (SECOPS), API protegida, contextos com autenticação, baseline/full/API scan em Docker e automação para CI/CD e SIEM. Cada bloco tem comandos reais e explicação passo-a-passo."
+        descEn="ZAP install on VLAN 90 (SECOPS), protected API, authenticated contexts, baseline/full/API scans in Docker and automation for CI/CD and SIEM. Each block ships real commands and a step-by-step explanation."
       />
       <div className="space-y-4">
         {INSTALL_BLOCKS.map((b) => <InstructionBlockCard key={b.id} block={b} />)}
