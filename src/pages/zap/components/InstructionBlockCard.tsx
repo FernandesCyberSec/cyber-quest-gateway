@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, Terminal, Copy, Check } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
-import type { InstructionBlock } from "../data/openvasLab";
+import type { InstructionBlock } from "../data/zapLab";
 
 export function InstructionBlockCard({ block }: { block: InstructionBlock }) {
   const { t, lang } = useLang();
