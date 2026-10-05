@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText, Settings2, Briefcase, Building2, LayoutGrid, Database } from "lucide-react";
+import { Shield, BookOpen, Terminal, Code, Laptop, GraduationCap, Wifi, Search, ClipboardCheck, ArrowRight, Lock, ShieldCheck, Activity, FileText, Settings2, Briefcase, Building2, LayoutGrid, Database, Target } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ToolFinder } from "@/components/ToolFinder";
 
@@ -93,8 +93,8 @@ export default function HomePage() {
         </div>
       </Link>
 
-      {/* Wazuh / Elastic Stack — 2 columns below Kordelio */}
-      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 mb-4">
+      {/* Wazuh / OWASP ZAP / Elastic Stack — 3 columns below Kordelio */}
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4">
         <Link
           to="/wazuh"
           className="group relative overflow-hidden rounded-xl border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-card to-card p-5 md:p-6 card-hover"
@@ -116,6 +116,31 @@ export default function HomePage() {
             <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">Wazuh</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               {t("Instalação, agentes, dashboards, regras, checklist e estudo.", "Install, agents, dashboards, rules, checklist and study.", "Installation, agents, tableaux de bord, règles, checklist et étude.")}
+            </p>
+          </div>
+        </Link>
+
+        <Link
+          to="/zap"
+          className="group relative overflow-hidden rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir OWASP ZAP", "Open OWASP ZAP", "Ouvrir OWASP ZAP")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-amber-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-amber-500/15 p-2.5 ring-1 ring-amber-500/30">
+                <Target className="h-5 w-5 text-amber-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-amber-400 font-mono">DAST / WEB</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-accent font-mono"><Activity className="h-2.5 w-2.5" /> LIVE</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">OWASP ZAP</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("Proxy, scans, regras, checklist e estudo.", "Proxy, scans, rules, checklist and study.", "Proxy, scans, règles, checklist et étude.")}
             </p>
           </div>
         </Link>
