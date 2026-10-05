@@ -5,12 +5,12 @@ import { COMPONENTS } from "./data/zapLab";
 import { useLang } from "@/contexts/LanguageContext";
 
 const HIGHLIGHTS = [
-  { pt: "Scanner de vulnerabilidades", en: "Vulnerability scanner", descPt: "Greenbone Community Edition com mais de 100 000 testes (NVTs) atualizados diariamente pelo feed.", descEn: "Greenbone Community Edition with over 100,000 tests (NVTs) refreshed daily by the feed." },
-  { pt: "QoD", en: "QoD", descPt: "Quality of Detection: mede a confiança da deteção e separa achados reais de ruído.", descEn: "Quality of Detection: measures detection confidence and separates real findings from noise." },
-  { pt: "Scan autenticado", en: "Authenticated scanning", descPt: "SSH em Linux e SMB/WinRM em Windows para enumerar pacotes e patches em falta.", descEn: "SSH on Linux and SMB/WinRM on Windows to enumerate packages and missing patches." },
-  { pt: "Overrides & Notes", en: "Overrides & Notes", descPt: "Falsos positivos e riscos aceites documentados com justificação, evidência e validade.", descEn: "False positives and accepted risks documented with justification, evidence and expiry." },
-  { pt: "GMP / gvm-tools", en: "GMP / gvm-tools", descPt: "Automação de scans e exportação de relatórios para o SIEM e para o dossiê de auditoria.", descEn: "Scan automation and report export into the SIEM and the audit dossier." },
-  { pt: "SLA & KEV", en: "SLA & KEV", descPt: "Prazos por severidade com override da lista KEV da CISA, ligados ao módulo de SLA.", descEn: "Severity-based deadlines with CISA KEV override, wired into the SLA module." },
+  { pt: "DAST", en: "DAST", descPt: "Testa aplicações web em execução, de fora para dentro, como um atacante.", descEn: "Tests running web apps from the outside in, like an attacker." },
+  { pt: "Proxy intercetor", en: "Intercepting proxy", descPt: "Regista e permite editar cada pedido HTTP entre o browser e a aplicação.", descEn: "Records and lets you edit every HTTP request between browser and app." },
+  { pt: "Passivo vs Ativo", en: "Passive vs Active", descPt: "Baseline passivo seguro para produção; scan ativo apenas em staging autorizado.", descEn: "Passive baseline safe for production; active scan only on authorised staging." },
+  { pt: "Contextos & Auth", en: "Contexts & Auth", descPt: "Âmbito, exclusões e login automático para testar áreas autenticadas.", descEn: "Scope, exclusions and automatic login to test authenticated areas." },
+  { pt: "Automação & CI/CD", en: "Automation & CI/CD", descPt: "Docker, Automation Framework YAML e API para pipelines e SIEM.", descEn: "Docker, YAML Automation Framework and API for pipelines and SIEM." },
+  { pt: "OWASP Top 10 & SLA", en: "OWASP Top 10 & SLA", descPt: "Alertas mapeados para OWASP/CWE e prazos de correção ligados ao módulo SLA.", descEn: "Alerts mapped to OWASP/CWE with fix deadlines tied to the SLA module." },
 ];
 
 export default function ZapIndexPage() {
@@ -19,10 +19,10 @@ export default function ZapIndexPage() {
     <ZapShell>
       <ZapPageHeader
         kicker="ZAP Center"
-        titlePt="OWASP ZAP — Gestão de Vulnerabilidades"
-        titleEn="OWASP ZAP — Vulnerability Management"
-        descPt="Separador dedicado ao Greenbone Community Edition: arquitetura e componentes, instalação e feeds, alvos e credenciais, relatórios e severidade (CVSS + QoD), configurações de scan e NVTs, checklist de integração no laboratório (VLAN 90) e material de estudo com quiz e flashcards."
-        descEn="Dedicated section for Greenbone Community Edition: architecture and components, install and feeds, targets and credentials, reports and severity (CVSS + QoD), scan configs and NVTs, lab integration checklist (VLAN 90) and study material with quiz and flashcards."
+        titlePt="OWASP ZAP — Segurança de Aplicações Web"
+        titleEn="OWASP ZAP — Web Application Security"
+        descPt="Separador dedicado ao OWASP ZAP: arquitetura e componentes, instalação e API, contextos e autenticação, alertas e relatórios, scan policies e scripts, checklist de integração no laboratório (VLAN 90 → DMZ) e material de estudo com quiz e flashcards."
+        descEn="Dedicated section for OWASP ZAP: architecture and components, install and API, contexts and authentication, alerts and reports, scan policies and scripts, lab integration checklist (VLAN 90 → DMZ) and study material with quiz and flashcards."
       />
 
       <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -68,9 +68,9 @@ export default function ZapIndexPage() {
             </Link>
           );
         })}
-        <a href="https://docs.greenbone.net/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/40 p-4 hover:border-amber-500/40 transition-colors">
+        <a href="https://www.zaproxy.org/docs/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/40 p-4 hover:border-amber-500/40 transition-colors">
           <span className="rounded-lg bg-amber-500/15 p-2 ring-1 ring-amber-500/30"><ExternalLink className="h-4 w-4 text-amber-400" /></span>
-          <span className="flex-1 text-sm font-medium text-foreground">{t("Documentação oficial Greenbone", "Official Greenbone documentation")}</span>
+          <span className="flex-1 text-sm font-medium text-foreground">{t("Documentação oficial do ZAP", "Official ZAP documentation")}</span>
         </a>
       </div>
     </ZapShell>
