@@ -1,0 +1,123 @@
+import { DomainConfig, o } from "../types";
+
+export const BCM: DomainConfig = {
+  key: "bcm",
+  base: "/continuidade-negocio",
+  namePt: "Continuidade de Negócio",
+  nameEn: "Business Continuity",
+  kickerPt: "ISO 22301 · ISO 22313 · ISO/TS 22317",
+  kickerEn: "ISO 22301 · ISO 22313 · ISO/TS 22317",
+  introPt:
+    "A gestão da continuidade de negócio (BCM) garante que as atividades prioritárias continuam a um nível aceitável durante uma disrupção e são recuperadas dentro de prazos definidos. Assenta na Análise de Impacto no Negócio (BIA), na apreciação de risco, em estratégias de continuidade, planos (BCP/DRP/IRP) e em exercícios regulares.",
+  introEn:
+    "Business continuity management (BCM) ensures prioritised activities continue at an acceptable level during a disruption and are recovered within defined timeframes. It relies on the Business Impact Analysis (BIA), risk assessment, continuity strategies, plans (BCP/DRP/IRP) and regular exercises.",
+  lifecycle: [
+    { pt: "Contexto & Política", en: "Context & Policy", descPt: "Âmbito do SGCN, requisitos legais, política e objetivos.", descEn: "BCMS scope, legal requirements, policy and objectives." },
+    { pt: "BIA", en: "BIA", descPt: "Atividades prioritárias, MTPD, RTO, RPO, MBCO e dependências.", descEn: "Prioritised activities, MTPD, RTO, RPO, MBCO and dependencies." },
+    { pt: "Apreciação de risco", en: "Risk assessment", descPt: "Riscos de disrupção às atividades prioritárias.", descEn: "Risks of disruption to prioritised activities." },
+    { pt: "Estratégias", en: "Strategies", descPt: "Pessoas, instalações, tecnologia, informação, fornecedores.", descEn: "People, premises, technology, information, suppliers." },
+    { pt: "Planos", en: "Plans", descPt: "Estrutura de resposta, BCP, DRP, comunicação de crise.", descEn: "Response structure, BCP, DRP, crisis communication." },
+    { pt: "Exercícios & Melhoria", en: "Exercising & Improvement", descPt: "Tabletop, simulação, teste técnico, lições aprendidas.", descEn: "Tabletop, simulation, technical test, lessons learned." },
+  ],
+  standards: [
+    { code: "ISO 22301:2019", titlePt: "Sistemas de gestão da continuidade de negócio — Requisitos", titleEn: "Business continuity management systems — Requirements", scopePt: "Norma certificável; estrutura harmonizada (cláusulas 4–10).", scopeEn: "Certifiable standard; harmonised structure (clauses 4–10).",
+      keyPt: ["Cl. 8.2 BIA e apreciação de risco", "Cl. 8.3 Estratégias e soluções", "Cl. 8.4 Planos e procedimentos", "Cl. 8.5 Programa de exercícios", "Cl. 8.6 Avaliação da documentação e capacidades"],
+      keyEn: ["Cl. 8.2 BIA and risk assessment", "Cl. 8.3 Strategies and solutions", "Cl. 8.4 Plans and procedures", "Cl. 8.5 Exercise programme", "Cl. 8.6 Evaluation of documentation and capabilities"] },
+    { code: "ISO 22313:2020", titlePt: "Orientações para a ISO 22301", titleEn: "Guidance on the use of ISO 22301", scopePt: "Explica como implementar cada requisito.", scopeEn: "Explains how to implement each requirement.",
+      keyPt: ["Exemplos de estruturas de resposta", "Seleção de estratégias", "Boas práticas de exercícios"], keyEn: ["Response-structure examples", "Strategy selection", "Exercise good practice"] },
+    { code: "ISO/TS 22317:2021", titlePt: "Análise de Impacto no Negócio (BIA)", titleEn: "Business Impact Analysis (BIA)", scopePt: "Metodologia detalhada da BIA.", scopeEn: "Detailed BIA methodology.",
+      keyPt: ["BIA de produtos/serviços, processos e atividades", "Critérios de impacto ao longo do tempo", "Identificação de recursos e dependências"], keyEn: ["Product/service, process and activity BIA", "Impact criteria over time", "Resource and dependency identification"] },
+    { code: "ISO/TS 22318 · ISO 22398", titlePt: "Continuidade da cadeia de fornecimento · Exercícios", titleEn: "Supply-chain continuity · Exercises", scopePt: "Fornecedores críticos e programas de exercícios.", scopeEn: "Critical suppliers and exercise programmes.",
+      keyPt: ["Mapear fornecedores das atividades prioritárias", "Tipos: discussão, tabletop, simulação, teste em larga escala"], keyEn: ["Map suppliers of prioritised activities", "Types: discussion, tabletop, simulation, full-scale test"] },
+    { code: "ISO/IEC 27031 · ISO 27001 A.5.29/A.5.30", titlePt: "Prontidão TIC para continuidade", titleEn: "ICT readiness for business continuity", scopePt: "Liga a continuidade aos serviços TIC e à segurança.", scopeEn: "Links continuity to ICT services and security.",
+      keyPt: ["Segurança da informação durante disrupção (A.5.29)", "Prontidão TIC (A.5.30)", "Backups (A.8.13) e redundância (A.8.14)"], keyEn: ["Information security during disruption (A.5.29)", "ICT readiness (A.5.30)", "Backups (A.8.13) and redundancy (A.8.14)"] },
+    { code: "NIS2 Art. 21(2)(c) · DORA Art. 11–12", titlePt: "Obrigações regulatórias", titleEn: "Regulatory obligations", scopePt: "Continuidade, backups e gestão de crises obrigatórias.", scopeEn: "Mandatory continuity, backups and crisis management.",
+      keyPt: ["NIS2: continuidade, gestão de backups, recuperação e gestão de crises", "DORA: política de continuidade TIC, testes anuais, RTO/RPO por função crítica", "Notificação de incidentes significativos (24h / 72h / 1 mês)"], keyEn: ["NIS2: continuity, backup management, recovery and crisis management", "DORA: ICT continuity policy, annual tests, RTO/RPO per critical function", "Significant incident notification (24h / 72h / 1 month)"] },
+  ],
+  templates: [
+    { id: "bia", titlePt: "Relatório de BIA", titleEn: "BIA Report", purposePt: "Determina prioridades e objetivos de recuperação por atividade.", purposeEn: "Determines priorities and recovery objectives per activity.", basis: "ISO 22301 8.2.2 · ISO/TS 22317",
+      sections: [
+        { headingPt: "1. Âmbito e participantes", headingEn: "1. Scope and participants", fieldsPt: ["Unidades, processos, entrevistados, datas"], fieldsEn: ["Units, processes, interviewees, dates"] },
+        { headingPt: "2. Critérios de impacto", headingEn: "2. Impact criteria", fieldsPt: ["Financeiro, operacional, legal, reputacional, segurança de pessoas", "Escala 1–5 em 4h / 24h / 72h / 1 semana"], fieldsEn: ["Financial, operational, legal, reputational, people safety", "1–5 scale at 4h / 24h / 72h / 1 week"] },
+        { headingPt: "3. Tabela de atividades", headingEn: "3. Activity table", fieldsPt: ["Atividade | Dono | MTPD | RTO | RPO | MBCO | Pico sazonal"], fieldsEn: ["Activity | Owner | MTPD | RTO | RPO | MBCO | Seasonal peak"] },
+        { headingPt: "4. Dependências", headingEn: "4. Dependencies", fieldsPt: ["Pessoas-chave, aplicações, dados, instalações, fornecedores"], fieldsEn: ["Key people, applications, data, premises, suppliers"] },
+        { headingPt: "5. Conclusões", headingEn: "5. Conclusions", fieldsPt: ["Atividades prioritárias", "Lacunas entre RTO pedido e capacidade atual"], fieldsEn: ["Prioritised activities", "Gaps between required RTO and current capability"] },
+      ] },
+    { id: "bcp", titlePt: "Plano de Continuidade de Negócio (BCP)", titleEn: "Business Continuity Plan (BCP)", purposePt: "Instruções para manter as atividades prioritárias durante a disrupção.", purposeEn: "Instructions to keep prioritised activities running during disruption.", basis: "ISO 22301 8.4.4",
+      sections: [
+        { headingPt: "1. Objetivo, âmbito e critérios de ativação", headingEn: "1. Purpose, scope and activation criteria", fieldsPt: ["Quem pode ativar e quando"], fieldsEn: ["Who can activate and when"] },
+        { headingPt: "2. Equipas e contactos", headingEn: "2. Teams and contacts", fieldsPt: ["Equipa de gestão de crise, equipas de recuperação, suplentes"], fieldsEn: ["Crisis management team, recovery teams, deputies"] },
+        { headingPt: "3. Procedimentos de resposta", headingEn: "3. Response procedures", fieldsPt: ["Primeira hora, 24h, até recuperação", "Soluções manuais (workarounds)"], fieldsEn: ["First hour, 24h, until recovery", "Manual workarounds"] },
+        { headingPt: "4. Recursos", headingEn: "4. Resources", fieldsPt: ["Local alternativo, equipamento, acessos remotos"], fieldsEn: ["Alternate site, equipment, remote access"] },
+        { headingPt: "5. Comunicação", headingEn: "5. Communication", fieldsPt: ["Colaboradores, clientes, reguladores, media"], fieldsEn: ["Staff, customers, regulators, media"] },
+        { headingPt: "6. Regresso à normalidade", headingEn: "6. Return to normal", fieldsPt: ["Critérios de desativação e relatório pós-incidente"], fieldsEn: ["Stand-down criteria and post-incident report"] },
+      ] },
+    { id: "drp", titlePt: "Plano de Recuperação de Desastres (DRP)", titleEn: "Disaster Recovery Plan (DRP)", purposePt: "Recuperação técnica dos sistemas TIC dentro do RTO/RPO.", purposeEn: "Technical recovery of ICT systems within RTO/RPO.", basis: "ISO/IEC 27031 · ISO 27001 A.5.30",
+      sections: [
+        { headingPt: "Inventário", headingEn: "Inventory", fieldsPt: ["Sistema | Tier | RTO | RPO | Site DR | Dependências"], fieldsEn: ["System | Tier | RTO | RPO | DR site | Dependencies"] },
+        { headingPt: "Ordem de recuperação", headingEn: "Recovery order", fieldsPt: ["Rede → identidade (AD/DNS) → bases de dados → aplicações → front-end"], fieldsEn: ["Network → identity (AD/DNS) → databases → applications → front-end"] },
+        { headingPt: "Runbooks", headingEn: "Runbooks", fieldsPt: ["Passos de failover/restauro com comandos e validação"], fieldsEn: ["Failover/restore steps with commands and validation"] },
+        { headingPt: "Testes", headingEn: "Tests", fieldsPt: ["Data, tempo real de recuperação, dados perdidos, ações"], fieldsEn: ["Date, actual recovery time, data lost, actions"] },
+      ] },
+    { id: "exercise", titlePt: "Relatório de Exercício", titleEn: "Exercise Report", purposePt: "Regista objetivos, resultados e lições do exercício.", purposeEn: "Records objectives, results and lessons from the exercise.", basis: "ISO 22301 8.5 · ISO 22398",
+      sections: [
+        { headingPt: "Planeamento", headingEn: "Planning", fieldsPt: ["Tipo, cenário, objetivos mensuráveis, participantes"], fieldsEn: ["Type, scenario, measurable objectives, participants"] },
+        { headingPt: "Cronologia", headingEn: "Timeline", fieldsPt: ["Injeções e respostas com hora"], fieldsEn: ["Injects and responses with timestamps"] },
+        { headingPt: "Resultados", headingEn: "Results", fieldsPt: ["Objetivo atingido? RTO real vs alvo"], fieldsEn: ["Objective met? Actual vs target RTO"] },
+        { headingPt: "Lições e ações", headingEn: "Lessons and actions", fieldsPt: ["Ação corretiva | Responsável | Prazo"], fieldsEn: ["Corrective action | Owner | Deadline"] },
+      ] },
+    { id: "crisis-comms", titlePt: "Plano de Comunicação de Crise", titleEn: "Crisis Communication Plan", purposePt: "Mensagens, porta-vozes e canais durante a crise.", purposeEn: "Messages, spokespeople and channels during a crisis.", basis: "ISO 22301 8.4.3 · ISO 22329",
+      sections: [
+        { headingPt: "Públicos e canais", headingEn: "Audiences and channels", fieldsPt: ["Interno, clientes, reguladores (CNCS/CNPD), media, parceiros"], fieldsEn: ["Internal, customers, regulators, media, partners"] },
+        { headingPt: "Mensagens pré-aprovadas", headingEn: "Pre-approved messages", fieldsPt: ["Holding statement, atualização, encerramento"], fieldsEn: ["Holding statement, update, closure"] },
+        { headingPt: "Prazos regulatórios", headingEn: "Regulatory deadlines", fieldsPt: ["Alerta 24h, notificação 72h, relatório final 1 mês (NIS2)", "RGPD: 72h à autoridade"], fieldsEn: ["Early warning 24h, notification 72h, final report 1 month (NIS2)", "GDPR: 72h to the authority"] },
+      ] },
+  ],
+  scenarios: [
+    { id: "datacenter", titlePt: "Perda do datacenter", titleEn: "Datacenter loss", contextPt: "Incêndio, inundação ou falha elétrica prolongada no site principal.", contextEn: "Fire, flood or prolonged power failure at the primary site.",
+      phases: [
+        { titlePt: "Preparação", titleEn: "Preparation", items: [o("Site DR com distância geográfica adequada", "DR site at adequate geographic distance"), o("UPS + gerador com teste mensal", "UPS + generator tested monthly"), o("Replicação dentro do RPO", "Replication within RPO")] },
+        { titlePt: "Resposta", titleEn: "Response", items: [o("Declarar desastre segundo critérios do DRP", "Declare disaster per DRP criteria"), o("Failover pela ordem de recuperação", "Fail over following recovery order"), o("Validar integridade dos dados", "Validate data integrity"), o("Comunicar estado a cada 2h", "Communicate status every 2h")] },
+      ] },
+    { id: "cyber", titlePt: "Ciberataque destrutivo", titleEn: "Destructive cyberattack", contextPt: "Ransomware ou wiper torna sistemas indisponíveis.", contextEn: "Ransomware or wiper renders systems unavailable.",
+      phases: [
+        { titlePt: "Resposta", titleEn: "Response", items: [o("Ativar equipa de crise e IRP", "Activate crisis team and IRP"), o("Isolar e preservar evidências", "Isolate and preserve evidence"), o("Restaurar de backup imutável em ambiente limpo", "Restore from immutable backup in clean environment"), o("Reconstruir identidade (AD) primeiro", "Rebuild identity (AD) first"), o("Notificar CNCS em 24h (NIS2)", "Notify the CSIRT within 24h (NIS2)"), o("Operar em modo manual nas atividades críticas", "Run critical activities manually")] },
+      ] },
+    { id: "pandemic", titlePt: "Pandemia / indisponibilidade de pessoas", titleEn: "Pandemic / staff unavailability", contextPt: "Absentismo > 40% durante semanas.", contextEn: "Absenteeism > 40% for weeks.",
+      phases: [
+        { titlePt: "Controlos", titleEn: "Controls", items: [o("Matriz de competências e suplentes", "Skills matrix and deputies"), o("Teletrabalho seguro com capacidade de VPN testada", "Secure remote work with tested VPN capacity"), o("Documentação de tarefas críticas", "Critical task documentation"), o("Plano de saúde e segurança no trabalho", "Health and safety plan")] },
+      ] },
+    { id: "supplier-outage", titlePt: "Falha de fornecedor crítico", titleEn: "Critical supplier outage", contextPt: "Cloud, telecom ou SaaS principal indisponível.", contextEn: "Main cloud, telecom or SaaS unavailable.",
+      phases: [
+        { titlePt: "Controlos", titleEn: "Controls", items: [o("SLA e plano de continuidade do fornecedor verificado", "Supplier SLA and continuity plan verified"), o("Ligação de rede redundante com outro operador", "Redundant link with a different carrier"), o("Exportação regular dos dados SaaS", "Regular SaaS data export"), o("Procedimento manual alternativo", "Alternative manual procedure")] },
+      ] },
+    { id: "premises", titlePt: "Inacessibilidade das instalações", titleEn: "Premises inaccessible", contextPt: "Evacuação, greve, catástrofe natural.", contextEn: "Evacuation, strike, natural disaster.",
+      phases: [
+        { titlePt: "Controlos", titleEn: "Controls", items: [o("Plano de evacuação e ponto de encontro", "Evacuation plan and assembly point"), o("Local de trabalho alternativo contratado", "Contracted alternate workplace"), o("Árvore de chamadas atualizada", "Up-to-date call tree"), o("Kits de emergência (portáteis, tokens, documentação)", "Emergency kits (laptops, tokens, docs)")] },
+      ] },
+    { id: "power", titlePt: "Apagão regional", titleEn: "Regional blackout", contextPt: "Falha de energia generalizada (ex.: apagão ibérico).", contextEn: "Widespread power failure (e.g. Iberian blackout).",
+      phases: [
+        { titlePt: "Controlos", titleEn: "Controls", items: [o("Autonomia de combustível ≥ 72h e contrato de reabastecimento", "Fuel autonomy ≥ 72h and refuelling contract"), o("Comunicações alternativas (satélite, rádio)", "Alternative comms (satellite, radio)"), o("Desligar ordenadamente sistemas não críticos", "Orderly shutdown of non-critical systems"), o("Lista em papel de contactos e procedimentos", "Paper list of contacts and procedures")] },
+      ] },
+  ],
+  flashcards: [
+    { frontPt: "MTPD?", frontEn: "MTPD?", backPt: "Maximum Tolerable Period of Disruption: tempo após o qual o impacto se torna inaceitável.", backEn: "Maximum Tolerable Period of Disruption: time after which impact becomes unacceptable." },
+    { frontPt: "RTO?", frontEn: "RTO?", backPt: "Recovery Time Objective: prazo para retomar a atividade — tem de ser < MTPD.", backEn: "Recovery Time Objective: time to resume the activity — must be < MTPD." },
+    { frontPt: "RPO?", frontEn: "RPO?", backPt: "Recovery Point Objective: perda máxima de dados aceitável, medida em tempo.", backEn: "Recovery Point Objective: maximum acceptable data loss, measured in time." },
+    { frontPt: "MBCO?", frontEn: "MBCO?", backPt: "Minimum Business Continuity Objective: nível mínimo aceitável de serviço durante a disrupção.", backEn: "Minimum Business Continuity Objective: minimum acceptable service level during disruption." },
+    { frontPt: "BCP vs DRP?", frontEn: "BCP vs DRP?", backPt: "BCP mantém o negócio (pessoas, processos); DRP recupera a tecnologia.", backEn: "BCP keeps the business running (people, processes); DRP recovers technology." },
+    { frontPt: "Hot / warm / cold site?", frontEn: "Hot / warm / cold site?", backPt: "Hot: pronto em minutos/horas. Warm: equipamento parcial, dias. Cold: só espaço, semanas.", backEn: "Hot: ready in minutes/hours. Warm: partial equipment, days. Cold: space only, weeks." },
+    { frontPt: "Regra de backup 3-2-1-1-0?", frontEn: "3-2-1-1-0 backup rule?", backPt: "3 cópias, 2 suportes, 1 fora do site, 1 imutável/offline, 0 erros no teste de restauro.", backEn: "3 copies, 2 media, 1 offsite, 1 immutable/offline, 0 restore-test errors." },
+    { frontPt: "Exercício tabletop?", frontEn: "Tabletop exercise?", backPt: "Discussão guiada de um cenário, sem ativar sistemas reais.", backEn: "Guided scenario discussion without activating real systems." },
+    { frontPt: "Que cláusula da ISO 22301 trata da BIA?", frontEn: "Which ISO 22301 clause covers BIA?", backPt: "8.2.2.", backEn: "8.2.2." },
+  ],
+  quiz: [
+    { questionPt: "Qual a relação correta?", questionEn: "Which relationship is correct?", options: [o("RTO < MTPD"), o("RTO > MTPD"), o("RPO = MTPD"), o("MBCO > 100%")], correctIndex: 0, explanationPt: "Recupera-se antes de o impacto ser inaceitável.", explanationEn: "Recovery must occur before impact becomes unacceptable." },
+    { questionPt: "Backup diário às 00:00, falha às 18:00. Perda máxima?", questionEn: "Daily backup at 00:00, failure at 18:00. Maximum loss?", options: [o("18 horas", "18 hours"), o("6 horas", "6 hours"), o("24 horas", "24 hours"), o("0")], correctIndex: 0, explanationPt: "Perdem-se os dados desde o último backup — RPO efetivo de 24h, perda real 18h.", explanationEn: "Data since the last backup is lost — effective RPO 24h, actual loss 18h." },
+    { questionPt: "Qual norma é certificável?", questionEn: "Which standard is certifiable?", options: [o("ISO 22301"), o("ISO 22313"), o("ISO/TS 22317"), o("ISO 31000")], correctIndex: 0, explanationPt: "As outras são orientações.", explanationEn: "The others are guidance." },
+    { questionPt: "Que site tem o RTO mais curto?", questionEn: "Which site has the shortest RTO?", options: [o("Hot site"), o("Warm site"), o("Cold site"), o("Mobile site")], correctIndex: 0, explanationPt: "Está pronto e sincronizado.", explanationEn: "It is ready and synchronised." },
+    { questionPt: "Na reconstrução após ransomware, o que se recupera primeiro?", questionEn: "When rebuilding after ransomware, what is recovered first?", options: [o("Identidade e rede", "Identity and network"), o("Website"), o("Email de marketing", "Marketing email"), o("Impressoras", "Printers")], correctIndex: 0, explanationPt: "Tudo depende de AD/DNS e conectividade.", explanationEn: "Everything depends on AD/DNS and connectivity." },
+    { questionPt: "Prazo de alerta precoce NIS2?", questionEn: "NIS2 early-warning deadline?", options: [o("24h"), o("72h"), o("1 semana", "1 week"), o("1 mês", "1 month")], correctIndex: 0, explanationPt: "Art. 23: 24h alerta, 72h notificação, 1 mês relatório final.", explanationEn: "Art. 23: 24h warning, 72h notification, 1-month final report." },
+    { questionPt: "O que mede o MBCO?", questionEn: "What does MBCO measure?", options: [o("Nível mínimo de serviço aceitável", "Minimum acceptable service level"), o("Tempo de recuperação", "Recovery time"), o("Perda de dados", "Data loss"), o("Custo do incidente", "Incident cost")], correctIndex: 0, explanationPt: "Ex.: 50% das encomendas processadas.", explanationEn: "E.g. 50% of orders processed." },
+  ],
+};
