@@ -7,7 +7,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider, useLang, type Lang } from "@/contexts/LanguageContext";
 import { AppLayout } from "@/components/AppLayout";
 import { ErrorBoundary } from "@/shared/components";
-import { RequireAuth } from "@/shared/components/RequireAuth";
 import { Loader2 } from "lucide-react";
 import HomePage from "./pages/HomePage";
 
@@ -27,10 +26,7 @@ const GRCPage = lazy(() => import("./pages/GRCPage"));
 const InstallPage = lazy(() => import("./pages/InstallPage"));
 const KordelioPage = lazy(() => import("./pages/KordelioPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const AuthPage = lazy(() => import("./pages/AuthPage"));
 const CareerManagerPage = lazy(() => import("./pages/CareerManagerPage"));
-const AdminSecurityScansPage = lazy(() => import("./pages/admin/AdminSecurityScansPage"));
-const AdminSecurityAlertsPage = lazy(() => import("./pages/admin/AdminSecurityAlertsPage"));
 
 /* Reports */
 const ReportsHubPage = lazy(() => import("./pages/reports/ReportsHubPage"));
@@ -422,7 +418,7 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="osint-center/report" element={<OsintReportPage />} />
                   <Route path="osint-center/exposure" element={<ExposureMapPage />} />
                   <Route path="osint-center/exec" element={<ExecutiveSummaryPage />} />
-                  <Route path="auth" element={<AuthPage />} />
+                  <Route path="auth" element={<Navigate to="/" replace />} />
 
                   {/* SOC Dashboard — fully static, public */}
                   <Route path="soc" element={<SOCDashboardPage />} />
@@ -618,23 +614,6 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="reports/iec62443-ot-assets/:draftId?" element={<Iec62443OtAssetInventoryReportPage />} />
                   <Route path="reports/iec62443-procurement/:draftId?" element={<Iec62443ProcurementReportPage />} />
                   <Route path="reports/iec62443-remote-access/:draftId?" element={<Iec62443RemoteAccessReportPage />} />
-
-                  <Route
-                    path="admin/security-scans"
-                    element={
-                      <RequireAuth requireAdmin>
-                        <AdminSecurityScansPage />
-                      </RequireAuth>
-                    }
-                  />
-                  <Route
-                    path="admin/security-alerts"
-                    element={
-                      <RequireAuth requireAdmin>
-                        <AdminSecurityAlertsPage />
-                      </RequireAuth>
-                    }
-                  />
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>

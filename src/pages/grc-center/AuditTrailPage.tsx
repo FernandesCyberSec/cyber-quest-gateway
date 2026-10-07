@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { FileText, Search, Download, ShieldCheck, Cloud, Database, RefreshCw, Plus, Loader2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { FileText, Search, Download, ShieldCheck } from "lucide-react";
 import { GrcShell } from "./GrcLayout";
 import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { LiveHeader } from "../portfolio/components/LiveHeader";
@@ -9,8 +9,7 @@ import { Input } from "@/components/ui/input";
 import { useLang } from "@/contexts/LanguageContext";
 import { useToast } from "@/hooks/use-toast";
 import { downloadCsv, Pill } from "@/pages/osint-center/components/OsintSubPage";
-import { supabase } from "@/integrations/supabase/client";
-import { fetchAuditEvents, logAuditEvent, type AuditEventRow, type AuditOutcome } from "@/shared/lib/auditLog";
+type AuditOutcome = "success" | "warning" | "failure";
 
 type Row = {
   ts: string;
@@ -36,84 +35,12 @@ const DEMO: Row[] = [
 
 const OUTCOMES: Array<AuditOutcome | "all"> = ["all", "success", "warning", "failure"];
 
-function rowFromCloud(e: AuditEventRow): Row {
-  return {
-    ts: new Date(e.created_at).toISOString().replace("T", " ").slice(0, 19),
-    actor: e.actor,
-    action: e.action,
-    target: e.target,
-    outcome: e.outcome,
-    ip: e.ip ?? "",
-  };
-}
-
 export default function AuditTrailPage() {
   const { t } = useLang();
   const { toast } = useToast();
   const [q, setQ] = useState("");
   const [oc, setOc] = useState<AuditOutcome | "all">("all");
-  const [mode, setMode] = useState<"demo" | "live">("demo");
-  const [authed, setAuthed] = useState<boolean>(false);
-  const [cloudRows, setCloudRows] = useState<Row[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [logging, setLogging] = useState(false);
-
-  // Track auth so we can enable Live mode only when signed in
-  useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_evt, session) => {
-      setAuthed(!!session?.user);
-    });
-    supabase.auth.getSession().then(({ data }) => setAuthed(!!data.session?.user));
-    return () => sub.subscription.unsubscribe();
-  }, []);
-
-  async function loadCloud() {
-    setLoading(true);
-    try {
-      const data = await fetchAuditEvents(500);
-      setCloudRows(data.map(rowFromCloud));
-    } catch (err) {
-      toast({
-        title: t("Erro a carregar audit trail", "Failed to load audit trail"),
-        description: String((err as Error).message ?? err),
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    if (mode === "live" && authed) loadCloud();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, authed]);
-
-  async function logSample() {
-    setLogging(true);
-    try {
-      await logAuditEvent({
-        action: "audit.test_event",
-        target: "Audit Trail page",
-        outcome: "success",
-        metadata: { source: "manual_button" },
-      });
-      toast({
-        title: t("Evento registado", "Event logged"),
-        description: t("Adicionado ao Audit Trail no Cloud.", "Added to the Audit Trail in Cloud."),
-      });
-      await loadCloud();
-    } catch (err) {
-      toast({
-        title: t("Falha ao registar", "Failed to log"),
-        description: String((err as Error).message ?? err),
-        variant: "destructive",
-      });
-    } finally {
-      setLogging(false);
-    }
-  }
-
-  const source: Row[] = mode === "live" ? cloudRows : DEMO;
+  const source: Row[] = DEMO;
 
   const rows = useMemo(
     () =>
@@ -135,61 +62,10 @@ export default function AuditTrailPage() {
         eyebrow="Reporting"
         title={t("Audit Trail", "Audit Trail")}
         description={t(
-          "Registo de ações sobre riscos, controlos, políticas e exportações. Alterna entre dados de demonstração e eventos reais persistidos no Cloud.",
-          "Record of actions over risks, controls, policies and exports. Toggle between demo data and real events persisted in Cloud.",
+          "Registo de ações sobre riscos, controlos, políticas e exportações. Dados de demonstração — nenhum evento real é guardado.",
+          "Record of actions over risks, controls, policies and exports. Demo data — no real events are stored.",
         )}
       />
-
-      {/* Mode toggle */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center rounded-md border border-border bg-card/60 p-0.5" role="tablist" aria-label={t("Fonte de dados", "Data source")}>
-          <button
-            role="tab"
-            aria-selected={mode === "demo"}
-            onClick={() => setMode("demo")}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider transition-colors ${
-              mode === "demo" ? "bg-violet-500/15 text-violet-300" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Database className="h-3 w-3" /> {t("Demo", "Demo")}
-          </button>
-          <button
-            role="tab"
-            aria-selected={mode === "live"}
-            onClick={() => setMode("live")}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider transition-colors ${
-              mode === "live" ? "bg-violet-500/15 text-violet-300" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Cloud className="h-3 w-3" /> {t("Cloud (real)", "Cloud (live)")}
-          </button>
-        </div>
-
-        {mode === "live" && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" variant="outline" onClick={loadCloud} disabled={loading || !authed}>
-              {loading ? <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5 mr-1.5" />}
-              {t("Recarregar", "Reload")}
-            </Button>
-            <Button size="sm" onClick={logSample} disabled={logging || !authed}>
-              {logging ? <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" /> : <Plus className="h-3.5 w-3.5 mr-1.5" />}
-              {t("Registar evento de teste", "Log test event")}
-            </Button>
-          </div>
-        )}
-      </div>
-
-      {mode === "live" && !authed && (
-        <div
-          role="alert"
-          className="mb-3 rounded-md border border-warning/30 bg-warning/5 px-3 py-2 text-[12px] font-mono text-warning"
-        >
-          {t(
-            "Inicia sessão para ver e registar eventos reais. As políticas RLS garantem que cada utilizador só vê os seus próprios eventos (admins veem todos).",
-            "Sign in to view and log real events. RLS policies ensure each user only sees their own events (admins see all).",
-          )}
-        </div>
-      )}
 
       <Panel
         title={t("Eventos auditáveis", "Auditable events")}
