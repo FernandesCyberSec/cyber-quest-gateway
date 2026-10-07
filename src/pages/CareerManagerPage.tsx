@@ -42,66 +42,9 @@ const AREAS_EN = [
 ];
 
 function CareerForm() {
-  const { user } = useAuth();
   const { t, pick, lang } = useLang();
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-
-  const [displayName, setDisplayName] = useState("");
-  const [bio, setBio] = useState("");
   const [area, setArea] = useState("");
   const [empresa, setEmpresa] = useState("");
-
-  useEffect(() => {
-    if (!user) return;
-    setLoading(true);
-    supabase
-      .from("profiles")
-      .select("*")
-      .eq("user_id", user.id)
-      .single()
-      .then(({ data, error }) => {
-        if (error) {
-          toast.error(t("Erro ao carregar perfil", "Error loading profile"));
-        } else if (data) {
-          setProfile(data);
-          setDisplayName(data.display_name ?? "");
-          setBio(data.bio ?? "");
-          setArea(data.area_interesse ?? "");
-          setEmpresa(data.empresa_alvo ?? "");
-        }
-        setLoading(false);
-      });
-  }, [user, t]);
-
-  async function handleSave(e: React.FormEvent) {
-    e.preventDefault();
-    if (!user || !profile) return;
-    setSaving(true);
-    const update: ProfileUpdate = {
-      display_name: displayName.trim() || null,
-      bio: bio.trim() || null,
-      area_interesse: area.trim() || null,
-      empresa_alvo: empresa.trim() || null,
-    };
-    const { error } = await supabase.from("profiles").update(update).eq("user_id", user.id);
-    setSaving(false);
-    if (error) {
-      toast.error(t("Erro ao guardar perfil", "Error saving profile"));
-    } else {
-      toast.success(t("Perfil atualizado", "Profile updated"));
-    }
-  }
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[40vh]" role="status">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
-    );
-  }
-
   const suggestions = getSuggestions(area, pick);
 
   return (
@@ -116,7 +59,7 @@ function CareerForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSave} className="space-y-6">
+      <div className="space-y-6">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
@@ -129,16 +72,6 @@ function CareerForm() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="displayName">{t("Nome", "Name")}</Label>
-                <Input
-                  id="displayName"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder={t("O teu nome", "Your name")}
-                  maxLength={120}
-                />
-              </div>
               <div className="space-y-1.5">
                 <Label htmlFor="area" className="flex items-center gap-1.5">
                   <Briefcase className="h-3.5 w-3.5" />
@@ -175,17 +108,6 @@ function CareerForm() {
               </p>
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="bio">{t("Bio / objetivo de carreira", "Bio / career goal")}</Label>
-              <Textarea
-                id="bio"
-                rows={4}
-                value={bio}
-                onChange={(e) => setBio(e.target.value)}
-                placeholder={t("Descreve o teu objetivo de carreira em 2–3 linhas.", "Describe your career goal in 2–3 lines.")}
-                maxLength={500}
-              />
-            </div>
           </CardContent>
         </Card>
 
