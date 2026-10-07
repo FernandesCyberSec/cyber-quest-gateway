@@ -295,22 +295,7 @@ serve(async (req) => {
       payload.action !== VALIDATE_ADMIN_ACTION &&
       rawMessages.length <= 2;
 
-    const authHeader = req.headers.get("Authorization") ?? "";
-    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-    if (!isPublicToolAnalysis) {
-      if (!token) {
-        return jsonResponse({ error: "Unauthorized" }, 401, { "X-Kordelio-Admin": "false" });
-      }
-      const supabase = createClient(
-        Deno.env.get("SUPABASE_URL") ?? "",
-        Deno.env.get("SUPABASE_ANON_KEY") ?? "",
-      );
-      const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
-      if (claimsError || !claimsData?.claims?.sub) {
-        return jsonResponse({ error: "Unauthorized" }, 401, { "X-Kordelio-Admin": "false" });
-      }
-    }
-
+    // No user accounts: the assistant is public. Message caps and input limits apply.
     const adminPassword = typeof payload.adminPassword === "string" ? payload.adminPassword : undefined;
     const isAdmin = !isPublicToolAnalysis && ADMIN_PASSWORD.length > 0 && adminPassword === ADMIN_PASSWORD;
 

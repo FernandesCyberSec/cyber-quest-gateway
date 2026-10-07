@@ -417,10 +417,7 @@ export function StudyController({ toolKey, toolName, flashcards, quizQuestions }
               "bg-muted text-muted-foreground"
             }`}>
               {syncStatus === "offline" ? <CloudOff className="h-3 w-3" /> : <Cloud className="h-3 w-3" />}
-              {!user ? t("Local", "Local") :
-                syncStatus === "synced" ? t("Sincronizado", "Synced") :
-                syncStatus === "syncing" ? t("A sincronizar…", "Syncing…") :
-                t("Sem ligação", "Offline")}
+              {t("Só neste dispositivo", "This device only")}
             </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -477,9 +474,7 @@ export function StudyController({ toolKey, toolName, flashcards, quizQuestions }
         </div>
 
         <p className="mt-3 text-[11px] text-muted-foreground">
-          {user
-            ? t("O progresso é sincronizado com a tua conta entre dispositivos.", "Progress syncs with your account across devices.")
-            : t("Inicia sessão para sincronizar o progresso entre dispositivos.", "Sign in to sync progress across devices.")}
+          {t("O progresso fica apenas neste navegador — nada é enviado.", "Progress stays in this browser only — nothing is sent.")}
         </p>
       </div>
 

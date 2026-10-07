@@ -2,13 +2,9 @@ import { useState, useRef, useEffect, useCallback, useMemo, lazy, Suspense } fro
 import { useLang } from "@/contexts/LanguageContext";
 import { Send, Download, Trash2, Loader2, Shield, ShieldCheck, Sparkles, AlertTriangle, X, GraduationCap, Briefcase, BookOpen, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 
 async function getAuthHeader(): Promise<string> {
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
-  if (!token) throw new Error("auth_required");
-  return `Bearer ${token}`;
+  return `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`;
 }
 
 

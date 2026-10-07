@@ -77,8 +77,7 @@ export default function MasterAuditorToolsPage() {
     setLoading(true);
     try {
       // Public tool: no sign-in required. If a session exists we still forward it.
-      const { data: sessionData } = await supabase.auth.getSession();
-      const token = sessionData.session?.access_token ?? import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+      const token = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
