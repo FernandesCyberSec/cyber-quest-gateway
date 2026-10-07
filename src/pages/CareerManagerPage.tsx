@@ -1,19 +1,10 @@
-import { useEffect, useState } from "react";
-import { Briefcase, Building2, Loader2, Save, User } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/shared/hooks/useAuth";
+import { useState } from "react";
+import { Briefcase, Building2, User } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
-import { RequireAuth } from "@/shared/components/RequireAuth";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { toast } from "sonner";
-import type { Database } from "@/integrations/supabase/types";
 
-type Profile = Database["public"]["Tables"]["profiles"]["Row"];
-type ProfileUpdate = Database["public"]["Tables"]["profiles"]["Update"];
 
 const AREAS_PT = [
   "SOC / Blue Team",
@@ -67,7 +58,7 @@ function CareerForm() {
               {t("Perfil Profissional", "Professional Profile")}
             </CardTitle>
             <CardDescription>
-              {t("Informações visíveis apenas para ti", "Information visible only to you")}
+              {t("Nada é guardado nem enviado — serve só para ver sugestões.", "Nothing is saved or sent — it only shows suggestions.")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -129,14 +120,7 @@ function CareerForm() {
           </Card>
         )}
 
-        <div className="flex justify-end">
-          <Button type="submit" disabled={saving} className="gap-2">
-            {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-            <Save className="h-4 w-4" />
-            {t("Guardar perfil", "Save profile")}
-          </Button>
-        </div>
-      </form>
+      </div>
     </div>
   );
 }
@@ -219,8 +203,6 @@ function getSuggestions(area: string, pick: (pt: string, en: string) => string):
 
 export default function CareerManagerPage() {
   return (
-    <RequireAuth>
-      <CareerForm />
-    </RequireAuth>
+    <CareerForm />
   );
 }
