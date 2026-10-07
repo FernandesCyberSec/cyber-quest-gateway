@@ -8,8 +8,6 @@ import {
 } from "lucide-react";
 import { FlashcardDeck, type Flashcard } from "@/components/FlashcardDeck";
 import { QuizCard, type QuizQuestion } from "@/components/QuizCard";
-import { useAuth } from "@/shared/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
 import { downloadCsv, rowsToCsv } from "@/shared/lib/csvExport";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -201,7 +199,6 @@ function parseCsvRow(line: string): string[] {
 
 export function StudyController({ toolKey, toolName, flashcards, quizQuestions }: Props) {
   const { t } = useLang();
-  const { user } = useAuth();
   const { toast } = useToast();
   const [state, setState] = useState<ProgressState>(() => loadLocal(toolKey));
   const [mode, setMode] = useState<Mode>("all");
@@ -250,69 +247,6 @@ export function StudyController({ toolKey, toolName, flashcards, quizQuestions }
       window.removeEventListener("siem:quiz-answer", onQuiz);
     };
   }, [toolKey]);
-
-  // Cloud load with conflict detection
-  useEffect(() => {
-    if (!user) { setSyncStatus("idle"); remoteLoadedRef.current = false; return; }
-    let cancelled = false;
-    (async () => {
-      setSyncStatus("syncing");
-      const { data, error } = await (supabase as any)
-        .from("study_progress")
-        .select("state, updated_at")
-        .eq("user_id", user.id)
-        .eq("tool_key", toolKey)
-        .maybeSingle();
-      if (cancelled) return;
-      if (error) { setSyncStatus("offline"); return; }
-      const remote = (data?.state as ProgressState | undefined) ?? null;
-      if (remote) {
-        const normalized: ProgressState = {
-          seenCards: Array.isArray(remote.seenCards) ? remote.seenCards : [],
-          questionStats: remote.questionStats ?? {},
-          history: Array.isArray(remote.history) ? remote.history : [],
-          lastCardKey: remote.lastCardKey,
-          lastQuestionKey: remote.lastQuestionKey,
-          lastUpdated: remote.lastUpdated ?? 0,
-        };
-        const local = loadLocal(toolKey);
-        const localHas = hasMeaningfulProgress(local);
-        const remoteHas = hasMeaningfulProgress(normalized);
-        const diverged =
-          localHas && remoteHas &&
-          Math.abs((local.lastUpdated || 0) - (normalized.lastUpdated || 0)) > 60_000 &&
-          (local.seenCards.length !== normalized.seenCards.length ||
-            JSON.stringify(local.questionStats) !== JSON.stringify(normalized.questionStats));
-
-        if (diverged) {
-          setConflict({ local, remote: normalized });
-          setSyncStatus("synced");
-          // wait for user resolution before marking loaded
-          return;
-        }
-        const merged = mergeStates(local, normalized);
-        saveLocal(toolKey, merged);
-        setState(merged);
-      }
-      remoteLoadedRef.current = true;
-      setSyncStatus("synced");
-    })();
-    return () => { cancelled = true; };
-  }, [user, toolKey]);
-
-  // Cloud debounced upsert
-  useEffect(() => {
-    if (!user || !remoteLoadedRef.current) return;
-    if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
-    saveTimerRef.current = window.setTimeout(async () => {
-      setSyncStatus("syncing");
-      const { error } = await (supabase as any)
-        .from("study_progress")
-        .upsert({ user_id: user.id, tool_key: toolKey, state }, { onConflict: "user_id,tool_key" });
-      setSyncStatus(error ? "offline" : "synced");
-    }, 800);
-    return () => { if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current); };
-  }, [state, user, toolKey]);
 
   // ----- Conflict resolution -----
   const resolveConflict = (strategy: "remote" | "local" | "merge") => {
@@ -387,13 +321,10 @@ export function StudyController({ toolKey, toolName, flashcards, quizQuestions }
     const next = empty();
     setState(next);
     saveLocal(toolKey, next);
-    if (user) {
-      await (supabase as any).from("study_progress").delete().eq("user_id", user.id).eq("tool_key", toolKey);
-    }
     setDeckEpoch(e => e + 1); setQuizEpoch(e => e + 1);
     setResetOpen(false);
     toast({ title: t("Progresso reiniciado", "Progress reset") });
-  }, [toolKey, user, t, toast]);
+  }, [toolKey, t, toast]);
 
   const exportJson = () => {
     const payload = {
@@ -486,10 +417,7 @@ export function StudyController({ toolKey, toolName, flashcards, quizQuestions }
               "bg-muted text-muted-foreground"
             }`}>
               {syncStatus === "offline" ? <CloudOff className="h-3 w-3" /> : <Cloud className="h-3 w-3" />}
-              {!user ? t("Local", "Local") :
-                syncStatus === "synced" ? t("Sincronizado", "Synced") :
-                syncStatus === "syncing" ? t("A sincronizar…", "Syncing…") :
-                t("Sem ligação", "Offline")}
+              {t("Só neste dispositivo", "This device only")}
             </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -546,9 +474,7 @@ export function StudyController({ toolKey, toolName, flashcards, quizQuestions }
         </div>
 
         <p className="mt-3 text-[11px] text-muted-foreground">
-          {user
-            ? t("O progresso é sincronizado com a tua conta entre dispositivos.", "Progress syncs with your account across devices.")
-            : t("Inicia sessão para sincronizar o progresso entre dispositivos.", "Sign in to sync progress across devices.")}
+          {t("O progresso fica apenas neste navegador — nada é enviado.", "Progress stays in this browser only — nothing is sent.")}
         </p>
       </div>
 

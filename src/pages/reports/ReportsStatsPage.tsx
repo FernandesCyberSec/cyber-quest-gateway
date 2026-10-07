@@ -11,7 +11,6 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useLang } from "@/contexts/LanguageContext";
-import { useAuth } from "@/shared/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 import {
   deleteDrafts,
@@ -38,7 +37,6 @@ const fmt = (iso: string, lang: string) =>
 
 export default function ReportsStatsPage() {
   const { t, lang, pick } = useLang();
-  const { user } = useAuth();
   const [drafts, setDrafts] = useState<DraftRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -234,11 +232,6 @@ export default function ReportsStatsPage() {
               "Overview of your drafts per template, with multi-select, bulk actions and ZIP export.",
             )}
           </p>
-          {user?.email && (
-            <p className="text-xs text-muted-foreground mt-1 font-mono">
-              {t("Sessão", "Session")}: {user.email}
-            </p>
-          )}
         </div>
         <Button variant="outline" size="sm" onClick={() => void fetchDrafts()} disabled={loading || busy}>
           <RefreshCw className={`h-4 w-4 mr-1 ${loading ? "animate-spin" : ""}`} />

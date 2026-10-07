@@ -20,7 +20,6 @@ const PREFETCH: Record<string, () => Promise<unknown>> = {
   "/osint": () => import("@/pages/OSINTPage"),
   "/grc": () => import("@/pages/GRCPage"),
   "/kordelio": () => import("@/pages/KordelioPage"),
-  "/auth": () => import("@/pages/AuthPage"),
 };
 
 const prefetched = new Set<string>();
