@@ -138,10 +138,7 @@ export default function AuditTrailPage() {
                 <tr>
                   <td colSpan={6} className="py-6 text-center text-muted-foreground">
                     <ShieldCheck className="inline h-3.5 w-3.5 mr-1" />
-                    {mode === "live"
-                      ? t("Sem eventos registados ainda. Usa o botão acima para registar um.",
-                          "No events logged yet. Use the button above to log one.")
-                      : t("Sem eventos para os filtros aplicados", "No events for applied filters")}
+                    {t("Sem eventos para os filtros aplicados", "No events for applied filters")}
                   </td>
                 </tr>
               )}
