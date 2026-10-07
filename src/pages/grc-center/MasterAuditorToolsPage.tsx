@@ -8,7 +8,6 @@ import { PageHeader, Panel } from "../portfolio/components/Panel";
 import { LegalNotice } from "../portfolio/components/LegalNotice";
 import { useLang } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 
 const ReactMarkdown = lazy(() => import("react-markdown"));
 
