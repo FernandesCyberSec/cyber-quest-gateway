@@ -598,6 +598,11 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="continuidade-negocio/templates" element={<ResilienceSection domain="bcm" view="templates" />} />
                   <Route path="continuidade-negocio/checklists" element={<ResilienceSection domain="bcm" view="checklists" />} />
                   <Route path="continuidade-negocio/estudo" element={<ResilienceSection domain="bcm" view="study" />} />
+                  <Route path="auditoria" element={<ResilienceSection domain="audit" view="overview" />} />
+                  <Route path="auditoria/normas" element={<ResilienceSection domain="audit" view="standards" />} />
+                  <Route path="auditoria/templates" element={<ResilienceSection domain="audit" view="templates" />} />
+                  <Route path="auditoria/checklists" element={<ResilienceSection domain="audit" view="checklists" />} />
+                  <Route path="auditoria/estudo" element={<ResilienceSection domain="audit" view="study" />} />
                   <Route path="zap" element={<ZapIndexPage />} />
                   <Route path="zap/instalacao" element={<ZapInstallPage />} />
                   <Route path="zap/relatorios" element={<ZapReportsPage />} />

@@ -26,7 +26,7 @@ export type Scenario = {
 };
 
 export type DomainConfig = {
-  key: "risk" | "bcm";
+  key: "risk" | "bcm" | "audit";
   base: string;
   namePt: string; nameEn: string;
   kickerPt: string; kickerEn: string;
