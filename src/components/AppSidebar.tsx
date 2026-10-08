@@ -1,4 +1,4 @@
-import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase, Building2, Server, Database, ShieldAlert, Target } from "lucide-react";
+import { Home, GraduationCap, ShieldCheck, ClipboardCheck, Search, BookOpen, Shield, Code, Terminal, Laptop, Wifi, Award, Wrench, FileText, Activity, Settings2, LayoutGrid, Briefcase, Building2, Server, Database, ShieldAlert, Target, Scale, LifeBuoy } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { ContactAuthorDialog } from "@/components/ContactAuthorDialog";
@@ -37,6 +37,8 @@ export function AppSidebar() {
     { title: "Elastic Stack", url: "/elastic", icon: Database },
     { title: "OpenVAS", url: "/openvas", icon: ShieldAlert },
     { title: "OWASP ZAP", url: "/zap", icon: Target },
+    { title: t("Gestão de Risco", "Risk Management"), url: "/gestao-risco", icon: Scale },
+    { title: t("Continuidade de Negócio", "Business Continuity"), url: "/continuidade-negocio", icon: LifeBuoy },
     { title: t("ITSM - Gestão de Serviços de TI", "ITSM - IT Service Management", "ITSM - Gestion des Services IT"), url: "/itsm", icon: Settings2 },
   ];
 

@@ -125,6 +125,7 @@ const OpenvasReportsPage = lazy(() => import("./pages/openvas/OpenvasReportsPage
 const OpenvasConfigsPage = lazy(() => import("./pages/openvas/OpenvasConfigsPage"));
 const OpenvasChecklistPage = lazy(() => import("./pages/openvas/OpenvasChecklistPage"));
 const OpenvasStudyPage = lazy(() => import("./pages/openvas/OpenvasStudyPage"));
+const ResilienceSection = lazy(() => import("./pages/resilience/ResilienceSection"));
 const ZapIndexPage = lazy(() => import("./pages/zap/ZapIndexPage"));
 const ZapInstallPage = lazy(() => import("./pages/zap/ZapInstallPage"));
 const ZapReportsPage = lazy(() => import("./pages/zap/ZapReportsPage"));
@@ -587,6 +588,16 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="openvas/configuracoes" element={<OpenvasConfigsPage />} />
                   <Route path="openvas/checklist" element={<OpenvasChecklistPage />} />
                   <Route path="openvas/estudo" element={<OpenvasStudyPage />} />
+                  <Route path="gestao-risco" element={<ResilienceSection domain="risk" view="overview" />} />
+                  <Route path="gestao-risco/normas" element={<ResilienceSection domain="risk" view="standards" />} />
+                  <Route path="gestao-risco/templates" element={<ResilienceSection domain="risk" view="templates" />} />
+                  <Route path="gestao-risco/checklists" element={<ResilienceSection domain="risk" view="checklists" />} />
+                  <Route path="gestao-risco/estudo" element={<ResilienceSection domain="risk" view="study" />} />
+                  <Route path="continuidade-negocio" element={<ResilienceSection domain="bcm" view="overview" />} />
+                  <Route path="continuidade-negocio/normas" element={<ResilienceSection domain="bcm" view="standards" />} />
+                  <Route path="continuidade-negocio/templates" element={<ResilienceSection domain="bcm" view="templates" />} />
+                  <Route path="continuidade-negocio/checklists" element={<ResilienceSection domain="bcm" view="checklists" />} />
+                  <Route path="continuidade-negocio/estudo" element={<ResilienceSection domain="bcm" view="study" />} />
                   <Route path="zap" element={<ZapIndexPage />} />
                   <Route path="zap/instalacao" element={<ZapInstallPage />} />
                   <Route path="zap/relatorios" element={<ZapReportsPage />} />
