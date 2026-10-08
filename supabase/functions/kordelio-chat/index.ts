@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const MAX_MESSAGES = 40;
 const MAX_CONTENT_LEN = 8000;
-const ALLOWED_ROLES = new Set(["user", "assistant"]);
+const ALLOWED_ROLES = new Set(["user"]);
 
 
 const corsHeaders = {
@@ -280,7 +280,7 @@ function pickSystemPrompt(payload: KordelioRequest, isAdmin: boolean): string {
 }
 
 const RATE_WINDOW_MS = 60_000;
-const RATE_MAX = 12;
+const RATE_MAX = 4;
 const hits = new Map<string, number[]>();
 function rateLimited(ip: string): boolean {
   const now = Date.now();
@@ -348,6 +348,8 @@ serve(async (req) => {
     if (messages.length === 0) {
       return jsonResponse({ error: "No valid messages" }, 400, { "X-Kordelio-Admin": String(isAdmin) });
     }
+    // Only the latest user question is forwarded; client-supplied history is never trusted.
+    messages.splice(0, messages.length - 1);
 
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
