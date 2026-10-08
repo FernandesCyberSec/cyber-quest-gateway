@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import type { DomainConfig, ReportTemplate } from "./types";
 import { RISK } from "./data/riskData";
 import { BCM } from "./data/bcmData";
+import { AUDIT } from "./data/auditData";
 
 export type View = "overview" | "standards" | "templates" | "checklists" | "study";
 
@@ -204,9 +205,9 @@ function Checklists({ c }: { c: DomainConfig }) {
   );
 }
 
-export function ResilienceSection({ domain, view }: { domain: "risk" | "bcm"; view: View }) {
+export function ResilienceSection({ domain, view }: { domain: "risk" | "bcm" | "audit"; view: View }) {
   const { t, pick } = useLang();
-  const c = domain === "risk" ? RISK : BCM;
+  const c = domain === "risk" ? RISK : domain === "audit" ? AUDIT : BCM;
   const current = NAV.find((n) => n.view === view)!;
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
