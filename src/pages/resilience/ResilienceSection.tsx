@@ -84,7 +84,8 @@ function Standards({ c }: { c: DomainConfig }) {
 }
 
 function Templates({ c }: { c: DomainConfig }) {
-  const { t, pick } = useLang();
+  const { t, pick, lang } = useLang();
+  const [exporting, setExporting] = useState(false);
   const [active, setActive] = useState(c.templates[0].id);
   const tpl = c.templates.find((x) => x.id === active) ?? c.templates[0];
   const md = useMemo(() => templateToMarkdown(tpl, pick), [tpl, pick]);
@@ -95,6 +96,17 @@ function Templates({ c }: { c: DomainConfig }) {
     a.download = `${c.key}-${tpl.id}.md`;
     a.click();
     URL.revokeObjectURL(a.href);
+  };
+  const downloadPdf = async () => {
+    setExporting(true);
+    try {
+      const { createTemplatePdf } = await import("./templatePdf");
+      createTemplatePdf(tpl, lang === "pt" ? "pt" : "en").save(`${c.key}-${tpl.id}.pdf`);
+    } catch {
+      toast.error(t("Não foi possível gerar o PDF. Tenta novamente.", "Could not generate the PDF. Please try again."));
+    } finally {
+      setExporting(false);
+    }
   };
   return (
     <div className="space-y-4">
@@ -116,7 +128,7 @@ function Templates({ c }: { c: DomainConfig }) {
           <div className="flex gap-2 print:hidden">
             <Button size="sm" variant="outline" onClick={() => { void navigator.clipboard.writeText(md); toast.success(t("Copiado", "Copied")); }}><Copy className="h-3.5 w-3.5 mr-1.5" />{t("Copiar", "Copy")}</Button>
             <Button size="sm" variant="outline" onClick={download}><Download className="h-3.5 w-3.5 mr-1.5" />.md</Button>
-            <Button size="sm" variant="outline" onClick={() => window.print()}><Printer className="h-3.5 w-3.5 mr-1.5" />PDF</Button>
+            <Button size="sm" variant="outline" onClick={downloadPdf} disabled={exporting}><Download className="h-3.5 w-3.5 mr-1.5" />PDF</Button>
           </div>
         </div>
         <div className="space-y-4">
@@ -208,7 +220,7 @@ function Checklists({ c }: { c: DomainConfig }) {
 export function ResilienceSection({ domain, view }: { domain: "risk" | "bcm" | "audit"; view: View }) {
   const { t, pick } = useLang();
   const c = domain === "risk" ? RISK : domain === "audit" ? AUDIT : BCM;
-  const current = NAV.find((n) => n.view === view)!;
+  const current = NAV.find((n) => n.view === view) ?? NAV[0];
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
       <aside className="rounded-xl border border-border/60 bg-card/40 p-3 lg:sticky lg:top-20 lg:self-start print:hidden" aria-label={pick(c.namePt, c.nameEn)}>
