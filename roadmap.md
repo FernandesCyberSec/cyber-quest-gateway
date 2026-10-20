@@ -6,6 +6,9 @@
 - Hardening de segurança (RLS, roles, edge functions com JWT, histórico de scans, alertas).
 - SEO: RouteMeta por rota, JSON-LD, robots.txt, llms.txt.
 - hreflang PT-PT/EN com prefixo de URL `/en`, sitemap index + `sitemap-pt.xml` / `sitemap-en.xml`.
+- Conteúdo de auditoria confirmado; 30 páginas de Risco, Continuidade e Auditoria abertas em PT/EN sem erros.
+- Download PDF direto nos modelos de resiliência; relatório de risco descarregado e conteúdo confirmado em PT/EN (2 páginas).
+- Quiz de Gestão de Risco concluído (8/8), progresso confirmado na página após recarregar; 11 testes de quiz/flashcards passam.
 
 ## Em aberto
 - Google Search Console: ligar a conta Google ao projeto (Settings → integrações) para verificar
