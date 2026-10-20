@@ -6,11 +6,11 @@
 - Hardening de segurança (RLS, roles, edge functions com JWT, histórico de scans, alertas).
 - SEO: RouteMeta por rota, JSON-LD, robots.txt, llms.txt.
 - hreflang PT-PT/EN com prefixo de URL `/en`, sitemap index + `sitemap-pt.xml` / `sitemap-en.xml`.
+- Conteúdo de auditoria confirmado; 30 páginas de Risco, Continuidade e Auditoria abertas em PT/EN sem erros.
+- Download PDF direto nos modelos de resiliência; relatório de risco descarregado e conteúdo confirmado em PT/EN (2 páginas).
+- Quiz de Gestão de Risco concluído (8/8), progresso confirmado na página após recarregar; 11 testes de quiz/flashcards passam.
 
 ## Em aberto
-- Confirmar conteúdo e páginas públicas PT/EN de auditoria.
-- Testar download PDF de um modelo de Gestão de Risco.
-- Completar quiz de Gestão de Risco e confirmar progresso após recarregar.
 - Google Search Console: ligar a conta Google ao projeto (Settings → integrações) para verificar
   o domínio e submeter os sitemaps. Não é possível fazer sem essa ligação.
 - Migração para TanStack Start (SSR para previews sociais): operação dedicada — reescreve as
