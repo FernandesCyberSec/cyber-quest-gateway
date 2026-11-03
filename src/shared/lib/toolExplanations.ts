@@ -99,22 +99,8 @@ export async function loadToolExplanations(version?: string | number): Promise<b
   if (typeof window === "undefined") return false;
   const v = version ?? Date.now();
 
-  // 1) Prefer DB+Storage (admin-editable). Lazy-loaded so the public bundle
-  //    doesn't pull in supabase-js for users who never need it.
-  try {
-    const { loadCatalogFromStorageOrDb } = await import("./toolExplanationsRemote");
-    const remote = await loadCatalogFromStorageOrDb(v);
-    if (remote && Object.keys(remote).length > 0) {
-      runtimeCatalog = { ...runtimeCatalog, ...remote };
-      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(runtimeCatalog)); } catch { /* ignore */ }
-      listeners.forEach((cb) => cb());
-      return true;
-    }
-  } catch {
-    /* ignore — fall through to static JSON */
-  }
-
-  // 2) Fallback to the bundled / public static JSON snapshot.
+  // Public catalogue is served only from the static JSON snapshot; the
+  // database copy is admin-only.
   try {
     const res = await fetch(`/tool-explanations.json?v=${v}`, { cache: "no-store" });
     if (!res.ok) return false;
