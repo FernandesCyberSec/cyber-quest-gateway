@@ -8,6 +8,13 @@
       "when": 1791370792844,
       "tag": "0000_wipe_user_data",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793728569104,
+      "tag": "0001_migration",
+      "breakpoints": true
     }
   ]
 }
