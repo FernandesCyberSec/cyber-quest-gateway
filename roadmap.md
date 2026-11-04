@@ -11,6 +11,7 @@
 - Quiz de Gestão de Risco concluído (8/8), progresso confirmado na página após recarregar; 11 testes de quiz/flashcards passam.
 
 ## Em aberto
+- Cyber Risk Assessment e Cyber Risk Management: conteúdos, ferramentas locais, quizzes, navegação e verificação.
 - Google Search Console: ligar a conta Google ao projeto (Settings → integrações) para verificar
   o domínio e submeter os sitemaps. Não é possível fazer sem essa ligação.
 - Migração para TanStack Start (SSR para previews sociais): operação dedicada — reescreve as
