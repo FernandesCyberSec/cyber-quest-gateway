@@ -13,6 +13,7 @@ import HomePage from "./pages/HomePage";
 
 /* Lazy-loaded route components for code splitting */
 const LegislacaoPage = lazy(() => import("./pages/LegislacaoPage"));
+const CyberRiskPage = lazy(() => import("./pages/cyber-risk/CyberRiskPage"));
 const SIEMPage = lazy(() => import("./pages/SIEMPage"));
 const ProgramacaoPage = lazy(() => import("./pages/ProgramacaoPage"));
 const FerramentasPage = lazy(() => import("./pages/FerramentasPage"));
@@ -329,6 +330,8 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                 <Routes>
                   <Route index element={<HomePage />} />
                   <Route path="legislacao" element={<LegislacaoPage />} />
+                  <Route path="cyber-risk-assessment" element={<CyberRiskPage key="assessment" mode="assessment" />} />
+                  <Route path="cyber-risk-management" element={<CyberRiskPage key="management" mode="management" />} />
                   <Route path="siem" element={<SIEMPage />} />
                   <Route path="programacao" element={<ProgramacaoPage />} />
                   <Route path="ferramentas" element={<FerramentasPage />} />

@@ -4,6 +4,8 @@ import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ExternalLink } from "lucide-react";
 import { LegislationSummaryDialog } from "@/components/LegislationSummaryDialog";
+import { assessmentQuiz } from "./cyber-risk/riskAssessment";
+import { managementQuiz } from "./cyber-risk/riskManagement";
 
 const LEG_FLASHCARDS = [
   { file: "nis2", labelPt: "NIS2", labelEn: "NIS2" },
@@ -183,6 +185,8 @@ export default function LegislacaoPage() {
         </TabsContent>
 
         <TabsContent value="quizzes" className="space-y-6 mt-6">
+          <QuizCard questions={assessmentQuiz} titlePt="Quiz Cyber Risk Assessment" titleEn="Quiz Cyber Risk Assessment" sessionSize={10} />
+          <QuizCard questions={managementQuiz} titlePt="Quiz Cyber Risk Management" titleEn="Quiz Cyber Risk Management" sessionSize={10} />
           <QuizCard jsonPath="/quiz-data/nis2.json" titlePt="Quiz NIS2" titleEn="NIS2 Quiz" sessionSize={40} />
           <QuizCard jsonPath="/quiz-data/dora.json" titlePt="Quiz DORA" titleEn="DORA Quiz" sessionSize={40} />
           <QuizCard jsonPath="/quiz-data/iso27001.json" titlePt="Quiz ISO 27001" titleEn="ISO 27001 Quiz" sessionSize={40} />

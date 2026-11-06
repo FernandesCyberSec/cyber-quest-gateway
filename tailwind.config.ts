@@ -14,6 +14,10 @@ export default {
     },
     extend: {
       colors: {
+        "risk-low": "hsl(var(--risk-low))",
+        "risk-medium": "hsl(var(--risk-medium))",
+        "risk-high": "hsl(var(--risk-high))",
+        "risk-critical": "hsl(var(--risk-critical))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

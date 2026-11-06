@@ -31,7 +31,7 @@ export const frameworks = [
   ["NIST SP 800-30 Rev. 1", "Guia público para preparar, conduzir e manter avaliações de risco. Indicado para avaliações estruturadas e rastreáveis.", "https://csrc.nist.gov/pubs/sp/800/30/r1/final"],
   ["FAIR", "Modelo quantitativo que decompõe frequência de eventos de perda e magnitude de perda. Indicado para comunicar exposição financeira; não se reduz apenas à fórmula ALE.", "https://www.fairinstitute.org/"],
   ["OCTAVE", "Avaliação centrada nos ativos de informação, processos e contexto organizacional. Indicada para workshops multidisciplinares.", "https://www.sei.cmu.edu/library/octave-allegro-improving-the-information-security-risk-assessment-process/"],
-  ["EBIOS Risk Manager", "Método da ANSSI com workshops e cenários estratégicos e operacionais. Indicado para ameaças direcionadas e ecossistemas de parceiros.", "https://cyber.gouv.fr/la-methode-ebios-risk-manager"],
+  ["EBIOS Risk Manager", "Método da ANSSI com workshops e cenários estratégicos e operacionais. Indicado para ameaças direcionadas e ecossistemas de parceiros.", "https://messervices.cyber.gouv.fr/guides/la-methode-ebios-risk-manager-le-guide"],
   ["MAGERIT", "Metodologia espanhola de análise e gestão de riscos de sistemas de informação. Indicada para inventário, dependências e avaliação estruturada.", "https://administracionelectronica.gob.es/pae_Home/pae_Documentacion/pae_Metodolog/pae_Magerit.html"],
 ];
 export const pmeRisks = [
@@ -59,7 +59,7 @@ export const assessmentQuiz = makeQuiz([
 export const freeResources = [
   ["NIST SP 800-30 Rev. 1", "Guia gratuito para avaliação de risco.", "https://csrc.nist.gov/pubs/sp/800/30/r1/final"],
   ["NIST CSF 2.0", "Framework e recursos gratuitos de governação e cibersegurança.", "https://www.nist.gov/cyberframework"],
-  ["ENISA Threat Landscape", "Relatórios públicos de ameaças para fundamentar cenários.", "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends"],
-  ["CNCS — QNRCS", "Referencial português e orientações públicas.", "https://www.cncs.gov.pt/pt/quadro-nacional-de-referencia-para-a-ciberseguranca/"],
+  ["ENISA Threat Landscape", "Relatório público de 2024 para fundamentar cenários; consultar também as edições posteriores na ENISA.", "https://www.enisa.europa.eu/publications/enisa-threat-landscape-2024"],
+  ["CNCS — QNRCS", "Referencial português e orientações públicas.", "https://www.cncs.gov.pt/pt/quadro-nacional/"],
   ["FAIR Institute", "Artigos e recursos introdutórios públicos; algumas formações exigem inscrição ou pagamento.", "https://www.fairinstitute.org/"],
 ];

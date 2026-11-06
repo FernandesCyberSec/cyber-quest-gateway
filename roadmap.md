@@ -9,9 +9,10 @@
 - Conteúdo de auditoria confirmado; 30 páginas de Risco, Continuidade e Auditoria abertas em PT/EN sem erros.
 - Download PDF direto nos modelos de resiliência; relatório de risco descarregado e conteúdo confirmado em PT/EN (2 páginas).
 - Quiz de Gestão de Risco concluído (8/8), progresso confirmado na página após recarregar; 11 testes de quiz/flashcards passam.
+- Cyber Risk Assessment e Cyber Risk Management: conteúdo PT-PT, matriz 5×5, ALE, registo local com CSV, casos práticos, normas, quizzes e flashcards; integrados no menu, início, procura, cursos, quizzes e SEO.
+- Ambos os quizzes concluídos no navegador (10/10) com progresso restaurado; CSV descarregado, entradas inválidas e temas/mobile verificados; 23 testes passam e build OK.
 
 ## Em aberto
-- Cyber Risk Assessment e Cyber Risk Management: conteúdos, ferramentas locais, quizzes, navegação e verificação.
 - Google Search Console: ligar a conta Google ao projeto (Settings → integrações) para verificar
   o domínio e submeter os sitemaps. Não é possível fazer sem essa ligação.
 - Migração para TanStack Start (SSR para previews sociais): operação dedicada — reescreve as

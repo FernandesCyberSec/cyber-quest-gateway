@@ -1,7 +1,14 @@
 import { useLang } from "@/contexts/LanguageContext";
 import { ExternalLink } from "lucide-react";
+import { freeResources } from "./cyber-risk/riskAssessment";
 
 const courseCategories = [
+  {
+    titlePt: "Cyber Risk — Recursos gratuitos de estudo",
+    titleEn: "Cyber Risk — Free study resources",
+    color: "text-primary",
+    courses: freeResources.map(([name, desc, url]) => ({ namePt: name, nameEn: name, descPt: desc, descEn: desc, url })),
+  },
   {
     titlePt: "Cisco Networking Academy",
     titleEn: "Cisco Networking Academy",

@@ -30,6 +30,8 @@ export function AppSidebar() {
     { title: t("Smart Cities", "Smart Cities"), url: "/portfolio/smart-cities", icon: Building2 },
     { title: "SOC Dashboard", url: "/soc", icon: Activity },
     { title: "GRC", url: "/grc-center", icon: ClipboardCheck },
+    { title: "Cyber Risk Assessment", url: "/cyber-risk-assessment", icon: ShieldAlert },
+    { title: "Cyber Risk Management", url: "/cyber-risk-management", icon: ShieldCheck },
     { title: "OSINT", url: "/osint-center", icon: Search },
     { title: t("Relatórios", "Reports", "Rapports"), url: "/reports", icon: FileText },
     { title: "ITSM Center", url: "/itsm-center", icon: LayoutGrid },
