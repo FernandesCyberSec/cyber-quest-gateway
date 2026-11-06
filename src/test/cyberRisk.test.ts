@@ -19,7 +19,7 @@ describe("Cyber risk rules", () => {
     for (const values of [[-1, 40, 1], [100, -1, 1], [100, 101, 1], [100, 50, -1], [Infinity, 40, 1], [100, NaN, 1], [Number.MAX_VALUE, 100, 2]]) expect(() => calculateAle(...values as [number, number, number])).toThrow();
     expect(calculateAle(0, 0, 0)).toEqual({ sle: 0, ale: 0 });
   });
-  it.each([assessmentQuiz, managementQuiz])("provides ten valid questions per module", quiz => {
+  it.each([{ quiz: assessmentQuiz }, { quiz: managementQuiz }])("provides ten valid questions per module", ({ quiz }) => {
     expect(quiz).toHaveLength(10);
     for (const q of quiz) { expect(q.correctIndex).toBeGreaterThanOrEqual(0); expect(q.correctIndex).toBeLessThan(q.options.length); }
   });
