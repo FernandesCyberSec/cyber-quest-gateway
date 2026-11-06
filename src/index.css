@@ -48,6 +48,10 @@
 
     --warning: 38 92% 50%;
     --warning-foreground: 240 9% 3.5%;
+    --risk-low: 152 68% 60%;
+    --risk-medium: 48 95% 65%;
+    --risk-high: 25 95% 65%;
+    --risk-critical: 0 80% 70%;
     --cyber-glow: 152 68% 46%;
     --cyber-blue: 217 91% 60%;
     --cyber-purple: 265 60% 58%;
@@ -111,6 +115,10 @@
 
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
+    --risk-low: 152 80% 25%;
+    --risk-medium: 45 95% 27%;
+    --risk-high: 25 90% 35%;
+    --risk-critical: 0 75% 40%;
     --cyber-glow: 152 68% 36%;
     --cyber-blue: 199 89% 42%;
     --cyber-purple: 265 60% 50%;
