@@ -22,7 +22,7 @@ export function RiskMatrix() {
       <p className="text-xs text-muted-foreground">Escala didática: baixo 1–4, médio 5–9, alto 10–16, crítico 20–25. Os valores 17–19 não são produtos possíveis nesta matriz. Ajustar critérios ao contexto da organização.</p>
     </div>
     <div className="min-w-0"><div className="mb-2 text-xs text-muted-foreground">Probabilidade ↑ · Impacto →</div><div className="grid grid-cols-[24px_repeat(5,minmax(0,1fr))] gap-1.5" role="group" aria-label="Matriz de risco 5 por 5">
-      {[5,4,3,2,1].map(prob=><div key={prob} className="contents"><span className="self-center text-xs text-muted-foreground">{prob}</span>{[1,2,3,4,5].map(imp=><Button key={imp} variant="outline" onClick={()=>{setP(prob);setI(imp)}} aria-label={`Probabilidade ${prob}, impacto ${imp}, risco ${prob*imp}`} aria-pressed={p===prob&&i===imp} className={`aspect-square h-auto min-h-10 p-0 font-mono ${riskClasses[riskLevel(prob*imp)]} ${p===prob&&i===imp ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}>{prob*imp}</Button>)}</div>)}
+      {[5,4,3,2,1].map(prob=><div key={prob} className="contents"><span className="self-center text-xs text-muted-foreground">{prob}</span>{[1,2,3,4,5].map(imp=><Button key={imp} variant="outline" onClick={()=>{setP(prob);setI(imp)}} aria-label={`Probabilidade ${prob}, impacto ${imp}, risco ${prob*imp}`} aria-pressed={p===prob&&i===imp} className={`aspect-square h-auto min-h-10 p-0 font-mono ${riskClasses[riskLevel(prob*imp)]} hover:bg-secondary hover:text-foreground ${p===prob&&i===imp ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}>{prob*imp}</Button>)}</div>)}
       <span/>{[1,2,3,4,5].map(n=><span key={n} className="text-center text-xs text-muted-foreground">{n}</span>)}
     </div></div>
   </div>;
@@ -36,7 +36,7 @@ export function AleCalculator() {
   {error?<p id="ale-error" role="alert" className="text-sm text-destructive">{error}</p>:result&&<div aria-live="polite" className="border-l-2 border-primary pl-4 space-y-2"><p className="text-lg font-semibold">SLE: {money(result.sle)} · ALE: {money(result.ale)}/ano</p><p className="text-sm text-muted-foreground">SLE = {money(Number(values[0]))} × {values[1]}% = {money(result.sle)} por evento. ALE = SLE × {values[2]} ocorrências/ano = {money(result.ale)}/ano.</p><p className="text-xs text-muted-foreground">Perda anual esperada, não uma perda garantida. ARO pode ser inferior a 1; a exposição indica a fração de valor perdida em cada evento. Validar estimativas e incerteza antes de decisões financeiras.</p></div>}</div>;
 }
 function Choice({value,options,onChange,label}:{value:string;options:string[];onChange:(v:string)=>void;label:string}) {
-  return <Select value={value} onValueChange={onChange}><SelectTrigger aria-label={label} className="min-w-20"><SelectValue/></SelectTrigger><SelectContent>{options.map(o=><SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent></Select>;
+  return <Select value={value} onValueChange={onChange}><SelectTrigger aria-label={label} className="min-w-24 w-auto"><SelectValue/></SelectTrigger><SelectContent>{options.map(o=><SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent></Select>;
 }
 const scales = ["1","2","3","4","5"];
 const headers = ["ID","Risco","Ativo","Probabilidade","Impacto","Nível","Estratégia de tratamento","Controlo","Responsável","P residual","I residual","Risco residual","Estado"];
