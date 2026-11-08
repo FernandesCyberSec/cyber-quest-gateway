@@ -37,7 +37,7 @@ export function SuricataShell({ children }: { children?: ReactNode }) {
                 className={({ isActive }) =>
                   `flex items-center gap-2 rounded-md px-2.5 py-2 text-[13px] transition-colors ${
                     isActive
-                      ? "bg-cyan-500/15 text-cyan-300 border-l-2 -ml-[2px] border-cyan-400"
+                      ? "bg-orange-500/15 text-orange-300 border-l-2 -ml-[2px] border-orange-400"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
                   }`
                 }
@@ -60,7 +60,7 @@ export function SuricataPageHeader({ kicker, titlePt, titleEn, descPt, descEn }:
   const { t } = useLang();
   return (
     <header className="mb-6">
-      <div className="text-[10px] uppercase tracking-[0.18em] text-cyan-400 font-mono mb-1">{kicker}</div>
+      <div className="text-[10px] uppercase tracking-[0.18em] text-orange-400 font-mono mb-1">{kicker}</div>
       <h1 className="text-2xl md:text-3xl font-bold text-foreground">{t(titlePt, titleEn)}</h1>
       <p className="mt-2 text-sm text-muted-foreground max-w-3xl leading-relaxed">{t(descPt, descEn)}</p>
     </header>

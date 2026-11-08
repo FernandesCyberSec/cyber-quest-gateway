@@ -52,7 +52,7 @@ export default function KibanaChecklistPage() {
       <div className="mb-6 rounded-xl border border-border/60 bg-card/50 p-4">
         <div className="flex items-center justify-between gap-3 mb-2">
           <span className="text-sm font-medium text-foreground">
-            {t("Progresso", "Progress")}: <span className="font-mono text-cyan-400">{completed}/{total}</span> ({pct}%)
+            {t("Progresso", "Progress")}: <span className="font-mono text-violet-400">{completed}/{total}</span> ({pct}%)
           </span>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => window.print()}>
@@ -85,7 +85,7 @@ export default function KibanaChecklistPage() {
                         onClick={() => toggle(item.id)}
                         aria-pressed={isDone}
                         className={`w-full text-left flex gap-3 rounded-lg border p-3 min-h-[44px] transition-colors ${
-                          isDone ? "border-emerald-500/40 bg-emerald-500/5" : "border-border/60 bg-background/40 hover:border-cyan-500/40"
+                          isDone ? "border-emerald-500/40 bg-emerald-500/5" : "border-border/60 bg-background/40 hover:border-violet-500/40"
                         }`}
                       >
                         {isDone
@@ -96,7 +96,7 @@ export default function KibanaChecklistPage() {
                             {pick(item.pt, item.en)}
                           </span>
                           <span className="mt-1 block text-[12px] text-muted-foreground">
-                            <span className="font-mono uppercase tracking-wider text-[10px] text-cyan-400 mr-1.5">
+                            <span className="font-mono uppercase tracking-wider text-[10px] text-violet-400 mr-1.5">
                               {t("Validação", "Validation")}
                             </span>
                             {pick(item.validationPt, item.validationEn)}
