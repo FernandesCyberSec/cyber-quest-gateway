@@ -47,17 +47,17 @@ export function InstructionBlockCard({ block }: { block: InstructionBlock }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors min-h-[40px]"
+        className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-orange-500/30 bg-orange-500/10 px-3 py-2 text-xs font-medium text-orange-300 hover:bg-orange-500/20 transition-colors min-h-[40px]"
       >
         {t("Explicação passo-a-passo", "Step-by-step explanation")}
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
 
       {open && (
-        <ol className="mt-3 space-y-2 border-l border-cyan-500/30 pl-4">
+        <ol className="mt-3 space-y-2 border-l border-orange-500/30 pl-4">
           {steps.map((s, i) => (
             <li key={i} className="text-sm text-muted-foreground leading-relaxed">
-              <span className="mr-1.5 font-mono text-[11px] text-cyan-400">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mr-1.5 font-mono text-[11px] text-orange-400">{String(i + 1).padStart(2, "0")}</span>
               {s}
             </li>
           ))}

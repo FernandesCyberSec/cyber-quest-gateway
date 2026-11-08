@@ -23,15 +23,15 @@ export default function SuricataStudyPage() {
         descEn="Flashcards and quiz on architecture, ports, ECS, data streams, ILM, Fleet and Suricata Agent, KQL vs EQL, detection rule types, exceptions and response actions. Progress is saved and synced with your study history."
       />
 
-      <div className="mb-5 rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-4">
+      <div className="mb-5 rounded-xl border border-orange-500/30 bg-orange-500/5 p-4">
         <div className="flex items-start gap-3">
-          <GraduationCap className="h-4 w-4 mt-0.5 text-cyan-400" aria-hidden="true" />
+          <GraduationCap className="h-4 w-4 mt-0.5 text-orange-400" aria-hidden="true" />
           <p className="text-sm text-muted-foreground leading-relaxed">
             {t(
               "Queres explicações interativas? Abre o Kordelio e escolhe um tópico SIEM no Modo Explicador — faz perguntas de exame, avalia as respostas e cita as vistas do Kibana e os campos ECS corretos.",
               "Want interactive explanations? Open Kordelio and pick a SIEM topic in Study Mode — it asks exam-style questions, grades answers and cites the right Kibana views and ECS fields.",
             )}{" "}
-            <Link to="/kordelio" className="text-cyan-300 underline underline-offset-2">Kordelio</Link>
+            <Link to="/kordelio" className="text-orange-300 underline underline-offset-2">Kordelio</Link>
           </p>
         </div>
       </div>

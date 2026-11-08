@@ -18,10 +18,10 @@ export default function KibanaDashboardsPage() {
       <div className="mb-8 grid gap-3 md:grid-cols-2">
         {DASHBOARDS.map((d) => (
           <article key={d.name} className="rounded-xl border border-border/60 bg-card/50 p-4">
-            <h3 className="text-sm font-semibold text-cyan-300">{d.name}</h3>
+            <h3 className="text-sm font-semibold text-violet-300">{d.name}</h3>
             <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{pick(d.pt, d.en)}</p>
-            <div className="mt-3 rounded-md border border-cyan-500/20 bg-cyan-500/5 px-3 py-2 text-[12px] text-foreground/85">
-              <span className="font-mono uppercase tracking-wider text-[10px] text-cyan-400 mr-1.5">{t("Como interpretar", "How to read it")}</span>
+            <div className="mt-3 rounded-md border border-violet-500/20 bg-violet-500/5 px-3 py-2 text-[12px] text-foreground/85">
+              <span className="font-mono uppercase tracking-wider text-[10px] text-violet-400 mr-1.5">{t("Como interpretar", "How to read it")}</span>
               {pick(d.readPt, d.readEn)}
             </div>
           </article>
@@ -29,10 +29,10 @@ export default function KibanaDashboardsPage() {
       </div>
 
       <h2 className="text-lg font-semibold text-foreground mb-3">{t("Fluxo de um alerta, ponta a ponta", "End-to-end alert flow")}</h2>
-      <ol className="relative space-y-3 border-l border-cyan-500/30 pl-5">
+      <ol className="relative space-y-3 border-l border-violet-500/30 pl-5">
         {ALERT_FLOW.map((s) => (
           <li key={s.step} className="rounded-lg border border-border/60 bg-card/40 p-3">
-            <div className="text-[12px] font-mono uppercase tracking-wider text-cyan-400">{s.step}</div>
+            <div className="text-[12px] font-mono uppercase tracking-wider text-violet-400">{s.step}</div>
             <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{pick(s.pt, s.en)}</p>
           </li>
         ))}
