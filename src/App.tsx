@@ -13,7 +13,6 @@ import HomePage from "./pages/HomePage";
 
 /* Lazy-loaded route components for code splitting */
 const LegislacaoPage = lazy(() => import("./pages/LegislacaoPage"));
-const CyberRiskPage = lazy(() => import("./pages/cyber-risk/CyberRiskPage"));
 const SIEMPage = lazy(() => import("./pages/SIEMPage"));
 const ProgramacaoPage = lazy(() => import("./pages/ProgramacaoPage"));
 const FerramentasPage = lazy(() => import("./pages/FerramentasPage"));
@@ -114,6 +113,18 @@ const WazuhDashboardsPage = lazy(() => import("./pages/wazuh/WazuhDashboardsPage
 const WazuhRulesPage = lazy(() => import("./pages/wazuh/WazuhRulesPage"));
 const WazuhChecklistPage = lazy(() => import("./pages/wazuh/WazuhChecklistPage"));
 const WazuhStudyPage = lazy(() => import("./pages/wazuh/WazuhStudyPage"));
+const SuricataIndexPage = lazy(() => import("./pages/suricata/SuricataIndexPage"));
+const SuricataInstallPage = lazy(() => import("./pages/suricata/SuricataInstallPage"));
+const SuricataDashboardsPage = lazy(() => import("./pages/suricata/SuricataDashboardsPage"));
+const SuricataRulesPage = lazy(() => import("./pages/suricata/SuricataRulesPage"));
+const SuricataChecklistPage = lazy(() => import("./pages/suricata/SuricataChecklistPage"));
+const SuricataStudyPage = lazy(() => import("./pages/suricata/SuricataStudyPage"));
+const KibanaIndexPage = lazy(() => import("./pages/kibana/KibanaIndexPage"));
+const KibanaInstallPage = lazy(() => import("./pages/kibana/KibanaInstallPage"));
+const KibanaDashboardsPage = lazy(() => import("./pages/kibana/KibanaDashboardsPage"));
+const KibanaRulesPage = lazy(() => import("./pages/kibana/KibanaRulesPage"));
+const KibanaChecklistPage = lazy(() => import("./pages/kibana/KibanaChecklistPage"));
+const KibanaStudyPage = lazy(() => import("./pages/kibana/KibanaStudyPage"));
 const ElasticIndexPage = lazy(() => import("./pages/elastic/ElasticIndexPage"));
 const ElasticInstallPage = lazy(() => import("./pages/elastic/ElasticInstallPage"));
 const ElasticDashboardsPage = lazy(() => import("./pages/elastic/ElasticDashboardsPage"));
@@ -330,8 +341,8 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                 <Routes>
                   <Route index element={<HomePage />} />
                   <Route path="legislacao" element={<LegislacaoPage />} />
-                  <Route path="cyber-risk-assessment" element={<CyberRiskPage key="assessment" mode="assessment" />} />
-                  <Route path="cyber-risk-management" element={<CyberRiskPage key="management" mode="management" />} />
+                  <Route path="cyber-risk-assessment" element={<Navigate to="../gestao-risco/cyber-risk-assessment" replace />} />
+                  <Route path="cyber-risk-management" element={<Navigate to="../gestao-risco/cyber-risk-management" replace />} />
                   <Route path="siem" element={<SIEMPage />} />
                   <Route path="programacao" element={<ProgramacaoPage />} />
                   <Route path="ferramentas" element={<FerramentasPage />} />
@@ -579,6 +590,18 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="wazuh/regras" element={<WazuhRulesPage />} />
                   <Route path="wazuh/checklist" element={<WazuhChecklistPage />} />
                   <Route path="wazuh/estudo" element={<WazuhStudyPage />} />
+                  <Route path="suricata" element={<SuricataIndexPage />} />
+                  <Route path="suricata/instalacao" element={<SuricataInstallPage />} />
+                  <Route path="suricata/dashboards" element={<SuricataDashboardsPage />} />
+                  <Route path="suricata/regras" element={<SuricataRulesPage />} />
+                  <Route path="suricata/checklist" element={<SuricataChecklistPage />} />
+                  <Route path="suricata/estudo" element={<SuricataStudyPage />} />
+                  <Route path="kibana" element={<KibanaIndexPage />} />
+                  <Route path="kibana/instalacao" element={<KibanaInstallPage />} />
+                  <Route path="kibana/dashboards" element={<KibanaDashboardsPage />} />
+                  <Route path="kibana/regras" element={<KibanaRulesPage />} />
+                  <Route path="kibana/checklist" element={<KibanaChecklistPage />} />
+                  <Route path="kibana/estudo" element={<KibanaStudyPage />} />
                   <Route path="elastic" element={<ElasticIndexPage />} />
                   <Route path="elastic/instalacao" element={<ElasticInstallPage />} />
                   <Route path="elastic/dashboards" element={<ElasticDashboardsPage />} />
@@ -596,6 +619,8 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="gestao-risco/templates" element={<ResilienceSection domain="risk" view="templates" />} />
                   <Route path="gestao-risco/checklists" element={<ResilienceSection domain="risk" view="checklists" />} />
                   <Route path="gestao-risco/estudo" element={<ResilienceSection domain="risk" view="study" />} />
+                  <Route path="gestao-risco/cyber-risk-assessment" element={<ResilienceSection domain="risk" view="cyber-assessment" />} />
+                  <Route path="gestao-risco/cyber-risk-management" element={<ResilienceSection domain="risk" view="cyber-management" />} />
                   <Route path="continuidade-negocio" element={<ResilienceSection domain="bcm" view="overview" />} />
                   <Route path="continuidade-negocio/normas" element={<ResilienceSection domain="bcm" view="standards" />} />
                   <Route path="continuidade-negocio/templates" element={<ResilienceSection domain="bcm" view="templates" />} />
