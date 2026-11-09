@@ -5,8 +5,8 @@ import { ToolFinder } from "@/components/ToolFinder";
 
 const sections = [
   { icon: BookOpen, path: "/legislacao", titlePt: "Legislação", titleEn: "Legislation", descPt: "NIS2, DORA, ISO 27001 e mais", descEn: "NIS2, DORA, ISO 27001 and more", gradient: "from-emerald-500/20 to-teal-500/10" },
-  { icon: Shield, path: "/cyber-risk-assessment", titlePt: "Cyber Risk Assessment", titleEn: "Cyber Risk Assessment", descPt: "Avaliação de risco, matriz 5×5, ALE e quiz", descEn: "Risk assessment, 5×5 matrix, ALE and quiz", gradient: "from-primary/20 to-accent/10" },
-  { icon: ShieldCheck, path: "/cyber-risk-management", titlePt: "Cyber Risk Management", titleEn: "Cyber Risk Management", descPt: "Tratamento, governação e registo de riscos", descEn: "Treatment, governance and risk register", gradient: "from-accent/20 to-primary/10" },
+  { icon: Shield, path: "/gestao-risco/cyber-risk-assessment", titlePt: "Cyber Risk Assessment", titleEn: "Cyber Risk Assessment", descPt: "Avaliação de risco, matriz 5×5, ALE e quiz", descEn: "Risk assessment, 5×5 matrix, ALE and quiz", gradient: "from-primary/20 to-accent/10" },
+  { icon: ShieldCheck, path: "/gestao-risco/cyber-risk-management", titlePt: "Cyber Risk Management", titleEn: "Cyber Risk Management", descPt: "Tratamento, governação e registo de riscos", descEn: "Treatment, governance and risk register", gradient: "from-accent/20 to-primary/10" },
   { icon: Shield, path: "/siem", titlePt: "EDR, XDR, SIEM, SOAR", titleEn: "EDR, XDR, SIEM, SOAR", descPt: "Splunk, Wazuh, CrowdStrike e mais", descEn: "Splunk, Wazuh, CrowdStrike and more", gradient: "from-sky-500/20 to-blue-500/10" },
   { icon: Code, path: "/programacao", titlePt: "Programação", titleEn: "Programming", descPt: "Python, SQL, Rust, Bash e mais", descEn: "Python, SQL, Rust, Bash and more", gradient: "from-violet-500/20 to-purple-500/10" },
   { icon: Terminal, path: "/ferramentas", titlePt: "Ferramentas", titleEn: "Tools", descPt: "Nmap, Wireshark, Burp Suite e mais", descEn: "Nmap, Wireshark, Burp Suite and more", gradient: "from-amber-500/20 to-orange-500/10" },

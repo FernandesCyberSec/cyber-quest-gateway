@@ -10,15 +10,19 @@ import type { DomainConfig, ReportTemplate } from "./types";
 import { RISK } from "./data/riskData";
 import { BCM } from "./data/bcmData";
 import { AUDIT } from "./data/auditData";
+import { ShieldAlert, ShieldCheck } from "lucide-react";
+import CyberRiskPage from "@/pages/cyber-risk/CyberRiskPage";
 
-export type View = "overview" | "standards" | "templates" | "checklists" | "study";
+export type View = "overview" | "standards" | "templates" | "checklists" | "study" | "cyber-assessment" | "cyber-management";
 
-const NAV: { view: View; path: string; pt: string; en: string; icon: typeof BookOpen }[] = [
+const NAV: { view: View; path: string; pt: string; en: string; icon: typeof BookOpen; riskOnly?: boolean }[] = [
   { view: "overview", path: "", pt: "Visão Geral", en: "Overview", icon: LayoutDashboard },
   { view: "standards", path: "/normas", pt: "Normas", en: "Standards", icon: BookOpen },
   { view: "templates", path: "/templates", pt: "Modelos de Relatório", en: "Report Templates", icon: FileText },
   { view: "checklists", path: "/checklists", pt: "Checklists por Cenário", en: "Scenario Checklists", icon: ListChecks },
   { view: "study", path: "/estudo", pt: "Estudo (Quiz & Flashcards)", en: "Study (Quiz & Flashcards)", icon: GraduationCap },
+  { view: "cyber-assessment", path: "/cyber-risk-assessment", pt: "Cyber Risk Assessment", en: "Cyber Risk Assessment", icon: ShieldAlert, riskOnly: true },
+  { view: "cyber-management", path: "/cyber-risk-management", pt: "Cyber Risk Management", en: "Cyber Risk Management", icon: ShieldCheck, riskOnly: true },
 ];
 
 function templateToMarkdown(tpl: ReportTemplate, pick: (pt: string, en: string) => string): string {
@@ -229,7 +233,7 @@ export function ResilienceSection({ domain, view }: { domain: "risk" | "bcm" | "
           <h2 className="text-sm font-semibold text-foreground">{pick(c.namePt, c.nameEn)}</h2>
         </div>
         <nav className="space-y-0.5">
-          {NAV.map((n) => {
+          {NAV.filter((n) => !n.riskOnly || domain === "risk").map((n) => {
             const I = n.icon;
             return (
               <NavLink key={n.view} to={c.base + n.path} end
@@ -241,6 +245,9 @@ export function ResilienceSection({ domain, view }: { domain: "risk" | "bcm" | "
         </nav>
       </aside>
       <section className="min-w-0">
+        {view === "cyber-assessment" || view === "cyber-management" ? (
+          <CyberRiskPage key={view} mode={view === "cyber-assessment" ? "assessment" : "management"} />
+        ) : (<>
         <header className="mb-6">
           <div className="text-[10px] uppercase tracking-[0.18em] text-primary font-mono mb-1">{pick(c.namePt, c.nameEn)}</div>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground">{pick(current.pt, current.en)}</h1>
@@ -252,6 +259,7 @@ export function ResilienceSection({ domain, view }: { domain: "risk" | "bcm" | "
         {view === "study" && (
           <StudyController toolKey={`${c.key}-center`} toolName={t(c.namePt, c.nameEn)} flashcards={c.flashcards} quizQuestions={c.quiz} />
         )}
+        </>)}
       </section>
     </div>
   );

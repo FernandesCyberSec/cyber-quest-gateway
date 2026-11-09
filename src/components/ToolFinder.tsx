@@ -6,10 +6,10 @@ import { useLang } from "@/contexts/LanguageContext";
 type Entry = { name: string; route: string; areaPt: string; areaEn: string; aliases?: string[] };
 
 const INDEX: Entry[] = [
-  { name: "Cyber Risk Assessment", route: "/cyber-risk-assessment", areaPt: "Avaliação de Risco", areaEn: "Risk Assessment", aliases: ["risco", "avaliação", "assessment", "matriz", "ale", "fair", "27005"] },
-  { name: "Cyber Risk Management", route: "/cyber-risk-management", areaPt: "Gestão de Risco", areaEn: "Risk Management", aliases: ["risco", "gestão", "management", "risk register", "kri", "tratamento", "govern"] },
-  { name: "Quiz · Cyber Risk Assessment", route: "/cyber-risk-assessment", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "risco", "assessment"] },
-  { name: "Quiz · Cyber Risk Management", route: "/cyber-risk-management", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "risco", "management"] },
+  { name: "Cyber Risk Assessment", route: "/gestao-risco/cyber-risk-assessment", areaPt: "Avaliação de Risco", areaEn: "Risk Assessment", aliases: ["risco", "avaliação", "assessment", "matriz", "ale", "fair", "27005"] },
+  { name: "Cyber Risk Management", route: "/gestao-risco/cyber-risk-management", areaPt: "Gestão de Risco", areaEn: "Risk Management", aliases: ["risco", "gestão", "management", "risk register", "kri", "tratamento", "govern"] },
+  { name: "Quiz · Cyber Risk Assessment", route: "/gestao-risco/cyber-risk-assessment", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "risco", "assessment"] },
+  { name: "Quiz · Cyber Risk Management", route: "/gestao-risco/cyber-risk-management", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "risco", "management"] },
   // Pentest / Tools
   { name: "Nmap", route: "/ferramentas", areaPt: "Ferramentas", areaEn: "Tools" },
   { name: "Wireshark", route: "/ferramentas", areaPt: "Ferramentas", areaEn: "Tools" },
@@ -167,6 +167,19 @@ const INDEX: Entry[] = [
   { name: "Wazuh · Checklist do Laboratório", route: "/wazuh/checklist", areaPt: "Wazuh", areaEn: "Wazuh", aliases: ["wazuh", "checklist", "lab"] },
   { name: "Wazuh · Estudo (quiz & flashcards)", route: "/wazuh/estudo", areaPt: "Wazuh", areaEn: "Wazuh", aliases: ["wazuh", "estudo", "quiz", "flashcards"] },
 
+  // Suricata / Kibana
+  { name: "Suricata · Visão Geral", route: "/suricata", areaPt: "Suricata", areaEn: "Suricata", aliases: ["suricata", "ids", "ips", "nids"] },
+  { name: "Suricata · Instalação", route: "/suricata/instalacao", areaPt: "Suricata", areaEn: "Suricata", aliases: ["suricata", "ids", "ips", "nids"] },
+  { name: "Suricata · Dashboards", route: "/suricata/dashboards", areaPt: "Suricata", areaEn: "Suricata", aliases: ["suricata", "ids", "ips", "nids"] },
+  { name: "Suricata · Regras", route: "/suricata/regras", areaPt: "Suricata", areaEn: "Suricata", aliases: ["suricata", "ids", "ips", "nids"] },
+  { name: "Suricata · Checklist do Laboratório", route: "/suricata/checklist", areaPt: "Suricata", areaEn: "Suricata", aliases: ["suricata", "ids", "ips", "nids"] },
+  { name: "Suricata · Estudo (quiz & flashcards)", route: "/suricata/estudo", areaPt: "Suricata", areaEn: "Suricata", aliases: ["suricata", "ids", "ips", "nids"] },
+  { name: "Kibana · Visão Geral", route: "/kibana", areaPt: "Kibana", areaEn: "Kibana", aliases: ["kibana", "kql", "lens", "dashboards"] },
+  { name: "Kibana · Instalação", route: "/kibana/instalacao", areaPt: "Kibana", areaEn: "Kibana", aliases: ["kibana", "kql", "lens", "dashboards"] },
+  { name: "Kibana · Dashboards", route: "/kibana/dashboards", areaPt: "Kibana", areaEn: "Kibana", aliases: ["kibana", "kql", "lens", "dashboards"] },
+  { name: "Kibana · Regras", route: "/kibana/regras", areaPt: "Kibana", areaEn: "Kibana", aliases: ["kibana", "kql", "lens", "dashboards"] },
+  { name: "Kibana · Checklist do Laboratório", route: "/kibana/checklist", areaPt: "Kibana", areaEn: "Kibana", aliases: ["kibana", "kql", "lens", "dashboards"] },
+  { name: "Kibana · Estudo (quiz & flashcards)", route: "/kibana/estudo", areaPt: "Kibana", areaEn: "Kibana", aliases: ["kibana", "kql", "lens", "dashboards"] },
   // Elastic Stack
   { name: "OpenVAS · Visão Geral / Overview", route: "/openvas", areaPt: "OpenVAS", areaEn: "OpenVAS", aliases: ["openvas", "greenbone", "gvm", "vulnerabilidades", "vulnerability scanner"] },
   { name: "OpenVAS · Instalação / Install", route: "/openvas/instalacao", areaPt: "OpenVAS", areaEn: "OpenVAS", aliases: ["openvas", "greenbone", "gvm", "vulnerabilidades", "vulnerability scanner", "instalacao", "install"] },

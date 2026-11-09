@@ -1,6 +1,5 @@
 import { SuricataShell, SuricataPageHeader } from "./SuricataLayout";
 import { SURICATA_FLASHCARDS, SURICATA_QUIZ } from "./data/suricataLab";
-import { SIEM_DECKS } from "@/pages/itsm-center/data/siemStudy";
 import { StudyController } from "@/pages/itsm-center/components/StudyController";
 import { useLang } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
@@ -8,10 +7,8 @@ import { GraduationCap } from "lucide-react";
 
 export default function SuricataStudyPage() {
   const { t } = useLang();
-  const siem = SIEM_DECKS["suricata-siem"];
-  const security = SIEM_DECKS["suricata-security"];
-  const flashcards = [...SURICATA_FLASHCARDS, ...siem.flashcards, ...security.flashcards];
-  const quiz = [...SURICATA_QUIZ, ...siem.quiz, ...security.quiz];
+  const flashcards = SURICATA_FLASHCARDS;
+  const quiz = SURICATA_QUIZ;
 
   return (
     <SuricataShell>

@@ -1,6 +1,5 @@
 import { KibanaShell, KibanaPageHeader } from "./KibanaLayout";
 import { KIBANA_FLASHCARDS, KIBANA_QUIZ } from "./data/kibanaData";
-import { SIEM_DECKS } from "@/pages/itsm-center/data/siemStudy";
 import { StudyController } from "@/pages/itsm-center/components/StudyController";
 import { useLang } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
@@ -8,10 +7,8 @@ import { GraduationCap } from "lucide-react";
 
 export default function KibanaStudyPage() {
   const { t } = useLang();
-  const siem = SIEM_DECKS["kibana-siem"];
-  const security = SIEM_DECKS["kibana-security"];
-  const flashcards = [...KIBANA_FLASHCARDS, ...siem.flashcards, ...security.flashcards];
-  const quiz = [...KIBANA_QUIZ, ...siem.quiz, ...security.quiz];
+  const flashcards = KIBANA_FLASHCARDS;
+  const quiz = KIBANA_QUIZ;
 
   return (
     <KibanaShell>
