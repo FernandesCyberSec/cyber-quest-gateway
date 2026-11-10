@@ -19,7 +19,7 @@
   265 rotas de `src/App.tsx` para `src/routes/`. Iniciar com "/" → "Migrate to TanStack Start".
 
 ## 2026-11-06 — novos separadores + reorganização risco
-- [ ] Separador Suricata (6 páginas, quiz/flashcards, checklist) à semelhança do Wazuh
-- [ ] Separador Kibana (6 páginas, quiz/flashcards, checklist)
-- [ ] Cyber Risk Assessment/Management dentro do separador Gestão de Risco (nav + remover entradas duplicadas)
-- [ ] Rotas PT/EN, sidebar, ToolFinder, homepage, typecheck, testes, verificação no browser
+- [x] Separador Suricata (6 páginas, quiz/flashcards, checklist) à semelhança do Wazuh
+- [x] Separador Kibana (6 páginas, quiz/flashcards, checklist) — conteúdo próprio (KQL, Lens, Spaces, alerting)
+- [x] Cyber Risk Assessment/Management dentro do separador Gestão de Risco (nav + remover entradas duplicadas; rotas antigas redirecionam)
+- [x] Rotas PT/EN, sidebar, ToolFinder, homepage, typecheck, testes (1020 passam), verificação no browser
