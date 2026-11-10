@@ -19,11 +19,11 @@ interface MetaDef {
  * matching entry wins. Keep titles ≤ 60 chars and descriptions 50–160 chars.
  */
 const ROUTE_META: Array<[string, MetaDef]> = [
-  ["/cyber-risk-assessment", {
+  ["/gestao-risco/cyber-risk-assessment", {
     title: "Cyber Risk Assessment — Matriz de Risco e ALE",
     description: "Aprende a avaliar riscos de cibersegurança: ISO 27005, NIST 800-30, FAIR, matriz 5×5, calculadora ALE, caso prático e quiz gratuito sem login.",
   }],
-  ["/cyber-risk-management", {
+  ["/gestao-risco/cyber-risk-management", {
     title: "Cyber Risk Management — Tratamento e Governação",
     description: "Estuda gestão de risco, ISO 31000, NIS2 e NIST CSF 2.0, com estratégias de tratamento, registo editável, exportação CSV e quiz sem login.",
   }],
