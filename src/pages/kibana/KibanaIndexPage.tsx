@@ -5,12 +5,12 @@ import { COMPONENTS } from "./data/kibanaData";
 import { useLang } from "@/contexts/LanguageContext";
 
 const HIGHLIGHTS = [
-  { pt: "SIEM + EDR", en: "SIEM + EDR", descPt: "Kibana Security junta deteção em host (Kibana Defend) e análise de logs numa só stack.", descEn: "Kibana Security combines host detection (Kibana Defend) with log analytics in one stack." },
-  { pt: "ECS", en: "ECS", descPt: "Kibana Common Schema: campos normalizados que permitem correlacionar fontes diferentes.", descEn: "Kibana Common Schema: normalised fields that let you correlate different sources." },
-  { pt: "Detection Engine", en: "Detection Engine", descPt: "Regras query, threshold, EQL, indicator match e machine learning.", descEn: "Query, threshold, EQL, indicator match and machine learning rules." },
-  { pt: "MITRE ATT&CK", en: "MITRE ATT&CK", descPt: "Cobertura por tática e técnica calculada a partir das regras ativas.", descEn: "Tactic and technique coverage computed from the enabled rules." },
-  { pt: "Fleet", en: "Fleet", descPt: "Gestão central de agentes e integrações por política de zona do laboratório.", descEn: "Central agent and integration management, one policy per lab zone." },
-  { pt: "Respostas & SOAR", en: "Responses & SOAR", descPt: "Isolar host, matar processo ou webhook para o motor SOAR na VLAN 98.", descEn: "Isolate host, kill process or webhook into the VLAN 98 SOAR engine." },
+  { pt: "Discover + KQL", en: "Discover + KQL", descPt: "Pesquisa em tempo real com Kibana Query Language, filtros e intervalo temporal.", descEn: "Real-time search with Kibana Query Language, filters and time range." },
+  { pt: "Lens & Dashboards", en: "Lens & Dashboards", descPt: "Visualizações drag-and-drop agrupadas em dashboards partilháveis por equipa.", descEn: "Drag-and-drop visualisations grouped into shareable team dashboards." },
+  { pt: "Data views", en: "Data views", descPt: "Definem os índices e o campo temporal que o Kibana consulta (logs-*, alertas).", descEn: "Define the indices and time field Kibana queries (logs-*, alerts)." },
+  { pt: "Spaces + RBAC", en: "Spaces + RBAC", descPt: "Objetos separados por equipa (SOC, OT, Lab) com roles por feature.", descEn: "Objects separated per team (SOC, OT, Lab) with per-feature roles." },
+  { pt: "Alerting", en: "Alerting", descPt: "Regras agendadas com ações via connectors: e-mail, webhook, SOAR.", descEn: "Scheduled rules with actions via connectors: email, webhook, SOAR." },
+  { pt: "Saved Objects", en: "Saved Objects", descPt: "Exportação .ndjson de dashboards e regras para backup e partilha.", descEn: ".ndjson export of dashboards and rules for backup and sharing." },
 ];
 
 export default function KibanaIndexPage() {
@@ -19,10 +19,10 @@ export default function KibanaIndexPage() {
     <KibanaShell>
       <KibanaPageHeader
         kicker="Kibana Center"
-        titlePt="Kibana Stack — SIEM & EDR"
-        titleEn="Kibana Stack — SIEM & EDR"
-        descPt="Separador dedicado ao Kibanasearch, Kibana e Kibana Security: arquitetura, instalação, Fleet e agentes, dashboards, fluxo de alertas, regras de deteção, checklist de integração no laboratório (VLAN 10) e material de estudo com quiz e flashcards."
-        descEn="Dedicated section for Kibanasearch, Kibana and Kibana Security: architecture, install, Fleet and agents, dashboards, alert flow, detection rules, lab integration checklist (VLAN 10) and study material with quiz and flashcards."
+        titlePt="Kibana — visualização e alertas"
+        titleEn="Kibana — visualisation and alerting"
+        descPt="Separador dedicado ao Kibana: instalação e hardening (TLS, chaves, sessões), data views, Discover e KQL, dashboards em Lens, Spaces com RBAC, regras de alerta com connectors, checklist do laboratório (VLAN 10) e material de estudo com quiz e flashcards."
+        descEn="Dedicated Kibana section: install and hardening (TLS, keys, sessions), data views, Discover and KQL, Lens dashboards, Spaces with RBAC, alert rules with connectors, lab checklist (VLAN 10) and study material with quiz and flashcards."
       />
 
       <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

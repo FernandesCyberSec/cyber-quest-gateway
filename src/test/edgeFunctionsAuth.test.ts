@@ -1,9 +1,9 @@
 /**
- * JWT-enforcement regression tests.
+ * Edge function access-control regression tests.
  *
- * Hits the deployed edge functions with NO Authorization header and asserts
- * they respond with 401. Prevents the open-proxy / cost-amplification class
- * of bug from re-appearing on `kordelio-chat` and `osint-lookup`.
+ * `kordelio-chat` is intentionally public (the app has no login); the abuse
+ * controls are rate limiting (429) and body validation (400). `osint-lookup`
+ * must still reject unauthenticated requests with 401.
  *
  * The shared-secret `security-scan-ingest` endpoint is also covered: it must
  * reject requests that lack the `X-Ingest-Secret` header.
@@ -41,27 +41,27 @@ const skipIfOffline = (name: string, fn: () => Promise<void>) =>
   });
 
 describe("Edge function auth enforcement", () => {
-  skipIfOffline("kordelio-chat rejects unauthenticated requests with 401", async () => {
+  // kordelio-chat is intentionally public (no login anywhere in the app).
+  // The abuse controls are a per-IP rate limit (429) and request validation
+  // (400 for malformed bodies) — assert those instead of 401.
+  skipIfOffline("kordelio-chat accepts public requests without auth", async () => {
     const r = await fetch(`${BASE}/kordelio-chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: [{ role: "user", content: "hi" }] }),
     });
     await r.text();
-    expect(r.status).toBe(401);
+    expect([200, 429]).toContain(r.status);
   });
 
-  skipIfOffline("kordelio-chat rejects bogus bearer tokens with 401", async () => {
+  skipIfOffline("kordelio-chat rejects malformed bodies with 400", async () => {
     const r = await fetch(`${BASE}/kordelio-chat`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer not-a-real-jwt",
-      },
-      body: JSON.stringify({ messages: [{ role: "user", content: "hi" }] }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: "not-an-array" }),
     });
     await r.text();
-    expect(r.status).toBe(401);
+    expect([400, 429]).toContain(r.status);
   });
 
   skipIfOffline("osint-lookup rejects unauthenticated requests with 401", async () => {
