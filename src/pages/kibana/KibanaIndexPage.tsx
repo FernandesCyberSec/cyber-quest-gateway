@@ -19,8 +19,8 @@ export default function KibanaIndexPage() {
     <KibanaShell>
       <KibanaPageHeader
         kicker="Kibana Center"
-        titlePt="Kibana Stack — SIEM & EDR"
-        titleEn="Kibana Stack — SIEM & EDR"
+        titlePt="Kibana — visualização e alertas"
+        titleEn="Kibana — visualisation and alerting"
         descPt="Separador dedicado ao Kibanasearch, Kibana e Kibana Security: arquitetura, instalação, Fleet e agentes, dashboards, fluxo de alertas, regras de deteção, checklist de integração no laboratório (VLAN 10) e material de estudo com quiz e flashcards."
         descEn="Dedicated section for Kibanasearch, Kibana and Kibana Security: architecture, install, Fleet and agents, dashboards, alert flow, detection rules, lab integration checklist (VLAN 10) and study material with quiz and flashcards."
       />

@@ -19,8 +19,8 @@ export default function SuricataIndexPage() {
     <SuricataShell>
       <SuricataPageHeader
         kicker="Suricata Center"
-        titlePt="Suricata Stack — SIEM & EDR"
-        titleEn="Suricata Stack — SIEM & EDR"
+        titlePt="Suricata — IDS/IPS de rede"
+        titleEn="Suricata — network IDS/IPS"
         descPt="Separador dedicado ao Suricatasearch, Kibana e Suricata Security: arquitetura, instalação, Fleet e agentes, dashboards, fluxo de alertas, regras de deteção, checklist de integração no laboratório (VLAN 10) e material de estudo com quiz e flashcards."
         descEn="Dedicated section for Suricatasearch, Kibana and Suricata Security: architecture, install, Fleet and agents, dashboards, alert flow, detection rules, lab integration checklist (VLAN 10) and study material with quiz and flashcards."
       />
