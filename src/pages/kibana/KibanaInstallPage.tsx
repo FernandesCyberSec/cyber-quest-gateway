@@ -9,8 +9,8 @@ export default function KibanaInstallPage() {
         kicker="Kibana · Setup"
         titlePt="Instalação & Agentes"
         titleEn="Install & Agents"
-        descPt="Instalação de Kibanasearch e Kibana na VLAN 10 (SERVERS), Fleet Server, Kibana Agent em Linux e Windows com Kibana Defend, e ingestão de syslog de equipamentos de rede sem agente. Cada bloco tem comandos reais e explicação passo-a-passo."
-        descEn="Kibanasearch and Kibana install on VLAN 10 (SERVERS), Fleet Server, Kibana Agent on Linux and Windows with Kibana Defend, and syslog ingestion for agentless network gear. Each block ships real commands and a step-by-step explanation."
+        descPt="Instalação do Kibana na VLAN 10 (SERVERS) ligado ao Elasticsearch, configuração de kibana.yml e TLS, enrollment token, criação de data views, Spaces e utilizadores com roles mínimos. Cada bloco tem comandos reais e explicação passo-a-passo."
+        descEn="Kibana install on VLAN 10 (SERVERS) connected to Elasticsearch, kibana.yml and TLS setup, enrollment token, data views, Spaces and least-privilege roles. Each block ships real commands and a step-by-step explanation."
       />
       <div className="space-y-4">
         {INSTALL_BLOCKS.map((b) => <InstructionBlockCard key={b.id} block={b} />)}

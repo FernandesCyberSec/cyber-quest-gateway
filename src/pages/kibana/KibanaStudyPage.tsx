@@ -16,8 +16,8 @@ export default function KibanaStudyPage() {
         kicker="Kibana · Estudo"
         titlePt="Modo explicador — estudar a stack Kibana"
         titleEn="Study mode — learning the Kibana stack"
-        descPt="Flashcards e quiz sobre arquitetura, portas, ECS, data streams, ILM, Fleet e Kibana Agent, KQL vs EQL, tipos de regra de deteção, exceções e ações de resposta. O progresso é guardado e sincronizado com o teu histórico de estudo."
-        descEn="Flashcards and quiz on architecture, ports, ECS, data streams, ILM, Fleet and Kibana Agent, KQL vs EQL, detection rule types, exceptions and response actions. Progress is saved and synced with your study history."
+        descPt="Flashcards e quiz sobre Kibana: data views, KQL vs Lucene, Lens, Spaces, roles, alertas e regras de deteção. O progresso fica guardado no teu navegador."
+        descEn="Flashcards and quiz on Kibana: data views, KQL vs Lucene, Lens, Spaces, roles, alerts and detection rules. Progress is saved in your browser."
       />
 
       <div className="mb-5 rounded-xl border border-violet-500/30 bg-violet-500/5 p-4">

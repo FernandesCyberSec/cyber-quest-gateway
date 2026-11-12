@@ -95,6 +95,79 @@ export default function HomePage() {
         </div>
       </Link>
 
+      {/* Suricata / Kibana / OpenVAS — between Kordelio and Wazuh row */}
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4">
+        <Link
+          to="/suricata"
+          className="group relative overflow-hidden rounded-xl border border-rose-500/30 bg-gradient-to-br from-rose-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir Suricata", "Open Suricata", "Ouvrir Suricata")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-rose-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-rose-500/15 p-2.5 ring-1 ring-rose-500/30">
+                <Shield className="h-5 w-5 text-rose-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-rose-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-rose-400 font-mono">IDS / IPS</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">Suricata</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("Instalação, regras ET, EVE JSON, dashboards, checklist e estudo.", "Install, ET rules, EVE JSON, dashboards, checklist and study.", "Installation, règles ET, EVE JSON, tableaux de bord, checklist et étude.")}
+            </p>
+          </div>
+        </Link>
+        <Link
+          to="/kibana"
+          className="group relative overflow-hidden rounded-xl border border-fuchsia-500/30 bg-gradient-to-br from-fuchsia-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir Kibana", "Open Kibana", "Ouvrir Kibana")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-fuchsia-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-fuchsia-500/15 p-2.5 ring-1 ring-fuchsia-500/30">
+                <Activity className="h-5 w-5 text-fuchsia-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-fuchsia-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-fuchsia-400 font-mono">DASHBOARDS / KQL</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">Kibana</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("KQL, Lens, Spaces, alertas, checklist e estudo.", "KQL, Lens, Spaces, alerts, checklist and study.", "KQL, Lens, Spaces, alertes, checklist et étude.")}
+            </p>
+          </div>
+        </Link>
+        <Link
+          to="/openvas"
+          className="group relative overflow-hidden rounded-xl border border-lime-500/30 bg-gradient-to-br from-lime-500/10 via-card to-card p-5 md:p-6 card-hover"
+          style={{ minHeight: 168 }}
+          aria-label={t("Abrir OpenVAS", "Open OpenVAS", "Ouvrir OpenVAS")}
+        >
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-lime-500/15 to-transparent" />
+          <div className="relative">
+            <div className="flex items-start justify-between mb-4">
+              <div className="rounded-lg bg-lime-500/15 p-2.5 ring-1 ring-lime-500/30">
+                <Search className="h-5 w-5 text-lime-400" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-lime-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+            <div className="flex items-center gap-2 mb-1.5" style={{ minHeight: 14 }}>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-lime-400 font-mono">VULN SCAN</span>
+            </div>
+            <h2 className="font-semibold text-foreground mb-1.5 text-[15px]">OpenVAS</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t("Alvos, scans, relatórios, configurações, checklist e estudo.", "Targets, scans, reports, configs, checklist and study.", "Cibles, scans, rapports, configurations, checklist et étude.")}
+            </p>
+          </div>
+        </Link>
+      </div>
+
       {/* Wazuh / OWASP ZAP / Elastic Stack — 3 columns below Kordelio */}
       <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4">
         <Link

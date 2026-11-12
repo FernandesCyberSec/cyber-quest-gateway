@@ -10,8 +10,8 @@ export default function KibanaDashboardsPage() {
         kicker="Kibana · Observabilidade"
         titlePt="Dashboards & Fluxo de Alertas"
         titleEn="Dashboards & Alert Flow"
-        descPt="Que vistas nativas do Kibana Security existem, o que ler em cada uma, e o caminho completo de um evento — da recolha no Kibana Agent até ao alerta, ações de resposta e triagem pelo analista."
-        descEn="Which native Kibana Security views exist, what to read in each, and the full path of an event — from Kibana Agent collection to the alert, response actions and analyst triage."
+        descPt="Dashboards e vistas do Kibana (Discover, Lens, Security, Maps): o que ler em cada uma e o caminho de um evento — do índice no Elasticsearch até ao alerta e triagem pelo analista."
+        descEn="Kibana dashboards and views (Discover, Lens, Security, Maps): what to read in each and the path of an event — from the Elasticsearch index to the alert and analyst triage."
       />
 
       <h2 className="text-lg font-semibold text-foreground mb-3">{t("Vistas e dashboards nativos", "Native views and dashboards")}</h2>

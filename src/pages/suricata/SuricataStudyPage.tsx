@@ -16,8 +16,8 @@ export default function SuricataStudyPage() {
         kicker="Suricata · Estudo"
         titlePt="Modo explicador — estudar a stack Suricata"
         titleEn="Study mode — learning the Suricata stack"
-        descPt="Flashcards e quiz sobre arquitetura, portas, ECS, data streams, ILM, Fleet e Suricata Agent, KQL vs EQL, tipos de regra de deteção, exceções e ações de resposta. O progresso é guardado e sincronizado com o teu histórico de estudo."
-        descEn="Flashcards and quiz on architecture, ports, ECS, data streams, ILM, Fleet and Suricata Agent, KQL vs EQL, detection rule types, exceptions and response actions. Progress is saved and synced with your study history."
+        descPt="Flashcards e quiz sobre arquitetura do Suricata, modos IDS/IPS, sintaxe de regras, ET Open, EVE JSON, flows, protocol parsers e afinação de falsos positivos. O progresso fica guardado no teu navegador."
+        descEn="Flashcards and quiz on Suricata architecture, IDS/IPS modes, rule syntax, ET Open, EVE JSON, flows, protocol parsers and false-positive tuning. Progress is saved in your browser."
       />
 
       <div className="mb-5 rounded-xl border border-orange-500/30 bg-orange-500/5 p-4">

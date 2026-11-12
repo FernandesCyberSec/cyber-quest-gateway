@@ -10,8 +10,8 @@ export default function SuricataDashboardsPage() {
         kicker="Suricata · Observabilidade"
         titlePt="Dashboards & Fluxo de Alertas"
         titleEn="Dashboards & Alert Flow"
-        descPt="Que vistas nativas do Kibana Security existem, o que ler em cada uma, e o caminho completo de um evento — da recolha no Suricata Agent até ao alerta, ações de resposta e triagem pelo analista."
-        descEn="Which native Kibana Security views exist, what to read in each, and the full path of an event — from Suricata Agent collection to the alert, response actions and analyst triage."
+        descPt="Dashboards para alertas do Suricata (EVE JSON) no Kibana/Wazuh/Grafana: o que ler em cada vista e o caminho completo de um evento — da captura no sensor até ao alerta e triagem pelo analista."
+        descEn="Dashboards for Suricata alerts (EVE JSON) in Kibana/Wazuh/Grafana: what to read in each view and the full path of an event — from sensor capture to alert and analyst triage."
       />
 
       <h2 className="text-lg font-semibold text-foreground mb-3">{t("Vistas e dashboards nativos", "Native views and dashboards")}</h2>
