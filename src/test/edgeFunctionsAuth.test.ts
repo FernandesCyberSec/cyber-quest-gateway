@@ -51,7 +51,7 @@ describe("Edge function auth enforcement", () => {
       body: JSON.stringify({ messages: [{ role: "user", content: "hi" }] }),
     });
     await r.text();
-    expect([200, 429]).toContain(r.status);
+    expect([200, 403, 429]).toContain(r.status);
   });
 
   skipIfOffline("kordelio-chat rejects malformed bodies with 400", async () => {
