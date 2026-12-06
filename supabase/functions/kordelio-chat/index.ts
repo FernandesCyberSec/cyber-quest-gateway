@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const MAX_MESSAGES = 40;
-const MAX_CONTENT_LEN = 8000;
+const MAX_CONTENT_LEN = 4000;
 const ALLOWED_ROLES = new Set(["user"]);
 
 
@@ -291,10 +291,39 @@ function rateLimited(ip: string): boolean {
   return arr.length > RATE_MAX;
 }
 
+// Daily per-IP cap and global hourly cap bound total paid usage without sign-in.
+const DAY_MS = 86_400_000;
+const DAILY_MAX = 40;
+const daily = new Map<string, { start: number; n: number }>();
+function dailyExceeded(ip: string): boolean {
+  const now = Date.now();
+  const e = daily.get(ip);
+  if (!e || now - e.start > DAY_MS) { daily.set(ip, { start: now, n: 1 }); if (daily.size > 20000) daily.clear(); return false; }
+  e.n++;
+  return e.n > DAILY_MAX;
+}
+const GLOBAL_HOUR_MAX = 300;
+let globalWindow = { start: Date.now(), n: 0 };
+function globalExceeded(): boolean {
+  const now = Date.now();
+  if (now - globalWindow.start > 3_600_000) globalWindow = { start: now, n: 0 };
+  globalWindow.n++;
+  return globalWindow.n > GLOBAL_HOUR_MAX;
+}
+
+const ALLOWED_ORIGIN_RE = /^https:\/\/((www\.)?cyberprostudent\.life|[a-z0-9-]+\.lovable\.app|[a-z0-9-]+\.lovableproject\.com)$|^http:\/\/localhost(:\d+)?$/;
+function originAllowed(req: Request): boolean {
+  const origin = req.headers.get("origin") ?? "";
+  return ALLOWED_ORIGIN_RE.test(origin);
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
-  if (rateLimited(ip)) {
+  if (!originAllowed(req)) {
+    return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  }
+  if (rateLimited(ip) || dailyExceeded(ip) || globalExceeded()) {
     return new Response(JSON.stringify({ error: "Too many requests" }), { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   }
 
@@ -370,6 +399,7 @@ serve(async (req) => {
           ...messages,
         ],
         stream: true,
+        max_tokens: 1500,
         temperature: payload.mode && payload.mode !== "default" ? 1.0 : 0.7,
       }),
     });

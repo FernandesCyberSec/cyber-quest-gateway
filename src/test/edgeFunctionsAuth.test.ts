@@ -61,7 +61,7 @@ describe("Edge function auth enforcement", () => {
       body: JSON.stringify({ messages: "not-an-array" }),
     });
     await r.text();
-    expect([400, 429]).toContain(r.status);
+    expect([400, 403, 429]).toContain(r.status);
   });
 
   skipIfOffline("osint-lookup rejects unauthenticated requests with 401", async () => {
