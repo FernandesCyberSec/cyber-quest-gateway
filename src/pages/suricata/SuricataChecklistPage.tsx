@@ -45,8 +45,8 @@ export default function SuricataChecklistPage() {
         kicker="Suricata · Laboratório"
         titlePt="Checklist guiada — integrar a stack Suricata no laboratório"
         titleEn="Guided checklist — integrating the Suricata stack in the lab"
-        descPt="Cinco fases, do encaminhamento na VLAN 10 até à operação contínua. Cada passo traz o critério de validação que confirma o funcionamento. O progresso fica guardado neste navegador."
-        descEn="Five phases, from VLAN 10 routing to continuous operation. Every step carries the validation criterion that proves it works. Progress is saved in this browser."
+        descPt="Cinco fases, da captura de tráfego pelo sensor na VLAN 90 até à operação contínua. Cada passo traz o critério de validação que confirma o funcionamento. O progresso fica guardado neste navegador."
+        descEn="Five phases, from traffic capture by the sensor on VLAN 90 to continuous operation. Every step carries the validation criterion that proves it works. Progress is saved in this browser."
       />
 
       <div className="mb-6 rounded-xl border border-border/60 bg-card/50 p-4">

@@ -25,8 +25,8 @@ export default function SuricataStudyPage() {
           <GraduationCap className="h-4 w-4 mt-0.5 text-orange-400" aria-hidden="true" />
           <p className="text-sm text-muted-foreground leading-relaxed">
             {t(
-              "Queres explicações interativas? Abre o Kordelio e escolhe um tópico SIEM no Modo Explicador — faz perguntas de exame, avalia as respostas e cita as vistas do Kibana e os campos ECS corretos.",
-              "Want interactive explanations? Open Kordelio and pick a SIEM topic in Study Mode — it asks exam-style questions, grades answers and cites the right Kibana views and ECS fields.",
+              "Para aprofundar o Suricata, pergunta ao Kordelio sobre modos IDS/IPS, regras, EVE JSON e afinação de falsos positivos.",
+              "To explore Suricata further, ask Kordelio about IDS/IPS modes, rules, EVE JSON and false-positive tuning.",
             )}{" "}
             <Link to="/kordelio" className="text-orange-300 underline underline-offset-2">Kordelio</Link>
           </p>

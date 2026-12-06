@@ -23,3 +23,4 @@
 - [x] Separador Kibana (6 páginas, quiz/flashcards, checklist) — conteúdo próprio (KQL, Lens, Spaces, alerting)
 - [x] Cyber Risk Assessment/Management dentro do separador Gestão de Risco (nav + remover entradas duplicadas; rotas antigas redirecionam)
 - [x] Rotas PT/EN, sidebar, ToolFinder, homepage, typecheck, testes (1020 passam), verificação no browser
+- [x] Linha Suricata/Kibana/OpenVAS confirmada entre Kordelio e Wazuh/ZAP/Elastic no computador e telemóvel, sem overflow; 26 páginas PT/EN abertas; quizzes Suricata/Kibana concluídos (10/10), progresso e checklists restaurados após recarregar; 53 testes passam. Corrigidas referências copiadas no estudo e na checklist Suricata.
