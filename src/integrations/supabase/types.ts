@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -21,18 +21,19 @@ export type Database = {
           created_at: string
           id: string
           ip: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           outcome: Database["public"]["Enums"]["audit_outcome"]
           target: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor: string
           created_at?: string
           id?: string
           ip?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           outcome?: Database["public"]["Enums"]["audit_outcome"]
           target: string
           user_id: string
@@ -43,7 +44,7 @@ export type Database = {
           created_at?: string
           id?: string
           ip?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           outcome?: Database["public"]["Enums"]["audit_outcome"]
           target?: string
           user_id?: string
@@ -62,6 +63,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           area_interesse?: string | null
           avatar_url?: string | null
@@ -100,6 +102,7 @@ export type Database = {
           updated_by: string | null
           webhook_enabled: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_enabled?: boolean
@@ -143,6 +146,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -176,7 +180,7 @@ export type Database = {
       security_memory_drafts: {
         Row: {
           created_at: string
-          diff_summary: Json
+          diff_summary: NonNullable<Json>
           id: string
           proposed_markdown: string
           reason: string
@@ -186,9 +190,10 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          diff_summary?: Json
+          diff_summary?: NonNullable<Json>
           id?: string
           proposed_markdown?: string
           reason?: string
@@ -200,7 +205,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          diff_summary?: Json
+          diff_summary?: NonNullable<Json>
           id?: string
           proposed_markdown?: string
           reason?: string
@@ -226,6 +231,7 @@ export type Database = {
           read_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           notification_id: string
           read_at?: string
@@ -257,6 +263,7 @@ export type Database = {
           severity: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -281,36 +288,37 @@ export type Database = {
       }
       security_scans: {
         Row: {
-          by_severity: Json
+          by_severity: NonNullable<Json>
           created_at: string
-          diff_vs_previous: Json
-          findings: Json
+          diff_vs_previous: NonNullable<Json>
+          findings: NonNullable<Json>
           id: string
-          raw: Json
+          raw: NonNullable<Json>
           scan_run_at: string
           scanner: string
           source: string
           total_findings: number
         }
+        ComputedFields: never
         Insert: {
-          by_severity?: Json
+          by_severity?: NonNullable<Json>
           created_at?: string
-          diff_vs_previous?: Json
-          findings?: Json
+          diff_vs_previous?: NonNullable<Json>
+          findings?: NonNullable<Json>
           id?: string
-          raw?: Json
+          raw?: NonNullable<Json>
           scan_run_at?: string
           scanner?: string
           source: string
           total_findings?: number
         }
         Update: {
-          by_severity?: Json
+          by_severity?: NonNullable<Json>
           created_at?: string
-          diff_vs_previous?: Json
-          findings?: Json
+          diff_vs_previous?: NonNullable<Json>
+          findings?: NonNullable<Json>
           id?: string
-          raw?: Json
+          raw?: NonNullable<Json>
           scan_run_at?: string
           scanner?: string
           source?: string
@@ -320,19 +328,20 @@ export type Database = {
       }
       study_progress: {
         Row: {
-          state: Json
+          state: NonNullable<Json>
           tool_key: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          state?: Json
+          state?: NonNullable<Json>
           tool_key: string
           updated_at?: string
           user_id: string
         }
         Update: {
-          state?: Json
+          state?: NonNullable<Json>
           tool_key?: string
           updated_at?: string
           user_id?: string
@@ -342,58 +351,59 @@ export type Database = {
       tool_explanations: {
         Row: {
           created_at: string
-          how_to_bullets_en: Json
-          how_to_bullets_pt: Json
+          how_to_bullets_en: NonNullable<Json>
+          how_to_bullets_pt: NonNullable<Json>
           how_to_en: string
           how_to_pt: string
           id: string
-          prevents_bullets_en: Json
-          prevents_bullets_pt: Json
+          prevents_bullets_en: NonNullable<Json>
+          prevents_bullets_pt: NonNullable<Json>
           prevents_en: string
           prevents_pt: string
           tool_key: string
           updated_at: string
           updated_by: string | null
-          what_bullets_en: Json
-          what_bullets_pt: Json
+          what_bullets_en: NonNullable<Json>
+          what_bullets_pt: NonNullable<Json>
           what_en: string
           what_pt: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          how_to_bullets_en?: Json
-          how_to_bullets_pt?: Json
+          how_to_bullets_en?: NonNullable<Json>
+          how_to_bullets_pt?: NonNullable<Json>
           how_to_en?: string
           how_to_pt?: string
           id?: string
-          prevents_bullets_en?: Json
-          prevents_bullets_pt?: Json
+          prevents_bullets_en?: NonNullable<Json>
+          prevents_bullets_pt?: NonNullable<Json>
           prevents_en?: string
           prevents_pt?: string
           tool_key: string
           updated_at?: string
           updated_by?: string | null
-          what_bullets_en?: Json
-          what_bullets_pt?: Json
+          what_bullets_en?: NonNullable<Json>
+          what_bullets_pt?: NonNullable<Json>
           what_en?: string
           what_pt?: string
         }
         Update: {
           created_at?: string
-          how_to_bullets_en?: Json
-          how_to_bullets_pt?: Json
+          how_to_bullets_en?: NonNullable<Json>
+          how_to_bullets_pt?: NonNullable<Json>
           how_to_en?: string
           how_to_pt?: string
           id?: string
-          prevents_bullets_en?: Json
-          prevents_bullets_pt?: Json
+          prevents_bullets_en?: NonNullable<Json>
+          prevents_bullets_pt?: NonNullable<Json>
           prevents_en?: string
           prevents_pt?: string
           tool_key?: string
           updated_at?: string
           updated_by?: string | null
-          what_bullets_en?: Json
-          what_bullets_pt?: Json
+          what_bullets_en?: NonNullable<Json>
+          what_bullets_pt?: NonNullable<Json>
           what_en?: string
           what_pt?: string
         }
@@ -405,6 +415,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
