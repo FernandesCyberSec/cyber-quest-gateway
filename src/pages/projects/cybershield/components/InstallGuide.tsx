@@ -12,7 +12,7 @@ export function InstallGuide() {
       <p className="text-sm text-muted-foreground">Uso diário:</p>
       <CopyCode code={"sudo cybershield --verify\ncybershield --list\ncybershield --triage\ncybershield --demo\nsudo cybershield --block 1.2.3.4\ncybershield --notify"} />
       <h3 className="font-semibold text-foreground">Windows 10/11/Server (como Administrador)</h3>
-      <CopyCode code="windows\install-windows.bat" />
+      <CopyCode code={"windows\\install-windows.bat"} />
       <p className="text-sm text-muted-foreground">Depois, numa PowerShell elevada:</p>
       <CopyCode code={'& "$env:ProgramFiles\\CyberShield\\cybershield_win.ps1" -Verify\n& "$env:ProgramFiles\\CyberShield\\cybershield_win.ps1" -List\n& "$env:ProgramFiles\\CyberShield\\cybershield_win.ps1" -Triage\n& "$env:ProgramFiles\\CyberShield\\cybershield_win.ps1" -Demo\n& "$env:ProgramFiles\\CyberShield\\cybershield_win.ps1" -Block <IP>'} />
       <div className="grid gap-3 sm:grid-cols-2">

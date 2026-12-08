@@ -12,7 +12,7 @@ const Row = ({ items }: { items: { t: string; mono?: boolean }[] }) => (
 
 export function DetectionFlow() {
   return (
-    <section aria-labelledby="cs-flow" className="rounded-xl border border-border/60 bg-card/50 p-4 md:p-5">
+    <section aria-labelledby="cs-flow" className="space-y-3">
       <h2 id="cs-flow" className="text-lg font-semibold text-foreground mb-4">Fluxo de detection engineering</h2>
       <div className="space-y-4">
         <Row items={[{ t: "regras Sigma (.yml)", mono: true }, { t: "sigma check", mono: true }, { t: "conversão SIEM: Splunk SPL / Elastic ES|QL" }]} />

@@ -6,6 +6,8 @@ import { useLang } from "@/contexts/LanguageContext";
 type Entry = { name: string; route: string; areaPt: string; areaEn: string; aliases?: string[] };
 
 const INDEX: Entry[] = [
+  { name: "CyberShield DFIR", route: "/projetos/cybershield-dfir", areaPt: "Projetos · DFIR", areaEn: "Projects · DFIR", aliases: ["cybershield", "dfir", "sigma", "triagem", "forense"] },
+  { name: "Quiz · CyberShield DFIR", route: "/projetos/cybershield-dfir#estudo", areaPt: "Quiz", areaEn: "Quiz", aliases: ["cybershield", "quiz", "flashcards"] },
   { name: "Cyber Risk Assessment", route: "/gestao-risco/cyber-risk-assessment", areaPt: "Avaliação de Risco", areaEn: "Risk Assessment", aliases: ["risco", "avaliação", "assessment", "matriz", "ale", "fair", "27005"] },
   { name: "Cyber Risk Management", route: "/gestao-risco/cyber-risk-management", areaPt: "Gestão de Risco", areaEn: "Risk Management", aliases: ["risco", "gestão", "management", "risk register", "kri", "tratamento", "govern"] },
   { name: "Quiz · Cyber Risk Assessment", route: "/gestao-risco/cyber-risk-assessment", areaPt: "Quiz", areaEn: "Quiz", aliases: ["quiz", "risco", "assessment"] },

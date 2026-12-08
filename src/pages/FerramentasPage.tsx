@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { QuizCard } from "@/components/QuizCard";
@@ -139,6 +141,7 @@ export default function FerramentasPage() {
         </TabsList>
 
         <TabsContent value="tools" className="space-y-6 mt-6">
+          <Link to="/projetos/cybershield-dfir" className="block rounded-lg border border-border bg-card p-5 hover:border-primary"><h3 className="font-mono font-semibold text-primary text-lg">CyberShield DFIR</h3><p className="text-sm text-muted-foreground mt-2">Toolkit educativo de deteção e triagem DFIR para Linux e Windows. Regras Sigma, evidências e integração Wazuh.</p></Link>
           {tools.map((tool) => (
             <div key={tool.name} className="rounded-lg border border-border bg-card p-5">
               <div className="flex items-center justify-between mb-2">
@@ -190,6 +193,7 @@ export default function FerramentasPage() {
             ))}
           </div>
           <div className="p-4 rounded-lg border border-border bg-card">
+            <Button asChild variant="outline" className="mb-4"><Link to="/projetos/cybershield-dfir#estudo">Quiz CyberShield DFIR</Link></Button>
             <h3 className="font-mono text-sm font-semibold text-primary mb-2">{t("Quiz Completo", "Full Quiz")}</h3>
             <QuizCard jsonPath="/quiz-data/ferramentas.json" titlePt="Quiz Ferramentas Completo" titleEn="Full Tools Quiz" sessionSize={40} />
           </div>

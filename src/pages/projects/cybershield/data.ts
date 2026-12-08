@@ -16,7 +16,7 @@ export const SCREENSHOTS = [
 
 export const FEATURES: { area: string; linux: string; windows: string }[] = [
   { area: "Deteção", linux: "Daemon systemd que lê auth.log e fast.log do Suricata", windows: "Serviço PowerShell que lê o Registo de Eventos (Security)" },
-  { area: "Regras Sigma", linux: "10 regras compiladas em sigma_rules.json", windows: "5 regras baseadas em Event ID e campos EventData" },
+  { area: "Regras Sigma", linux: "Regras compiladas em sigma_rules.json (10 na v4.6)", windows: "Regras por Event ID e EventData (5 na v4.6)" },
   { area: "Cofre de auditoria", linux: "HMAC-SHA256, só acrescenta (append-only)", windows: "HMAC-SHA256, só acrescenta (append-only)" },
   { area: "Consola de triagem", linux: "Tkinter", windows: "WPF" },
   { area: "Notificações", linux: "Notificações de ambiente de trabalho", windows: "Notificações do Windows" },
@@ -27,7 +27,8 @@ export const FEATURES: { area: string; linux: string; windows: string }[] = [
 
 export const SIM_EXAMPLES = [
   { label: "sudo (positivo)", line: "Dec  3 10:12:01 lab sudo:   joao : TTY=pts/0 ; PWD=/home/joao ; USER=root ; COMMAND=/usr/bin/apt update" },
-  { label: "su falhado (positivo)", line: "Dec  3 10:15:22 lab su[2211]: FAILED SU (to root) joao on pts/1" },
+  { label: "su falhado (excluído)", line: "Dec  3 10:15:22 lab su[2211]: FAILED SU (to root) joao on pts/1" },
+  { label: "su autorizado (positivo)", line: "Dec  3 10:15:22 lab su[2211]: (to root) joao on pts/1" },
   { label: "useradd UID 0 (positivo)", line: "Dec  3 10:18:40 lab useradd[3120]: new user: name=backdoor, UID=0, GID=0, home=/home/backdoor, shell=/bin/bash" },
   { label: "cron (benigno)", line: "Dec  3 10:20:00 lab CRON[999]: pam_unix(cron:session): session opened for user root" },
 ];

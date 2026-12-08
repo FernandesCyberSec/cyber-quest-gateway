@@ -13,6 +13,7 @@ interface SitemapEntry {
 
 // Public, indexable routes. Auth, admin, /reports/*, and dynamic :param routes are omitted.
 const entries: SitemapEntry[] = [
+  { path: "/projetos/cybershield-dfir", changefreq: "monthly", priority: "0.8" },
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/legislacao", changefreq: "monthly", priority: "0.9" },
   { path: "/cyber-risk-assessment", changefreq: "monthly", priority: "0.8" },

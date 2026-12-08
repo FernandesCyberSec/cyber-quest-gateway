@@ -107,6 +107,7 @@ const ElasticSiemCenterPage = lazy(() => import("./pages/itsm-center/ElasticSiem
 const ElasticSecurityCenterPage = lazy(() => import("./pages/itsm-center/ElasticSecurityCenterPage"));
 const OssecCenterPage = lazy(() => import("./pages/itsm-center/OssecCenterPage"));
 const OpenxdrCenterPage = lazy(() => import("./pages/itsm-center/OpenxdrCenterPage"));
+const CyberShieldPage = lazy(() => import("./pages/projects/cybershield/CyberShieldPage"));
 const WazuhIndexPage = lazy(() => import("./pages/wazuh/WazuhIndexPage"));
 const WazuhInstallPage = lazy(() => import("./pages/wazuh/WazuhInstallPage"));
 const WazuhDashboardsPage = lazy(() => import("./pages/wazuh/WazuhDashboardsPage"));
@@ -584,6 +585,7 @@ function LocalizedRoutes({ lang }: { lang: Lang }) {
                   <Route path="siem-center/ossec" element={<OssecCenterPage />} />
                   <Route path="siem-center/openxdr" element={<OpenxdrCenterPage />} />
                   <Route path="itsm-center/wazuh" element={<WazuhCenterPage />} />
+                  <Route path="projetos/cybershield-dfir" element={<CyberShieldPage />} />
                   <Route path="wazuh" element={<WazuhIndexPage />} />
                   <Route path="wazuh/instalacao" element={<WazuhInstallPage />} />
                   <Route path="wazuh/dashboards" element={<WazuhDashboardsPage />} />

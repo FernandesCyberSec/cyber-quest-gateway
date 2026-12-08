@@ -22,4 +22,6 @@ export interface SigmaRule {
   sigma_id?: string;
   tags?: string[];
   event_id?: number | string;
+  threshold?: { count: number; window_sec: number; group_by?: string; group_by_field?: string };
+  correlation_of?: string;
 }

@@ -19,6 +19,10 @@ interface MetaDef {
  * matching entry wins. Keep titles ≤ 60 chars and descriptions 50–160 chars.
  */
 const ROUTE_META: Array<[string, MetaDef]> = [
+  ["/projetos/cybershield-dfir", {
+    title: "CyberShield DFIR — Deteção e triagem educativa",
+    description: "Conhece o CyberShield DFIR: toolkit Linux e Windows, regras Sigma, simulador de deteção, integração Wazuh, instalação e quiz gratuito sem registo.",
+  }],
   ["/gestao-risco/cyber-risk-assessment", {
     title: "Cyber Risk Assessment — Matriz de Risco e ALE",
     description: "Aprende a avaliar riscos de cibersegurança: ISO 27005, NIST 800-30, FAIR, matriz 5×5, calculadora ALE, caso prático e quiz gratuito sem login.",

@@ -168,6 +168,10 @@ export default function HomePage() {
         </Link>
       </div>
 
+      <Link to="/projetos/cybershield-dfir" className="group flex items-center gap-4 mb-4 rounded-lg border border-primary/30 bg-card p-5 card-hover" aria-label="Abrir CyberShield DFIR">
+        <ShieldCheck className="h-6 w-6 shrink-0 text-primary" /><div className="flex-1 min-w-0"><h2 className="font-semibold text-foreground">CyberShield DFIR</h2><p className="text-sm text-muted-foreground">Consola educativa Linux e Windows · regras Sigma, simulador de deteção e triagem DFIR.</p></div><ArrowRight className="h-5 w-5 shrink-0 text-primary" />
+      </Link>
+
       {/* Wazuh / OWASP ZAP / Elastic Stack — 3 columns below Kordelio */}
       <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4">
         <Link

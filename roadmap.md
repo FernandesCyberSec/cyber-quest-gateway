@@ -13,6 +13,7 @@
 - Ambos os quizzes concluídos no navegador (10/10) com progresso restaurado; CSV descarregado, entradas inválidas e temas/mobile verificados; 23 testes passam e build OK.
 
 ## Em aberto
+- [ ] Concluir CyberShield DFIR: página pública, ligações, regras e simulador, estudo, SEO e verificações no navegador.
 - Google Search Console: ligar a conta Google ao projeto (Settings → integrações) para verificar
   o domínio e submeter os sitemaps. Não é possível fazer sem essa ligação.
 - Migração para TanStack Start (SSR para previews sociais): operação dedicada — reescreve as

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useSigmaRules } from "../useSigmaRules";
 import { RULES_GITHUB_URL, mitreUrl } from "../detection";
@@ -55,6 +56,7 @@ export function RuleExplorer() {
       </div>
       {isLoading && <p className="text-sm text-muted-foreground">A carregar regras…</p>}
       {isError && <RulesError />}
+      {data && <p role="status" className="mb-2 text-xs text-muted-foreground">{rules.length} de {data.length} regras do repositório atual. O ficheiro main pode evoluir após a v4.6.</p>}
       {data && (
         <div className="overflow-x-auto rounded-xl border border-border/60">
           <table className="w-full text-sm">
@@ -65,7 +67,7 @@ export function RuleExplorer() {
               {rules.map((r) => (
                 <tr key={r.id} className="border-t border-border/50 hover:bg-secondary/30">
                   <td className="px-3 py-2 font-mono text-[12px] whitespace-nowrap">
-                    <button type="button" onClick={() => setSel(r)} className="text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded" aria-label={`Abrir detalhes da regra ${r.id}`}>{r.id}</button>
+                    <Button variant="link" type="button" onClick={() => setSel(r)} className="h-auto p-0 text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded" aria-label={`Abrir detalhes da regra ${r.id}`}>{r.id}</Button>
                   </td>
                   <td className="px-3 py-2 min-w-[200px]">{r.title}</td>
                   <td className="px-3 py-2 capitalize">{r.platform}</td>
@@ -92,6 +94,7 @@ export function RuleExplorer() {
               <Field label="Severidade"><SeverityBadge sev={sel.severity} /></Field>
               <Field label="MITRE">{link ? <a href={link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary underline underline-offset-2">{sel.mitre}<ExternalLink className="h-3 w-3" aria-hidden="true" /></a> : sel.mitre}</Field>
               {sel.event_id !== undefined && <Field label="Event ID">{String(sel.event_id)}</Field>}
+              {sel.threshold && <Field label="Correlação">{sel.threshold.count} eventos em {sel.threshold.window_sec} s — não avaliada pelo simulador.</Field>}
               <Field label="Sigma ID"><span className="font-mono text-xs">{sel.sigma_id ?? "—"}</span></Field>
               <Field label="Falsos positivos"><ul className="list-disc pl-4">{(sel.falsepositives ?? []).map((f) => <li key={f}>{f}</li>)}</ul></Field>
               {sel.note && <Field label="Nota">{sel.note}</Field>}

@@ -68,6 +68,7 @@ export default function WazuhIndexPage() {
             </Link>
           );
         })}
+        <Link to="/projetos/cybershield-dfir" className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 hover:border-primary"><ArrowRight className="h-4 w-4 text-primary" /><span className="text-sm font-medium">CyberShield DFIR — integração Sigma e triagem</span></Link>
         <a href="https://documentation.wazuh.com" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/40 p-4 hover:border-cyan-500/40 transition-colors">
           <span className="rounded-lg bg-cyan-500/15 p-2 ring-1 ring-cyan-500/30"><ExternalLink className="h-4 w-4 text-cyan-400" /></span>
           <span className="flex-1 text-sm font-medium text-foreground">{t("Documentação oficial Wazuh", "Official Wazuh documentation")}</span>
