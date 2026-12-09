@@ -1,21 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
 import { RULES_URL, isSigmaRuleArray } from "./detection";
+import { fetchGithubText, GITHUB_REFRESH_OPTIONS } from "./githubSource";
 import type { SigmaRule } from "./types";
 
-/** Fetched once per session from GitHub and cached by React Query. */
+/** Refresh public main-branch rules on each visit, focus and active minute. */
 export function useSigmaRules() {
   return useQuery<SigmaRule[]>({
     queryKey: ["cybershield-sigma-rules"],
-    queryFn: async () => {
-      const r = await fetch(RULES_URL);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const data: unknown = await r.json();
+    queryFn: async ({ signal }) => {
+      const data: unknown = JSON.parse(await fetchGithubText(RULES_URL, signal));
       if (!isSigmaRuleArray(data)) throw new Error("Formato inesperado");
       return data;
     },
-    staleTime: Infinity,
-    gcTime: Infinity,
-    retry: 1,
-    refetchOnWindowFocus: false,
+    ...GITHUB_REFRESH_OPTIONS,
   });
 }

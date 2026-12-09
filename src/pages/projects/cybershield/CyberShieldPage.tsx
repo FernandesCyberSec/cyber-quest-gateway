@@ -20,7 +20,7 @@ export default function CyberShieldPage() {
     </section>
     <ScreenshotGallery /><FeatureTable /><DetectionFlow /><RuleExplorer /><DetectionSimulator />
     <section aria-labelledby="cs-wazuh" className="space-y-3"><h2 id="cs-wazuh" className="text-lg font-semibold">Integração SIEM com Wazuh</h2>
-      <p className="text-sm text-muted-foreground">Regras Wazuh geradas a partir das mesmas regras Sigma, níveis 8–13 e técnica MITRE em cada alerta. A integração documentada para a v4.6 usa IDs 100200–100224 e foi validada num Wazuh 4.14.11 com wazuh-logtest. Confirma no guia atual os IDs das regras acrescentadas posteriormente.</p>
+      <p className="text-sm text-muted-foreground">Regras Wazuh geradas a partir das mesmas regras Sigma, níveis 8–13 e técnica MITRE em cada alerta. O guia atual do GitHub documenta a integração com Wazuh 4.14 e a validação com wazuh-logtest. Consulta esse guia para os IDs e configurações atuais.</p>
       <div className="flex flex-wrap gap-2"><Button asChild variant="outline"><a href={`${REPO}/tree/main/integrations/wazuh`} target="_blank" rel="noreferrer">Guia no GitHub</a></Button><Button asChild variant="outline"><Link to="/wazuh">Estudar Wazuh</Link></Button></div>
     </section>
     <InstallGuide />

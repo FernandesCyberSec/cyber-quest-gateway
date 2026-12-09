@@ -13,6 +13,7 @@
 - Ambos os quizzes concluídos no navegador (10/10) com progresso restaurado; CSV descarregado, entradas inválidas e temas/mobile verificados; 23 testes passam e build OK.
 
 ## Em aberto
+- [x] CyberShield usa versão dinâmica do README e regras atuais do GitHub, revalidadas ao abrir/focar e a cada minuto; v4.16 e 42 regras confirmadas no navegador, atualização futura simulada e 31 testes aprovados.
 - [ ] Concluir CyberShield DFIR: página pública, ligações, regras e simulador, estudo, SEO e verificações no navegador.
 - Google Search Console: ligar a conta Google ao projeto (Settings → integrações) para verificar
   o domínio e submeter os sitemaps. Não é possível fazer sem essa ligação.

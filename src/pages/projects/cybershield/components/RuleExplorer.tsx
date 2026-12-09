@@ -56,7 +56,7 @@ export function RuleExplorer() {
       </div>
       {isLoading && <p className="text-sm text-muted-foreground">A carregar regras…</p>}
       {isError && <RulesError />}
-      {data && <p role="status" className="mb-2 text-xs text-muted-foreground">{rules.length} de {data.length} regras do repositório atual. O ficheiro main pode evoluir após a v4.6.</p>}
+      {data && <p role="status" className="mb-2 text-xs text-muted-foreground">{rules.length} de {data.length} regras do repositório atual. Fonte: ramo main do GitHub.</p>}
       {data && (
         <div className="overflow-x-auto rounded-xl border border-border/60">
           <table className="w-full text-sm">

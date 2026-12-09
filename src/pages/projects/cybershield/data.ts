@@ -16,7 +16,7 @@ export const SCREENSHOTS = [
 
 export const FEATURES: { area: string; linux: string; windows: string }[] = [
   { area: "Deteção", linux: "Daemon systemd que lê auth.log e fast.log do Suricata", windows: "Serviço PowerShell que lê o Registo de Eventos (Security)" },
-  { area: "Regras Sigma", linux: "Regras compiladas em sigma_rules.json (10 na v4.6)", windows: "Regras por Event ID e EventData (5 na v4.6)" },
+  { area: "Regras Sigma", linux: "Regras atuais compiladas em sigma_rules.json", windows: "Regras atuais por Event ID e EventData" },
   { area: "Cofre de auditoria", linux: "HMAC-SHA256, só acrescenta (append-only)", windows: "HMAC-SHA256, só acrescenta (append-only)" },
   { area: "Consola de triagem", linux: "Tkinter", windows: "WPF" },
   { area: "Notificações", linux: "Notificações de ambiente de trabalho", windows: "Notificações do Windows" },
@@ -65,5 +65,5 @@ export const CS_FLASHCARDS: Flashcard[] = [
   ["O que é um cofre append-only com HMAC?", "Um registo onde só se acrescenta; cada entrada tem um HMAC-SHA256 que deteta alterações."],
   ["O que o CyberShield NÃO faz?", "Aquisição completa de RAM, imagem de disco nem cadeia de custódia com valor legal (usar AVML/LiME, gcore, ProcDump, WinPmem)."],
   ["Como se valida uma regra?", "Cada amostra rotulada em tests/samples tem de disparar exatamente a regra esperada."],
-  ["Como chegam as regras ao Wazuh?", "São geradas a partir das mesmas regras Sigma, com IDs 100200–100224 e níveis 8–13."],
+  ["Como chegam as regras ao Wazuh?", "São geradas a partir das mesmas regras Sigma, com níveis 8–13; consulta os IDs atuais no guia da integração."],
 ].map(([f, b]) => ({ frontPt: f, frontEn: f, backPt: b, backEn: b }));
