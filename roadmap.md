@@ -13,8 +13,8 @@
 - Ambos os quizzes concluídos no navegador (10/10) com progresso restaurado; CSV descarregado, entradas inválidas e temas/mobile verificados; 23 testes passam e build OK.
 
 ## Em aberto
-- [x] CyberShield usa versão dinâmica do README e regras atuais do GitHub, revalidadas ao abrir/focar e a cada minuto; v4.16 e 42 regras confirmadas no navegador, atualização futura simulada e 31 testes aprovados.
-- [ ] Concluir CyberShield DFIR: página pública, ligações, regras e simulador, estudo, SEO e verificações no navegador.
+- [x] CyberShield usa versão dinâmica do README e regras atuais do GitHub, revalidadas ao abrir/focar e a cada minuto; v4.16 e 44 regras confirmadas no navegador, atualização futura simulada e 31 testes aprovados.
+- [x] CyberShield DFIR concluído: página pública, menu/início/pesquisa/ferramentas, regras e simulador, estudo, SEO e sitemap. Verificados no navegador: v4.16 e 44 regras atuais do GitHub, filtros e detalhes, alertas positivo/benigno, galeria por teclado, botão copiar, mobile sem overflow, quiz 10/10 e progresso restaurado; 31 testes passam.
 - Google Search Console: ligar a conta Google ao projeto (Settings → integrações) para verificar
   o domínio e submeter os sitemaps. Não é possível fazer sem essa ligação.
 - Migração para TanStack Start (SSR para previews sociais): operação dedicada — reescreve as
