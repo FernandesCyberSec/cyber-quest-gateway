@@ -1,17 +1,23 @@
 import type { Flashcard } from "@/components/FlashcardDeck";
 import type { QuizQuestion } from "@/components/QuizCard";
+import consolePreview from "@/assets/cybershield/console-preview.png.asset.json";
+import forensicReport from "@/assets/cybershield/forensic-report.png.asset.json";
+import volatileTab from "@/assets/cybershield/tab-ram-volatile.png.asset.json";
+import custodyTab from "@/assets/cybershield/tab-chain-custody.png.asset.json";
+import volatileReport from "@/assets/cybershield/report-ram.png.asset.json";
+import custodyReport from "@/assets/cybershield/report-custody.png.asset.json";
+import incidentReport from "@/assets/cybershield/report-incident.png.asset.json";
 
 export const REPO = "https://github.com/FernandesCyberSec/cybershield-dfir";
-const RAW = "https://raw.githubusercontent.com/FernandesCyberSec/cybershield-dfir/main/docs";
 
 export const SCREENSHOTS = [
-  { src: `${RAW}/console-preview.png`, alt: "Consola de triagem do CyberShield DFIR com a lista de alertas" },
-  { src: `${RAW}/forensic-report.png`, alt: "Relatório forense gerado pela ferramenta" },
-  { src: `${RAW}/tab-ram-volatile.png`, alt: "Separador de estado volátil (antigo RAM Dump) na consola" },
-  { src: `${RAW}/tab-chain-custody.png`, alt: "Separador de cadeia de custódia na consola" },
-  { src: `${RAW}/report-ram.png`, alt: "Relatório de estado volátil" },
-  { src: `${RAW}/report-custody.png`, alt: "Relatório de cadeia de custódia com manifesto" },
-  { src: `${RAW}/report-incident.png`, alt: "Relatório de incidente" },
+  { src: consolePreview.url, alt: "Consola de triagem do CyberShield DFIR com a lista de alertas" },
+  { src: forensicReport.url, alt: "Relatório forense gerado pela ferramenta" },
+  { src: volatileTab.url, alt: "Separador de estado volátil (antigo RAM Dump) na consola" },
+  { src: custodyTab.url, alt: "Separador de cadeia de custódia na consola" },
+  { src: volatileReport.url, alt: "Relatório de estado volátil" },
+  { src: custodyReport.url, alt: "Relatório de cadeia de custódia com manifesto" },
+  { src: incidentReport.url, alt: "Relatório de incidente" },
 ];
 
 export const FEATURES: { area: string; linux: string; windows: string }[] = [
