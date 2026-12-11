@@ -27,3 +27,8 @@
 - [x] Cyber Risk Assessment/Management dentro do separador Gestão de Risco (nav + remover entradas duplicadas; rotas antigas redirecionam)
 - [x] Rotas PT/EN, sidebar, ToolFinder, homepage, typecheck, testes (1020 passam), verificação no browser
 - [x] Linha Suricata/Kibana/OpenVAS confirmada entre Kordelio e Wazuh/ZAP/Elastic no computador e telemóvel, sem overflow; 26 páginas PT/EN abertas; quizzes Suricata/Kibana concluídos (10/10), progresso e checklists restaurados após recarregar; 53 testes passam. Corrigidas referências copiadas no estudo e na checklist Suricata.
+
+## 2026-12-11 — capturas do CyberShield substituídas
+- [x] Oito capturas novas da consola (v5.2.0: sete separadores de triagem + diálogo Close case) enviadas para assets e ligadas à galeria; sete capturas antigas removidas do armazenamento.
+- [x] Confirmado no navegador: 8 imagens carregadas, ampliação abre, telemóvel 390×844 sem overflow, sem erros de consola; 31 testes passam e build OK.
+- [ ] Versão mostrada na página: o README do repositório ainda diz v4.16 e é dele que a página lê a versão, enquanto as capturas são da v5.2.0. À espera da decisão do autor entre manter o README ou passar a ler a última release do GitHub.

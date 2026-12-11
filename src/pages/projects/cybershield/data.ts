@@ -1,23 +1,25 @@
 import type { Flashcard } from "@/components/FlashcardDeck";
 import type { QuizQuestion } from "@/components/QuizCard";
-import consolePreview from "@/assets/cybershield/console-preview.png.asset.json";
-import forensicReport from "@/assets/cybershield/forensic-report.png.asset.json";
-import volatileTab from "@/assets/cybershield/tab-ram-volatile.png.asset.json";
-import custodyTab from "@/assets/cybershield/tab-chain-custody.png.asset.json";
-import volatileReport from "@/assets/cybershield/report-ram.png.asset.json";
-import custodyReport from "@/assets/cybershield/report-custody.png.asset.json";
-import incidentReport from "@/assets/cybershield/report-incident.png.asset.json";
+import tabSummary from "@/assets/cybershield/tab-1-summary-containment.png.asset.json";
+import tabVolatile from "@/assets/cybershield/tab-2-volatile-state.png.asset.json";
+import tabCustody from "@/assets/cybershield/tab-3-chain-of-custody.png.asset.json";
+import tabLearn from "@/assets/cybershield/tab-4-learn.png.asset.json";
+import tabReports from "@/assets/cybershield/tab-5-reports.png.asset.json";
+import tabResponse from "@/assets/cybershield/tab-6-response.png.asset.json";
+import tabRisk from "@/assets/cybershield/tab-7-risk.png.asset.json";
+import closeCaseDialog from "@/assets/cybershield/close-case-dialog.png.asset.json";
 
 export const REPO = "https://github.com/FernandesCyberSec/cybershield-dfir";
 
 export const SCREENSHOTS = [
-  { src: consolePreview.url, alt: "Consola de triagem do CyberShield DFIR com a lista de alertas" },
-  { src: forensicReport.url, alt: "Relatório forense gerado pela ferramenta" },
-  { src: volatileTab.url, alt: "Separador de estado volátil (antigo RAM Dump) na consola" },
-  { src: custodyTab.url, alt: "Separador de cadeia de custódia na consola" },
-  { src: volatileReport.url, alt: "Relatório de estado volátil" },
-  { src: custodyReport.url, alt: "Relatório de cadeia de custódia com manifesto" },
-  { src: incidentReport.url, alt: "Relatório de incidente" },
+  { src: tabSummary.url, alt: "Separador 1. Summary & Containment: triagem do incidente, regra cs-lin-019, score 8.6 e comandos de contenção" },
+  { src: tabVolatile.url, alt: "Separador 2. Volatile State: recolha de rede, processos e sessões pela ordem RFC 3227" },
+  { src: tabCustody.url, alt: "Separador 3. Chain of Custody: pastas mestre e de trabalho, hashes SHA-256 e selagem do relatório" },
+  { src: tabLearn.url, alt: "Separador 4. Learn: explicação da regra, porque dispara, o que pode explicar o alerta e a cadeia de ataque" },
+  { src: tabReports.url, alt: "Separador 5. Reports: lista de relatórios com digest, selo e revisão, e guia de leitura do relatório forense" },
+  { src: tabResponse.url, alt: "Separador 6. Response: playbook de resposta com fases do NIST SP 800-61 e comandos marcados como mudanças" },
+  { src: tabRisk.url, alt: "Separador 7. Risk: risco residual, apetite de risco, tratamento proposto e normas ISO 27001, 27005 e 31000" },
+  { src: closeCaseDialog.url, alt: "Diálogo Close case: veredicto de verdadeiro positivo, falso positivo ou atividade autorizada" },
 ];
 
 export const FEATURES: { area: string; linux: string; windows: string }[] = [

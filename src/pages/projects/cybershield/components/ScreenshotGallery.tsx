@@ -16,7 +16,7 @@ export function ScreenshotGallery() {
           </Button>
         ))}
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">Últimas capturas disponibilizadas pelo projeto no GitHub, verificadas em 11/12/2026. O README identifica-as como sendo da v4.0, não da versão atual; algumas etiquetas mudaram (ex.: "RAM Dump" é agora "Volatile State"). <a href={`${REPO}/tree/main/docs`} target="_blank" rel="noreferrer" className="underline text-primary">Consultar os originais</a>.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Capturas da consola na v5.2.0, fornecidas pelo autor do projeto e verificadas em 11/12/2026. Mostram os sete separadores de triagem e o diálogo de fecho de caso. <a href={`${REPO}/tree/main/docs`} target="_blank" rel="noreferrer" className="underline text-primary">Consultar os originais no repositório</a>.</p>
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-5xl p-2">
           <DialogTitle className="sr-only">{shot?.alt}</DialogTitle>
